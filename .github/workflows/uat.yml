@@ -12,7 +12,7 @@ permissions:
   contents: write
 concurrency:
   group: uat
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   set:
     strategy:
@@ -24,7 +24,10 @@ jobs:
     runs-on: ${{ matrix.set == 'newest' && 'xcode-27' || 'macos-15' }}
     timeout-minutes: 60
     steps:
+      # The newest code, not the code from when the run was started, because the wait for a Mac can be long.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - if: matrix.set != 'newest'
         run: sudo xcode-select -s /Applications/Xcode_26.2.app
       - name: Get the newest book list if it is not in the app yet
@@ -38,5 +41,5 @@ jobs:
         if: always()
         run: |
           mkdir -p out && cd out && git init -q -b results && git add -A
-          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "${{ matrix.set }} at ${{ github.sha }}"
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "${{ matrix.set }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" results:results-${{ matrix.set }}

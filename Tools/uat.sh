@@ -12,7 +12,7 @@ build() {
     -destination 'generic/platform=iOS Simulator' ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO -quiet > build.txt 2>&1
   local ok=$?
   grep -E "error:|warning:" build.txt | grep -v "not stripping" | sort -u | tee -a "$out/log.txt"
-  [ $ok -eq 0 ] || { tail -30 build.txt >> "$out/log.txt"; exit 1; }
+  [ $ok -eq 0 ] || { exit 1; }
 }
 
 # start NAME DEVICE_TYPE IOS   sets $phone
@@ -53,6 +53,8 @@ walk() {
 
 every="1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 4 3"
 xcodebuild -version | tee "$out/log.txt"
+log "code: $(git rev-parse --short HEAD)"
+log "iOS here: $(xcrun simctl list runtimes available | grep -oE "^iOS [0-9.]+" | tr "\n" " ")"
 build
 case $job in
   current) start reader "iPhone 17" 26.2 && { pictures normal $every; walk WalkthroughTests MoneyTests; } ;;

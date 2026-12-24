@@ -36,7 +36,7 @@ enum Demo: Int {
         case .first, .find, .camera, .scan, .refused, .type, .shelf, .goodreads, .found: Library()
         case .firstBook: Library(books: [Demo.now])
         case .page, .finish: Library(books: [Demo.nowLater])
-        case .heavy: Library(books: Demo.heavy)
+        case .heavy: Library(books: Demo.twoThousand)
         default: Library(books: Demo.ten + Demo.waiting)
         }
     }
@@ -65,7 +65,7 @@ enum Demo: Int {
     }
 
     /// 2,000 books over 20 years, ten times what a keen reader keeps.
-    private static var heavy: [Book] {
+    private static var twoThousand: [Book] {
         (0..<2000).map { number in
             let day = Day(year: 2007 + number / 100, month: number % 12 + 1, day: number % 28 + 1)
             return Book(title: "Book number \(number)", author: "Writer \(number % 300)", pages: 100 + number % 700, shelf: .finished, finishes: [Finish(day: day, stars: number % 5 + 1)])
