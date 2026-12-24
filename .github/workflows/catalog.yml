@@ -22,8 +22,8 @@ jobs:
       - run: python3 Tools/build_catalog.py out/catalog.sqlite 2>&1 | tee out/log.txt; exit ${PIPESTATUS[0]}
         shell: bash
       - name: Put it on the catalog branch
-        if: always()
+        # Only a finished list, so a run that stops halfway leaves the list that was there.
         run: |
-          cd out && git init -q -b catalog && git add -A
+          cd out && test -s catalog.sqlite && git init -q -b catalog && git add -A
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Book list built from Open Library"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" catalog
