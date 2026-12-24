@@ -4,11 +4,12 @@ import SwiftUI
 struct HomeView: View {
     enum Tab { case books, year }
     enum Sheet: Identifiable {
-        case add, search, page(Book.ID), detail(Book.ID)
+        case add, search, styles, page(Book.ID), detail(Book.ID)
         var id: String {
             switch self {
             case .add: "add"
             case .search: "search"
+            case .styles: "styles"
             case .page(let id): "page\(id)"
             case .detail(let id): "detail\(id)"
             }
@@ -36,6 +37,7 @@ struct HomeView: View {
             switch sheet {
             case .add: AddFlow()
             case .search: SearchBooksView()
+            case .styles: StylesView()
             case .page(let id): PageView(id: id)
             case .detail(let id): BookDetailView(id: id)
             }
@@ -57,6 +59,8 @@ struct HomeView: View {
             Button { sheet = .add } label: {
                 Image(systemName: "plus").font(.system(size: 24, weight: .bold)).foregroundStyle(.white)
                     .frame(width: 62, height: 62).background(Color.ink, in: Circle())
+                    // Keeps its edge on the dark stack styles.
+                    .overlay { Circle().strokeBorder(.white.opacity(0.35), lineWidth: 1.5) }
                     .shadow(color: .black.opacity(0.22), radius: 10, y: 6)
             }
             .accessibilityLabel("Add a book")
@@ -87,6 +91,8 @@ struct HomeView: View {
 struct HomeHeader<Buttons: View>: View {
     let title: String
     let note: String?
+    /// Opens the stack styles, when this is the stack.
+    var restyle: (() -> Void)?
     @ViewBuilder let buttons: Buttons
 
     var body: some View {
@@ -96,9 +102,18 @@ struct HomeHeader<Buttons: View>: View {
                 Spacer(minLength: 4)
                 buttons
             }
-            if let note { Text(note).hanken(15, .semibold).foregroundStyle(Color.quiet) }
+            HStack(spacing: 12) {
+                if let note { Text(note).hanken(15, .semibold).foregroundStyle(Color.quiet) }
+                Spacer(minLength: 0)
+                if let restyle {
+                    Button(action: restyle) {
+                        Text("Style").hanken(15, .bold).foregroundStyle(Color.brand).frame(minWidth: 44, minHeight: 44, alignment: .trailing).contentShape(Rectangle())
+                    }
+                    .accessibilityHint("Changes how your stack looks")
+                }
+            }
         }
-        .padding(.horizontal, 20).padding(.top, 6).padding(.bottom, 12)
+        .padding(.horizontal, 20).padding(.top, 6).padding(.bottom, restyle == nil ? 12 : 2)
     }
 }
 
@@ -122,10 +137,12 @@ struct StackView: View {
 
     var body: some View {
         let stack = model.library.stack
+        let style = model.style
+        let ground = stack.isEmpty ? Color(hex: 0xDDE0EA) : style.ground ?? stack.last?.book.design.band ?? .white
         GeometryReader { space in
             ScrollView {
                 VStack(spacing: 0) {
-                    HomeHeader(title: "My stack", note: note(stack.count)) {
+                    HomeHeader(title: "My stack", note: note(stack.count), restyle: stack.isEmpty ? nil : { sheet = .styles }) {
                         PillButton(title: "Want to read") { showsList = true }
                         RoundButton(icon: "magnifyingglass", label: "Search my books") { sheet = .search }
                     }
@@ -133,22 +150,16 @@ struct StackView: View {
                     if stack.isEmpty {
                         empty
                     } else {
-                        LazyVStack(spacing: 0) {
-                            ForEach(stack) { band in
-                                Button { sheet = .detail(band.book.id) } label: {
-                                    BandView(book: band.book, trailing: band.finish.day?.short(today: model.today) ?? "")
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
+                        StyledStack(style: style, bands: stack, width: space.size.width, today: model.today) { sheet = .detail($0.id) }
+                            .background(style.ground)
                         // The bottom book runs off the screen, like the bottom of a real pile.
-                        (stack.last?.book.design.band ?? .white).frame(minHeight: 110, maxHeight: .infinity).padding(.top, -5)
+                        ground.frame(minHeight: 110, maxHeight: .infinity).padding(.top, style == .bands ? -5 : 0)
                     }
                 }
                 .frame(minHeight: space.size.height)
             }
         }
-        .background { VStack(spacing: 0) { Color.white; (stack.last?.book.design.band ?? Color(hex: 0xDDE0EA)) }.ignoresSafeArea() }
+        .background { VStack(spacing: 0) { Color.white; ground }.ignoresSafeArea() }
     }
 
     private func note(_ finished: Int) -> String? {

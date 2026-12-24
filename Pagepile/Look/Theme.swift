@@ -94,9 +94,16 @@ struct Design {
 extension Book {
     var coverIndex: Int { ((cover % Design.all.count) + Design.all.count) % Design.all.count }
     var design: Design { Design.all[coverIndex] }
+    /// The two ribs on a spine.
+    var ribs: Color { Color(hex: ([0xFF7F6B, 0xFFE9D2, 0xFF4D7E, 0x12351F, 0xFF4A3D, 0xFF7A4D, 0x9AA3B8, 0xFF5A36, 0xF9CF6B, 0xFFB04D, 0xFF7AA2, 0xFFC94D, 0xFF7F50, 0xFFF1DC] as [UInt32])[coverIndex]) }
+    /// The band color, light enough to read on black.
+    var glow: Color { Color(hex: ([0x5FB4F0, 0xFF7B66, 0xFFB3CB, 0xC8F04B, 0xFF5A5A, 0x7F90FF, 0xE6E9EF, 0xFFD02E, 0x35C3D0, 0x3FC795, 0xB58BE0, 0x7BD08F, 0x5CC3E4, 0xFF9A5C] as [UInt32])[coverIndex]) }
 }
 
 extension Day {
+    /// "July"
+    var monthName: String { date().formatted(.dateTime.month(.wide)) }
+
     /// "Jan 18" this year, "Jan 18, 2025" in others.
     func short(today: Day) -> String {
         let format = Date.FormatStyle.dateTime.month(.abbreviated).day()

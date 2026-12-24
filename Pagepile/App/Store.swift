@@ -1,15 +1,28 @@
 import Foundation
 import Observation
+import PagepileCore
 import StoreKit
 
-/// The one purchase in the app: unlimited books, paid once.
+/// The one plan in the app: Pagepile Unlimited, paid monthly.
 @MainActor @Observable
 final class Store {
-    static let unlimitedID = "app.pagepile.books.unlimited"
+    static let monthlyID = "app.pagepile.books.unlimited.monthly"
 
     enum Outcome { case bought, waitingForApproval, cancelled, failed }
 
+    /// What Apple says about the plan, for the words in Settings.
+    enum Plan: Equatable {
+        case none
+        case renews(Date?)
+        /// Cancelled, and still on until the date.
+        case ends(Date?)
+        /// Apple could not take the payment and keeps trying.
+        case paymentProblem
+        case ended
+    }
+
     private(set) var unlimited: Bool
+    private(set) var plan = Plan.none
     private(set) var product: Product?
     private(set) var busy = false
     /// The App Store was asked for the price and did not answer.
@@ -21,19 +34,24 @@ final class Store {
     init() { unlimited = UserDefaults.standard.bool(forKey: Store.remembered) }
 
     #if DEBUG
-    init(unlimited: Bool) { self.unlimited = unlimited }
+    private var fixed = false
+    init(unlimited: Bool) {
+        self.unlimited = unlimited
+        fixed = unlimited
+        if unlimited { plan = .renews(Day("2027-03-10")?.date()) }
+    }
     #endif
 
-    /// The price in the reader's own currency, once the App Store has answered.
+    /// The price of a month in the reader's own currency, once the App Store has answered.
     var price: String? {
         #if DEBUG
         // The pictures of each screen are taken with no App Store to ask.
-        if product == nil, UserDefaults.standard.bool(forKey: "picturePrice") { return "$9.99" }
+        if product == nil, UserDefaults.standard.bool(forKey: "picturePrice") { return "$4.99" }
         #endif
         return product?.displayPrice
     }
 
-    /// Starts watching for purchases made elsewhere, approvals by a parent, and refunds.
+    /// Starts watching for renewals, purchases made elsewhere, approvals by a parent, and refunds.
     func listen() {
         Task {
             for await update in Transaction.updates {
@@ -42,25 +60,45 @@ final class Store {
             }
         }
         Task {
+            for await _ in Product.SubscriptionInfo.Status.updates { await refresh() }
+        }
+        Task {
             await refresh()
             await load()
+            await refresh()
         }
     }
 
     func load() async {
         guard product == nil else { return }
-        product = try? await Product.products(for: [Store.unlimitedID]).first
+        product = try? await Product.products(for: [Store.monthlyID]).first
         unreachable = product == nil
     }
 
+    /// Also called each time the app comes to the front, because a plan can run out while it is closed.
     func refresh() async {
+        #if DEBUG
+        if fixed { return }
+        #endif
         var owned = false
+        // Apple leaves out plans that have expired or been refunded, and keeps ones in the grace period.
         for await entitlement in Transaction.currentEntitlements {
-            if case .verified(let transaction) = entitlement, transaction.productID == Store.unlimitedID, transaction.revocationDate == nil {
+            if case .verified(let transaction) = entitlement, transaction.productID == Store.monthlyID, transaction.revocationDate == nil {
                 owned = true
             }
         }
         set(owned)
+        plan = await currentPlan()
+    }
+
+    private func currentPlan() async -> Plan {
+        guard let status = try? await product?.subscription?.status.first else { return unlimited ? .renews(nil) : .none }
+        let until = (try? status.transaction.payloadValue)?.expirationDate
+        switch status.state {
+        case .subscribed: return (try? status.renewalInfo.payloadValue)?.willAutoRenew == false ? .ends(until) : .renews(until)
+        case .inGracePeriod, .inBillingRetryPeriod: return .paymentProblem
+        default: return unlimited ? .renews(nil) : .ended
+        }
     }
 
     func buy() async -> Outcome {
@@ -74,6 +112,7 @@ final class Store {
             case .success(.verified(let transaction)):
                 await transaction.finish()
                 set(true)
+                plan = await currentPlan()
                 return .bought
             case .success(.unverified): return .failed
             case .pending: return .waitingForApproval
@@ -87,7 +126,7 @@ final class Store {
         }
     }
 
-    /// Returns true when the purchase was found.
+    /// Returns true when a plan that is still on was found.
     func restore() async -> Bool {
         guard !busy else { return unlimited }
         busy = true

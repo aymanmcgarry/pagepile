@@ -1,36 +1,45 @@
 import PagepileCore
+import StoreKit
 import SwiftUI
 
-/// Steps 16 and 17. The reader's own books, with the next one waiting on top.
+/// Steps 16 and 17. The thing the reader was about to do, then what the plan gives, then the price.
 struct PaidView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     let waiting: Waiting
-    /// Called after the waiting book is in, so the screens underneath can close too.
+    /// Called after the waiting thing is done, so the screens underneath can close too.
     var done: () -> Void = {}
     @State var bought = false
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
-        // The waiting book is saved by now, so leave it out of the pile below it.
-        let pile = PaidView.pile(model.library, without: waiting.book?.id)
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(bought ? "No limit now" : "Your 10 free books").headline(30).padding(.horizontal, 20).padding(.top, 10).padding(.bottom, 12)
-                    if let book = waiting.book { top(book, number: pile.count + 1) }
-                    ForEach(pile.prefix(11), id: \.book.id) { book, note in
-                        BandView(book: book, trailing: note, height: 23 + CGFloat(min(book.pages ?? 250, 900)) * 0.025, titleSize: 16).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(title).headline(30)
+                        if !bought, let reason { Text(reason).hanken(16).foregroundStyle(Color.quiet) }
                     }
-                    Text(bought ? "\(waiting.book?.title ?? "Everything") is in." : "Keep stacking.").headline(39).padding(.horizontal, 20).padding(.top, 20)
-                    Text(bought ? "Thank you. It’s yours for good. Add as many books as you like." : offer)
-                        .hanken(17).foregroundStyle(Color.quiet).padding(.horizontal, 20).padding(.top, 6).fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 12)
+                    picture
+                    if bought {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(thanks).headline(39)
+                            Text(next).hanken(17).foregroundStyle(Color.quiet).fixedSize(horizontal: false, vertical: true)
+                        }
+                        .padding(.horizontal, 20).padding(.top, 20)
+                    } else {
+                        gets.padding(.horizontal, 20).padding(.top, 12)
+                        // The largest text sizes need the whole screen to scroll.
+                        if textSize.isAccessibilitySize { buy }
+                    }
                 }
                 .padding(.bottom, 16)
             }
             if bought {
-                Button(waiting.book?.shelf == .finished ? "See my stack" : "Start reading") { dismiss(); done() }.buttonStyle(.main).padding(20)
-            } else {
-                BuyButtons(title: "Go unlimited", later: "Not now, keep my 10 free", onBuy: finish) { dismiss() }
+                Button(onward) { dismiss(); done() }.buttonStyle(.main).padding(20)
+            } else if !textSize.isAccessibilitySize {
+                buy
             }
         }
         .background(Color.white)
@@ -40,12 +49,78 @@ struct PaidView: View {
         .showsProblems(model)
     }
 
-    private var offer: String { model.store.price.map { "Unlimited books. \($0) once, not every year." } ?? "Unlimited books. Pay once, not every year." }
+    private var buy: some View {
+        BuyButtons(title: "Go unlimited", later: model.library.freeBooksUsed > Library.freeBooks ? "Not now" : "Not now, keep my 10 free", onBuy: finish) { dismiss() }
+    }
 
     private func finish() {
         guard !bought else { return }
-        // If saving fails the reader sees why, and the purchase is kept either way.
+        // If saving fails the reader sees why, and the plan is kept either way.
         if model.finish(waiting) { withAnimation(.easeOut(duration: 0.35)) { bought = true } }
+    }
+
+    // MARK: Words
+
+    private var title: String {
+        if bought { return "Unlimited is on" }
+        return switch waiting {
+        case .style(let style): style.name
+        case .month(let month): "\(month.monthName) in books"
+        default: "Keep stacking"
+        }
+    }
+
+    private var reason: String? {
+        switch waiting {
+        case .style, .month: "Part of Pagepile Unlimited."
+        default: "Your 10 free books are used."
+        }
+    }
+
+    private var thanks: String {
+        switch waiting {
+        case .style(let style): "\(style.name) is yours."
+        case .month: "Your months are ready."
+        default: "\(waiting.book?.title ?? "Everything") is in."
+        }
+    }
+
+    private var next: String {
+        switch waiting {
+        case .style: "Thank you. Change it any time with Style on My stack."
+        case .month: "Thank you. Find them on the Year tab, one for every month you finish a book."
+        default: "Thank you. \(StackStyle.newest(on: model.today).name) is ready too. Tap Style on My stack."
+        }
+    }
+
+    private var onward: String {
+        switch waiting {
+        case .style: "See my stack"
+        case .month(let month): "See \(month.monthName)"
+        default: waiting.book?.shelf == .finished ? "See my stack" : "Start reading"
+        }
+    }
+
+    // MARK: Pictures
+
+    @ViewBuilder private var picture: some View {
+        switch waiting {
+        case .style(let style):
+            StylePicture(style: style, height: bought ? 300 : 210).padding(.horizontal, 20)
+        case .month(let month):
+            MonthPicture(books: MonthInBooks(month, in: model.library), today: model.today, scale: bought ? 0.6 : 0.42).frame(maxWidth: .infinity).padding(.bottom, 8)
+        default:
+            // The waiting book is saved once paid for, so leave it out of the pile below it.
+            let pile = self.pile
+            if let book = waiting.book { top(book, number: pile.count + 1) }
+            ForEach(pile.prefix(11), id: \.book.id) { book, note in
+                if bought {
+                    BandView(book: book, trailing: note, height: 23 + CGFloat(min(book.pages ?? 250, 900)) * 0.025, titleSize: 16).accessibilityHidden(true)
+                } else {
+                    BandFill(color: book.design.band).frame(height: 9 + CGFloat(min(book.pages ?? 250, 900)) * 0.012).accessibilityHidden(true)
+                }
+            }
+        }
     }
 
     @ViewBuilder private func top(_ book: Book, number: Int) -> some View {
@@ -53,28 +128,50 @@ struct PaidView: View {
             BandView(book: book, trailing: "Book \(number)", height: 76, titleSize: 28)
         } else {
             HStack {
-                Text(book.title).font(book.design.font(22)).lineLimit(1).minimumScaleFactor(0.6)
+                Text(book.title).font(book.design.font(21)).lineLimit(1).minimumScaleFactor(0.6)
                 Spacer()
                 Text("Book \(number)").hanken(15, .bold)
             }
-            .foregroundStyle(Color.ink).padding(.horizontal, 14).frame(minHeight: 62)
+            .foregroundStyle(Color.ink).padding(.horizontal, 14).frame(minHeight: 54)
             .background { RoundedRectangle(cornerRadius: 6).strokeBorder(Color(hex: 0xFF5A1F), lineWidth: 3) }
-            .padding(.horizontal, 20).padding(.bottom, 14)
+            .padding(.horizontal, 20).padding(.bottom, 10)
             .accessibilityElement(children: .combine)
         }
     }
 
     /// The books that use the free places: being read first, then the newest finished.
-    private static func pile(_ library: Library, without waiting: Book.ID?) -> [(book: Book, note: String)] {
-        let today = Day(Date())
+    private var pile: [(book: Book, note: String)] {
         var seen = Set<Book.ID>()
-        let reading = library.reading.map { (book: $0, note: "Reading") }
-        let finished = library.stack.map { (book: $0.book, note: $0.finish.day?.short(today: today) ?? "") }
-        return (reading + finished).filter { $0.book.id != waiting && seen.insert($0.book.id).inserted }
+        let reading = model.library.reading.map { (book: $0, note: "Reading") }
+        let finished = model.library.stack.map { (book: $0.book, note: $0.finish.day?.short(today: model.today) ?? "") }
+        return (reading + finished).filter { $0.book.id != waiting.book?.id && seen.insert($0.book.id).inserted }
+    }
+
+    /// Everything the plan gives, in full.
+    private var gets: some View {
+        let newest = StackStyle.newest(on: model.today)
+        return VStack(alignment: .leading, spacing: 12) {
+            row("infinity", "No limit on books", "Read or finished, as many as you like")
+            row("square.stack.3d.up.fill", "A new stack style every month", "\(newest.name) is here now" + (StackStyle.coming(on: model.today).first.map { ", \($0.name) comes \($0.opens!.short(today: model.today))" } ?? ""))
+            row("calendar", "Your month in books", "A page to share, made from what you read")
+        }
+    }
+
+    private func row(_ icon: String, _ title: String, _ text: String) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: icon).font(.system(size: 19, weight: .bold)).foregroundStyle(Color.brand)
+                .frame(width: 44, height: 44).background(Color.brandSoft, in: RoundedRectangle(cornerRadius: 12)).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title).hanken(17, .bold).tracking(-0.2).foregroundStyle(Color.ink)
+                Text(text).hanken(15).foregroundStyle(Color.quiet)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 
-/// The buy button with everything Apple asks for around it. Also used when bringing a Goodreads list.
+/// The price and the buy button with everything Apple asks for around them. Also used when bringing a Goodreads list.
 struct BuyButtons: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
@@ -83,14 +180,25 @@ struct BuyButtons: View {
     let onBuy: () -> Void
     let onLater: () -> Void
     @State private var showsPrivacy = false
+    @State private var managing = false
 
     var body: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 2) {
+                if let price = model.store.price {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text(price).font(.hanken(38, .heavy, relativeTo: .title)).tracking(-1.8)
+                        Text("a month").hanken(18, .bold)
+                    }
+                    .foregroundStyle(Color.ink).accessibilityElement(children: .combine)
+                }
+                Text(note).hanken(14).foregroundStyle(Color.quiet).fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 12).padding(.bottom, 10)
             Button { Task { await buy() } } label: {
-                if model.store.busy { ProgressView().tint(.white) } else { Text(noPrice ? "Try again" : title) }
+                if model.store.busy { ProgressView().tint(.white) } else { Text(action) }
             }
             .buttonStyle(.main).disabled(model.store.busy)
-            Text(noPrice ? "The App Store can’t be reached right now. Your books are safe." : "Pay once. No subscription, nothing to cancel.").hanken(13).foregroundStyle(Color.quiet).padding(.top, 6)
             Button(later, action: onLater).buttonStyle(PlainWords(color: .quiet, size: 16))
             HStack(spacing: 20) {
                 Button("Restore purchase") { Task { await restore() } }
@@ -100,16 +208,35 @@ struct BuyButtons: View {
             .buttonStyle(PlainWords(color: .quiet, size: 13))
         }
         .padding(.horizontal, 20)
+        .background(Color.white)
         .task { await model.store.load() }
         .sheet(isPresented: $showsPrivacy) { PrivacyView() }
+        .manageSubscriptionsSheet(isPresented: $managing)
     }
 
     /// Never offer to buy without showing what it costs.
     private var noPrice: Bool { model.store.price == nil && model.store.unreachable }
+    /// Paying again would not help. The card has to be fixed with Apple first.
+    private var heldUp: Bool { model.store.plan == .paymentProblem }
+
+    private var note: String {
+        if noPrice { return "The App Store can’t be reached right now. Your books are safe." }
+        if heldUp { return "Apple couldn’t take your last payment. Update how you pay and your plan comes back." }
+        return "Pagepile Unlimited. Renews every month until you cancel."
+    }
+
+    private var action: String {
+        if noPrice { return "Try again" }
+        return heldUp ? "Update how I pay" : title
+    }
 
     private func buy() async {
         if model.store.price == nil {
             await model.store.load()
+            return
+        }
+        if heldUp {
+            managing = true
             return
         }
         switch await model.store.buy() {
@@ -121,6 +248,6 @@ struct BuyButtons: View {
     }
 
     private func restore() async {
-        if await model.store.restore() { onBuy() } else { model.problem = "No earlier purchase was found for this Apple Account." }
+        if await model.store.restore() { onBuy() } else { model.problem = "No active plan was found for this Apple Account." }
     }
 }

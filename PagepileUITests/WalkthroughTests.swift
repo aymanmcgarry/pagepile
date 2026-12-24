@@ -128,6 +128,10 @@ final class WalkthroughTests: ReaderTest {
         tap("Import from Goodreads")
         see("Bring your whole list")
         tap("Back")
+        tap("Stack styles")
+        see("A new one opens on the 1st of every month.")
+        tap("Close")
+        see("Renews Mar 10, 2027.")
         see("Unlimited is on")
     }
 

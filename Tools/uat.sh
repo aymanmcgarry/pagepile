@@ -40,6 +40,15 @@ pictures() {
   xcrun simctl terminate "$phone" $app 2> /dev/null
 }
 
+# drawn PREFIX   the stack in every monthly style
+drawn() {
+  for style in $styles; do
+    xcrun simctl launch --terminate-running-process "$phone" $app -demo 11 -stackStyle $style -pictureDay 2027-06-10 > /dev/null 2>> "$out/log.txt"
+    sleep 4
+    xcrun simctl io "$phone" screenshot --type=jpeg "$out/$1-$style.jpg" > /dev/null 2>&1
+  done
+}
+
 # walk TEST...
 walk() {
   local only=() result="walk-$RANDOM.xcresult"
@@ -51,35 +60,38 @@ walk() {
   mkdir -p "$out/walk"; find all \( -name "*.png" -o -name "*.jpg" -o -name "*.heic" -o -name manifest.json \) -exec cp {} "$out/walk/" \; 2>/dev/null
 }
 
-every="1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 4 3"
+every="1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 4 3"
+styles="loosePile bookshelf pageEdges coverWall bigType midnight"
 xcodebuild -version | tee "$out/log.txt"
 log "code: $(git rev-parse --short HEAD)"
 log "iOS here: $(xcrun simctl list runtimes available | grep -oE "^iOS [0-9.]+" | tr "\n" " ")"
 build
 case $job in
-  current) start reader "iPhone 17" 26.2 && { pictures normal $every; walk WalkthroughTests MoneyTests; } ;;
+  current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; walk WalkthroughTests MoneyTests; } ;;
   small)
     start small "iPhone SE (3rd generation)" 26.2 && {
       pictures small $every
+      drawn small
       xcrun simctl ui "$phone" content_size accessibility-extra-extra-extra-large
-      pictures small-hugetext 1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+      pictures small-hugetext 1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 23 25
+      drawn small-hugetext
       xcrun simctl ui "$phone" content_size large
       walk AccessibilityTests; } ;;
-  older) start older "iPhone 16" 18.6 && { pictures older 1 8 9 11 13 16; walk WalkthroughTests; } ;;
+  older) start older "iPhone 16" 18.6 && { pictures older 1 8 9 11 13 16 22 23; drawn older; walk WalkthroughTests; } ;;
   newest)
     start reader27 "iPhone 17" 27 && walk WalkthroughTests MoneyTests
     xcrun simctl shutdown all
-    start big "iPhone 18 Pro Max" 27 && pictures big $every
+    start big "iPhone 18 Pro Max" 27 && { pictures big $every; drawn big; }
     xcrun simctl shutdown all
     start pad "iPad (A16)" 27 && { pictures ipad 1 2 9 11 16 20; walk WalkthroughTests/testFirstBookFromTypingToTheStack; }
     xcrun simctl shutdown all
-    start duo "iPhone Duo" 27 && pictures duo 1 2 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 ;;
+    start duo "iPhone Duo" 27 && pictures duo 1 2 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 23 && drawn duo ;;
   random)
     # The app people download must hold no sample data and no shortcuts.
     xcodebuild build -project Pagepile.xcodeproj -scheme Pagepile -configuration Release -derivedDataPath release \
       -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO -quiet > release.txt 2>&1 || { tail -30 release.txt >> "$out/log.txt"; fail=1; }
     real=release/Build/Products/Release-iphoneos/Pagepile.app
-    for word in Middlemarch picturePrice startOver "Book number"; do
+    for word in Middlemarch picturePrice pictureDay startOver "Book number"; do
       if strings - "$real/Pagepile" | grep -q "$word"; then log "FAILED release build contains $word"; fail=1; else log "release build is free of: $word"; fi
     done
     strings - "$real/Pagepile" | grep -oE "https?://[^ ]+" | sort -u | sed 's/^/address in the app: /' | tee -a "$out/log.txt"

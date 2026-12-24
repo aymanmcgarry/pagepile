@@ -1,4 +1,5 @@
 import PagepileCore
+import StoreKit
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -8,13 +9,15 @@ struct SettingsView: View {
     static let privacy = URL(string: "https://jobcatcherapp.com/privacy/pagepile")!
     static let help = URL(string: "https://jobcatcherapp.com/support/pagepile")!
 
-    private enum Sheet: String, Identifiable { case goodreads, backup, privacy, help; var id: String { rawValue } }
+    private enum Sheet: String, Identifiable { case styles, goodreads, backup, privacy, help; var id: String { rawValue } }
 
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var sheet: Sheet?
     @State private var settingGoal = false
     @State private var goal = ""
+    @State private var managing = false
+    @Environment(\.openURL) private var openURL
     @AppStorage("reminderOn") private var reminderOn = false
     @AppStorage("reminderMinutes") private var reminderMinutes = 21 * 60
 
@@ -25,11 +28,12 @@ struct SettingsView: View {
                 VStack(spacing: 16) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(model.unlimited ? "Unlimited is on" : model.freeCount ?? "").hanken(24, .heavy).tracking(-0.7)
-                        Text(model.unlimited ? "Paid once. Nothing to renew." : "Want to read is always free.").hanken(16)
+                        Text(planWords).hanken(16)
                     }
                     .foregroundStyle(.white).frame(maxWidth: .infinity, alignment: .leading).padding(20)
                     .background(Color.brand, in: RoundedRectangle(cornerRadius: 14)).accessibilityElement(children: .combine)
                     group {
+                        DetailRow(label: "Stack styles", value: model.style.name) { sheet = .styles }
                         DetailRow(label: "Books a year", value: "\(model.library.goal)") { goal = String(model.library.goal); settingGoal = true }
                         Toggle(isOn: Binding(get: { reminderOn }, set: { on in Task { await remind(on) } })) { Text("Reading reminder").hanken(17, .bold) }
                             .tint(Color.brand).frame(minHeight: 56)
@@ -42,7 +46,9 @@ struct SettingsView: View {
                         DetailRow(label: "Back up my books", value: "", last: true) { sheet = .backup }
                     }
                     group {
+                        if model.store.plan != .none { DetailRow(label: "Manage subscription", value: "") { managing = true } }
                         DetailRow(label: "Restore purchase", value: "") { Task { await restore() } }
+                        DetailRow(label: "Terms", value: "") { openURL(SettingsView.terms) }
                         DetailRow(label: "Privacy", value: "") { sheet = .privacy }
                         DetailRow(label: "Get help", value: "", last: true) { sheet = .help }
                     }
@@ -59,13 +65,29 @@ struct SettingsView: View {
         }
         .fullScreenCover(item: $sheet) { sheet in
             switch sheet {
+            case .styles: StylesView()
             case .goodreads: GoodreadsFlow()
             case .backup: BackupView()
             case .privacy: PrivacyView()
             case .help: HelpView()
             }
         }
+        .manageSubscriptionsSheet(isPresented: $managing)
         .showsProblems(model)
+    }
+
+    private var planWords: String {
+        let cost = model.store.price.map { "\($0) a month. " } ?? ""
+        func day(_ date: Date) -> String { Day(date).short(today: model.today) }
+        return switch model.store.plan {
+        case .renews(let date?): cost + "Renews \(day(date))."
+        case .renews(nil): cost + "Renews every month."
+        case .ends(let date?): "Cancelled. Stays on until \(day(date))."
+        case .ends(nil): "Cancelled. Stays on until the month you paid for ends."
+        case .paymentProblem: "Apple couldn’t take your last payment. Tap Manage subscription to fix it."
+        case .ended: "Your plan has ended. Every book is still here."
+        case .none: "Want to read is always free."
+        }
     }
 
     private func group<Rows: View>(@ViewBuilder _ rows: () -> Rows) -> some View {
@@ -94,7 +116,7 @@ struct SettingsView: View {
     }
 
     private func restore() async {
-        model.problem = await model.store.restore() ? "Unlimited is on." : "No earlier purchase was found for this Apple Account."
+        model.problem = await model.store.restore() ? "Unlimited is on." : "No active plan was found for this Apple Account."
     }
 }
 
@@ -140,7 +162,7 @@ struct PrivacyView: View {
         WordsPage(title: "Privacy", close: { dismiss() }) {
             WordsPart("Your books stay on your iPhone", "There is no account and no sign-up. The app has no server, no ads and no tracking, so nothing about you or your books reaches us.")
             WordsPart("Camera and photos", "The camera reads a barcode or takes a cover photo when you ask it to. Cover photos are kept on your iPhone.")
-            WordsPart("Paying", "Apple handles the purchase. We never see your name or card.")
+            WordsPart("Paying", "Apple handles the subscription. We never see your name or card.")
         } buttons: {
             Link("Read it on our website", destination: SettingsView.privacy).buttonStyle(.soft)
         }
@@ -154,6 +176,7 @@ private struct HelpView: View {
         WordsPage(title: "Get help", close: { dismiss() }) {
             WordsPart("My book isn’t in the list", "Newer and less common books may be missing. Tap “Type it in” and add the title. It works just the same.")
             WordsPart("What counts as a free book?", "Books you’re reading or have finished. Want to read never counts, and neither does reading a book again. Deleting a book frees its place.")
+            WordsPart("What happens if I cancel?", "Unlimited stays on until the month you paid for ends. After that every book stays, and you can still read, change and save them. Only adding past 10 books stops, and your stack goes back to color bands.")
             WordsPart("I paid on another iPhone", "Use the same Apple Account, then tap Restore purchase in Settings.")
             WordsPart("I tapped “I finished it” by mistake", "Tap the book in your stack, then “Read it again”.")
         } buttons: {

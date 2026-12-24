@@ -2,12 +2,15 @@ import PagepileCore
 import SwiftUI
 
 #if DEBUG
-/// Opens one screen with sample books, for checking the design and taking pictures: `-demo 11`. Number 21 is a very full library.
+/// Opens one screen with sample books, for checking the design and taking pictures: `-demo 11`. Number 21 is a very full library, 22 to 25 are what subscribers get and what is left when a plan ends.
+/// `-stackStyle bookshelf` draws the stack another way and `-pictureDay 2027-02-10` changes the date.
 /// None of this is in the app people download.
 enum Demo: Int {
-    case first = 1, find, camera, scan, refused, type, shelf, firstBook, page, finish, stack, detail, year, share, list, paid, bought, goodreads, found, settings, heavy
+    case first = 1, find, camera, scan, refused, type, shelf, firstBook, page, finish, stack, detail, year, share, list, paid, bought, goodreads, found, settings, heavy, styles, month, month1, planEnded
 
     static let requested = Demo(rawValue: UserDefaults.standard.integer(forKey: "demo"))
+    /// The sample books are from 2026, so the date stays there too.
+    static let today: Day? = UserDefaults.standard.string(forKey: "pictureDay").flatMap { Day($0) } ?? (requested == nil ? nil : Day("2026-12-20"))
     static var searchText: String { requested == .find ? "pri" : "" }
 
     private static func book(_ title: String, _ author: String, _ pages: Int, _ cover: Int, _ finished: String? = nil, stars: Int? = nil, shelf: Shelf = .finished, page: Int = 0) -> Book {
@@ -27,9 +30,15 @@ enum Demo: Int {
         book("Dubliners", "James Joyce", 207, 9, "2026-10-05"), book("Persuasion", "Jane Austen", 249, 10, "2026-11-16"),
         book("Moby Dick", "Herman Melville", 635, 0, shelf: .reading, page: 212),
     ]
+    private static let busyMonth = [
+        book("The Time Machine", "H. G. Wells", 118, 1, "2026-12-03", stars: 4), book("Walden", "Henry David Thoreau", 352, 12, "2026-12-09", stars: 3),
+        book("The Odyssey", "Homer", 541, 13, "2026-12-16", stars: 5), book("Middlemarch", "George Eliot", 880, 11, "2026-12-19", stars: 5),
+    ]
     private static let waiting = [odyssey, book("Walden", "Henry David Thoreau", 352, 12, shelf: .wantToRead), book("Middlemarch", "George Eliot", 880, 11, shelf: .wantToRead)]
 
-    var unlimited: Bool { self == .bought || self == .settings || self == .heavy }
+    var unlimited: Bool { [.bought, .settings, .heavy, .styles, .month, .month1].contains(self) || (self == .stack && Demo.drawsAnotherStyle) }
+    /// Only when asked for at launch, not when a test picked a style earlier.
+    private static let drawsAnotherStyle = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)["stackStyle"] != nil
 
     var library: Library {
         switch self {
@@ -37,6 +46,8 @@ enum Demo: Int {
         case .firstBook: Library(books: [Demo.now])
         case .page, .finish: Library(books: [Demo.nowLater])
         case .heavy: Library(books: Demo.twoThousand)
+        case .month: Library(books: Demo.ten + Demo.busyMonth)
+        case .planEnded: Library(books: Demo.ten + Demo.busyMonth + Demo.waiting)
         default: Library(books: Demo.ten + Demo.waiting)
         }
     }
@@ -61,6 +72,10 @@ enum Demo: Int {
         case .goodreads: GoodreadsFlow()
         case .found: GoodreadsFlow(found: (Demo.bigPlan, 0))
         case .settings: SettingsView()
+        case .styles: StylesView()
+        case .month: MonthView(month: Day("2026-12-01")!)
+        case .month1: MonthView(month: Day("2026-07-01")!)
+        case .planEnded: HomeView()
         }
     }
 

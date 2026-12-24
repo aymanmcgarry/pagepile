@@ -62,6 +62,23 @@ public struct Day: Hashable, Comparable, Codable, Sendable, CustomStringConverti
         try container.encode(description)
     }
 
+    public var firstOfMonth: Day { Day(year: year, month: month, day: 1)! }
+
+    /// The 1st of a month before or after this one.
+    public func addingMonths(_ months: Int) -> Day {
+        let total = min(9999 * 12 + 11, max(12, year * 12 + month - 1 + months))
+        return Day(year: total / 12, month: total % 12 + 1, day: 1)!
+    }
+
+    public func days(until other: Day) -> Int { other.number - number }
+
+    /// Days since a fixed day long ago, counted without a time zone.
+    private var number: Int {
+        let years = month > 2 ? year : year - 1
+        let shifted = month > 2 ? month - 3 : month + 9
+        return 365 * years + years / 4 - years / 100 + years / 400 + (153 * shifted + 2) / 5 + day
+    }
+
     private static func length(ofMonth month: Int, year: Int) -> Int {
         switch month {
         case 2: (year % 4 == 0 && year % 100 != 0) || year % 400 == 0 ? 29 : 28

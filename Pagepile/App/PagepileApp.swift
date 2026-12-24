@@ -15,9 +15,14 @@ struct PagepileApp: App {
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var scenePhase
     @AppStorage("opened") private var opened = false
 
     var body: some View {
+        screen.onChange(of: scenePhase) { _, phase in if phase == .active { Task { await model.store.refresh() } } }
+    }
+
+    @ViewBuilder private var screen: some View {
         #if DEBUG
         if let demo = Demo.requested {
             demo.screen

@@ -12,7 +12,13 @@ Core tests run on Linux after every change. The others run on simulated iPhones 
 | Reading a book again does not use another free book | Get help | `finishingAndReadingAgainNeverNeedPayment`, `testFirstBookFromTypingToTheStack` |
 | Deleting a book frees its place | Get help, delete question | `deletingFreesAPlace`, `testFirstBookFromTypingToTheStack` |
 | Finish a book and it joins your stack | First screen | `testFirstBookFromTypingToTheStack` |
-| Unlimited books, paid once, no subscription | Paid screen | `testBookElevenAsksOnceThenGoesIn`, `testAPaidReaderStaysUnlimitedAfterReopening` |
+| No limit on books with Pagepile Unlimited, $4.99 a month | Paid screen | `testBookElevenAsksOnceThenGoesIn`, `testAPaidReaderStaysUnlimitedAfterReopening` |
+| A new stack style every month, and the first one is there from the start | Paid screen, Stack styles | `aNewStyleOpensOnTheFirstOfEveryMonthForSixMonths`, `theFirstStyleIsThereFromTheStart`, `testPickingALockedStyleAsksThenDrawsTheStack` |
+| Your month in books, a page made from what you read | Paid screen, Year | `aMonthIsMadeFromTheReadersOwnBooks`, `testTheMonthPageAsksThenOpens` |
+| Renews every month until you cancel | Paid screen | `testARenewalKeepsThePlanOn` |
+| After cancelling, the paid month stays on | Settings, Get help | `testCancellingKeepsThePaidMonth` |
+| When the plan ends every book stays, and can be read, changed and saved | Settings, Get help | `thePlanEndingLocksNoBook`, `testAPlanThatRanOutKeepsEveryBook` |
+| A failed payment is explained, and nothing is lost | Paid screen, Settings | `testAPaymentThatFailsIsExplainedAndNothingIsLost`, `testTheGracePeriodKeepsThePlanOnWhileAppleTriesAgain` |
 | The price comes from Apple | Paid screen | `testNoAppStoreMeansTryAgainAndNeverABlankPrice` |
 | An earlier purchase can be restored | Paid screen, Settings | `testRestoring` |
 | Not now keeps the 10 free books | Paid screen | `testCancellingChangesNothingAndSaysNothing` |
@@ -27,7 +33,9 @@ Core tests run on Linux after every change. The others run on simulated iPhones 
 
 - Books 1 to 10 are free. A book counts once it is being read or finished.
 - Book 11 opens the paid screen before anything changes. "Not now" loses nothing.
-- After a refund the limit returns, and every book stays and can still be edited.
+- After a refund, or when the plan ends, the limit returns. Every book stays and can still be edited, finished, read again and saved to a file.
+- Stack styles other than color bands, and the month pages, need the plan. The chosen style comes back if the reader subscribes again.
+- Only styles already inside the app are shown as coming. The last one in this version opens in the sixth month.
 
 ## Screens and the states that are checked
 
@@ -39,7 +47,10 @@ Core tests run on Linux after every change. The others run on simulated iPhones 
 | Scan | asking, allowed, refused |
 | Page | with and without a page count |
 | Year | empty, normal, another country's dates |
-| Paid screen | price, no App Store, waiting for approval, bought |
+| Paid screen | from book 11, from a style, from a month, price, no App Store, waiting for approval, payment problem, bought |
+| Stack styles | free, paid, first month, second month, last month |
+| Month in books | one book, several books |
+| Settings | free, renews, cancelled, payment problem, ended |
 | Goodreads | start, found, nothing new |
 
 ## From first open to first result

@@ -4,10 +4,13 @@ import SwiftUI
 /// Step 13. Longer bars mean more pages. Always free.
 struct YearView: View {
     enum Sheet: String, Identifiable { case share, settings; var id: String { rawValue } }
+    private struct Month: Identifiable { let id: Day }
 
     @Environment(AppModel.self) private var model
     @State private var year: Int?
     @State private var sheet: Sheet?
+    @State private var month: Month?
+    @State private var waiting: Waiting?
     @State private var settingGoal = false
     @State private var goal = ""
 
@@ -55,6 +58,7 @@ struct YearView: View {
                 .buttonStyle(.plain).padding(.top, 14)
                 .accessibilityElement(children: .combine).accessibilityHint("Changes your goal")
                 ProgressLine(value: books.goalProgress, height: 8, track: Color(hex: 0xE3E5EC)).padding(.vertical, 18)
+                if let last = MonthInBooks.months(in: model.library).first(where: { $0.year == shown }) { monthButton(last) }
                 YearBars(books: books)
             }
             .padding(.horizontal, 20).padding(.bottom, 100)
@@ -71,6 +75,28 @@ struct YearView: View {
             case .settings: SettingsView()
             }
         }
+        .fullScreenCover(item: $month) { MonthView(month: $0.id) }
+        .fullScreenCover(item: $waiting) { waiting in
+            PaidView(waiting: waiting) { if case .month(let day) = waiting { month = Month(id: day) } }
+        }
+    }
+
+    /// Opens the newest month of the year. The others are one tap further.
+    private func monthButton(_ day: Day) -> some View {
+        let design = MonthInBooks(day, in: model.library).bands.last?.book.design ?? Design.all[7]
+        return Button {
+            if model.unlimited { month = Month(id: day) } else { waiting = .month(day) }
+        } label: {
+            HStack(spacing: 10) {
+                Text("\(day.monthName) in books").hanken(17, .bold)
+                Spacer(minLength: 0)
+                if !model.unlimited { Text("Unlimited").hanken(14, .semibold) }
+                Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold))
+            }
+            .foregroundStyle(design.ink).padding(.horizontal, 14).frame(minHeight: 50)
+            .background(design.band, in: RoundedRectangle(cornerRadius: 12)).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).padding(.bottom, 14)
     }
 }
 

@@ -2,23 +2,28 @@ import Foundation
 import Observation
 import PagepileCore
 
-/// What the reader was doing when the free books ran out. It is finished for them after they pay.
+/// What the reader was doing when they reached something paid. It is finished for them after they pay.
 enum Waiting: Identifiable {
     case add(Book)
     case start(Book)
     case bring(Library.ImportPlan)
+    case style(StackStyle)
+    /// The 1st of the month they wanted to see.
+    case month(Day)
 
     var id: String {
         switch self {
         case .add(let book), .start(let book): book.id.uuidString
         case .bring: "bring"
+        case .style(let style): style.rawValue
+        case .month(let month): month.description
         }
     }
 
     var book: Book? {
         switch self {
         case .add(let book), .start(let book): book
-        case .bring: nil
+        case .bring, .style, .month: nil
         }
     }
 }
@@ -36,6 +41,9 @@ final class AppModel {
     let photos: PhotoFolder
     let catalog: Catalog?
     private let file: LibraryFile?
+    /// The stack style the reader picked. It is kept when a plan ends, and comes back with it.
+    private var chosenStyle = StackStyle(rawValue: UserDefaults.standard.string(forKey: AppModel.styleKey) ?? "") ?? .bands
+    private static let styleKey = "stackStyle"
 
     init(library: Library, file: LibraryFile?, unreadable: Bool = false, store: Store, photos: PhotoFolder, catalog: Catalog?) {
         self.library = library
@@ -61,6 +69,7 @@ final class AppModel {
         if UserDefaults.standard.bool(forKey: "startOver") {
             try? FileManager.default.removeItem(at: folder)
             UserDefaults.standard.removeObject(forKey: "opened")
+            UserDefaults.standard.removeObject(forKey: AppModel.styleKey)
         }
         #endif
         let file = LibraryFile(url: folder.appending(path: "library.json"))
@@ -73,8 +82,20 @@ final class AppModel {
         }
     }
 
-    var today: Day { Day(Date()) }
+    var today: Day {
+        #if DEBUG
+        if let pretend = Demo.today { return pretend }
+        #endif
+        return Day(Date())
+    }
     var unlimited: Bool { store.unlimited }
+    var style: StackStyle { StackStyle.shown(chosen: chosenStyle, unlimited: unlimited, on: today) }
+
+    func use(_ style: StackStyle) {
+        chosenStyle = style
+        UserDefaults.standard.set(style.rawValue, forKey: AppModel.styleKey)
+    }
+
     var hasRoom: Bool { library.hasRoom(unlimited: unlimited) }
 
     /// "3 of 10 free books used", or nil once unlimited.
@@ -112,11 +133,13 @@ final class AppModel {
     /// True when it was done. False when it needs the paid screen first, or could not be saved.
     @discardableResult
     func finish(_ waiting: Waiting) -> Bool {
-        change { library in
+        if case .style(let style) = waiting { use(style) }
+        return change { library in
             switch waiting {
             case .add(let book): try library.add(book, unlimited: unlimited)
             case .start(let book): try library.start(book.id, on: today, unlimited: unlimited)
             case .bring(let plan): library.bring(plan, unlimited: unlimited)
+            case .style, .month: break
             }
         }
     }

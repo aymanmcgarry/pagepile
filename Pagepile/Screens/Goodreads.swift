@@ -78,6 +78,7 @@ struct GoodreadsFlow: View {
 
 private struct FoundBooksView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var textSize
     let plan: Library.ImportPlan
     let otherShelves: Int
     let back: () -> Void
@@ -108,16 +109,20 @@ private struct FoundBooksView: View {
                     if plan.alreadySaved > 0 || otherShelves > 0 { Text(leftOut).hanken(15).foregroundStyle(Color.quiet) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading).padding(20)
+                if paid, textSize.isAccessibilitySize { buy }
             }
-            if model.unlimited || plan.fitsFree {
+            if !paid {
                 Button(plan.total == 1 ? "Bring it in" : "Bring all \(plan.total)", action: bring).buttonStyle(.main).padding(.horizontal, 20).padding(.vertical, 10)
-            } else {
-                BuyButtons(title: "Bring all \(plan.total)" + (model.store.price.map { ", \($0) once" } ?? ""), later: free, onBuy: bring, onLater: bring)
+            } else if !textSize.isAccessibilitySize {
+                buy
             }
         }
         .background(Color.white)
         .lightScreen()
     }
+
+    private var paid: Bool { !model.unlimited && !plan.fitsFree }
+    private var buy: some View { BuyButtons(title: "Bring all \(plan.total)", later: free, onBuy: bring, onLater: bring) }
 
     /// The same action for both buttons: how much comes in depends on whether unlimited is on.
     private func bring() {
