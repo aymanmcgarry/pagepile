@@ -123,6 +123,20 @@ END
       xcrun simctl shutdown "$phone"; xcrun simctl boot "$phone"; xcrun simctl bootstatus "$phone" -b > /dev/null
       pictures "$1" $every
     done ;;
+  store)
+    # The screens behind the App Store pictures, in the order they are shown, then the price page for the plan's own review picture.
+    # The scanner shows no book here, because a simulated iPhone has no camera. That one comes from a real iPhone.
+    start store "iPhone 17 Pro Max" 26.2 && for language in "en US" "es MX" "pt-BR BR" "ja JP" "de DE" "fr FR" "es-ES ES" "it IT" "ko KR" "zh-Hant TW"; do
+      set -- $language
+      mkdir -p "$out/$1"; number=0
+      xcrun simctl privacy "$phone" grant camera $app
+      for step in 26 9 11 15 4 13 24 16; do
+        number=$((number + 1))
+        xcrun simctl launch --terminate-running-process "$phone" $app -demo $step -picturePrice YES -AppleLanguages "($1)" -AppleLocale "${1%-*}_$2" > /dev/null 2>> "$out/log.txt"
+        sleep 4
+        xcrun simctl io "$phone" screenshot --type=png "$out/$1/$number.png" > /dev/null 2>&1
+      done
+    done ;;
   random)
     # The app people download must hold no sample data and no shortcuts.
     xcodebuild build -project Bookstrata.xcodeproj -scheme Bookstrata -configuration Release -derivedDataPath release \
