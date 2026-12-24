@@ -18,7 +18,7 @@
           "internalID" : "6A0B1C2E",
           "introductoryOffer" : null,
           "localizations" : [
-            { "description" : "No limit on books, a new stack style every month", "displayName" : "Pagepile Unlimited", "locale" : "en_US" }
+            { "description" : "No book limit and a new style every month", "displayName" : "Pagepile Unlimited", "locale" : "en_US" }
           ],
           "productID" : "app.pagepile.books.unlimited.monthly",
           "recurringSubscriptionPeriod" : "P1M",
