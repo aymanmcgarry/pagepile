@@ -14,7 +14,20 @@ concurrency:
   group: uat
   cancel-in-progress: false
 jobs:
+  # A few minutes, so code that does not compile never holds a Mac for the long sets.
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: sudo xcode-select -s /Applications/Xcode_26.2.app
+      - run: Tools/uat.sh build out
+      - if: failure()
+        run: cat out/log.txt
   set:
+    needs: build
     strategy:
       fail-fast: false
       # Mac machines are shared, so one at a time.
