@@ -1,0 +1,61 @@
+reading-log: 0.13 GB from https://ia800603.us.archive.org/1/items/ol_dump_2026-11-30/ol_dump_reading-log_2026-11-30.txt.gz
+reading-log: 13,503,908 lines in 33 s
+ratings: 0.01 GB from https://ia800603.us.archive.org/1/items/ol_dump_2026-11-30/ol_dump_ratings_2026-11-30.txt.gz
+ratings: 1,080,014 lines in 5 s
+3,422,490 works have readers; keeping 200,000, the last with 9
+works: 4.12 GB from https://ia600603.us.archive.org/1/items/ol_dump_2026-11-30/ol_dump_works_2026-11-30.txt.gz
+editions: 12.74 GB from https://ia600603.us.archive.org/1/items/ol_dump_2026-11-30/ol_dump_editions_2026-11-30.txt.gz
+works: 7% after 330 s
+editions: 2% after 373 s
+works: 14% after 663 s
+editions: 5% after 677 s
+works: 23% after 964 s
+editions: 8% after 1000 s
+works: 33% after 1284 s
+editions: 11% after 1321 s
+works: 42% after 1643 s
+editions: 14% after 1678 s
+editions: 16% after 1978 s
+works: 48% after 1980 s
+works: 53% after 2289 s
+editions: 18% after 2346 s
+works: 59% after 2641 s
+editions: 20% after 2670 s
+editions: 22% after 2981 s
+works: 68% after 2997 s
+editions: 25% after 3307 s
+works: 78% after 3331 s
+editions: 28% after 3608 s
+works: 85% after 3648 s
+editions: 30% after 3909 s
+works: 93% after 3950 s
+editions: 33% after 4227 s
+works: 100% after 4258 s
+works: 42,129,289 lines in 4316 s
+authors: 0.79 GB from https://ia600603.us.archive.org/1/items/ol_dump_2026-11-30/ol_dump_authors_2026-11-30.txt.gz
+editions: 36% after 4575 s
+authors: 47% after 300 s
+editions: 37% after 4885 s
+authors: 72% after 673 s
+editions: 39% after 5203 s
+authors: 100% after 1048 s
+authors: 15,635,340 lines in 1054 s
+editions: 41% after 5508 s
+editions: 43% after 5856 s
+editions: 45% after 6194 s
+editions: 46% after 6515 s
+editions: 48% after 6924 s
+editions: 51% after 7228 s
+editions: 55% after 7580 s
+editions: 58% after 7884 s
+editions: 61% after 8194 s
+editions: 65% after 8517 s
+editions: 68% after 8845 s
+editions: 73% after 9146 s
+editions: 77% after 9448 s
+editions: 82% after 9761 s
+editions: 88% after 10061 s
+editions: 94% after 10376 s
+editions: 99% after 10683 s
+editions: 57,378,709 lines in 10792 s
+176,793 books, 1,177,524 barcodes, 32.6 MB
