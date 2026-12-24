@@ -27,8 +27,12 @@ next() {
 # start NAME DEVICE_TYPE IOS   sets $phone
 start() {
   local runtime
-  runtime=$(xcrun simctl list runtimes available | grep -E "iOS $3" | tail -1 | grep -oE "com\.apple\.CoreSimulator\.SimRuntime\.[A-Za-z0-9-]+")
-  phone=$(xcrun simctl create "$1" "$2" "$runtime") || { log "FAILED no $2 on iOS $3"; xcrun simctl list runtimes >> "$out/log.txt"; xcrun simctl list devicetypes | grep -E "iPhone|iPad" >> "$out/log.txt"; fail=1; return 1; }
+  phone=
+  # Newest first. Some runtimes only work with one kind of iPhone, so take the first that accepts this one.
+  for runtime in $(xcrun simctl list runtimes available | grep -E "iOS $3" | grep -oE "com\.apple\.CoreSimulator\.SimRuntime\.[A-Za-z0-9-]+" | tail -r | awk '!seen[$0]++'); do
+    phone=$(xcrun simctl create "$1" "$2" "$runtime" 2>/dev/null) && break
+  done
+  [ -n "$phone" ] || { log "FAILED no $2 on iOS $3"; xcrun simctl list runtimes >> "$out/log.txt"; xcrun simctl list devicetypes | grep -E "iPhone|iPad" >> "$out/log.txt"; fail=1; return 1; }
   log "$2, $runtime"
   xcrun simctl boot "$phone"; xcrun simctl bootstatus "$phone" -b > /dev/null
   xcrun simctl status_bar "$phone" override --time 9:41 --batteryState discharging --batteryLevel 100 --cellularBars 4 --wifiBars 3 2>/dev/null

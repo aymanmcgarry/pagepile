@@ -54,7 +54,7 @@ struct PaidView: View {
     }
 
     private var buy: some View {
-        BuyButtons(title: String(localized: "Go unlimited"), later: model.library.freeBooksUsed > Library.freeBooks ? String(localized: "Not now") : String(localized: "Not now, keep my 10 free"), onBuy: finish) { dismiss() }
+        BuyButtons(later: model.library.freeBooksUsed > Library.freeBooks ? String(localized: "Not now") : String(localized: "Not now, keep my 10 free"), onBuy: finish) { dismiss() }
     }
 
     private func finish() {
@@ -183,7 +183,6 @@ struct PaidView: View {
 struct BuyButtons: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
-    let title: String
     let later: String
     let onBuy: () -> Void
     let onLater: () -> Void
@@ -238,7 +237,8 @@ struct BuyButtons: View {
 
     private var action: String {
         if noPrice { return String(localized: "Try again") }
-        return heldUp ? String(localized: "Update how I pay") : title
+        if heldUp { return String(localized: "Update how I pay") }
+        return model.store.price.map { String(localized: "Subscribe for \($0) a month") } ?? String(localized: "Subscribe")
     }
 
     private func buy() async {

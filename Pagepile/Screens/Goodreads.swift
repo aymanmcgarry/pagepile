@@ -106,6 +106,7 @@ private struct FoundBooksView: View {
                         count(plan.readOrReading.count, String(localized: "read or reading"))
                         count(plan.wantToRead.count, String(localized: "want to read"))
                     }
+                    if paid { Text("Unlimited brings in all \(plan.total).").hanken(17, .semibold).foregroundStyle(Color.ink) }
                     if plan.alreadySaved > 0 || otherShelves > 0 { Text(leftOut).hanken(15).foregroundStyle(Color.quiet) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading).padding(20)
@@ -122,7 +123,7 @@ private struct FoundBooksView: View {
     }
 
     private var paid: Bool { !model.unlimited && !plan.fitsFree }
-    private var buy: some View { BuyButtons(title: String(localized: "Bring all \(plan.total)"), later: free, onBuy: bring, onLater: bring) }
+    private var buy: some View { BuyButtons(later: free, onBuy: bring, onLater: bring) }
 
     /// The same action for both buttons: how much comes in depends on whether unlimited is on.
     private func bring() {

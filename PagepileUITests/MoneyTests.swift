@@ -38,7 +38,7 @@ final class MoneyTests: ReaderTest {
         tap("Not now")
         see("3 waiting")
         tap("Start The Odyssey")
-        tap("Go unlimited")
+        tap("Subscribe for $4.99 a month")
         see("The Odyssey is in.")
         picture("bought")
         tap("Start reading")
@@ -55,7 +55,7 @@ final class MoneyTests: ReaderTest {
     func testCancellingChangesNothingAndSaysNothing() async throws {
         reachThePaidScreen()
         try await store.setSimulatedError(.generic(.userCancelled), forAPI: .purchase)
-        tap("Go unlimited")
+        tap("Subscribe for $4.99 a month")
         XCTAssertFalse(app.alerts.firstMatch.waitForExistence(timeout: 3))
         see("Keep stacking")
         tap("Not now")
@@ -65,7 +65,7 @@ final class MoneyTests: ReaderTest {
     func testAFailedPaymentSaysNothingWasCharged() async throws {
         reachThePaidScreen()
         try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .purchase)
-        tap("Go unlimited")
+        tap("Subscribe for $4.99 a month")
         see("Nothing was charged")
         app.alerts.buttons["OK"].tap()
         tap("Not now")
@@ -75,7 +75,7 @@ final class MoneyTests: ReaderTest {
     func testAParentCanApprove() throws {
         store.askToBuyEnabled = true
         reachThePaidScreen()
-        tap("Go unlimited")
+        tap("Subscribe for $4.99 a month")
         see("Waiting for approval")
         app.alerts.buttons["OK"].tap()
         see("Keep stacking")
@@ -89,7 +89,7 @@ final class MoneyTests: ReaderTest {
     func testAParentCanSayNo() throws {
         store.askToBuyEnabled = true
         reachThePaidScreen()
-        tap("Go unlimited")
+        tap("Subscribe for $4.99 a month")
         see("Waiting for approval")
         app.alerts.buttons["OK"].tap()
         let asked = try XCTUnwrap(store.allTransactions().first)
@@ -102,7 +102,7 @@ final class MoneyTests: ReaderTest {
     func testAnInterruptedPurchaseFinishesLaterWithoutPayingTwice() throws {
         store.interruptedPurchasesEnabled = true
         reachThePaidScreen()
-        tap("Go unlimited")
+        tap("Subscribe for $4.99 a month")
         if app.alerts.buttons["OK"].waitForExistence(timeout: 5) { app.alerts.buttons["OK"].tap() }
         dontSee("The Odyssey is in.")
         store.interruptedPurchasesEnabled = false
@@ -130,7 +130,7 @@ final class MoneyTests: ReaderTest {
 
     func testARefundLocksAgainAndKeepsEveryBook() throws {
         reachThePaidScreen()
-        tap("Go unlimited")
+        tap("Subscribe for $4.99 a month")
         see("The Odyssey is in.")
         tap("Start reading")
         let paid = try XCTUnwrap(store.allTransactions().first)
@@ -151,7 +151,7 @@ final class MoneyTests: ReaderTest {
         try await store.setSimulatedError(nil, forAPI: .loadProducts)
         tap("Try again")
         see("$4.99")
-        tap("Go unlimited")
+        tap("Subscribe for $4.99 a month")
         see("The Odyssey is in.")
     }
 
@@ -161,7 +161,7 @@ final class MoneyTests: ReaderTest {
         tap("Back")
         app.terminate()
         reachThePaidScreen()
-        tap("Go unlimited")
+        tap("Subscribe for $4.99 a month")
         see("The Odyssey is in.")
         app.terminate()
         open(step: 11)
@@ -171,11 +171,11 @@ final class MoneyTests: ReaderTest {
 
     func testImportOffersAllForThePriceOrTheNewestTenFree() {
         open(step: 19)
-        see("Bring all 143")
+        see("Unlimited brings in all 143.")
         see("$4.99")
         see("Renews every month until you cancel.")
         see("Bring my newest 10 and want to read, free")
-        tap("Bring all 143")
+        tap("Subscribe for $4.99 a month")
         XCTAssertTrue(words("We found 143").waitForNonExistence(timeout: 10))
     }
 
@@ -183,7 +183,7 @@ final class MoneyTests: ReaderTest {
 
     private func subscribe() {
         reachThePaidScreen()
-        tap("Go unlimited")
+        tap("Subscribe for $4.99 a month")
         see("The Odyssey is in.")
         tap("Start reading")
         see("2 waiting")
@@ -271,7 +271,7 @@ final class MoneyTests: ReaderTest {
         see("10 of 10 free books used")
         tap("Want to read")
         tap("Start Walden")
-        tap("Go unlimited")
+        tap("Subscribe for $4.99 a month")
         see("Walden is in.")
     }
 
@@ -353,7 +353,7 @@ final class MoneyTests: ReaderTest {
         see("$4.99")
         tap("Not now")
         tap("Use Bookshelf")
-        tap("Go unlimited")
+        tap("Subscribe for $4.99 a month")
         see("Bookshelf is yours.")
         tap("See my stack")
         picture("bookshelf")
@@ -368,7 +368,7 @@ final class MoneyTests: ReaderTest {
         open(step: 11)
         tap("Style")
         tap("Use Loose pile")
-        tap("Go unlimited")
+        tap("Subscribe for $4.99 a month")
         tap("See my stack")
         try store.expireSubscription(productIdentifier: Self.plan)
         see("free books used")
@@ -383,7 +383,7 @@ final class MoneyTests: ReaderTest {
         tap("November in books")
         see("Part of Pagepile Unlimited.")
         see("November 2026: 1 book, 249 pages")
-        tap("Go unlimited")
+        tap("Subscribe for $4.99 a month")
         see("Your months are ready.")
         tap("See November")
         see("Share picture")
