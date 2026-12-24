@@ -6,6 +6,93 @@
 	objectVersion = 77;
 	objects = {
 
+		000000000000000000B10001 /* PagepileUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PagepileUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000B10002 /* PagepileUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PagepileUITests;
+			sourceTree = "<group>";
+		};
+		000000000000000000B10003 /* Pagepile.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000A1000C /* Pagepile.storekit */; };
+		000000000000000000B10004 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000B10005 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000B10003 /* Pagepile.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000B10006 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000A10000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000000A10001;
+			remoteInfo = Pagepile;
+		};
+		000000000000000000B10007 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 000000000000000000A10001 /* Pagepile */;
+			targetProxy = 000000000000000000B10006 /* PBXContainerItemProxy */;
+		};
+		000000000000000000B10008 /* PagepileUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000B10009;
+			buildPhases = (
+				000000000000000000B10004,
+				000000000000000000B10005,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				000000000000000000B10007 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				000000000000000000B10002 /* PagepileUITests */,
+			);
+			name = PagepileUITests;
+			productName = PagepileUITests;
+			productReference = 000000000000000000B10001 /* PagepileUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		000000000000000000B1000A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = app.pagepile.books.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Pagepile;
+			};
+			name = Debug;
+		};
+		000000000000000000B1000B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = app.pagepile.books.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Pagepile;
+			};
+			name = Release;
+		};
+		000000000000000000B10009 /* Build configuration list for tests */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000B1000A /* Debug */,
+				000000000000000000B1000B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		000000000000000000A1000A /* PagepileCore in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000A10009 /* PagepileCore */; };
 		000000000000000000A10004 /* Pagepile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pagepile.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		000000000000000000A1000B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -19,6 +106,7 @@
 			isa = PBXGroup;
 			children = (
 				000000000000000000A10004 /* Pagepile.app */,
+				000000000000000000B10001 /* PagepileUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -27,6 +115,7 @@
 			isa = PBXGroup;
 			children = (
 				000000000000000000A10002 /* Pagepile */,
+				000000000000000000B10002 /* PagepileUITests */,
 				000000000000000000A1000B /* Info.plist */,
 				000000000000000000A1000C /* Pagepile.storekit */,
 				000000000000000000A10003 /* Products */,
@@ -80,6 +169,7 @@
 			projectRoot = "";
 			targets = (
 				000000000000000000A10001 /* Pagepile */,
+				000000000000000000B10008 /* PagepileUITests */,
 			);
 		};
 		000000000000000000A10005 = {

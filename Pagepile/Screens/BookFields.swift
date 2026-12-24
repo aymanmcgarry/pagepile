@@ -80,19 +80,23 @@ struct BookFields: View {
     }
 
     private var colors: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 12) {
-                let current = draft.book().coverIndex
-                ForEach(Design.all.indices, id: \.self) { index in
-                    Button { draft.cover = index } label: {
-                        Circle().fill(Design.all[index].band).frame(width: 40, height: 40).padding(5)
-                            .overlay { if index == current { Circle().strokeBorder(Color.brand, lineWidth: 3) } }
+        let current = draft.book().coverIndex
+        return ScrollViewReader { row in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 12) {
+                    ForEach(Design.all.indices, id: \.self) { index in
+                        Button { draft.cover = index } label: {
+                            Circle().fill(Design.all[index].band).frame(width: 40, height: 40).padding(5)
+                                .overlay { if index == current { Circle().strokeBorder(Color.brand, lineWidth: 3) } }
+                        }
+                        .accessibilityLabel("Cover \(index + 1)").accessibilityAddTraits(index == current ? .isSelected : [])
                     }
-                    .accessibilityLabel("Cover \(index + 1)").accessibilityAddTraits(index == current ? .isSelected : [])
                 }
             }
+            .scrollClipDisabled()
+            .onAppear { row.scrollTo(current, anchor: .center) }
+            .onChange(of: current) { _, new in withAnimation { row.scrollTo(new, anchor: .center) } }
         }
-        .scrollClipDisabled()
     }
 }
 

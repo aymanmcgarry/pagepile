@@ -5,7 +5,7 @@ set -uo pipefail
 out=$1; mkdir -p "$out"
 app=app.pagepile.books
 xcodebuild -version | tee "$out/log.txt"
-xcodebuild build -project Pagepile.xcodeproj -scheme Pagepile -configuration Debug -sdk iphonesimulator \
+xcodebuild build-for-testing -project Pagepile.xcodeproj -scheme Pagepile -configuration Debug -sdk iphonesimulator \
   -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
   CODE_SIGNING_ALLOWED=NO -quiet > build.txt 2>&1
 built=$?
@@ -27,5 +27,13 @@ for step in 1 2 $(seq 4 20) real 3; do
   case $step in 1|2) sleep 6;; *) sleep 3;; esac
   xcrun simctl io "$phone" screenshot --type=jpeg "$out/$step.jpg" > /dev/null 2>&1
 done
+# Then use the app like a reader does: add, read, finish, close, reopen, pay.
+xcrun simctl terminate "$phone" $app 2>/dev/null
+xcodebuild test-without-building -project Pagepile.xcodeproj -scheme Pagepile -derivedDataPath build \
+  -destination "id=$phone" -parallel-testing-enabled NO -resultBundlePath walk.xcresult > walk.txt 2>&1
+walked=$?
+grep -E "error:|Test Case.*(passed|failed)|SUCCEEDED|FAILED" walk.txt | sort -u | tee -a "$out/log.txt"
+xcrun xcresulttool export attachments --path walk.xcresult --output-path "$out/walk" > /dev/null 2>&1
 find ~/Library/Logs/DiagnosticReports -name "Pagepile*" -exec cp {} "$out/" \; 2>/dev/null
 ls "$out"
+exit $walked

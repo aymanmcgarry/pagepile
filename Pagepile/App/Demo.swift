@@ -45,7 +45,7 @@ enum Demo: Int {
         case .first: FirstOpenView()
         case .find: AddFlow()
         case .camera, .scan: AddFlow(path: [.scan])
-        case .refused: ScanView(path: .constant([.scan]), access: .refused)
+        case .refused: ScanView(path: .constant([.scan]), access: .constant(.refused))
         case .type: TypeInView(title: "Pride and Prejudice") { _ in }
         case .shelf: ChooseShelfView(book: Demo.pride) { _, _ in }
         case .firstBook, .stack: HomeView()

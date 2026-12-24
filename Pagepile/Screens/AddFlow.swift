@@ -9,6 +9,7 @@ struct AddFlow: View {
     @Environment(\.dismiss) private var dismiss
     @State var path: [Step] = []
     @State private var waiting: Waiting?
+    @State private var camera = ScanView.Access.asking
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -17,7 +18,7 @@ struct AddFlow: View {
                 .navigationDestination(for: Step.self) { step in
                     Group {
                         switch step {
-                        case .scan: ScanView(path: $path)
+                        case .scan: ScanView(path: $path, access: $camera)
                         case .type(let title): TypeInView(title: title) { path.append(.shelf($0)) }
                         case .shelf(let book): ChooseShelfView(book: book, choose: choose)
                         case .finished(let book): FinishView(book: book) { day, stars in
@@ -31,6 +32,8 @@ struct AddFlow: View {
                     .toolbar(.hidden, for: .navigationBar)
                 }
         }
+        // Set here because the screens under the top one would otherwise still have a say.
+        .preferredColorScheme(path.last == .scan && camera != .refused ? .dark : .light)
         .fullScreenCover(item: $waiting) { PaidView(waiting: $0) { dismiss() } }
         .showsProblems(model)
     }

@@ -9,7 +9,7 @@ struct ScanView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Binding var path: [AddFlow.Step]
-    @State var access = Access.asking
+    @Binding var access: Access
     @State private var found: (isbn: String, book: Book?)?
 
     var body: some View {
@@ -50,7 +50,6 @@ struct ScanView: View {
             .background { LinearGradient(colors: [.black.opacity(0.55), .clear, .clear, .black.opacity(0.6)], startPoint: .top, endPoint: .bottom).ignoresSafeArea().allowsHitTesting(false) }
         }
         .background(Color.ink)
-        .darkScreen()
     }
 
     private func result(_ isbn: String, _ book: Book?) -> some View {

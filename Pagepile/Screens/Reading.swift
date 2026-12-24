@@ -41,7 +41,7 @@ struct PageView: View {
                 typing = true
             } label: {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("\(now)").font(.custom("HankenGrotesk-ExtraBold", fixedSize: 168)).tracking(-10).monospacedDigit()
+                    Text("\(now)").font(.custom("HankenGrotesk-ExtraBold", fixedSize: 168)).tracking(-10)
                         .lineLimit(1).minimumScaleFactor(0.4).contentTransition(.numericText(value: Double(now)))
                     Text(book.pages.map { "of \($0.formatted()) pages" } ?? "Tap to type your page").hanken(20, .semibold)
                 }

@@ -96,7 +96,7 @@ private struct FoundBooksView: View {
                         book.design.band.frame(minHeight: 2, maxHeight: CGFloat(5 + index % 4 * 2))
                     }
                 }
-                .ignoresSafeArea(edges: .top).accessibilityHidden(true)
+                .clipped().accessibilityHidden(true)
             }
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {

@@ -168,7 +168,7 @@ struct ShareCard: View {
     var body: some View {
         let shown = Array(books.bands.prefix(ShareCard.most))
         let more = books.count - shown.count
-        let room: CGFloat = 560 - 176 - 70
+        let room: CGFloat = 560 - 190 - 70
         let total = shown.reduce(0) { $0 + BandView.height(pages: $1.book.pages) }
         let scale = min(1, room / max(1, total))
         VStack(spacing: 0) {
@@ -183,7 +183,7 @@ struct ShareCard: View {
                 }
                 .padding(.top, 14)
             }
-            .foregroundStyle(Color.ink).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 24).padding(.top, 24)
+            .foregroundStyle(Color.ink).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 24).padding(.top, 24).padding(.bottom, 14)
             Spacer(minLength: 0)
             ForEach(shown) { band in
                 let height = BandView.height(pages: band.book.pages) * scale

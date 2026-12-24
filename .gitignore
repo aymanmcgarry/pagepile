@@ -1,4 +1,7 @@
 .build/
+build.txt
+walk.txt
+*.xcresult
 build/
 xcuserdata/
 .DS_Store
