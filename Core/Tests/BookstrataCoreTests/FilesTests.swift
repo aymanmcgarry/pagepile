@@ -105,6 +105,16 @@ private func list(_ rows: String...) throws -> GoodreadsList { try GoodreadsList
         #expect(try file.load() == one)
     }
 
+    @Test func erasingLeavesNoCopyBehind() throws {
+        let file = file()
+        try file.erase()
+        try file.save(one)
+        try file.save(one)
+        try file.erase()
+        #expect(try file.load() == Library())
+        #expect(try FileManager.default.contentsOfDirectory(atPath: file.url.deletingLastPathComponent().path).isEmpty)
+    }
+
     /// Every version of the app must open what the versions before it saved. Add a new file here when the format changes, and keep the old ones.
     @Test(arguments: [
         #"{"library":{"books":[{"added":"2023-11-14T22:13:20Z","author":"Jane Austen","cover":3,"finishes":[{"day":"2026-07-12","stars":4}],"id":"6B1D3C0E-1111-4A2B-8C3D-000000000001","page":0,"pages":474,"shelf":"finished","title":"Emma"}],"goal":20},"version":1}"#,

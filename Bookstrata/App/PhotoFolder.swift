@@ -41,6 +41,11 @@ final class PhotoFolder {
         if let file = place(name) { try? FileManager.default.removeItem(at: file) }
     }
 
+    func deleteAll() {
+        cache.removeAllObjects()
+        try? FileManager.default.removeItem(at: folder)
+    }
+
     /// The photo files with these names, for the copy a reader saves.
     func files(_ names: [String]) -> [String: Data] {
         names.reduce(into: [:]) { files, name in files[name] = place(name).flatMap { try? Data(contentsOf: $0) } }

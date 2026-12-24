@@ -49,6 +49,7 @@ struct RootView: View {
 private struct DamagedView: View {
     @Environment(AppModel.self) private var model
     @State private var choosing = false
+    @State private var deletingAll = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -58,9 +59,11 @@ private struct DamagedView: View {
                 .hanken(17).foregroundStyle(Color.quiet)
             Spacer()
             Button("Open a saved copy") { choosing = true }.buttonStyle(.main)
+            Button("Delete all my books") { deletingAll = true }.buttonStyle(PlainWords(color: .danger)).frame(maxWidth: .infinity)
         }
         .padding(20)
         .opensSavedCopy(isPresented: $choosing)
+        .deletesEverything(isPresented: $deletingAll, model)
         .showsProblems(model)
     }
 }

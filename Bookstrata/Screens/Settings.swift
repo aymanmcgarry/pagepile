@@ -23,6 +23,7 @@ struct SettingsView: View {
     @State private var goal = ""
     @State private var managing = false
     @State private var explainingReminder = false
+    @State private var deletingAll = false
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("reminderOn") private var reminderOn = false
@@ -60,6 +61,7 @@ struct SettingsView: View {
                         DetailRow(label: String(localized: "Get help"), value: "") { sheet = .help }
                         DetailRow(label: String(localized: "Send feedback"), value: "", last: true) { sendFeedback() }
                     }
+                    Button("Delete all my books") { deletingAll = true }.buttonStyle(PlainWords(color: .danger))
                 }
                 .foregroundStyle(Color.ink).padding(16)
             }
@@ -89,6 +91,7 @@ struct SettingsView: View {
             case .help: HelpView()
             }
         }
+        .deletesEverything(isPresented: $deletingAll, model)
         .manageSubscriptionsSheet(isPresented: $managing)
         .showsProblems(model)
     }

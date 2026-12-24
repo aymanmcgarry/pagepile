@@ -228,6 +228,26 @@ final class WalkthroughTests: ReaderTest {
         XCTAssertNotEqual(app.textFields["Title"].value as? String, "Dubliners")
     }
 
+    func testDeletingAllMyBooksEmptiesTheApp() {
+        openFresh()
+        typeInFirstBook("Emma")
+        tap("Reading it now")
+        see("1 of 10 free books used")
+        tap("Year")
+        tap("Settings")
+        let row = button("Delete all my books")
+        for _ in 0..<4 where !row.isHittable { app.swipeUp() }
+        row.tap()
+        see("Copies you saved stay where you put them.")
+        app.buttons["Delete"].firstMatch.tap()
+        see("0 of 10 free books used")
+        // Gone for real: nothing comes back after the app is closed.
+        app.terminate()
+        open()
+        see("Your stack starts with one book")
+        dontSee("Emma")
+    }
+
     func testAFullPhoneSaysSoAndKeepsTheBookOnScreen() {
         openFresh(["-noSpace", "YES"])
         typeInFirstBook("Emma")

@@ -236,6 +236,15 @@ extension View {
 
     /// Lets the reader open a copy they saved earlier.
     func opensSavedCopy(isPresented: Binding<Bool>) -> some View { modifier(OpensSavedCopy(isPresented: isPresented)) }
+
+    /// Asks once more before every book goes.
+    func deletesEverything(isPresented: Binding<Bool>, _ model: AppModel) -> some View {
+        self.confirmationDialog("Delete all your books?", isPresented: isPresented, titleVisibility: .visible) {
+            Button("Delete", role: .destructive) { model.deleteEverything() }
+        } message: {
+            Text("Every book, date, star and cover photo goes, and your yearly goal. This can’t be undone. Copies you saved stay where you put them.")
+        }
+    }
 }
 
 private struct ShowsProblems: ViewModifier {

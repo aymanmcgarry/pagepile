@@ -55,6 +55,7 @@ Nothing the reader made may be lost.
 - The file on the phone and the copy a reader saves carry a version number (`theFileOnThePhoneCarriesItsVersion`). It is 1.
 - Every update must open what earlier versions saved: `opensWhatEarlierVersionsSaved` holds one real file for each version.
 - The free copy holds every book, date, star and cover photo (`aSavedCopyCarriesTheCoverPhotos`). Deleting a book deletes its photo.
+- “Delete all my books” in Settings removes every book, photo, half-typed book and the fallback file, always free (`erasingLeavesNoCopyBehind`, `testDeletingAllMyBooksEmptiesTheApp`). It is also offered when the saved file can't be read, so nobody gets stuck there.
 - Oldest iPhone software: iOS 18.
 
 ## Limits

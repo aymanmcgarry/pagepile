@@ -179,6 +179,20 @@ final class AppModel {
         if change({ try $0.delete(book.id) }), let photo = book.photo { photos.delete(photo) }
     }
 
+    /// Leaves the app as if no book was ever added. Copies the reader saved elsewhere are theirs and stay.
+    func deleteEverything() {
+        do {
+            try file?.erase()
+        } catch {
+            problem = String(localized: "Your books couldn’t be deleted. Try again.")
+            return
+        }
+        photos.deleteAll()
+        Draft.forget()
+        library = Library()
+        savedBooksAreUnreadable = false
+    }
+
     // MARK: A copy of everything, saved by the reader
 
     func savedCopy() throws -> Data { try LibraryFile.encode(library, photos: photos.files(library.books.compactMap(\.photo))) }

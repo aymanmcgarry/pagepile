@@ -5009,6 +5009,124 @@
         }
       }
     },
+    "Delete all my books": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar todos mis libros"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagar todos os meus livros"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての本を削除"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle meine Bücher löschen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer tous mes livres"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar todos mis libros"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina tutti i miei libri"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 책 모두 삭제"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刪除我所有的書"
+          }
+        }
+      }
+    },
+    "Delete all your books?": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar todos tus libros?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagar todos os seus livros?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての本を削除しますか？"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle deine Bücher löschen?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer tous vos livres ?"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar todos tus libros?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminare tutti i tuoi libri?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "책을 모두 삭제할까요?"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要刪除你所有的書嗎？"
+          }
+        }
+      }
+    },
     "Delete this book": {
       "extractionState": "manual",
       "localizations": {
@@ -5418,6 +5536,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "讀過的書，一本一本堆疊起來。"
+          }
+        }
+      }
+    },
+    "Every book, date, star and cover photo goes, and your yearly goal. This can’t be undone. Copies you saved stay where you put them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se eliminan todos los libros, fechas, estrellas y fotos de portada, y tu meta anual. Esto no se puede deshacer. Las copias que guardaste se quedan donde las pusiste."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos os livros, datas, estrelas e fotos de capa são apagados, e também sua meta anual. Isso não pode ser desfeito. As cópias que você salvou ficam onde você as colocou."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての本、日付、星、表紙の写真と、年間目標が削除されます。この操作は取り消せません。保存したコピーは、保存先にそのまま残ります。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Bücher, Daten, Sterne und Coverfotos werden gelöscht, auch dein Jahresziel. Das lässt sich nicht rückgängig machen. Kopien, die du gesichert hast, bleiben, wo sie sind."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les livres, dates, étoiles et photos de couverture sont supprimés, ainsi que votre objectif annuel. Cette action est irréversible. Les copies que vous avez enregistrées restent où vous les avez mises."
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se eliminan todos los libros, fechas, estrellas y fotos de portada, y tu meta anual. Esto no se puede deshacer. Las copias que has guardado se quedan donde las pusiste."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vengono eliminati tutti i libri, le date, le stelle e le foto di copertina, e anche il tuo obiettivo annuale. L’operazione non può essere annullata. Le copie che hai salvato restano dove le hai messe."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 책, 날짜, 별점, 표지 사진과 연간 목표가 삭제됩니다. 이 작업은 되돌릴 수 없습니다. 저장해 둔 사본은 그대로 남습니다."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有書籍、日期、星等、封面照片和年度目標都會刪除，且無法復原。你儲存的副本會留在原處。"
           }
         }
       }
@@ -16097,6 +16274,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的書籍包含在 iPhone 的備份中。如果 iPhone「設定」中已開啟 iCloud 備份，設定新 iPhone 時就會回來。"
+          }
+        }
+      }
+    },
+    "Your books couldn’t be deleted. Try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron eliminar tus libros. Inténtalo de nuevo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível apagar seus livros. Tente de novo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本を削除できませんでした。もう一度お試しください。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Bücher konnten nicht gelöscht werden. Versuche es noch einmal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos livres n’ont pas pu être supprimés. Réessayez."
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han podido eliminar tus libros. Inténtalo de nuevo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stato possibile eliminare i tuoi libri. Riprova."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "책을 삭제하지 못했습니다. 다시 시도해 주세요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未能刪除你的書。請再試一次。"
           }
         }
       }

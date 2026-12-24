@@ -45,6 +45,14 @@ public struct LibraryFile: Sendable {
         try LibraryFile.encode(library).write(to: url, options: .atomic)
     }
 
+    /// Removes every trace of the library, the fallback copy too.
+    public func erase() throws {
+        // The fallback goes first. If only it goes, the library is still whole.
+        for file in [previous, url] where FileManager.default.fileExists(atPath: file.path) {
+            try FileManager.default.removeItem(at: file)
+        }
+    }
+
     /// The same format is used for the copy a reader saves from Settings.
     public static func encode(_ library: Library, photos: [String: Data]? = nil) throws -> Data {
         let encoder = JSONEncoder()
