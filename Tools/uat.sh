@@ -95,6 +95,25 @@ case $job in
     start pad "iPad (A16)" 27 && { pictures ipad 1 2 9 11 16 20; walk WalkthroughTests/testFirstBookFromTypingToTheStack; }
     xcrun simctl shutdown all
     start duo "iPhone Duo" 27 && pictures duo 1 2 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 23 && drawn duo ;;
+  languages)
+    # Apple's own list of every sentence in the app, to catch one that Tools/words.py misses or reads wrong.
+    xcodebuild -exportLocalizations -project Pagepile.xcodeproj -localizationPath exported -exportLanguage es > export.txt 2>&1 || { tail -20 export.txt >> "$out/log.txt"; fail=1; }
+    python3 - exported/es.xcloc/Localized\ Contents/es.xliff <<'END' | tee -a "$out/log.txt"
+import re, sys, xml.etree.ElementTree as tree
+space = "{urn:oasis:names:tc:xliff:document:1.2}"
+for file in tree.parse(sys.argv[1]).iter(space + "file"):
+    for unit in file.iter(space + "trans-unit"):
+        words = unit.find(space + "source").text or ""
+        if unit.find(space + "target") is None and re.search(r"[^\W\d_]", re.sub(r"%(\d\$)?(@|lld)|Pagepile", "", words)):
+            print("NOT TRANSLATED", file.get("original"), repr(words))
+END
+    start words "iPhone SE (3rd generation)" 26.2 && for language in "es MX" "pt-BR BR" "ja JP"; do
+      set -- $language
+      xcrun simctl spawn "$phone" defaults write -g AppleLanguages -array "$1"
+      xcrun simctl spawn "$phone" defaults write -g AppleLocale -string "${1%-*}_$2"
+      xcrun simctl shutdown "$phone"; xcrun simctl boot "$phone"; xcrun simctl bootstatus "$phone" -b > /dev/null
+      pictures "$1" $every
+    done ;;
   random)
     # The app people download must hold no sample data and no shortcuts.
     xcodebuild build -project Pagepile.xcodeproj -scheme Pagepile -configuration Release -derivedDataPath release \
@@ -103,6 +122,8 @@ case $job in
     for word in Middlemarch picturePrice startOver "Page edges" "Cover wall" "Big type" Midnight "Book number"; do
       if strings - "$real/Pagepile" | grep -q "$word"; then log "FAILED release build contains $word"; fail=1; else log "release build is free of: $word"; fi
     done
+    # Spanish, Portuguese and Japanese stay out of the released app until the owner turns them on.
+    if [ -n "$(find "$real" -maxdepth 1 -name "*.lproj" ! -name "en.lproj" ! -name "Base.lproj")" ]; then log "FAILED release build contains another language"; fail=1; else log "release build is English only"; fi
     strings - "$real/Pagepile" | grep -oE "https?://[^ ]+" | sort -u | sed 's/^/address in the app: /' | tee -a "$out/log.txt"
     log "release size: $(du -sm "$real" | cut -f1) MB"
     start random "iPhone 17" 26.2 && {

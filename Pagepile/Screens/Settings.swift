@@ -24,18 +24,18 @@ struct SettingsView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            TopBar(title: "Settings", icon: "chevron.left", label: "Back", fill: .white) { dismiss() }
+            TopBar(title: String(localized: "Settings"), icon: "chevron.left", label: String(localized: "Back"), fill: .white) { dismiss() }
             ScrollView {
                 VStack(spacing: 16) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(model.unlimited ? "Unlimited is on" : model.freeCount ?? "").hanken(24, .heavy).tracking(-0.7)
+                        Text(model.unlimited ? String(localized: "Unlimited is on") : model.freeCount ?? "").hanken(24, .heavy).tracking(-0.7)
                         Text(planWords).hanken(16)
                     }
                     .foregroundStyle(.white).frame(maxWidth: .infinity, alignment: .leading).padding(20)
                     .background(Color.brand, in: RoundedRectangle(cornerRadius: 14)).accessibilityElement(children: .combine)
                     group {
-                        DetailRow(label: "Stack styles", value: model.style.name) { sheet = .styles }
-                        DetailRow(label: "Books a year", value: "\(model.library.goal)") { goal = String(model.library.goal); settingGoal = true }
+                        DetailRow(label: String(localized: "Stack styles"), value: model.style.name) { sheet = .styles }
+                        DetailRow(label: String(localized: "Books a year"), value: "\(model.library.goal)") { goal = String(model.library.goal); settingGoal = true }
                         Toggle(isOn: Binding(get: { reminderOn }, set: { on in Task { if on, await Reminder.notAskedYet() { explainingReminder = true } else { await remind(on) } } })) { Text("Reading reminder").hanken(17, .bold) }
                             .tint(Color.brand).frame(minHeight: 56)
                         if reminderOn {
@@ -43,15 +43,15 @@ struct SettingsView: View {
                         }
                     }
                     group {
-                        DetailRow(label: "Import from Goodreads", value: "") { sheet = .goodreads }
-                        DetailRow(label: "Back up my books", value: "", last: true) { sheet = .backup }
+                        DetailRow(label: String(localized: "Import from Goodreads"), value: "") { sheet = .goodreads }
+                        DetailRow(label: String(localized: "Back up my books"), value: "", last: true) { sheet = .backup }
                     }
                     group {
-                        if model.store.plan != .none { DetailRow(label: "Manage subscription", value: "") { managing = true } }
-                        DetailRow(label: "Restore purchase", value: "") { Task { await restore() } }
-                        DetailRow(label: "Terms", value: "") { openURL(SettingsView.terms) }
-                        DetailRow(label: "Privacy", value: "") { sheet = .privacy }
-                        DetailRow(label: "Get help", value: "", last: true) { sheet = .help }
+                        if model.store.plan != .none { DetailRow(label: String(localized: "Manage subscription"), value: "") { managing = true } }
+                        DetailRow(label: String(localized: "Restore purchase"), value: "") { Task { await restore() } }
+                        DetailRow(label: String(localized: "Terms"), value: "") { openURL(SettingsView.terms) }
+                        DetailRow(label: String(localized: "Privacy"), value: "") { sheet = .privacy }
+                        DetailRow(label: String(localized: "Get help"), value: "", last: true) { sheet = .help }
                     }
                 }
                 .foregroundStyle(Color.ink).padding(16)
@@ -83,16 +83,16 @@ struct SettingsView: View {
     }
 
     private var planWords: String {
-        let cost = model.store.price.map { "\($0) a month. " } ?? ""
+        let cost = model.store.price.map { String(localized: "\($0) a month.") + " " } ?? ""
         func day(_ date: Date) -> String { Day(date).short(today: model.today) }
         return switch model.store.plan {
-        case .renews(let date?): cost + "Renews \(day(date))."
-        case .renews(nil): cost + "Renews every month."
-        case .ends(let date?): "Cancelled. Stays on until \(day(date))."
-        case .ends(nil): "Cancelled. Stays on until the month you paid for ends."
-        case .paymentProblem: "Apple couldn’t take your last payment. Tap Manage subscription to fix it."
-        case .ended: "Your plan has ended. Every book is still here."
-        case .none: "Want to read is always free."
+        case .renews(let date?): cost + String(localized: "Renews \(day(date)).")
+        case .renews(nil): cost + String(localized: "Renews every month.")
+        case .ends(let date?): String(localized: "Cancelled. Stays on until \(day(date)).")
+        case .ends(nil): String(localized: "Cancelled. Stays on until the month you paid for ends.")
+        case .paymentProblem: String(localized: "Apple couldn’t take your last payment. Tap Manage subscription to fix it.")
+        case .ended: String(localized: "Your plan has ended. Every book is still here.")
+        case .none: String(localized: "Want to read is always free.")
         }
     }
 
@@ -114,7 +114,7 @@ struct SettingsView: View {
     private func remind(_ on: Bool) async {
         if on {
             reminderOn = await Reminder.turnOn(hour: reminderMinutes / 60, minute: reminderMinutes % 60)
-            if !reminderOn { model.problem = "Notifications are off for this app. You can turn them on in iPhone Settings." }
+            if !reminderOn { model.problem = String(localized: "Notifications are off for this app. You can turn them on in iPhone Settings.") }
         } else {
             Reminder.turnOff()
             reminderOn = false
@@ -122,7 +122,7 @@ struct SettingsView: View {
     }
 
     private func restore() async {
-        model.problem = await model.store.restore() ? "Unlimited is on." : "No active plan was found for this Apple Account."
+        model.problem = await model.store.restore() ? String(localized: "Unlimited is on.") : String(localized: "No active plan was found for this Apple Account.")
     }
 }
 
@@ -143,18 +143,18 @@ private struct BackupView: View {
     @State private var opening = false
 
     var body: some View {
-        WordsPage(title: "Back up my books", close: { dismiss() }) {
-            WordsPart("Your iPhone’s backup", "Your books are part of your iPhone’s own backup. If iCloud Backup is on in iPhone Settings, they come back when you set up a new phone.")
-            WordsPart("A copy of your own", "Save a file with every book, date and star. Cover photos you took are not in it. Opening a copy adds what’s missing and never removes anything.")
+        WordsPage(title: String(localized: "Back up my books"), close: { dismiss() }) {
+            WordsPart(String(localized: "Your iPhone’s backup"), String(localized: "Your books are part of your iPhone’s own backup. If iCloud Backup is on in iPhone Settings, they come back when you set up a new phone."))
+            WordsPart(String(localized: "A copy of your own"), String(localized: "Save a file with every book, date and star. Cover photos you took are not in it. Opening a copy adds what’s missing and never removes anything."))
         } buttons: {
             Button("Save a copy") {
-                do { copy = SavedCopy(data: try model.savedCopy()); saving = true } catch { model.problem = "The copy couldn’t be made." }
+                do { copy = SavedCopy(data: try model.savedCopy()); saving = true } catch { model.problem = String(localized: "The copy couldn’t be made.") }
             }
             .buttonStyle(.main)
             Button("Open a saved copy") { opening = true }.buttonStyle(.soft)
         }
-        .fileExporter(isPresented: $saving, document: copy, contentType: .json, defaultFilename: "My books \(model.today)") { result in
-            if case .failure = result { model.problem = "The copy didn’t save." }
+        .fileExporter(isPresented: $saving, document: copy, contentType: .json, defaultFilename: String(localized: "My books \(model.today.description)")) { result in
+            if case .failure = result { model.problem = String(localized: "The copy didn’t save.") }
         }
         .opensSavedCopy(isPresented: $opening)
         .showsProblems(model)
@@ -165,10 +165,10 @@ struct PrivacyView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        WordsPage(title: "Privacy", close: { dismiss() }) {
-            WordsPart("Your books stay on your iPhone", "There is no account and no sign-up. The app has no server, no ads and no tracking, so nothing about you or your books reaches us.")
-            WordsPart("Camera and photos", "The camera reads a barcode or takes a cover photo when you ask it to. Cover photos are kept on your iPhone.")
-            WordsPart("Paying", "Apple handles the subscription. We never see your name or card.")
+        WordsPage(title: String(localized: "Privacy"), close: { dismiss() }) {
+            WordsPart(String(localized: "Your books stay on your iPhone"), String(localized: "There is no account and no sign-up. The app has no server, no ads and no tracking, so nothing about you or your books reaches us."))
+            WordsPart(String(localized: "Camera and photos"), String(localized: "The camera reads a barcode or takes a cover photo when you ask it to. Cover photos are kept on your iPhone."))
+            WordsPart(String(localized: "Paying"), String(localized: "Apple handles the subscription. We never see your name or card."))
         } buttons: {
             Link("Read it on our website", destination: SettingsView.privacy).buttonStyle(.soft)
         }
@@ -179,12 +179,12 @@ private struct HelpView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        WordsPage(title: "Get help", close: { dismiss() }) {
-            WordsPart("My book isn’t in the list", "Newer and less common books may be missing. Tap “Type it in” and add the title. It works just the same.")
-            WordsPart("What counts as a free book?", "Books you’re reading or have finished. Want to read never counts, and neither does reading a book again. Deleting a book frees its place.")
-            WordsPart("What happens if I cancel?", "Unlimited stays on until the month you paid for ends. After that every book stays, and you can still read, change and save them. Only adding past 10 books stops, and your stack goes back to color bands.")
-            WordsPart("I paid on another iPhone", "Use the same Apple Account, then tap Restore purchase in Settings.")
-            WordsPart("I tapped “I finished it” by mistake", "Tap the book in your stack, then “Read it again”.")
+        WordsPage(title: String(localized: "Get help"), close: { dismiss() }) {
+            WordsPart(String(localized: "My book isn’t in the list"), String(localized: "Newer and less common books may be missing. Tap “Type it in” and add the title. It works just the same."))
+            WordsPart(String(localized: "What counts as a free book?"), String(localized: "Books you’re reading or have finished. Want to read never counts, and neither does reading a book again. Deleting a book frees its place."))
+            WordsPart(String(localized: "What happens if I cancel?"), String(localized: "Unlimited stays on until the month you paid for ends. After that every book stays, and you can still read, change and save them. Only adding past 10 books stops, and your stack goes back to color bands."))
+            WordsPart(String(localized: "I paid on another iPhone"), String(localized: "Use the same Apple Account, then tap Restore purchase in Settings."))
+            WordsPart(String(localized: "I tapped “I finished it” by mistake"), String(localized: "Tap the book in your stack, then “Read it again”."))
         } buttons: {
             Link("Write to us", destination: SettingsView.help).buttonStyle(.main)
         }

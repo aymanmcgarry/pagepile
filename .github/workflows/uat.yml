@@ -5,7 +5,7 @@ on:
     inputs:
       sets:
         description: 'Which sets, as a list'
-        default: '["current","small","older","newest","random"]'
+        default: '["current","small","older","newest","random","languages"]'
   push:
     branches: [mac]
 permissions:
@@ -20,7 +20,7 @@ jobs:
       # Mac machines are shared, so one at a time.
       max-parallel: 1
       matrix:
-        set: ${{ fromJSON(inputs.sets || '["current","small","older","newest","random"]') }}
+        set: ${{ fromJSON(inputs.sets || '["current","small","older","newest","random","languages"]') }}
     runs-on: ${{ matrix.set == 'newest' && 'xcode-27' || 'macos-15' }}
     timeout-minutes: 60
     steps:

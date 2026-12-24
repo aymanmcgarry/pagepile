@@ -22,7 +22,7 @@ struct PageView: View {
         let share = book.pages.map { min(1, Double(now) / Double(max(1, $0))) } ?? 0
         return VStack(alignment: .leading, spacing: 0) {
             HStack {
-                RoundButton(icon: "chevron.left", label: "Back", fill: .white.opacity(0.18), ink: .white) {
+                RoundButton(icon: "chevron.left", label: String(localized: "Back"), fill: .white.opacity(0.18), ink: .white) {
                     // Going back keeps the page too, so nobody loses it by not pressing Save.
                     if now == book.page { dismiss() } else if model.change({ try $0.setPage(now, for: id) }) {
                         if now > book.page { model.gotAResult() }
@@ -30,7 +30,7 @@ struct PageView: View {
                     }
                 }
                 Spacer()
-                RoundButton(icon: "ellipsis", label: "Book details", fill: .white.opacity(0.18), ink: .white) { showsDetails = true }
+                RoundButton(icon: "ellipsis", label: String(localized: "Book details"), fill: .white.opacity(0.18), ink: .white) { showsDetails = true }
             }
             .padding(.top, 8)
             HStack(alignment: .bottom, spacing: 18) {
@@ -49,11 +49,11 @@ struct PageView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text("\(now)").font(.custom("HankenGrotesk-ExtraBold", fixedSize: 168)).tracking(-10)
                         .lineLimit(1).minimumScaleFactor(0.4).contentTransition(.numericText(value: Double(now)))
-                    Text(book.pages.map { "of \($0.formatted()) pages" } ?? "Tap to type your page").hanken(20, .semibold)
+                    Text(book.pages.map { String(localized: "of \($0.formatted()) pages") } ?? String(localized: "Tap to type your page")).hanken(20, .semibold)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
             }
-            .accessibilityLabel(book.pages.map { "Page \(now) of \($0)" } ?? "Page \(now)").accessibilityHint("Type your page")
+            .accessibilityLabel(book.pages.map { String(localized: "Page \(now) of \($0)") } ?? String(localized: "Page \(now)")).accessibilityHint("Type your page")
             Spacer(minLength: 12)
             HStack(spacing: 10) {
                 ForEach([-10, 1, 10, 25], id: \.self) { step in
@@ -64,7 +64,7 @@ struct PageView: View {
                         Text(step < 0 ? "−\(-step)" : "+\(step)").hanken(20, .bold).frame(maxWidth: .infinity, minHeight: 58)
                             .background(.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 14))
                     }
-                    .accessibilityLabel(step < 0 ? "Back \(-step) pages" : "Forward \(step) \(step == 1 ? "page" : "pages")")
+                    .accessibilityLabel(step < 0 ? String(localized: "Back \((-step).pages)") : String(localized: "Forward \(step.pages)"))
                 }
             }
             HStack(spacing: 10) {
@@ -131,12 +131,12 @@ struct FinishView: View {
                     ZStack(alignment: .top) {
                         book.design.band.padding(.top, -600)
                         CoverView(book: book, width: 169).padding(.top, 28).padding(.bottom, 26)
-                        HStack { RoundButton(icon: "xmark", label: "Close", fill: .white) { dismiss() }; Spacer() }.padding(.horizontal, 16).padding(.top, 8)
+                        HStack { RoundButton(icon: "xmark", label: String(localized: "Close"), fill: .white) { dismiss() }; Spacer() }.padding(.horizontal, 16).padding(.top, 8)
                     }
                     VStack(alignment: .leading, spacing: 20) {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("Finished.").headline(46)
-                            Text([book.title, book.pages?.pages].compactMap { $0 }.joined(separator: ", ")).hanken(17).foregroundStyle(Color.quiet)
+                            Text([book.title, book.pages?.pages].compactMap { $0 }.listed).hanken(17).foregroundStyle(Color.quiet)
                         }
                         Stars(stars: $stars).padding(.leading, -8)
                         DatePicker(selection: $date, in: ...Date(), displayedComponents: .date) { Text("Finished on").hanken(17, .bold) }
@@ -216,32 +216,32 @@ struct BookDetailView: View {
 
     private func title(_ book: Book) -> String {
         switch book.shelf {
-        case .wantToRead: "Want to read"
-        case .reading: "Reading now"
-        case .finished: book.finishes.count > 1 ? "Read \(book.finishes.count) times" : "Finished"
+        case .wantToRead: String(localized: "Want to read")
+        case .reading: String(localized: "Reading now")
+        case .finished: book.finishes.count > 1 ? String(localized: "Read \(book.finishes.count) times") : String(localized: "Finished")
         }
     }
 
     private func deleteNote(_ book: Book) -> String {
-        let dates = book.finishes.isEmpty ? "This can’t be undone." : "Its dates and stars go too. This can’t be undone."
-        return book.shelf == .wantToRead || model.unlimited ? dates : dates + " It frees one of your 10 books."
+        let dates = book.finishes.isEmpty ? String(localized: "This can’t be undone.") : String(localized: "Its dates and stars go too. This can’t be undone.")
+        return book.shelf == .wantToRead || model.unlimited ? dates : dates + " " + String(localized: "It frees one of your 10 books.")
     }
 
     private func rating(_ stars: Int) -> some View {
         HStack(spacing: 3) {
             ForEach(1...5, id: \.self) { Image(systemName: "star.fill").font(.system(size: 22)).opacity($0 <= stars ? 1 : 0.25) }
         }
-        .padding(.top, 8).accessibilityElement(children: .ignore).accessibilityLabel(stars == 1 ? "1 star" : "\(stars) stars")
+        .padding(.top, 8).accessibilityElement(children: .ignore).accessibilityLabel(stars.stars)
     }
 
     @ViewBuilder private func rows(_ book: Book) -> some View {
         VStack(spacing: 0) {
             ForEach(Array(book.finishes.enumerated().reversed()), id: \.offset) { index, finish in
-                DayRow(label: "Finished", day: finish.day) { day in edit { $0.finishes[index].day = day } }
+                DayRow(label: String(localized: "Finished"), day: finish.day) { day in edit { $0.finishes[index].day = day } }
             }
-            if book.shelf != .wantToRead { DayRow(label: "Started", day: book.started) { day in edit { $0.started = day } } }
-            DetailRow(label: "Pages", value: book.pages?.formatted() ?? "Add") { editing = true }
-            DetailRow(label: book.finishes.isEmpty ? "Cover and details" : "Cover, stars and details", value: "Edit", last: true) { editing = true }
+            if book.shelf != .wantToRead { DayRow(label: String(localized: "Started"), day: book.started) { day in edit { $0.started = day } } }
+            DetailRow(label: String(localized: "Pages"), value: book.pages?.formatted() ?? String(localized: "Add")) { editing = true }
+            DetailRow(label: book.finishes.isEmpty ? String(localized: "Cover and details") : String(localized: "Cover, stars and details"), value: String(localized: "Edit"), last: true) { editing = true }
         }
     }
 
@@ -308,7 +308,7 @@ struct EditBookView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            TopBar(title: "Edit") { dismiss() }
+            TopBar(title: String(localized: "Edit")) { dismiss() }
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     BookFields(draft: $draft)

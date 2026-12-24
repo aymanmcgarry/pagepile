@@ -67,8 +67,8 @@ struct HomeView: View {
     private var tabs: some View {
         HStack {
             HStack(spacing: 0) {
-                tabButton("Books", "books.vertical.fill", .books)
-                tabButton("Year", "chart.bar.fill", .year)
+                tabButton(String(localized: "Books"), "books.vertical.fill", .books)
+                tabButton(String(localized: "Year"), "chart.bar.fill", .year)
             }
             .padding(4)
             .background(.white.opacity(0.95), in: Capsule())
@@ -160,9 +160,9 @@ struct StackView: View {
         GeometryReader { space in
             ScrollView {
                 VStack(spacing: 0) {
-                    HomeHeader(title: "My stack", note: note(stack.count), restyle: stack.isEmpty ? nil : { sheet = .styles }) {
-                        PillButton(title: "Want to read") { showsList = true }
-                        RoundButton(icon: "magnifyingglass", label: "Search my books") { sheet = .search }
+                    HomeHeader(title: String(localized: "My stack"), note: note(stack.count), restyle: stack.isEmpty ? nil : { sheet = .styles }) {
+                        PillButton(title: String(localized: "Want to read")) { showsList = true }
+                        RoundButton(icon: "magnifyingglass", label: String(localized: "Search my books")) { sheet = .search }
                     }
                     ForEach(model.library.reading) { book in ReadingRow(book: book) { sheet = .page(book.id) } }
                     if stack.isEmpty {
@@ -181,8 +181,8 @@ struct StackView: View {
     }
 
     private func note(_ finished: Int) -> String? {
-        guard let count = model.freeCount else { return finished == 0 ? nil : "\(finished) finished" }
-        return finished == 0 ? count : "\(finished) finished, \(count)"
+        guard let count = model.freeCount else { return finished == 0 ? nil : String(localized: "\(finished) finished") }
+        return finished == 0 ? count : [String(localized: "\(finished) finished"), count].listed
     }
 
     private var empty: some View {
@@ -218,7 +218,7 @@ struct ReadingRow: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Reading now").hanken(15, .semibold).foregroundStyle(Color.quiet)
                     Text(book.title).hanken(22, .heavy).tracking(-0.5).foregroundStyle(Color.ink).lineLimit(2)
-                    Text(book.pages.map { "Page \(book.page) of \($0)" } ?? "Page \(book.page)").hanken(15).foregroundStyle(Color.quiet).padding(.vertical, 4)
+                    Text(book.pages.map { String(localized: "Page \(book.page) of \($0)") } ?? String(localized: "Page \(book.page)")).hanken(15).foregroundStyle(Color.quiet).padding(.vertical, 4)
                     if let progress = book.progress { ProgressLine(value: progress).padding(.vertical, 6) }
                     Text("Update").hanken(15, .bold).foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 40)
                         .background(Color.brand, in: RoundedRectangle(cornerRadius: 10)).padding(.top, 5)
@@ -245,9 +245,9 @@ struct WantToReadView: View {
         let books = model.library.wantToRead
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                HomeHeader(title: "Want to read", note: note(books.count)) {
-                    PillButton(title: "My stack") { showsList = false }
-                    RoundButton(icon: "magnifyingglass", label: "Search my books") { sheet = .search }
+                HomeHeader(title: String(localized: "Want to read"), note: note(books.count)) {
+                    PillButton(title: String(localized: "My stack")) { showsList = false }
+                    RoundButton(icon: "magnifyingglass", label: String(localized: "Search my books")) { sheet = .search }
                 }
                 if books.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
@@ -269,9 +269,9 @@ struct WantToReadView: View {
     }
 
     private func note(_ count: Int) -> String? {
-        let waiting = count == 0 ? nil : "\(count) waiting"
+        let waiting = count == 0 ? nil : String(localized: "\(count) waiting")
         let parts = [waiting, model.freeCount].compactMap { $0 }
-        return parts.isEmpty ? nil : parts.joined(separator: ", ")
+        return parts.isEmpty ? nil : parts.listed
     }
 
     private func row(_ book: Book) -> some View {
@@ -310,8 +310,8 @@ struct SearchBooksView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            TopBar(title: "Search my books") { dismiss() }
-            SearchField(text: $text, prompt: "Title or author").focused($focused).padding(.horizontal, 16)
+            TopBar(title: String(localized: "Search my books")) { dismiss() }
+            SearchField(text: $text, prompt: String(localized: "Title or author")).focused($focused).padding(.horizontal, 16)
             ScrollView {
                 LazyVStack(spacing: 0) {
                     let found = model.library.search(text)
@@ -335,9 +335,9 @@ struct SearchBooksView: View {
 
     private func note(_ book: Book) -> String {
         switch book.shelf {
-        case .wantToRead: "Want to read"
-        case .reading: "Reading, page \(book.page)"
-        case .finished: book.latestFinish?.day.map { "Finished \($0.short(today: model.today))" } ?? "Finished"
+        case .wantToRead: String(localized: "Want to read")
+        case .reading: String(localized: "Reading, page \(book.page)")
+        case .finished: book.latestFinish?.day.map { String(localized: "Finished \($0.short(today: model.today))") } ?? String(localized: "Finished")
         }
     }
 }

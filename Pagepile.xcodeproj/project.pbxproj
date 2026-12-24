@@ -157,6 +157,9 @@
 			knownRegions = (
 				en,
 				Base,
+				es,
+				"pt-BR",
+				ja,
 			);
 			mainGroup = 000000000000000000A100FF;
 			minimizedProjectReferenceProxies = 1;
@@ -259,6 +262,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				EXCLUDED_SOURCE_FILE_NAMES = "*.xcstrings";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Pagepile;

@@ -29,16 +29,16 @@ struct GoodreadsFlow: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     VStack(alignment: .leading, spacing: 12) {
-                        TopBar(title: "Goodreads", icon: "chevron.left", label: "Back", ink: .white, fill: .white) { dismiss() }.padding(.horizontal, -20).padding(.bottom, 16)
+                        TopBar(title: String(localized: "Goodreads"), icon: "chevron.left", label: String(localized: "Back"), ink: .white, fill: .white) { dismiss() }.padding(.horizontal, -20).padding(.bottom, 16)
                         Text("Bring your whole list").font(.hanken(44, .heavy, relativeTo: .largeTitle)).tracking(-1.8).foregroundStyle(.white).accessibilityAddTraits(.isHeader)
                         Text("Titles, dates, stars and pages come across. Reviews stay behind.").hanken(17).foregroundStyle(Color(hex: 0xFFF0BF))
                     }
                     .padding(.horizontal, 20).padding(.bottom, 26)
                     .background { Color(hex: 0x0B6E4F).padding(.top, -600) }
                     VStack(spacing: 0) {
-                        step(1, "On a computer, open goodreads.com/review/import and choose Export Library")
-                        step(2, "Send the file to this iPhone, by email or iCloud Drive")
-                        step(3, "Choose it here")
+                        step(1, String(localized: "On a computer, open goodreads.com/review/import and choose Export Library"))
+                        step(2, String(localized: "Send the file to this iPhone, by email or iCloud Drive"))
+                        step(3, String(localized: "Choose it here"))
                     }
                     .padding(20)
                 }
@@ -61,17 +61,17 @@ struct GoodreadsFlow: View {
 
     private func read(_ url: URL) {
         guard let data = url.readPickedFile() else {
-            model.problem = "That file didn’t open."
+            model.problem = String(localized: "That file didn’t open.")
             return
         }
         do {
             let list = try GoodreadsList(data)
             let plan = model.library.plan(for: list.books)
-            if plan.total == 0 { model.problem = "Every book in that file is already here." } else { found = (plan, list.otherShelves) }
+            if plan.total == 0 { model.problem = String(localized: "Every book in that file is already here.") } else { found = (plan, list.otherShelves) }
         } catch GoodreadsList.Problem.empty {
-            model.problem = "That file has no books in it."
+            model.problem = String(localized: "That file has no books in it.")
         } catch {
-            model.problem = "That isn’t a Goodreads file. Look for goodreads_library_export.csv."
+            model.problem = String(localized: "That isn’t a Goodreads file. Look for goodreads_library_export.csv.")
         }
     }
 }
@@ -87,7 +87,7 @@ private struct FoundBooksView: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                RoundButton(icon: "chevron.left", label: "Back", fill: .white, action: back)
+                RoundButton(icon: "chevron.left", label: String(localized: "Back"), fill: .white, action: back)
                 Spacer()
             }
             .padding(.leading, 16).padding(.top, 8).frame(maxHeight: 250, alignment: .top)
@@ -101,10 +101,10 @@ private struct FoundBooksView: View {
             }
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    Text("We found \(plan.total) \(plan.total == 1 ? "book" : "books")").headline(44)
+                    Text("We found \(plan.total.books)").headline(44)
                     HStack(alignment: .top) {
-                        count(plan.readOrReading.count, "read or reading")
-                        count(plan.wantToRead.count, "want to read")
+                        count(plan.readOrReading.count, String(localized: "read or reading"))
+                        count(plan.wantToRead.count, String(localized: "want to read"))
                     }
                     if plan.alreadySaved > 0 || otherShelves > 0 { Text(leftOut).hanken(15).foregroundStyle(Color.quiet) }
                 }
@@ -112,7 +112,7 @@ private struct FoundBooksView: View {
                 if paid, textSize.isAccessibilitySize { buy }
             }
             if !paid {
-                Button(plan.total == 1 ? "Bring it in" : "Bring all \(plan.total)", action: bring).buttonStyle(.main).padding(.horizontal, 20).padding(.vertical, 10)
+                Button(plan.total == 1 ? String(localized: "Bring it in") : String(localized: "Bring all \(plan.total)"), action: bring).buttonStyle(.main).padding(.horizontal, 20).padding(.vertical, 10)
             } else if !textSize.isAccessibilitySize {
                 buy
             }
@@ -122,7 +122,7 @@ private struct FoundBooksView: View {
     }
 
     private var paid: Bool { !model.unlimited && !plan.fitsFree }
-    private var buy: some View { BuyButtons(title: "Bring all \(plan.total)", later: free, onBuy: bring, onLater: bring) }
+    private var buy: some View { BuyButtons(title: String(localized: "Bring all \(plan.total)"), later: free, onBuy: bring, onLater: bring) }
 
     /// The same action for both buttons: how much comes in depends on whether unlimited is on.
     private func bring() {
@@ -131,18 +131,18 @@ private struct FoundBooksView: View {
 
     private var free: String {
         switch (plan.freeCount, plan.wantToRead.isEmpty) {
-        case (0, true): "Not now"
-        case (0, false): "Bring only want to read, free"
-        case (let room, true): "Bring my newest \(room), free"
-        case (let room, false): "Bring my newest \(room) and want to read, free"
+        case (0, true): String(localized: "Not now")
+        case (0, false): String(localized: "Bring only want to read, free")
+        case (let room, true): String(localized: "Bring my newest \(room), free")
+        case (let room, false): String(localized: "Bring my newest \(room) and want to read, free")
         }
     }
 
     private var leftOut: String {
         var parts: [String] = []
-        if plan.alreadySaved > 0 { parts.append("\(plan.alreadySaved) already here") }
-        if otherShelves > 0 { parts.append("\(otherShelves) on shelves you made yourself") }
-        return "Left out: " + parts.joined(separator: ", ") + "."
+        if plan.alreadySaved > 0 { parts.append(String(localized: "\(plan.alreadySaved) already here")) }
+        if otherShelves > 0 { parts.append(String(localized: "\(otherShelves) on shelves you made yourself")) }
+        return String(localized: "Left out: \(parts.listed).")
     }
 
     private func count(_ number: Int, _ label: String) -> some View {

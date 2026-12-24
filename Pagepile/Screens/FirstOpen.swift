@@ -5,10 +5,11 @@ struct FirstOpenView: View {
     enum Sheet: String, Identifiable { case add, goodreads; var id: String { rawValue } }
     @State private var sheet: Sheet?
 
-    private static let words: [(String, UInt32, UInt32, CGFloat)] = [
-        ("Every", 0x6A3192, 0xFFFFFF, 80), ("book", 0x0B6E4F, 0xFFF0BF, 92), ("you", 0xFFD02E, 0x7A1030, 80),
-        ("read,", 0x2A40D8, 0xFFFFFF, 102), ("stacked", 0xFF5A36, 0x1B0600, 98), ("up.", 0xFFB3CB, 0x7A0F3C, 90),
-    ]
+    /// One word or two on each of six bands, in every language.
+    private static let words: [(String, UInt32, UInt32, CGFloat)] = zip(String(localized: "Every|book|you|read,|stacked|up.").split(separator: "|"), [
+        (0x6A3192, 0xFFFFFF, 80), (0x0B6E4F, 0xFFF0BF, 92), (0xFFD02E, 0x7A1030, 80),
+        (0x2A40D8, 0xFFFFFF, 102), (0xFF5A36, 0x1B0600, 98), (0xFFB3CB, 0x7A0F3C, 90),
+    ] as [(UInt32, UInt32, CGFloat)]).map { (String($0), $1.0, $1.1, $1.2) }
 
     var body: some View {
         VStack(spacing: 0) {

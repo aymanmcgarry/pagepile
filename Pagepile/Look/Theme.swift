@@ -99,8 +99,14 @@ extension Book {
 }
 
 extension Day {
-    /// "July"
-    var monthName: String { date().formatted(.dateTime.month(.wide)) }
+    /// "July", on its own or at the start of a line. Spanish and Portuguese write months small, so the first letter is raised here.
+    var monthName: String { monthInside.firstRaised }
+    /// "July" in the middle of a sentence.
+    var monthInside: String { date().formatted(.dateTime.month(.wide)) }
+    /// "July 2026"
+    var monthAndYear: String { date().formatted(.dateTime.month(.wide).year()).firstRaised }
+    /// "2026"
+    var yearName: String { date().formatted(.dateTime.year()) }
 
     /// "Jan 18" this year, "Jan 18, 2025" in others.
     func short(today: Day) -> String {
@@ -110,5 +116,17 @@ extension Day {
 }
 
 extension Int {
-    var pages: String { self == 1 ? "1 page" : "\(formatted()) pages" }
+    var pages: String { self == 1 ? String(localized: "1 page") : String(localized: "\(formatted()) pages") }
+    var books: String { self == 1 ? String(localized: "1 book") : String(localized: "\(formatted()) books") }
+    var stars: String { self == 1 ? String(localized: "1 star") : String(localized: "\(formatted()) stars") }
+    var days: String { self == 1 ? String(localized: "1 day") : String(localized: "\(formatted()) days") }
+}
+
+extension String {
+    var firstRaised: String { prefix(1).localizedUppercase + dropFirst() }
+}
+
+extension [String] {
+    /// "Emma, Dubliners"
+    var listed: String { joined(separator: String(localized: ", ")) }
 }

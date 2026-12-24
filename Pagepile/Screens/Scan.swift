@@ -26,7 +26,7 @@ struct ScanView: View {
 
     var body: some View {
         switch access {
-        case .asking: CameraQuestion(icon: "barcode", title: "Point it at the barcode", text: "It’s on the back of the book. The camera reads the number and fills in the title and author. Nothing is recorded.") { access = $0 }
+        case .asking: CameraQuestion(icon: "barcode", title: String(localized: "Point it at the barcode"), text: String(localized: "It’s on the back of the book. The camera reads the number and fills in the title and author. Nothing is recorded.")) { access = $0 }
         case .refused: refused
         case .allowed: scanner
         }
@@ -46,7 +46,7 @@ struct ScanView: View {
             .ignoresSafeArea()
             RoundedRectangle(cornerRadius: 22).strokeBorder(.white, lineWidth: 5).frame(width: 290, height: 168).accessibilityHidden(true)
             VStack {
-                TopBar(title: "Scan the barcode", icon: "chevron.left", label: "Back", ink: .white, fill: .white) { dismiss() }
+                TopBar(title: String(localized: "Scan the barcode"), icon: "chevron.left", label: String(localized: "Back"), ink: .white, fill: .white) { dismiss() }
                 Spacer()
                 if let found { result(found.isbn, found.book) }
                 Button("Type it in instead") { path.append(.type("")) }.buttonStyle(PlainWords(color: .white))
@@ -60,8 +60,8 @@ struct ScanView: View {
         HStack(spacing: 14) {
             if let book { CoverView(book: book, width: 50) }
             VStack(alignment: .leading, spacing: 2) {
-                Text(book?.title ?? "Not in our list yet").hanken(18, .bold).foregroundStyle(Color.ink).lineLimit(2)
-                Text(book.map { [$0.author, $0.pages?.pages].compactMap { $0 }.joined(separator: ", ") } ?? "Type the title and we’ll save the barcode.")
+                Text(book?.title ?? String(localized: "Not in our list yet")).hanken(18, .bold).foregroundStyle(Color.ink).lineLimit(2)
+                Text(book.map { [$0.author, $0.pages?.pages].compactMap { $0 }.listed } ?? String(localized: "Type the title and we’ll save the barcode."))
                     .hanken(15).foregroundStyle(Color.quiet).lineLimit(2)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -69,7 +69,7 @@ struct ScanView: View {
                 Button {
                     if let book { path.append(.shelf(book)) } else { path.append(.type("isbn:" + isbn)) }
                 } label: {
-                    Text(book == nil ? "Type it" : "Add").hanken(17, .bold).foregroundStyle(.white).padding(.horizontal, 18).frame(minHeight: 44)
+                    Text(book == nil ? String(localized: "Type it") : String(localized: "Add")).hanken(17, .bold).foregroundStyle(.white).padding(.horizontal, 18).frame(minHeight: 44)
                         .background(Color.brand, in: RoundedRectangle(cornerRadius: 12))
                 }
                 Button("Rescan") { found = nil }.buttonStyle(PlainWords(size: 15))
@@ -85,7 +85,7 @@ struct ScanView: View {
                 Image(systemName: "barcode").resizable().scaledToFit().frame(width: 190).foregroundStyle(Color.ink)
                     .overlay { Capsule().fill(Color(hex: 0xFF4A26)).frame(width: 240, height: 14).rotationEffect(.degrees(-32)) }
                     .frame(maxHeight: .infinity).accessibilityHidden(true)
-                TopBar(icon: "chevron.left", label: "Back", fill: .white) { dismiss() }
+                TopBar(icon: "chevron.left", label: String(localized: "Back"), fill: .white) { dismiss() }
             }
             .frame(maxHeight: .infinity)
             VStack(alignment: .leading, spacing: 14) {

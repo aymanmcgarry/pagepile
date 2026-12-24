@@ -11,18 +11,18 @@ struct MonthView: View {
     var body: some View {
         let books = MonthInBooks(month, in: model.library)
         VStack(spacing: 0) {
-            TopBar(title: "\(month.monthName) in books", fill: .white) { dismiss() }
+            TopBar(title: String(localized: "\(month.monthName) in books"), fill: .white) { dismiss() }
             GeometryReader { space in
                 let scale = min((space.size.width - 56) / MonthCard.size.width, (space.size.height - 36) / MonthCard.size.height)
                 MonthPicture(books: books, today: model.today, scale: scale).frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             Menu {
-                ForEach(MonthInBooks.months(in: model.library), id: \.self) { one in Button(MonthView.name(one)) { month = one } }
+                ForEach(MonthInBooks.months(in: model.library), id: \.self) { one in Button(one.monthAndYear) { month = one } }
             } label: {
                 HStack(spacing: 6) {
                     Text("Month").hanken(17, .bold).foregroundStyle(Color.ink)
                     Spacer()
-                    Text(MonthView.name(month)).hanken(17, .semibold)
+                    Text(month.monthAndYear).hanken(17, .semibold)
                     Image(systemName: "chevron.up.chevron.down").font(.system(size: 13, weight: .bold))
                 }
                 .foregroundStyle(Color.brand).frame(minHeight: 52).contentShape(Rectangle())
@@ -31,7 +31,7 @@ struct MonthView: View {
             Group {
                 if let picture {
                     let image = Image(uiImage: picture)
-                    ShareLink(item: image, preview: SharePreview("\(MonthView.name(month)) in books", image: image)) { Text("Share picture") }.buttonStyle(.main)
+                    ShareLink(item: image, preview: SharePreview("\(month.monthAndYear) in books", image: image)) { Text("Share picture") }.buttonStyle(.main)
                 } else {
                     Button("Share picture") {}.buttonStyle(.main).disabled(true)
                 }
@@ -48,8 +48,6 @@ struct MonthView: View {
             picture = renderer.uiImage
         }
     }
-
-    static func name(_ month: Day) -> String { month.date().formatted(.dateTime.month(.wide).year()) }
 }
 
 /// The card at any size, read out as one thing.
@@ -63,8 +61,8 @@ struct MonthPicture: View {
             .frame(width: MonthCard.size.width * scale, height: MonthCard.size.height * scale)
             .clipShape(RoundedRectangle(cornerRadius: 14 * scale)).shadow(color: .black.opacity(0.16), radius: 16, y: 12)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel((["\(MonthView.name(books.month)): \(books.count) \(books.count == 1 ? "book" : "books"), \(books.pages.pages)"]
-                + MonthCard.facts(books, today: today).map { "\($0.label), \($0.value)" }).joined(separator: ". "))
+            .accessibilityLabel((["\(books.month.monthAndYear): " + [books.count.books, books.pages.pages].listed]
+                + MonthCard.facts(books, today: today).map { [$0.label, $0.value].listed }).joined(separator: ". "))
     }
 }
 
@@ -79,7 +77,7 @@ struct MonthCard: View {
         let panel = design.deep == design.band ? design.level : design.deep
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 0) {
-                Text("\(String(books.month.year)) in books").font(fixed("Bold", 17))
+                Text("\(books.month.yearName) in books").font(fixed("Bold", 17))
                 Text(books.month.monthName).font(fixed("ExtraBold", 62)).tracking(-3).lineLimit(1).minimumScaleFactor(0.5)
                 covers.padding(.top, 14)
                 Spacer(minLength: 0)
@@ -87,9 +85,9 @@ struct MonthCard: View {
             .foregroundStyle(design.ink).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).padding(.horizontal, 24).padding(.top, 22)
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 26) {
-                    number(books.count.formatted(), books.count == 1 ? "book" : "books")
-                    if books.pages > 0 { number(books.pages.formatted(), "pages") }
-                    if let stars = books.averageStars { number(stars.formatted(.number.precision(.fractionLength(0...1))), "stars") }
+                    number(books.count.formatted(), books.count == 1 ? String(localized: "book") : String(localized: "books"))
+                    if books.pages > 0 { number(books.pages.formatted(), String(localized: "pages")) }
+                    if let stars = books.averageStars { number(stars.formatted(.number.precision(.fractionLength(0...1))), String(localized: "stars")) }
                 }
                 Color.white.opacity(0.3).frame(height: 1).padding(.vertical, 10)
                 ForEach(MonthCard.facts(books, today: today), id: \.label) { fact in
@@ -133,17 +131,15 @@ struct MonthCard: View {
     /// Only what the reader's own books can say.
     static func facts(_ books: MonthInBooks, today: Day) -> [(label: String, value: String)] {
         var facts: [(label: String, value: String)] = []
-        if let book = books.lovedMost { facts.append(("Loved most", book.title)) }
-        if books.count > 1, let book = books.longest, let pages = book.pages { facts.append(("Longest", "\(book.title), \(pages.pages)")) }
-        if let (book, days) = books.fastest { facts.append((books.count > 1 ? "Fastest" : "Read in", books.count > 1 ? "\(book.title), \(length(days))" : length(days))) }
+        if let book = books.lovedMost { facts.append((String(localized: "Loved most"), book.title)) }
+        if books.count > 1, let book = books.longest, let pages = book.pages { facts.append((String(localized: "Longest"), [book.title, pages.pages].listed)) }
+        if let (book, days) = books.fastest { facts.append((books.count > 1 ? String(localized: "Fastest") : String(localized: "Read in"), books.count > 1 ? [book.title, days.days].listed : days.days)) }
         // A month that is still going would look worse than it is.
         if books.month != today.firstOfMonth, books.countBefore > 0 {
             let change = books.count - books.countBefore
-            let before = books.month.addingMonths(-1).monthName
-            facts.append(("Next to \(before)", change == 0 ? "The same number" : "\(abs(change)) \(abs(change) == 1 ? "book" : "books") \(change > 0 ? "more" : "fewer")"))
+            let before = books.month.addingMonths(-1).monthInside
+            facts.append((String(localized: "Next to \(before)"), change == 0 ? String(localized: "The same number") : change > 0 ? String(localized: "\(change.books) more") : String(localized: "\((-change).books) fewer")))
         }
         return facts
     }
-
-    private static func length(_ days: Int) -> String { days == 1 ? "1 day" : "\(days) days" }
 }

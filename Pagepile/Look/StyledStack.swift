@@ -4,9 +4,9 @@ import SwiftUI
 extension StackStyle {
     var name: String {
         switch self {
-        case .bands: "Color bands"
-        case .loosePile: "Loose pile"
-        case .bookshelf: "Bookshelf"
+        case .bands: String(localized: "Color bands")
+        case .loosePile: String(localized: "Loose pile")
+        case .bookshelf: String(localized: "Bookshelf")
         }
     }
 
@@ -61,7 +61,7 @@ struct StyledStack: View {
     func pick(_ band: Library.Band, @ViewBuilder _ look: () -> some View) -> some View {
         Button { open(band.book) } label: { look() }.buttonStyle(.plain)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel([band.book.title, date(band)].filter { !$0.isEmpty }.joined(separator: ", "))
+            .accessibilityLabel([band.book.title, date(band)].filter { !$0.isEmpty }.listed)
             .accessibilityAddTraits(.isButton)
     }
 

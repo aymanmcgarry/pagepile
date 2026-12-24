@@ -74,9 +74,9 @@ struct FindBookView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            TopBar(title: "Add a book", action: close)
+            TopBar(title: String(localized: "Add a book"), action: close)
             HStack(spacing: 10) {
-                SearchField(text: $text, prompt: "Title or author").focused($focused)
+                SearchField(text: $text, prompt: String(localized: "Title or author")).focused($focused)
                 Button { path.append(.scan) } label: {
                     Image(systemName: "barcode").font(.system(size: 24, weight: .bold)).foregroundStyle(.white)
                         .frame(width: 54, height: 54).background(Color.ink, in: RoundedRectangle(cornerRadius: 14))
@@ -89,11 +89,11 @@ struct FindBookView: View {
                     ForEach(found) { entry in
                         let book = entry.book(on: .wantToRead)
                         Button { path.append(.shelf(book)) } label: {
-                            BookRow(book: book, note: [entry.author, entry.pages.map(\.pages)].compactMap { $0 }.joined(separator: ", "), icon: "plus")
+                            BookRow(book: book, note: [entry.author, entry.pages.map(\.pages)].compactMap { $0 }.listed, icon: "plus")
                         }
                         .buttonStyle(.plain)
                     }
-                    Button(typed.isEmpty ? "Type it in instead" : found.isEmpty ? "Not in our list. Type it in" : "Can’t find it? Type it in") {
+                    Button(typed.isEmpty ? String(localized: "Type it in instead") : found.isEmpty ? String(localized: "Not in our list. Type it in") : String(localized: "Can’t find it? Type it in")) {
                         path.append(.type(typed))
                     }
                     .buttonStyle(PlainWords())
@@ -132,7 +132,7 @@ struct TypeInView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            TopBar(title: "Type it in", icon: "chevron.left", label: "Back") { dismiss() }
+            TopBar(title: String(localized: "Type it in"), icon: "chevron.left", label: String(localized: "Back")) { dismiss() }
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     if isbn != nil {
@@ -158,9 +158,9 @@ struct ChooseShelfView: View {
     let choose: (Book, Shelf) -> Void
 
     var body: some View {
-        let cost = model.unlimited ? nil : "Uses 1 of your 10 free books"
+        let cost = model.unlimited ? nil : String(localized: "Uses 1 of your 10 free books")
         VStack(spacing: 0) {
-            TopBar(title: "Add this book", icon: "chevron.left", label: "Back") { dismiss() }
+            TopBar(title: String(localized: "Add this book"), icon: "chevron.left", label: String(localized: "Back")) { dismiss() }
             ScrollView {
                 VStack(spacing: 0) {
                     HStack(alignment: .bottom, spacing: 18) {
@@ -177,9 +177,9 @@ struct ChooseShelfView: View {
                         Text(already(saved)).hanken(16, .semibold).foregroundStyle(Color.ink).frame(maxWidth: .infinity, alignment: .leading)
                             .padding(16).background(Color.panel, in: RoundedRectangle(cornerRadius: 12)).padding([.horizontal, .bottom], 20)
                     }
-                    option("Reading it now", cost, 0x2A40D8, .white, .reading)
-                    option("Finished it", cost, 0xFFD02E, .ink, .finished)
-                    option("Want to read", "Always free, no limit", 0xFFB3CB, Color(hex: 0x5C0A2C), .wantToRead)
+                    option(String(localized: "Reading it now"), cost, 0x2A40D8, .white, .reading)
+                    option(String(localized: "Finished it"), cost, 0xFFD02E, .ink, .finished)
+                    option(String(localized: "Want to read"), String(localized: "Always free, no limit"), 0xFFB3CB, Color(hex: 0x5C0A2C), .wantToRead)
                     if let count = model.freeCount { Text(count).hanken(16, .semibold).foregroundStyle(Color.quiet).padding(28) }
                 }
             }
@@ -190,9 +190,9 @@ struct ChooseShelfView: View {
 
     private func already(_ saved: Book) -> String {
         switch saved.shelf {
-        case .wantToRead: "This one is already on your want-to-read list. You can start it from there."
-        case .reading: "You’re already reading this one."
-        case .finished: "This one is already in your stack. To read it again, tap it there."
+        case .wantToRead: String(localized: "This one is already on your want-to-read list. You can start it from there.")
+        case .reading: String(localized: "You’re already reading this one.")
+        case .finished: String(localized: "This one is already in your stack. To read it again, tap it there.")
         }
     }
 

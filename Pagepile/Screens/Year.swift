@@ -36,8 +36,8 @@ struct YearView: View {
                         Text(String(shown)).headline(32)
                     }
                     Spacer()
-                    if books.count > 0 { RoundButton(icon: "square.and.arrow.up", label: "Share my year") { sheet = .share } }
-                    RoundButton(icon: "slider.horizontal.3", label: "Settings") { sheet = .settings }
+                    if books.count > 0 { RoundButton(icon: "square.and.arrow.up", label: String(localized: "Share my year")) { sheet = .share } }
+                    RoundButton(icon: "slider.horizontal.3", label: String(localized: "Settings")) { sheet = .settings }
                 }
                 .padding(.top, 6)
                 Button {
@@ -48,8 +48,8 @@ struct YearView: View {
                         Text("\(books.count)").font(.hanken(92, .heavy, relativeTo: .largeTitle)).tracking(-5).foregroundStyle(Color.brand)
                             .lineLimit(1).minimumScaleFactor(0.5).padding(.vertical, -4)
                         VStack(alignment: .leading, spacing: 0) {
-                            Text("of \(books.goal) \(books.goal == 1 ? "book" : "books")").hanken(19, .bold).foregroundStyle(Color.ink)
-                            Text(books.pagesPerBook.map { "\(books.pages.pages), \($0) a book" } ?? "Tap to change your goal").hanken(16).foregroundStyle(Color.quiet)
+                            Text("of \(books.goal.books)").hanken(19, .bold).foregroundStyle(Color.ink)
+                            Text(books.pagesPerBook.map { [books.pages.pages, String(localized: "\($0) a book")].listed } ?? String(localized: "Tap to change your goal")).hanken(16).foregroundStyle(Color.quiet)
                         }
                         Spacer(minLength: 0)
                     }
@@ -133,7 +133,7 @@ private struct YearBars: View {
                 .frame(height: 37)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(names[month])
-                .accessibilityValue(books.months[month].isEmpty ? "No books" : books.months[month].map(\.book.title).joined(separator: ", "))
+                .accessibilityValue(books.months[month].isEmpty ? String(localized: "No books") : books.months[month].map(\.book.title).listed)
             }
         }
     }
@@ -159,7 +159,7 @@ struct ShareYearView: View {
     var body: some View {
         let books = YearInBooks(year, in: model.library)
         VStack(spacing: 0) {
-            TopBar(title: "Share my year", fill: .white) { dismiss() }
+            TopBar(title: String(localized: "Share my year"), fill: .white) { dismiss() }
             GeometryReader { space in
                 let scale = min((space.size.width - 80) / ShareCard.size.width, (space.size.height - 40) / ShareCard.size.height)
                 ShareCard(books: books, titles: titles).scaleEffect(scale)
@@ -168,12 +168,12 @@ struct ShareYearView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("A picture of your \(String(year)): \(books.count) books, \(books.pages.pages)")
+            .accessibilityLabel("A picture of your \(String(year)): \([books.count.books, books.pages.pages].listed)")
             Toggle(isOn: $titles) { Text("Show book titles").hanken(17, .bold) }.tint(Color.brand).frame(minHeight: 52).padding(.horizontal, 20)
             Group {
                 if let picture {
                     let image = Image(uiImage: picture)
-                    ShareLink(item: image, preview: SharePreview("My \(String(year)) in books", image: image)) { Text("Share picture") }.buttonStyle(.main)
+                    ShareLink(item: image, preview: SharePreview("My \(Day(year: year, month: 1, day: 1)!.yearName) in books", image: image)) { Text("Share picture") }.buttonStyle(.main)
                 } else {
                     Button("Share picture") {}.buttonStyle(.main).disabled(true)
                 }
@@ -206,11 +206,11 @@ struct ShareCard: View {
         let scale = min(1, room / max(1, total))
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("My \(String(books.year)) in books").font(fixed("Bold", 20))
+                Text("My \(Day(year: books.year, month: 1, day: 1)!.yearName) in books").font(fixed("Bold", 20))
                 HStack(alignment: .bottom, spacing: 12) {
                     Text("\(books.count)").font(fixed("ExtraBold", 108)).tracking(-6).foregroundStyle(Color.brand).padding(.vertical, -5)
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(books.count == 1 ? "book" : "books").font(fixed("Bold", 20))
+                        Text(books.count == 1 ? String(localized: "book") : String(localized: "books")).font(fixed("Bold", 20))
                         Text(books.pages.pages).font(fixed("Medium", 17)).foregroundStyle(Color.quiet)
                     }
                 }

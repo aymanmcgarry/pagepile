@@ -1,0 +1,64 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagepile uses the camera to add books. For example, point it at the barcode on the back of a novel to fill in the title and author, or take a photo of the cover."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagepile usa la cámara para agregar libros. Por ejemplo, apunta al código de barras de una novela para poner el título y el autor, o toma una foto de la portada."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Pagepile usa a câmera para adicionar livros. Por exemplo, aponte para o código de barras de um romance para preencher o título e o autor, ou tire uma foto da capa."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagepileは本を追加するためにカメラを使います。たとえば、小説の裏表紙のバーコードにかざすとタイトルと著者名が入力され、表紙を撮影することもできます。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagepile saves a picture to your photos when you ask it to. For example, tap Share picture, then Save Image, to keep your year in books."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagepile guarda una imagen en tus fotos cuando se lo pides. Por ejemplo, toca “Compartir imagen” y luego “Guardar imagen” para conservar tu año en libros."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Pagepile salva uma imagem nas suas fotos quando você pede. Por exemplo, toque em “Compartilhar imagem” e depois em “Salvar Imagem” para guardar seu ano em livros."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagepileは、あなたが操作したときに画像を写真に保存します。たとえば「画像を共有」から「画像を保存」を選ぶと、1年の読書記録を残せます。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

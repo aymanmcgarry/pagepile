@@ -66,7 +66,7 @@ struct RoundButton: View {
 struct TopBar: View {
     var title = ""
     var icon = "xmark"
-    var label = "Close"
+    var label = String(localized: "Close")
     var ink = Color.ink
     var fill = Color.panel
     let action: () -> Void
@@ -99,7 +99,7 @@ struct CoverView: View {
             } else {
                 Image("cover\(book.coverIndex)").resizable()
                 VStack(alignment: design.centered ? .center : .leading, spacing: width * 0.02) {
-                    Text(book.title.isEmpty ? "Title" : book.title).font(design.font(width * 0.165, onCover: true))
+                    Text(book.title.isEmpty ? String(localized: "Title") : book.title).font(design.font(width * 0.165, onCover: true))
                         .lineSpacing(-width * 0.03).lineLimit(3).minimumScaleFactor(0.35)
                         .multilineTextAlignment(design.centered ? .center : .leading)
                     if width > 80, !book.author.isEmpty {
@@ -121,7 +121,7 @@ struct CoverView: View {
         .clipShape(RoundedRectangle(cornerRadius: max(2, width * 0.03)))
         .shadow(color: .black.opacity(0.22), radius: width * 0.07, y: width * 0.05)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(book.author.isEmpty ? "Cover of \(book.title)" : "Cover of \(book.title) by \(book.author)")
+        .accessibilityLabel(book.author.isEmpty ? String(localized: "Cover of \(book.title)") : String(localized: "Cover of \(book.title) by \(book.author)"))
     }
 }
 
@@ -197,7 +197,7 @@ struct Stars: View {
                     Image(systemName: "star.fill").font(.system(size: size)).foregroundStyle(number <= (stars ?? 0) ? ink : Color(hex: 0xD5D7E0))
                         .frame(width: 52, height: 52).contentShape(Rectangle())
                 }
-                .accessibilityLabel(number == 1 ? "1 star" : "\(number) stars")
+                .accessibilityLabel(number.stars)
                 .accessibilityAddTraits(number == stars ? .isSelected : [])
             }
         }
@@ -262,7 +262,7 @@ private struct OpensSavedCopy: ViewModifier {
     func body(content: Content) -> some View {
         content.fileImporter(isPresented: $isPresented, allowedContentTypes: [.json]) { result in
             guard case .success(let url) = result else { return }
-            if let data = url.readPickedFile() { model.open(savedCopy: data) } else { model.problem = "That file didn’t open." }
+            if let data = url.readPickedFile() { model.open(savedCopy: data) } else { model.problem = String(localized: "That file didn’t open.") }
         }
     }
 }

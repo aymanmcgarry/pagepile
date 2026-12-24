@@ -111,7 +111,7 @@ final class AppModel {
 
     /// "3 of 10 free books used", or nil once unlimited.
     var freeCount: String? {
-        unlimited ? nil : "\(min(library.freeBooksUsed, Library.freeBooks)) of \(Library.freeBooks) free books used"
+        unlimited ? nil : String(localized: "\(min(library.freeBooksUsed, Library.freeBooks)) of \(Library.freeBooks) free books used")
     }
 
     /// Makes a change and saves it. The change is undone when it cannot be saved.
@@ -122,19 +122,19 @@ final class AppModel {
         do {
             try edit(&next)
         } catch LibraryError.titleMissing {
-            problem = "Give the book a title first."
+            problem = String(localized: "Give the book a title first.")
             return false
         } catch LibraryError.freeLimitReached {
-            problem = "Your 10 free books are used."
+            problem = String(localized: "Your 10 free books are used.")
             return false
         } catch {
-            problem = "That book isn’t here any more."
+            problem = String(localized: "That book isn’t here any more.")
             return false
         }
         do {
             try file?.save(next)
         } catch {
-            problem = "That didn’t save. Your iPhone may be out of space."
+            problem = String(localized: "That didn’t save. Your iPhone may be out of space.")
             return false
         }
         library = next
@@ -192,12 +192,12 @@ final class AppModel {
             let plan = library.plan(for: copy.books)
             // These books were already the reader's, so they come back even past the free limit.
             if change({ $0.bring(plan, unlimited: true) }) {
-                problem = plan.total == 0 ? "Every book in that copy is already here." : "\(plan.total) books are back."
+                problem = plan.total == 0 ? String(localized: "Every book in that copy is already here.") : plan.total == 1 ? String(localized: "1 book is back.") : String(localized: "\(plan.total) books are back.")
             }
         } catch LibraryFile.Problem.tooNew {
-            problem = "That copy was made by a newer version of the app. Update the app, then try again."
+            problem = String(localized: "That copy was made by a newer version of the app. Update the app, then try again.")
         } catch {
-            problem = "That file isn’t a copy of your books."
+            problem = String(localized: "That file isn’t a copy of your books.")
         }
     }
 }

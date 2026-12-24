@@ -22,7 +22,7 @@ struct PaidView: View {
                             if !bought, let reason { Text(reason).hanken(16).foregroundStyle(Color.quiet) }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        if !bought { RoundButton(icon: "xmark", label: "Close") { dismiss() } }
+                        if !bought { RoundButton(icon: "xmark", label: String(localized: "Close")) { dismiss() } }
                     }
                     .padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 12)
                     picture
@@ -54,7 +54,7 @@ struct PaidView: View {
     }
 
     private var buy: some View {
-        BuyButtons(title: "Go unlimited", later: model.library.freeBooksUsed > Library.freeBooks ? "Not now" : "Not now, keep my 10 free", onBuy: finish) { dismiss() }
+        BuyButtons(title: String(localized: "Go unlimited"), later: model.library.freeBooksUsed > Library.freeBooks ? String(localized: "Not now") : String(localized: "Not now, keep my 10 free"), onBuy: finish) { dismiss() }
     }
 
     private func finish() {
@@ -66,45 +66,45 @@ struct PaidView: View {
     // MARK: Words
 
     private var title: String {
-        if bought { return "Unlimited is on" }
+        if bought { return String(localized: "Unlimited is on") }
         return switch waiting {
         case .style(let style): style.name
-        case .month(let month): "\(month.monthName) in books"
-        case .firstResult: "All your books, one stack"
-        default: "Keep stacking"
+        case .month(let month): String(localized: "\(month.monthName) in books")
+        case .firstResult: String(localized: "All your books, one stack")
+        default: String(localized: "Keep stacking")
         }
     }
 
     private var reason: String? {
         switch waiting {
-        case .style, .month: "Part of Pagepile Unlimited."
-        case .firstResult: "Your first 10 are free. Unlimited makes room for every book you ever read."
-        default: "Your 10 free books are used."
+        case .style, .month: String(localized: "Part of Pagepile Unlimited.")
+        case .firstResult: String(localized: "Your first 10 are free. Unlimited makes room for every book you ever read.")
+        default: String(localized: "Your 10 free books are used.")
         }
     }
 
     private var thanks: String {
         switch waiting {
-        case .style(let style): "\(style.name) is yours."
-        case .month: "Your months are ready."
-        case .firstResult: "Every book fits now."
-        default: "\(waiting.book?.title ?? "Everything") is in."
+        case .style(let style): String(localized: "\(style.name) is yours.")
+        case .month: String(localized: "Your months are ready.")
+        case .firstResult: String(localized: "Every book fits now.")
+        default: waiting.book.map { String(localized: "\($0.title) is in.") } ?? String(localized: "Everything is in.")
         }
     }
 
     private var next: String {
         switch waiting {
-        case .style: "Thank you. Change it any time with Style on My stack."
-        case .month: "Thank you. Find them on the Year tab, one for every month you finish a book."
-        default: "Thank you. \(StackStyle.newest.name) is ready too. Tap Style on My stack."
+        case .style: String(localized: "Thank you. Change it any time with Style on My stack.")
+        case .month: String(localized: "Thank you. Find them on the Year tab, one for every month you finish a book.")
+        default: String(localized: "Thank you. \(StackStyle.newest.name) is ready too. Tap Style on My stack.")
         }
     }
 
     private var onward: String {
         switch waiting {
-        case .style, .firstResult: "See my stack"
-        case .month(let month): "See \(month.monthName)"
-        default: waiting.book?.shelf == .finished ? "See my stack" : "Start reading"
+        case .style, .firstResult: String(localized: "See my stack")
+        case .month(let month): String(localized: "See \(month.monthName)")
+        default: waiting.book?.shelf == .finished ? String(localized: "See my stack") : String(localized: "Start reading")
         }
     }
 
@@ -134,7 +134,7 @@ struct PaidView: View {
 
     @ViewBuilder private func top(_ book: Book, number: Int) -> some View {
         if bought {
-            BandView(book: book, trailing: "Book \(number)", height: 76, titleSize: 28)
+            BandView(book: book, trailing: String(localized: "Book \(number)"), height: 76, titleSize: 28)
         } else {
             HStack {
                 Text(book.title).font(book.design.font(21)).lineLimit(1).minimumScaleFactor(0.6)
@@ -151,7 +151,7 @@ struct PaidView: View {
     /// The books that use the free places: being read first, then the newest finished.
     private var pile: [(book: Book, note: String)] {
         var seen = Set<Book.ID>()
-        let reading = model.library.reading.map { (book: $0, note: "Reading") }
+        let reading = model.library.reading.map { (book: $0, note: String(localized: "Reading")) }
         let finished = model.library.stack.map { (book: $0.book, note: $0.finish.day?.short(today: model.today) ?? "") }
         return (reading + finished).filter { $0.book.id != waiting.book?.id && seen.insert($0.book.id).inserted }
     }
@@ -159,9 +159,9 @@ struct PaidView: View {
     /// Everything the plan gives, in full.
     private var gets: some View {
         VStack(alignment: .leading, spacing: 12) {
-            row("infinity", "No limit on books", "Read or finished, as many as you like")
-            row("square.stack.3d.up.fill", "A new stack style every month", "\(StackStyle.newest.name) is the newest. The next comes in an app update")
-            row("calendar", "Your month in books", "A page to share, made from what you read")
+            row("infinity", String(localized: "No limit on books"), String(localized: "Read or finished, as many as you like"))
+            row("square.stack.3d.up.fill", String(localized: "A new stack style every month"), String(localized: "\(StackStyle.newest.name) is the newest. The next comes in an app update"))
+            row("calendar", String(localized: "Your month in books"), String(localized: "A page to share, made from what you read"))
         }
     }
 
@@ -231,14 +231,14 @@ struct BuyButtons: View {
     private var heldUp: Bool { model.store.plan == .paymentProblem }
 
     private var note: String {
-        if noPrice { return "The App Store can’t be reached right now. Your books are safe." }
-        if heldUp { return "Apple couldn’t take your last payment. Update how you pay and your plan comes back." }
-        return "Unlimited. Renews every month until you cancel."
+        if noPrice { return String(localized: "The App Store can’t be reached right now. Your books are safe.") }
+        if heldUp { return String(localized: "Apple couldn’t take your last payment. Update how you pay and your plan comes back.") }
+        return String(localized: "Unlimited. Renews every month until you cancel.")
     }
 
     private var action: String {
-        if noPrice { return "Try again" }
-        return heldUp ? "Update how I pay" : title
+        if noPrice { return String(localized: "Try again") }
+        return heldUp ? String(localized: "Update how I pay") : title
     }
 
     private func buy() async {
@@ -253,12 +253,12 @@ struct BuyButtons: View {
         switch await model.store.buy() {
         case .bought: onBuy()
         case .cancelled: break
-        case .waitingForApproval: model.problem = "Waiting for approval. Unlimited turns on by itself once it’s approved."
-        case .failed: model.problem = "The App Store didn’t answer. Nothing was charged. Please try again."
+        case .waitingForApproval: model.problem = String(localized: "Waiting for approval. Unlimited turns on by itself once it’s approved.")
+        case .failed: model.problem = String(localized: "The App Store didn’t answer. Nothing was charged. Please try again.")
         }
     }
 
     private func restore() async {
-        if await model.store.restore() { onBuy() } else { model.problem = "No active plan was found for this Apple Account." }
+        if await model.store.restore() { onBuy() } else { model.problem = String(localized: "No active plan was found for this Apple Account.") }
     }
 }

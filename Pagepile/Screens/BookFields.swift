@@ -43,19 +43,19 @@ struct BookFields: View {
                     Text("Cover").hanken(16, .bold)
                     if draft.photo == nil {
                         if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                            Button { takePhoto() } label: { small("Take a photo of it") }
+                            Button { takePhoto() } label: { small(String(localized: "Take a photo of it")) }
                         }
-                        PhotosPicker(selection: $picked, matching: .images) { small("Choose a photo") }
+                        PhotosPicker(selection: $picked, matching: .images) { small(String(localized: "Choose a photo")) }
                     } else {
-                        Button { draft.photo = nil } label: { small("Use a drawn cover") }
+                        Button { draft.photo = nil } label: { small(String(localized: "Use a drawn cover")) }
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             if draft.photo == nil { colors }
-            Field(label: "Title", text: $draft.title)
-            Field(label: "Author (optional)", text: $draft.author)
-            Field(label: "Pages (optional)", text: $draft.pages, number: true)
+            Field(label: String(localized: "Title"), text: $draft.title)
+            Field(label: String(localized: "Author (optional)"), text: $draft.author)
+            Field(label: String(localized: "Pages (optional)"), text: $draft.pages, number: true)
         }
         .foregroundStyle(Color.ink)
         .onChange(of: draft.pages) { _, new in
@@ -65,7 +65,7 @@ struct BookFields: View {
         .onChange(of: picked) { _, item in
             guard let item else { return }
             Task {
-                if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) { use(image) } else { model.problem = "That photo didn’t open." }
+                if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) { use(image) } else { model.problem = String(localized: "That photo didn’t open.") }
                 picked = nil
             }
         }
@@ -73,7 +73,7 @@ struct BookFields: View {
             if camera == .allowed {
                 CameraPhoto { if let image = $0 { use(image) }; takingPhoto = false }.ignoresSafeArea()
             } else {
-                CameraQuestion(icon: "camera.fill", title: "Photograph your copy", text: "The photo becomes the book’s cover in your stack. It stays on your iPhone.") { answer in
+                CameraQuestion(icon: "camera.fill", title: String(localized: "Photograph your copy"), text: String(localized: "The photo becomes the book’s cover in your stack. It stays on your iPhone.")) { answer in
                     camera = answer
                     if answer == .refused { takingPhoto = false }
                 }
@@ -84,14 +84,14 @@ struct BookFields: View {
     private func takePhoto() {
         camera = .current
         if camera == .refused {
-            model.problem = "The camera is off for this app. Turn it on in iPhone Settings, or choose a photo instead."
+            model.problem = String(localized: "The camera is off for this app. Turn it on in iPhone Settings, or choose a photo instead.")
         } else {
             takingPhoto = true
         }
     }
 
     private func use(_ image: UIImage) {
-        do { draft.photo = try model.photos.save(image) } catch { model.problem = "That photo didn’t save. Your iPhone may be out of space." }
+        do { draft.photo = try model.photos.save(image) } catch { model.problem = String(localized: "That photo didn’t save. Your iPhone may be out of space.") }
     }
 
     private func small(_ title: String) -> some View {

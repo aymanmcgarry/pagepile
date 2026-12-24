@@ -9,7 +9,7 @@ struct StylesView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            TopBar(title: "Stack styles") { dismiss() }
+            TopBar(title: String(localized: "Stack styles")) { dismiss() }
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
                     ForEach(Array(StackStyle.monthly.reversed()) + [.bands], id: \.self) { card($0) }
@@ -47,9 +47,9 @@ struct StylesView: View {
     }
 
     private func words(_ style: StackStyle) -> String {
-        if style == .bands { return "Always free" }
-        if style == .newest { return model.unlimited ? "Newest" : "Newest, with Unlimited" }
-        return model.unlimited ? "Part of Unlimited" : "With Unlimited"
+        if style == .bands { return String(localized: "Always free") }
+        if style == .newest { return model.unlimited ? String(localized: "Newest") : String(localized: "Newest, with Unlimited") }
+        return model.unlimited ? String(localized: "Part of Unlimited") : String(localized: "With Unlimited")
     }
 
     private func pick(_ style: StackStyle) {
