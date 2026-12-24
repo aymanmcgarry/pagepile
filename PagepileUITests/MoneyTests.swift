@@ -33,7 +33,7 @@ final class MoneyTests: ReaderTest {
     func testBookElevenAsksOnceThenGoesIn() {
         reachThePaidScreen()
         see("$4.99")
-        for words in ["a month", "Pagepile Unlimited. Renews every month until you cancel.", "No limit on books", "A new stack style every month", "Your month in books", "Restore purchase", "Terms", "Privacy", "Not now"] { see(words) }
+        for words in ["a month", "Unlimited. Renews every month until you cancel.", "No limit on books", "A new stack style every month", "Your month in books", "Restore purchase", "Terms", "Privacy", "Not now"] { see(words) }
         picture("paid screen")
         tap("Not now")
         see("3 waiting")

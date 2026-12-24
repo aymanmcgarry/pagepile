@@ -222,7 +222,7 @@ struct BuyButtons: View {
     private var note: String {
         if noPrice { return "The App Store can’t be reached right now. Your books are safe." }
         if heldUp { return "Apple couldn’t take your last payment. Update how you pay and your plan comes back." }
-        return "Pagepile Unlimited. Renews every month until you cancel."
+        return "Unlimited. Renews every month until you cancel."
     }
 
     private var action: String {
