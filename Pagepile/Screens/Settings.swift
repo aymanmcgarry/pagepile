@@ -4,8 +4,9 @@ import UniformTypeIdentifiers
 
 /// Step 20.
 struct SettingsView: View {
-    /// Apple's standard terms for apps.
-    static let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
+    static let terms = URL(string: "https://jobcatcherapp.com/terms")!
+    static let privacy = URL(string: "https://jobcatcherapp.com/privacy/pagepile")!
+    static let help = URL(string: "https://jobcatcherapp.com/support/pagepile")!
 
     private enum Sheet: String, Identifiable { case goodreads, backup, privacy, help; var id: String { rawValue } }
 
@@ -137,10 +138,12 @@ struct PrivacyView: View {
 
     var body: some View {
         WordsPage(title: "Privacy", close: { dismiss() }) {
-            WordsPart("Your books stay on your iPhone", "There is no account and no sign-up. The app has no server, no ads and no tracking, so nothing about you or your books is sent to us.")
+            WordsPart("Your books stay on your iPhone", "There is no account and no sign-up. The app has no server, no ads and no tracking, so nothing about you or your books reaches us.")
             WordsPart("Camera and photos", "The camera reads a barcode or takes a cover photo when you ask it to. Cover photos are kept on your iPhone.")
             WordsPart("Paying", "Apple handles the purchase. We never see your name or card.")
-        } buttons: { EmptyView() }
+        } buttons: {
+            Link("Read it on our website", destination: SettingsView.privacy).buttonStyle(.soft)
+        }
     }
 }
 
@@ -153,7 +156,9 @@ private struct HelpView: View {
             WordsPart("What counts as a free book?", "Books you’re reading or have finished. Want to read never counts, and neither does reading a book again. Deleting a book frees its place.")
             WordsPart("I paid on another iPhone", "Use the same Apple Account, then tap Restore purchase in Settings.")
             WordsPart("I tapped “I finished it” by mistake", "Tap the book in your stack, then “Read it again”.")
-        } buttons: { EmptyView() }
+        } buttons: {
+            Link("Write to us", destination: SettingsView.help).buttonStyle(.main)
+        }
     }
 }
 

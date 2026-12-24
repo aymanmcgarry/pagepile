@@ -21,7 +21,7 @@ Core tests run on Linux after every change. The others run on simulated iPhones 
 | Any book works, even one that is not in the list | Type it in | `testFirstBookFromTypingToTheStack`, `testOddTitlesAreKeptWhole` |
 | No camera, no problem | Camera refused | `testRefusingTheCameraStillLeadsToABook` |
 | Opening a saved copy never removes anything | Back up my books | `importingTwiceAddsNothing`, `aDamagedFileFallsBackToTheSaveBefore` |
-| No account, no server, no tracking | Privacy | `random` set lists every internet address in the app: only Apple's terms |
+| No account, no server, no tracking | Privacy | `random` set lists every internet address in the app: only our terms, privacy and help pages |
 
 ## Limits
 

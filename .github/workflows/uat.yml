@@ -17,6 +17,8 @@ jobs:
   set:
     strategy:
       fail-fast: false
+      # Mac machines are shared, so one at a time.
+      max-parallel: 1
       matrix:
         set: ${{ fromJSON(inputs.sets || '["current","small","older","newest","random"]') }}
     runs-on: ${{ matrix.set == 'newest' && 'xcode-27' || 'macos-15' }}
