@@ -1,0 +1,20 @@
+{
+  "identifier" : "5C1E7A20",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : false,
+      "internalID" : "6A0B1C2D",
+      "localizations" : [
+        { "description" : "Keep as many books as you like. Paid once.", "displayName" : "Unlimited books", "locale" : "en_US" }
+      ],
+      "productID" : "app.pagepile.books.unlimited",
+      "referenceName" : "Unlimited books",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {},
+  "subscriptionGroups" : [],
+  "version" : { "major" : 3, "minor" : 0 }
+}

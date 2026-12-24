@@ -1,0 +1,25 @@
+name: Mac build
+# Mac minutes are limited, so this only runs when it is started by hand or by a push to the "mac" branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [mac]
+permissions:
+  contents: write
+concurrency:
+  group: mac
+  cancel-in-progress: true
+jobs:
+  screens:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build, open every screen and take its picture
+        run: Tools/screens.sh out
+      - name: Put the pictures on the screens branch
+        if: always()
+        run: |
+          mkdir -p out && cd out && git init -q -b screens && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Screens from ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" screens

@@ -1,0 +1,28 @@
+import Foundation
+import UserNotifications
+
+/// One quiet reminder a day, at the time the reader picks. Off until they turn it on.
+enum Reminder {
+    private static let id = "reading"
+
+    /// Asks permission the first time. Returns false when the reader has said no.
+    static func turnOn(hour: Int, minute: Int) async -> Bool {
+        let center = UNUserNotificationCenter.current()
+        guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return false }
+        let content = UNMutableNotificationContent()
+        content.title = "Time to read"
+        content.body = "Even a few pages count."
+        content.sound = .default
+        let trigger = UNCalendarNotificationTrigger(dateMatching: DateComponents(hour: hour, minute: minute), repeats: true)
+        do {
+            try await center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    static func turnOff() {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [id])
+    }
+}

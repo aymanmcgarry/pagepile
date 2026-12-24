@@ -1,0 +1,14 @@
+name: Core tests
+on:
+  push:
+    branches: [main]
+    paths: [Core/**, .github/workflows/core.yml]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: swift:6.1-noble
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: apt-get update -q && apt-get install -qy libsqlite3-dev
+      - run: swift test --package-path Core

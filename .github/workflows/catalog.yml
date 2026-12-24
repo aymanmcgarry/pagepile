@@ -1,0 +1,29 @@
+name: Book list
+# Builds the list of books that ships inside the app and puts it on the "catalog" branch for review.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [Tools/build_catalog.py, .github/workflows/catalog.yml]
+permissions:
+  contents: write
+concurrency: catalog
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir out
+      - name: Keep a copy of the source's terms
+        run: |
+          curl -fsSL https://openlibrary.org/developers/licensing -o out/licensing.html || true
+          curl -fsSL https://openlibrary.org/developers/dumps -o out/dumps.html || true
+      - run: python3 Tools/build_catalog.py out/catalog.sqlite 2>&1 | tee out/log.txt; exit ${PIPESTATUS[0]}
+        shell: bash
+      - name: Put it on the catalog branch
+        if: always()
+        run: |
+          cd out && git init -q -b catalog && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Book list built from Open Library"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" catalog

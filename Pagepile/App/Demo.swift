@@ -1,0 +1,74 @@
+import PagepileCore
+import SwiftUI
+
+#if DEBUG
+/// Opens one screen with sample books, for checking the design and taking pictures: `-demo 11`.
+/// None of this is in the app people download.
+enum Demo: Int {
+    case first = 1, find, camera, scan, refused, type, shelf, firstBook, page, finish, stack, detail, year, share, list, paid, bought, goodreads, found, settings
+
+    static let requested = Demo(rawValue: UserDefaults.standard.integer(forKey: "demo"))
+    static var searchText: String { requested == .find ? "pri" : "" }
+
+    private static func book(_ title: String, _ author: String, _ pages: Int, _ cover: Int, _ finished: String? = nil, stars: Int? = nil, shelf: Shelf = .finished, page: Int = 0) -> Book {
+        Book(title: title, author: author, pages: pages, shelf: shelf, page: page, started: shelf == .reading ? Day("2026-11-20") : finished == "2026-07-12" ? Day("2026-06-20") : nil,
+             finishes: finished.map { [Finish(day: Day($0), stars: stars)] } ?? [], cover: cover)
+    }
+
+    private static let pride = book("Pride and Prejudice", "Jane Austen", 432, 2, shelf: .wantToRead)
+    private static let odyssey = book("The Odyssey", "Homer", 541, 13, shelf: .wantToRead)
+    private static let emma = book("Emma", "Jane Austen", 474, 7, "2026-07-12", stars: 4)
+    private static let now = book("Pride and Prejudice", "Jane Austen", 432, 2, shelf: .reading)
+    private static let nowLater = book("Pride and Prejudice", "Jane Austen", 432, 2, shelf: .reading, page: 120)
+    private static let ten = [
+        book("Pride and Prejudice", "Jane Austen", 432, 2, "2026-01-18"), book("Frankenstein", "Mary Shelley", 280, 3, "2026-03-07"),
+        book("Dracula", "Bram Stoker", 418, 4, "2026-04-21"), book("Jane Eyre", "Charlotte Brontë", 532, 5, "2026-05-09"),
+        book("The Invisible Man", "H. G. Wells", 192, 6, "2026-05-25"), emma, book("Treasure Island", "R. L. Stevenson", 240, 8, "2026-08-03"),
+        book("Dubliners", "James Joyce", 207, 9, "2026-10-05"), book("Persuasion", "Jane Austen", 249, 10, "2026-11-16"),
+        book("Moby Dick", "Herman Melville", 635, 0, shelf: .reading, page: 212),
+    ]
+    private static let waiting = [odyssey, book("Walden", "Henry David Thoreau", 352, 12, shelf: .wantToRead), book("Middlemarch", "George Eliot", 880, 11, shelf: .wantToRead)]
+
+    var unlimited: Bool { self == .bought || self == .settings }
+
+    var library: Library {
+        switch self {
+        case .first, .find, .camera, .scan, .refused, .type, .shelf, .goodreads, .found: Library()
+        case .firstBook: Library(books: [Demo.now])
+        case .page, .finish: Library(books: [Demo.nowLater])
+        default: Library(books: Demo.ten + Demo.waiting)
+        }
+    }
+
+    @MainActor @ViewBuilder var screen: some View {
+        switch self {
+        case .first: FirstOpenView()
+        case .find: AddFlow()
+        case .camera, .scan: AddFlow(path: [.scan])
+        case .refused: ScanView(path: .constant([.scan]), access: .refused)
+        case .type: TypeInView(title: "Pride and Prejudice") { _ in }
+        case .shelf: ChooseShelfView(book: Demo.pride) { _, _ in }
+        case .firstBook, .stack: HomeView()
+        case .page: PageView(id: Demo.nowLater.id)
+        case .finish: FinishView(book: Demo.nowLater) { _, _ in }
+        case .detail: BookDetailView(id: Demo.emma.id)
+        case .year: HomeView(tab: .year)
+        case .share: ShareYearView(year: 2026)
+        case .list: HomeView(showsList: true)
+        case .paid: PaidView(waiting: .start(Demo.odyssey))
+        case .bought: PaidView(waiting: .start(Demo.odyssey), bought: true)
+        case .goodreads: GoodreadsFlow()
+        case .found: GoodreadsFlow(found: (Demo.bigPlan, 0))
+        case .settings: SettingsView()
+        }
+    }
+
+    private static var bigPlan: Library.ImportPlan {
+        let read = (1...128).map { Book(title: "Read \($0)", author: "Writer \($0)", pages: 300, shelf: .finished, finishes: [Finish(day: nil)]) }
+        let want = (1...15).map { Book(title: "Want \($0)", author: "Writer \($0)", shelf: .wantToRead) }
+        return Library().plan(for: read + want)
+    }
+}
+#else
+enum Demo { static let searchText = "" }
+#endif

@@ -1,0 +1,146 @@
+import PagepileCore
+import SwiftUI
+import UniformTypeIdentifiers
+
+/// Steps 18 and 19. Everything happens on the phone.
+struct GoodreadsFlow: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var choosing = false
+    @State var found: (plan: Library.ImportPlan, otherShelves: Int)?
+
+    var body: some View {
+        Group {
+            if let found {
+                FoundBooksView(plan: found.plan, otherShelves: found.otherShelves, back: { self.found = nil }) { dismiss() }
+            } else {
+                start
+            }
+        }
+        .fileImporter(isPresented: $choosing, allowedContentTypes: [.commaSeparatedText, .plainText]) { result in
+            guard case .success(let url) = result else { return }
+            read(url)
+        }
+        .showsProblems(model)
+    }
+
+    private var start: some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    VStack(alignment: .leading, spacing: 12) {
+                        TopBar(title: "Goodreads", icon: "chevron.left", label: "Back", ink: .white, fill: .white) { dismiss() }.padding(.horizontal, -20).padding(.bottom, 16)
+                        Text("Bring your whole list").font(.hanken(44, .heavy, relativeTo: .largeTitle)).tracking(-1.8).lineSpacing(-5).foregroundStyle(.white).accessibilityAddTraits(.isHeader)
+                        Text("Titles, dates, stars and pages come across. Reviews stay behind.").hanken(17).foregroundStyle(Color(hex: 0xFFF0BF))
+                    }
+                    .padding(.horizontal, 20).padding(.bottom, 26)
+                    .background { Color(hex: 0x0B6E4F).padding(.top, -600) }
+                    VStack(spacing: 0) {
+                        step(1, "On a computer, open goodreads.com/review/import and choose Export Library")
+                        step(2, "Send the file to this iPhone, by email or iCloud Drive")
+                        step(3, "Choose it here")
+                    }
+                    .padding(20)
+                }
+            }
+            Button("Choose the file") { choosing = true }.buttonStyle(.main).padding(.horizontal, 20).padding(.vertical, 10)
+        }
+        .background(Color.white)
+    }
+
+    private func step(_ number: Int, _ text: String) -> some View {
+        HStack(spacing: 16) {
+            Text("\(number)").hanken(30, .heavy).foregroundStyle(Color.brand).frame(minWidth: 24)
+            Text(text).hanken(17, .semibold).foregroundStyle(Color.ink).frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.vertical, 12).frame(minHeight: 62)
+        .overlay(alignment: .bottom) { Color.line.frame(height: 1) }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func read(_ url: URL) {
+        guard let data = url.readPickedFile() else {
+            model.problem = "That file didn’t open."
+            return
+        }
+        do {
+            let list = try GoodreadsList(data)
+            let plan = model.library.plan(for: list.books)
+            if plan.total == 0 { model.problem = "Every book in that file is already here." } else { found = (plan, list.otherShelves) }
+        } catch GoodreadsList.Problem.empty {
+            model.problem = "That file has no books in it."
+        } catch {
+            model.problem = "That isn’t a Goodreads file. Look for goodreads_library_export.csv."
+        }
+    }
+}
+
+private struct FoundBooksView: View {
+    @Environment(AppModel.self) private var model
+    let plan: Library.ImportPlan
+    let otherShelves: Int
+    let back: () -> Void
+    let done: () -> Void
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ZStack(alignment: .topLeading) {
+                VStack(spacing: 0) {
+                    ForEach(Array((plan.readOrReading + plan.wantToRead).prefix(48).enumerated()), id: \.offset) { index, book in
+                        book.design.band.frame(minHeight: 2, maxHeight: CGFloat(5 + index % 4 * 2))
+                    }
+                    Spacer(minLength: 0)
+                }
+                .ignoresSafeArea().accessibilityHidden(true)
+                RoundButton(icon: "chevron.left", label: "Back", fill: .white, action: back).padding(.leading, 16).padding(.top, 8)
+            }
+            .frame(maxHeight: 280).clipped()
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    Text("We found \(plan.total) \(plan.total == 1 ? "book" : "books")").headline(44)
+                    HStack(alignment: .top) {
+                        count(plan.readOrReading.count, "read or reading")
+                        count(plan.wantToRead.count, "want to read")
+                    }
+                    if plan.alreadySaved > 0 || otherShelves > 0 { Text(leftOut).hanken(15).foregroundStyle(Color.quiet) }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading).padding(20)
+            }
+            if model.unlimited || plan.fitsFree {
+                Button(plan.total == 1 ? "Bring it in" : "Bring all \(plan.total)", action: bring).buttonStyle(.main).padding(.horizontal, 20).padding(.vertical, 10)
+            } else {
+                BuyButtons(title: "Bring all \(plan.total)" + (model.store.price.map { ", \($0) once" } ?? ""), later: free, onBuy: bring, onLater: bring)
+            }
+        }
+        .background(Color.white)
+    }
+
+    /// The same action for both buttons: how much comes in depends on whether unlimited is on.
+    private func bring() {
+        if model.finish(.bring(plan)) { done() }
+    }
+
+    private var free: String {
+        switch (plan.freeCount, plan.wantToRead.isEmpty) {
+        case (0, true): "Not now"
+        case (0, false): "Bring only want to read, free"
+        case (let room, true): "Bring my newest \(room), free"
+        case (let room, false): "Bring my newest \(room) and want to read, free"
+        }
+    }
+
+    private var leftOut: String {
+        var parts: [String] = []
+        if plan.alreadySaved > 0 { parts.append("\(plan.alreadySaved) already here") }
+        if otherShelves > 0 { parts.append("\(otherShelves) on shelves you made yourself") }
+        return "Left out: " + parts.joined(separator: ", ") + "."
+    }
+
+    private func count(_ number: Int, _ label: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(number.formatted()).headline(40)
+            Text(label).hanken(16).foregroundStyle(Color.quiet)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading).accessibilityElement(children: .combine)
+    }
+}
