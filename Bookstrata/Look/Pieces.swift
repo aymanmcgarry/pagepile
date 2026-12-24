@@ -90,8 +90,9 @@ struct TopBar: View {
 
 extension DynamicTypeSize {
     /// Side by side, or one under the other when the letters are too big for that.
-    func row(_ alignment: VerticalAlignment = .center, spacing: CGFloat) -> AnyLayout {
-        isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: min(spacing, 12))) : AnyLayout(HStackLayout(alignment: alignment, spacing: spacing))
+    @MainActor func row<Content: View>(_ alignment: VerticalAlignment = .center, spacing: CGFloat, @ViewBuilder content: () -> Content) -> some View {
+        let layout = isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: min(spacing, 12))) : AnyLayout(HStackLayout(alignment: alignment, spacing: spacing))
+        return layout { content() }
     }
 }
 
