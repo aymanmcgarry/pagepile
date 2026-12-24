@@ -84,7 +84,7 @@ struct OtherCopyView: View {
         panel(String(localized: "Audiobook"), icon: "headphones") {
             if let minutes = copies.minutes {
                 result(clock(place.minutes(inRecordingOf: minutes)))
-                length(String(localized: "of \(clock(minutes))"), .length)
+                length(String(localized: "\(clock(minutes)) long"), .length)
                 action(String(localized: "I’m further along here")) { ask(.time) }
                     .accessibilityIdentifier("further-audiobook")
             } else {
