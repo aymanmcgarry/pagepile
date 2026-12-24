@@ -24,7 +24,10 @@ struct PageView: View {
             HStack {
                 RoundButton(icon: "chevron.left", label: "Back", fill: .white.opacity(0.18), ink: .white) {
                     // Going back keeps the page too, so nobody loses it by not pressing Save.
-                    if now == book.page || model.change({ try $0.setPage(now, for: id) }) { dismiss() }
+                    if now == book.page { dismiss() } else if model.change({ try $0.setPage(now, for: id) }) {
+                        if now > book.page { model.gotAResult() }
+                        dismiss()
+                    }
                 }
                 Spacer()
                 RoundButton(icon: "ellipsis", label: "Book details", fill: .white.opacity(0.18), ink: .white) { showsDetails = true }
@@ -103,7 +106,12 @@ struct PageView: View {
     private func save(_ now: Int, _ book: Book) {
         guard model.change({ try $0.setPage(now, for: id) }) else { return }
         // Reaching the last page means the book is done, so go straight to that.
-        if let pages = book.pages, now >= pages { finishing = true } else { dismiss() }
+        if let pages = book.pages, now >= pages {
+            finishing = true
+        } else {
+            if now > book.page { model.gotAResult() }
+            dismiss()
+        }
     }
 }
 

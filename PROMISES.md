@@ -36,6 +36,7 @@ Core tests run on Linux after every change. The others run on simulated iPhones 
 - After a refund, or when the plan ends, the limit returns. Every book stays and can still be edited, finished, read again and saved to a file.
 - Stack styles other than color bands, and the month pages, need the plan. The chosen style comes back if the reader subscribes again.
 - Every style in the app can be used today. Nothing waits for a date, and the app shows nothing that is still to come. The next styles are in `Next/`, outside the app.
+- The price page shows by itself once ever: after the reader first moves a page on or puts a finished book on the stack, and has seen My stack. Not for subscribers, not if they have seen the price before, not without a price, never with the rating question. Tests: `testThePricePageComesOnceAfterTheFirstResult`, `testThePricePageStaysAwayOnceSeenAnotherWay`, `testWithNoPriceTheStackStaysOpen`.
 - Apple's rating question can only follow finishing a book that was being read: the 2nd, 10th and 30th time. Never while setting up.
 - Before iPhone asks about the camera or notifications, one screen with one "Continue" button says why.
 
@@ -49,7 +50,7 @@ Core tests run on Linux after every change. The others run on simulated iPhones 
 | Scan | asking, allowed, refused |
 | Page | with and without a page count |
 | Year | empty, normal, another country's dates |
-| Paid screen | from book 11, from a style, from a month, price, no App Store, waiting for approval, payment problem, bought |
+| Paid screen | by itself once, from book 11, from a style, from a month, price, no App Store, waiting for approval, payment problem, bought |
 | Stack styles | free, paid |
 | Month in books | one book, several books |
 | Settings | free, renews, cancelled, payment problem, ended |

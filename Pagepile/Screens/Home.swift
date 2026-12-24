@@ -46,13 +46,23 @@ struct HomeView: View {
         }
         .fullScreenCover(item: $waiting) { PaidView(waiting: $0) }
         .showsProblems(model)
-        .task(id: model.ratingMoments) {
-            guard model.ratingMoments > 0 else { return }
-            // Let the finished book land on the stack first.
+        .task(id: model.results) {
+            guard model.results > 0 else { return }
+            // Let the reader see their stack first.
             try? await Task.sleep(for: .seconds(1.5))
-            if !Task.isCancelled, sheet == nil { requestReview() }
+            guard isAtRest else { return }
+            // Only ever one of the two.
+            if model.priceIsNews {
+                await model.store.load()
+                if isAtRest, model.store.price != nil { waiting = .firstResult }
+            } else if model.ratingIsDue {
+                requestReview()
+            }
         }
     }
+
+    /// Nothing else is open and the reader is still looking at their books.
+    private var isAtRest: Bool { !Task.isCancelled && sheet == nil && waiting == nil && tab == .books && model.problem == nil }
 
     private var tabs: some View {
         HStack {

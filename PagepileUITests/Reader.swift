@@ -6,13 +6,14 @@ class ReaderTest: XCTestCase {
 
     override func setUpWithError() throws { continueAfterFailure = false }
 
-    func open(step: Int? = nil, _ more: [String] = []) {
-        app.launchArguments = (step.map { ["-demo", "\($0)"] } ?? []) + more
+    /// The price page that shows by itself once stays away, except in the tests about it.
+    func open(step: Int? = nil, _ more: [String] = [], priceIsNews: Bool = false) {
+        app.launchArguments = (step.map { ["-demo", "\($0)"] } ?? []) + (priceIsNews ? [] : ["-pricePageSeen", "YES"]) + more
         app.launch()
     }
 
     /// Removes everything saved by an earlier test.
-    func openFresh(_ more: [String] = []) { open(["-startOver", "YES"] + more) }
+    func openFresh(_ more: [String] = [], priceIsNews: Bool = false) { open(["-startOver", "YES"] + more, priceIsNews: priceIsNews) }
 
     func button(_ start: String) -> XCUIElement {
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", start)).firstMatch

@@ -16,9 +16,13 @@ struct PaidView: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(title).headline(30)
-                        if !bought, let reason { Text(reason).hanken(16).foregroundStyle(Color.quiet) }
+                    HStack(alignment: .top, spacing: 12) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(title).headline(30)
+                            if !bought, let reason { Text(reason).hanken(16).foregroundStyle(Color.quiet) }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        if !bought { RoundButton(icon: "xmark", label: "Close") { dismiss() } }
                     }
                     .padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 12)
                     picture
@@ -66,6 +70,7 @@ struct PaidView: View {
         return switch waiting {
         case .style(let style): style.name
         case .month(let month): "\(month.monthName) in books"
+        case .firstResult: "All your books, one stack"
         default: "Keep stacking"
         }
     }
@@ -73,6 +78,7 @@ struct PaidView: View {
     private var reason: String? {
         switch waiting {
         case .style, .month: "Part of Pagepile Unlimited."
+        case .firstResult: "Your first 10 are free. Unlimited makes room for every book you ever read."
         default: "Your 10 free books are used."
         }
     }
@@ -81,6 +87,7 @@ struct PaidView: View {
         switch waiting {
         case .style(let style): "\(style.name) is yours."
         case .month: "Your months are ready."
+        case .firstResult: "Every book fits now."
         default: "\(waiting.book?.title ?? "Everything") is in."
         }
     }
@@ -95,7 +102,7 @@ struct PaidView: View {
 
     private var onward: String {
         switch waiting {
-        case .style: "See my stack"
+        case .style, .firstResult: "See my stack"
         case .month(let month): "See \(month.monthName)"
         default: waiting.book?.shelf == .finished ? "See my stack" : "Start reading"
         }
@@ -109,6 +116,8 @@ struct PaidView: View {
             StylePicture(style: style, height: bought ? 300 : 210).padding(.horizontal, 20)
         case .month(let month):
             MonthPicture(books: MonthInBooks(month, in: model.library), today: model.today, scale: bought ? 0.6 : 0.42).frame(maxWidth: .infinity).padding(.bottom, 8)
+        case .firstResult:
+            StylePicture(style: .newest, height: bought ? 300 : 190).padding(.horizontal, 20)
         default:
             // The waiting book is saved once paid for, so leave it out of the pile below it.
             let pile = self.pile
@@ -208,7 +217,10 @@ struct BuyButtons: View {
         }
         .padding(.horizontal, 20)
         .background(Color.white)
-        .task { await model.store.load() }
+        .task {
+            await model.store.load()
+            if model.store.price != nil { model.sawThePrice() }
+        }
         .sheet(isPresented: $showsPrivacy) { PrivacyView() }
         .manageSubscriptionsSheet(isPresented: $managing)
     }

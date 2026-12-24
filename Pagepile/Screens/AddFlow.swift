@@ -56,6 +56,7 @@ struct AddFlow: View {
         if book.shelf != .wantToRead, !model.hasRoom {
             waiting = .add(book)
         } else if model.finish(.add(book)) {
+            if book.shelf == .finished { model.gotAResult() }
             dismiss()
         }
     }

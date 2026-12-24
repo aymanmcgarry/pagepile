@@ -275,6 +275,71 @@ final class MoneyTests: ReaderTest {
         see("Walden is in.")
     }
 
+    // MARK: The price page that shows by itself once
+
+    private func addFirstBook() {
+        openFresh(priceIsNews: true)
+        tap("Add your first book")
+        tap("Type it in instead")
+        type("Walden", in: "Title")
+        tap("Next")
+        tap("Reading it now")
+        see("1 of 10 free books used")
+    }
+
+    private func readTenPages() {
+        tap("Cover of Walden")
+        tap("Forward 10 pages")
+        tap("Save")
+    }
+
+    private func dontMeetThePrice(file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertFalse(words("All your books, one stack").waitForExistence(timeout: 6), "The price page came by itself", file: file, line: line)
+    }
+
+    func testThePricePageComesOnceAfterTheFirstResult() {
+        addFirstBook()
+        dontMeetThePrice()
+        readTenPages()
+        see("All your books, one stack")
+        see("$4.99")
+        picture("price page once")
+        tap("Close")
+        see("Page 10")
+        readTenPages()
+        see("Page 20")
+        dontMeetThePrice()
+        app.terminate()
+        open(priceIsNews: true)
+        readTenPages()
+        see("Page 30")
+        dontMeetThePrice()
+    }
+
+    func testThePricePageStaysAwayOnceSeenAnotherWay() {
+        addFirstBook()
+        tap("Year")
+        tap("Settings")
+        tap("Stack styles")
+        tap("Use Bookshelf")
+        see("$4.99")
+        tap("Close")
+        tap("Close")
+        tap("Back")
+        tap("Books")
+        readTenPages()
+        see("Page 10")
+        dontMeetThePrice()
+    }
+
+    func testWithNoPriceTheStackStaysOpen() async throws {
+        try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
+        addFirstBook()
+        readTenPages()
+        see("Page 10")
+        dontMeetThePrice()
+    }
+
     // MARK: What the plan gives every month
 
     func testPickingALockedStyleAsksThenDrawsTheStack() {

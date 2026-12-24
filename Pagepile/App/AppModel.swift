@@ -10,6 +10,8 @@ enum Waiting: Identifiable {
     case style(StackStyle)
     /// The 1st of the month they wanted to see.
     case month(Day)
+    /// Nothing is waiting. The price page shows by itself once ever, after the reader's first result.
+    case firstResult
 
     var id: String {
         switch self {
@@ -17,13 +19,14 @@ enum Waiting: Identifiable {
         case .bring: "bring"
         case .style(let style): style.rawValue
         case .month(let month): month.description
+        case .firstResult: "firstResult"
         }
     }
 
     var book: Book? {
         switch self {
         case .add(let book), .start(let book): book
-        case .bring, .style, .month: nil
+        case .bring, .style, .month, .firstResult: nil
         }
     }
 }
@@ -45,8 +48,11 @@ final class AppModel {
     private var chosenStyle = StackStyle(rawValue: UserDefaults.standard.string(forKey: AppModel.styleKey) ?? "") ?? .bands
     private static let styleKey = "stackStyle"
     private static let finishedKey = "booksFinishedHere"
-    /// Counts up when it is a good moment for Apple's rating question. The screen under the finished book watches it.
-    private(set) var ratingMoments = 0
+    private static let priceSeenKey = "pricePageSeen"
+    /// Counts up when the reader gets something done: a page moved on, or a finished book on the stack. My stack watches it.
+    private(set) var results = 0
+    /// This result is also a good moment for Apple's rating question.
+    private(set) var ratingIsDue = false
 
     init(library: Library, file: LibraryFile?, unreadable: Bool = false, store: Store, photos: PhotoFolder, catalog: Catalog?) {
         self.library = library
@@ -74,6 +80,7 @@ final class AppModel {
             UserDefaults.standard.removeObject(forKey: "opened")
             UserDefaults.standard.removeObject(forKey: AppModel.styleKey)
             UserDefaults.standard.removeObject(forKey: AppModel.finishedKey)
+            UserDefaults.standard.removeObject(forKey: AppModel.priceSeenKey)
         }
         #endif
         let file = LibraryFile(url: folder.appending(path: "library.json"))
@@ -143,7 +150,7 @@ final class AppModel {
             case .add(let book): try library.add(book, unlimited: unlimited)
             case .start(let book): try library.start(book.id, on: today, unlimited: unlimited)
             case .bring(let plan): library.bring(plan, unlimited: unlimited)
-            case .style, .month: break
+            case .style, .month, .firstResult: break
             }
         }
     }
@@ -152,8 +159,17 @@ final class AppModel {
     func finishedReading() {
         let count = UserDefaults.standard.integer(forKey: AppModel.finishedKey) + 1
         UserDefaults.standard.set(count, forKey: AppModel.finishedKey)
-        if [2, 10, 30].contains(count) { ratingMoments += 1 }
+        gotAResult(rating: [2, 10, 30].contains(count))
     }
+
+    func gotAResult(rating: Bool = false) {
+        ratingIsDue = rating
+        results += 1
+    }
+
+    /// Subscribers never see it, and nobody sees it twice.
+    var priceIsNews: Bool { !unlimited && !UserDefaults.standard.bool(forKey: AppModel.priceSeenKey) }
+    func sawThePrice() { UserDefaults.standard.set(true, forKey: AppModel.priceSeenKey) }
 
     func delete(_ book: Book) {
         if change({ try $0.delete(book.id) }), let photo = book.photo { photos.delete(photo) }
