@@ -9,25 +9,79 @@ big files never touch the disk. Books are ranked by how many Open Library reader
 
 The first form leaves raw.json.gz next to the output, so the rules below can change without downloading.
 """
-import argparse, collections, concurrent.futures, gzip, json, os, re, sqlite3, subprocess, sys, time, unicodedata
+import argparse, collections, concurrent.futures, gzip, io, json, os, re, sqlite3, subprocess, sys, time, unicodedata
 
 SOURCE = "https://openlibrary.org/data/ol_dump_{}_latest.txt.gz"
 WORK = re.compile(r'"/works/(OL\d+W)"')
 ENGLISH = "/languages/eng"
 
 
+PART = 32 << 20
+
+
+def curl(*more):
+    # A download slower than 50 KB a second for a minute counts as stuck, and is tried again.
+    return subprocess.run(["curl", "-fsSL", "--speed-limit", "50000", "--speed-time", "60", *more], capture_output=True)
+
+
+def part(url, first, last):
+    """One piece of a file. Only this piece is fetched again when the connection drops."""
+    for wait in (5, 15, 30, 60, 120, 240, 0):
+        got = curl("-r", f"{first}-{last}", url)
+        if got.returncode == 0 and len(got.stdout) == last - first + 1:
+            return got.stdout
+        time.sleep(wait)
+    raise SystemExit(f"{url}: the download failed at byte {first:,}: {got.stderr.decode().strip()}")
+
+
+class Download(io.RawIOBase):
+    """Reads a big file in order, fetching the next few pieces ahead of time."""
+
+    def __init__(self, url):
+        for wait in (5, 30, 120, 0):
+            head = curl("-I", "-w", "\n%{url_effective}", url)
+            sizes = re.findall(rb"(?im)^content-length: *(\d+)", head.stdout)
+            if head.returncode == 0 and sizes and int(sizes[-1]):
+                break
+            time.sleep(wait)
+        else:
+            raise SystemExit(f"{url}: can't be reached")
+        # The month's own address, so a new month can't start halfway through.
+        self.url, self.size = head.stdout.decode().rsplit("\n", 1)[1], int(sizes[-1])
+        self.pool = concurrent.futures.ThreadPoolExecutor(4)
+        self.next, self.waiting, self.now = 0, collections.deque(), memoryview(b"")
+
+    def readable(self):
+        return True
+
+    def readinto(self, buffer):
+        if not self.now:
+            while self.next < self.size and len(self.waiting) < 5:
+                last = min(self.next + PART, self.size) - 1
+                self.waiting.append(self.pool.submit(part, self.url, self.next, last))
+                self.next = last + 1
+            if not self.waiting:
+                return 0
+            self.now = memoryview(self.waiting.popleft().result())
+        count = min(len(buffer), len(self.now))
+        buffer[:count] = self.now[:count]
+        self.now = self.now[count:]
+        return count
+
+
 def lines(name):
-    """Yields the lines of one download, and fails loudly if it was cut short."""
-    started = time.time()
-    curl = subprocess.Popen(
-        ["curl", "-fsSL", "--retry", "5", "--retry-delay", "20", SOURCE.format(name)], stdout=subprocess.PIPE)
+    """Yields the lines of one download, and says every five minutes how far it is."""
+    started = said = time.time()
     count = 0
-    with gzip.open(curl.stdout, "rt", encoding="utf-8", errors="replace") as file:
+    download = Download(SOURCE.format(name))
+    print(f"{name}: {download.size / 1e9:.2f} GB from {download.url}", flush=True)
+    with gzip.open(io.BufferedReader(download, 1 << 20), "rt", encoding="utf-8", errors="replace") as file:
         for line in file:
             count += 1
+            if count % 100_000 == 0 and time.time() - said > 300:
+                said = time.time()
+                print(f"{name}: {download.next / download.size:.0%} after {said - started:.0f} s", flush=True)
             yield line
-    if curl.wait() != 0:
-        sys.exit(f"{name}: the download failed")
     print(f"{name}: {count:,} lines in {time.time() - started:.0f} s", flush=True)
 
 
