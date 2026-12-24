@@ -3973,7 +3973,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ler de novo"
+            "value": "Escanear de novo"
           }
         },
         "ja": {
@@ -5899,7 +5899,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En espera de aprobación. Unlimited se activa solo cuando la aprueben."
+            "value": "En espera de aprobación. Unlimited se activa solo cuando se apruebe la compra."
           }
         },
         "pt-BR": {
