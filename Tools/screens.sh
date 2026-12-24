@@ -12,7 +12,7 @@ built=$?
 grep -E "error:|warning:" build.txt | sort -u >> "$out/log.txt"
 if [ $built -ne 0 ]; then tail -40 build.txt >> "$out/log.txt"; cat "$out/log.txt"; exit 1; fi
 
-phone=$(xcrun simctl list devices available | grep -E "iPhone 1[67] Pro \(" | tail -1 | grep -oE "[0-9A-F-]{36}")
+phone=$(xcrun simctl create reader "iPhone 17 Pro" com.apple.CoreSimulator.SimRuntime.iOS-26-2)
 xcrun simctl boot "$phone"; xcrun simctl bootstatus "$phone" -b > /dev/null
 xcrun simctl status_bar "$phone" override --time 9:41 --batteryState discharging --batteryLevel 100 --cellularBars 4 --wifiBars 3
 xcrun simctl install "$phone" build/Build/Products/Debug-iphonesimulator/Pagepile.app

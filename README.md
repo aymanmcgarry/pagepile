@@ -17,7 +17,7 @@ A book tracker for iPhone. Add a book, update your page, and finished books stac
 
 ## Running it
 
-Open `Pagepile.xcodeproj` in Xcode 16 or later. `Pagepile.storekit` lets you test the purchase without the App Store.
+Open `Pagepile.xcodeproj` in Xcode 26 or later. `Pagepile.storekit` lets you test the purchase without the App Store.
 Launch with `-demo 11` to open step 11 with sample books (1 to 20, debug builds only).
 
 Core tests: `swift test --package-path Core` (Linux needs `libsqlite3-dev`).
@@ -26,6 +26,6 @@ Core tests: `swift test --package-path Core` (Linux needs `libsqlite3-dev`).
 
 - **Core tests**: on every change to `Core/`.
 - **Book list**: rebuilds `catalog.sqlite` from Open Library's monthly downloads and puts it on the `catalog` branch.
-- **Mac build**: only when pushed to the `mac` branch or started by hand, because Mac minutes are limited. Pictures land on the `screens` branch.
+- **Mac build**: only when pushed to the `mac` branch or started by hand. Pictures land on the `screens` branch.
 
 Book titles, authors, page counts and ISBNs come from [Open Library](https://openlibrary.org).
