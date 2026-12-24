@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'app.pagepile.books'
+  ↪︎Find: Descendants matching type Any
+    ↪︎Find: Elements matching predicate 'label CONTAINS "1 of 10 free books used"'
+      ↪︎Find: First Match

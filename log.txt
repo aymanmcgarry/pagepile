@@ -1,0 +1,37 @@
+Xcode 16.4
+Build version 16F6
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Testing (in target 'PagepileUITests' from project 'Pagepile')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/XCTest (in target 'PagepileUITests' from project 'Pagepile')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/XCUIAutomation (in target 'PagepileUITests' from project 'Pagepile')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework/XCTAutomationSupport (in target 'PagepileUITests' from project 'Pagepile')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore (in target 'PagepileUITests' from project 'Pagepile')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework/XCTestSupport (in target 'PagepileUITests' from project 'Pagepile')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework/XCUnit (in target 'PagepileUITests' from project 'Pagepile')
+warning: not stripping binary because it is signed: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'PagepileUITests' from project 'Pagepile')
+app.pagepile.books: 10809
+app.pagepile.books: 11468
+app.pagepile.books: 11711
+app.pagepile.books: 12181
+app.pagepile.books: 12207
+app.pagepile.books: 12228
+app.pagepile.books: 12913
+app.pagepile.books: 12934
+app.pagepile.books: 12955
+app.pagepile.books: 13754
+app.pagepile.books: 14136
+app.pagepile.books: 14391
+app.pagepile.books: 15085
+app.pagepile.books: 15107
+app.pagepile.books: 15177
+app.pagepile.books: 15828
+app.pagepile.books: 15855
+app.pagepile.books: 16130
+app.pagepile.books: 16589
+app.pagepile.books: 16610
+app.pagepile.books: 16869
+** TEST EXECUTE FAILED **
+/Users/runner/work/pagepile/pagepile/PagepileUITests/WalkthroughTests.swift:41: error: -[PagepileUITests.WalkthroughTests testFirstBookFromTypingToTheStack] : XCTAssertTrue failed - Can't see 1 of 10 free books used
+/Users/runner/work/pagepile/pagepile/PagepileUITests/WalkthroughTests.swift:98: error: -[PagepileUITests.WalkthroughTests testSearchFindsAWellKnownBook] : XCTAssertTrue failed - No button Cover of Pride and Prejudice
+Test Case '-[PagepileUITests.WalkthroughTests testBookElevenAsksOnceThenGoesIn]' passed (24.947 seconds).
+Test Case '-[PagepileUITests.WalkthroughTests testFirstBookFromTypingToTheStack]' failed (20.761 seconds).
+Test Case '-[PagepileUITests.WalkthroughTests testSearchFindsAWellKnownBook]' failed (11.600 seconds).

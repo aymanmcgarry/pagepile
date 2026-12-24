@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'app.pagepile.books'
+  ↪︎Find: Descendants matching type Button
+    ↪︎Find: Elements matching predicate 'label BEGINSWITH "Cover of Pride and Prejudice"'
+      ↪︎Find: First Match
