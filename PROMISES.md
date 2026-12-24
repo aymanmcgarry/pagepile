@@ -13,7 +13,7 @@ Core tests run on Linux after every change. The others run on simulated iPhones 
 | Deleting a book frees its place | Get help, delete question | `deletingFreesAPlace`, `testFirstBookFromTypingToTheStack` |
 | Finish a book and it joins your stack | First screen | `testFirstBookFromTypingToTheStack` |
 | No limit on books with Pagepile Unlimited, $4.99 a month | Paid screen | `testBookElevenAsksOnceThenGoesIn`, `testAPaidReaderStaysUnlimitedAfterReopening` |
-| A new stack style every month, and the first one is there from the start | Paid screen, Stack styles | `aNewStyleOpensOnTheFirstOfEveryMonthForSixMonths`, `theFirstStyleIsThereFromTheStart`, `testPickingALockedStyleAsksThenDrawsTheStack` |
+| A new stack style every month, in an app update. Two are there from the start | Paid screen, Stack styles | `onlyColorBandsAreFreeAndTheNewestStyleIsLast`, `testPickingALockedStyleAsksThenDrawsTheStack` |
 | Your month in books, a page made from what you read | Paid screen, Year | `aMonthIsMadeFromTheReadersOwnBooks`, `testTheMonthPageAsksThenOpens` |
 | Renews every month until you cancel | Paid screen | `testARenewalKeepsThePlanOn` |
 | After cancelling, the paid month stays on | Settings, Get help | `testCancellingKeepsThePaidMonth` |
@@ -35,7 +35,9 @@ Core tests run on Linux after every change. The others run on simulated iPhones 
 - Book 11 opens the paid screen before anything changes. "Not now" loses nothing.
 - After a refund, or when the plan ends, the limit returns. Every book stays and can still be edited, finished, read again and saved to a file.
 - Stack styles other than color bands, and the month pages, need the plan. The chosen style comes back if the reader subscribes again.
-- Only styles already inside the app are shown as coming. The last one in this version opens in the sixth month.
+- Every style in the app can be used today. Nothing waits for a date, and the app shows nothing that is still to come. The next styles are in `Next/`, outside the app.
+- Apple's rating question can only follow finishing a book that was being read: the 2nd, 10th and 30th time. Never while setting up.
+- Before iPhone asks about the camera or notifications, one screen with one "Continue" button says why.
 
 ## Screens and the states that are checked
 
@@ -48,7 +50,7 @@ Core tests run on Linux after every change. The others run on simulated iPhones 
 | Page | with and without a page count |
 | Year | empty, normal, another country's dates |
 | Paid screen | from book 11, from a style, from a month, price, no App Store, waiting for approval, payment problem, bought |
-| Stack styles | free, paid, first month, second month, last month |
+| Stack styles | free, paid |
 | Month in books | one book, several books |
 | Settings | free, renews, cancelled, payment problem, ended |
 | Goodreads | start, found, nothing new |

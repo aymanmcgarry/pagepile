@@ -33,6 +33,7 @@ struct BookFields: View {
     @Binding var draft: Draft
     @State private var picked: PhotosPickerItem?
     @State private var takingPhoto = false
+    @State private var camera = ScanView.Access.current
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -42,7 +43,7 @@ struct BookFields: View {
                     Text("Cover").hanken(16, .bold)
                     if draft.photo == nil {
                         if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                            Button { takingPhoto = true } label: { small("Take a photo of it") }
+                            Button { takePhoto() } label: { small("Take a photo of it") }
                         }
                         PhotosPicker(selection: $picked, matching: .images) { small("Choose a photo") }
                     } else {
@@ -68,7 +69,25 @@ struct BookFields: View {
                 picked = nil
             }
         }
-        .fullScreenCover(isPresented: $takingPhoto) { CameraPhoto { if let image = $0 { use(image) }; takingPhoto = false }.ignoresSafeArea() }
+        .fullScreenCover(isPresented: $takingPhoto) {
+            if camera == .allowed {
+                CameraPhoto { if let image = $0 { use(image) }; takingPhoto = false }.ignoresSafeArea()
+            } else {
+                CameraQuestion(icon: "camera.fill", title: "Photograph your copy", text: "The photo becomes the book’s cover in your stack. It stays on your iPhone.") { answer in
+                    camera = answer
+                    if answer == .refused { takingPhoto = false }
+                }
+            }
+        }
+    }
+
+    private func takePhoto() {
+        camera = .current
+        if camera == .refused {
+            model.problem = "The camera is off for this app. Turn it on in iPhone Settings, or choose a photo instead."
+        } else {
+            takingPhoto = true
+        }
     }
 
     private func use(_ image: UIImage) {

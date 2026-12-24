@@ -3,14 +3,14 @@ import SwiftUI
 
 #if DEBUG
 /// Opens one screen with sample books, for checking the design and taking pictures: `-demo 11`. Number 21 is a very full library, 22 to 25 are what subscribers get and what is left when a plan ends.
-/// `-stackStyle bookshelf` draws the stack another way and `-pictureDay 2027-02-10` changes the date.
+/// `-stackStyle bookshelf` draws the stack another way.
 /// None of this is in the app people download.
 enum Demo: Int {
     case first = 1, find, camera, scan, refused, type, shelf, firstBook, page, finish, stack, detail, year, share, list, paid, bought, goodreads, found, settings, heavy, styles, month, month1, planEnded
 
     static let requested = Demo(rawValue: UserDefaults.standard.integer(forKey: "demo"))
     /// The sample books are from 2026, so the date stays there too.
-    static let today: Day? = UserDefaults.standard.string(forKey: "pictureDay").flatMap { Day($0) } ?? (requested == nil ? nil : Day("2026-12-20"))
+    static let today: Day? = requested == nil ? nil : Day("2026-12-20")
     static var searchText: String { requested == .find ? "pri" : "" }
 
     private static func book(_ title: String, _ author: String, _ pages: Int, _ cover: Int, _ finished: String? = nil, stars: Int? = nil, shelf: Shelf = .finished, page: Int = 0) -> Book {

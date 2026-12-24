@@ -5,6 +5,11 @@ import UserNotifications
 enum Reminder {
     private static let id = "reading"
 
+    /// True until iPhone has asked the reader about notifications.
+    static func notAskedYet() async -> Bool {
+        await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .notDetermined
+    }
+
     /// Asks permission the first time. Returns false when the reader has said no.
     static func turnOn(hour: Int, minute: Int) async -> Bool {
         let center = UNUserNotificationCenter.current()

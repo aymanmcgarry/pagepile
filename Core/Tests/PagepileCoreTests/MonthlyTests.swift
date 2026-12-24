@@ -9,43 +9,17 @@ struct MonthlyTests {
         Book(title: title, pages: pages, shelf: .finished, started: started.map(day), finishes: [Finish(day: on.map(day), stars: stars)])
     }
 
-    @Test func aNewStyleOpensOnTheFirstOfEveryMonthForSixMonths() {
-        #expect(StackStyle.monthly.count >= 6)
-        for (number, style) in StackStyle.monthly.enumerated() {
-            let opens = StackStyle.firstMonth.addingMonths(number)
-            #expect(style.opens == opens)
-            #expect(style.status(on: opens) == .new)
-            #expect(style.status(on: Day(year: opens.year, month: opens.month, day: 28)!) == .new)
-            #expect(style.status(on: opens.addingMonths(1)) == .open(since: opens))
-            #expect(StackStyle.newest(on: opens) == style)
-            if number > 0 {
-                let dayBefore = Day(opens.date().addingTimeInterval(-86_400))
-                #expect(style.status(on: dayBefore) == .coming(opens))
-            }
-        }
-    }
-
-    @Test func theFirstStyleIsThereFromTheStart() {
-        let early = StackStyle.firstMonth.addingMonths(-3)
-        #expect(StackStyle.open(on: early) == [.loosePile, .bands])
-        #expect(StackStyle.coming(on: early).count == StackStyle.monthly.count - 1)
-        #expect(StackStyle.newest(on: early) == .loosePile)
-    }
-
-    @Test func everyStyleIsListedOnceWhateverTheMonth() {
-        for months in -2...14 {
-            let today = StackStyle.firstMonth.addingMonths(months)
-            let all = StackStyle.open(on: today) + StackStyle.coming(on: today)
-            #expect(Set(all) == Set(StackStyle.allCases) && all.count == StackStyle.allCases.count)
-        }
+    @Test func onlyColorBandsAreFreeAndTheNewestStyleIsLast() {
+        #expect(StackStyle.allCases.first == .bands && !StackStyle.monthly.contains(.bands))
+        #expect(StackStyle.monthly.count == StackStyle.allCases.count - 1)
+        #expect(StackStyle.newest == StackStyle.allCases.last)
     }
 
     @Test func thePlanEndingShowsColorBandsAndKeepsTheChoice() {
-        let june = StackStyle.firstMonth.addingMonths(5)
-        #expect(StackStyle.shown(chosen: .midnight, unlimited: true, on: june) == .midnight)
-        #expect(StackStyle.shown(chosen: .midnight, unlimited: false, on: june) == .bands)
-        #expect(StackStyle.shown(chosen: .midnight, unlimited: true, on: StackStyle.firstMonth) == .bands)
-        #expect(StackStyle.shown(chosen: .bands, unlimited: false, on: june) == .bands)
+        for style in StackStyle.allCases {
+            #expect(StackStyle.shown(chosen: style, unlimited: true) == style)
+            #expect(StackStyle.shown(chosen: style, unlimited: false) == .bands)
+        }
     }
 
     @Test func thePlanEndingLocksNoBook() throws {

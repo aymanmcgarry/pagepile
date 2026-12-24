@@ -1,4 +1,5 @@
 import PagepileCore
+import StoreKit
 import SwiftUI
 
 struct HomeView: View {
@@ -17,6 +18,7 @@ struct HomeView: View {
     }
 
     @Environment(AppModel.self) private var model
+    @Environment(\.requestReview) private var requestReview
     @State var tab = Tab.books
     @State var showsList = false
     @State private var sheet: Sheet?
@@ -44,6 +46,12 @@ struct HomeView: View {
         }
         .fullScreenCover(item: $waiting) { PaidView(waiting: $0) }
         .showsProblems(model)
+        .task(id: model.ratingMoments) {
+            guard model.ratingMoments > 0 else { return }
+            // Let the finished book land on the stack first.
+            try? await Task.sleep(for: .seconds(1.5))
+            if !Task.isCancelled, sheet == nil { requestReview() }
+        }
     }
 
     private var tabs: some View {

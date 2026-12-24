@@ -87,7 +87,11 @@ struct PageView: View {
         }
         .fullScreenCover(isPresented: $finishing) {
             FinishView(book: book) { day, stars in
-                if model.change({ try $0.finish(id, on: day, stars: stars) }) { finishing = false; dismiss() }
+                if model.change({ try $0.finish(id, on: day, stars: stars) }) {
+                    model.finishedReading()
+                    finishing = false
+                    dismiss()
+                }
             }
         }
         .fullScreenCover(isPresented: $showsDetails) { BookDetailView(id: id) }

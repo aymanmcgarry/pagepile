@@ -1,27 +1,19 @@
 import PagepileCore
 import SwiftUI
 
-/// What is new this month, what opened before, and what is coming, all drawn with the reader's own books.
+/// Every style in the app, newest first and the free one last, drawn with the reader's own books.
 struct StylesView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var waiting: Waiting?
 
     var body: some View {
-        let coming = StackStyle.coming(on: model.today)
         VStack(spacing: 0) {
             TopBar(title: "Stack styles") { dismiss() }
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    ForEach(StackStyle.open(on: model.today), id: \.self) { card($0) }
-                    if !coming.isEmpty {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Coming").headline(28)
-                            Text("A new one opens on the 1st of every month.").hanken(16).foregroundStyle(Color.quiet)
-                        }
-                        .padding(.top, 8)
-                        ForEach(coming, id: \.self) { card($0) }
-                    }
+                    ForEach(Array(StackStyle.monthly.reversed()) + [.bands], id: \.self) { card($0) }
+                    Text("Unlimited gets a new style every month, in an app update.").hanken(16).foregroundStyle(Color.quiet)
                 }
                 .padding(20)
             }
@@ -33,18 +25,17 @@ struct StylesView: View {
     }
 
     private func card(_ style: StackStyle) -> some View {
-        let status = style.status(on: model.today)
-        return VStack(spacing: 8) {
+        VStack(spacing: 8) {
             StylePicture(style: style)
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(style.name).hanken(19, .heavy).tracking(-0.4).foregroundStyle(Color.ink)
-                    Text(words(status)).hanken(15, status == .new ? .bold : .medium).foregroundStyle(status == .new ? Color.brand : Color.quiet)
+                    Text(words(style)).hanken(15, style == .newest ? .bold : .medium).foregroundStyle(style == .newest ? Color.brand : Color.quiet)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading).accessibilityElement(children: .combine)
                 if style == model.style {
                     Text("In use").hanken(16, .bold).foregroundStyle(Color.quiet).frame(minHeight: 44).accessibilityLabel("\(style.name) is in use")
-                } else if style.isOpen(on: model.today) {
+                } else {
                     Button { pick(style) } label: {
                         Text("Use").hanken(16, .bold).foregroundStyle(.white).padding(.horizontal, 20).frame(minHeight: 44)
                             .background(Color.brand, in: RoundedRectangle(cornerRadius: 12))
@@ -55,13 +46,10 @@ struct StylesView: View {
         }
     }
 
-    private func words(_ status: StackStyle.Status) -> String {
-        switch status {
-        case .free: "Always free"
-        case .new: model.unlimited ? "New this month" : "New this month, with Unlimited"
-        case .open(let since): "Since \(since.monthName)" + (model.unlimited ? "" : ", with Unlimited")
-        case .coming(let day): "Coming \(day.short(today: model.today))"
-        }
+    private func words(_ style: StackStyle) -> String {
+        if style == .bands { return "Always free" }
+        if style == .newest { return model.unlimited ? "Newest" : "Newest, with Unlimited" }
+        return model.unlimited ? "Part of Unlimited" : "With Unlimited"
     }
 
     private func pick(_ style: StackStyle) {

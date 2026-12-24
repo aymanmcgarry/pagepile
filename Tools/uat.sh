@@ -15,6 +15,15 @@ build() {
   [ $ok -eq 0 ] || { exit 1; }
 }
 
+# The styles that wait for their month must keep working with the newest code. Nothing from this build is tested or sent.
+next() {
+  cp Next/*.swift Pagepile/Look/
+  if xcodebuild build -project Pagepile.xcodeproj -scheme Pagepile -configuration Debug -derivedDataPath next \
+    -destination 'generic/platform=iOS Simulator' ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO -quiet > next.txt 2>&1; then log "waiting styles compile"
+  else grep "error:" next.txt | sort -u | tee -a "$out/log.txt"; log "FAILED waiting styles"; fail=1; fi
+  for file in Next/*.swift; do rm "Pagepile/Look/$(basename "$file")"; done
+}
+
 # start NAME DEVICE_TYPE IOS   sets $phone
 start() {
   local runtime
@@ -27,7 +36,7 @@ start() {
   xcrun simctl install "$phone" build/Build/Products/Debug-iphonesimulator/Pagepile.app
 }
 
-# pictures PREFIX STEP...   step 3 is the camera question, which stays up, so it is always last
+# pictures PREFIX STEP...   step 3 is the page before iPhone's camera question, so it needs the answer forgotten and comes last
 pictures() {
   local prefix=$1; shift
   xcrun simctl privacy "$phone" grant camera $app
@@ -43,7 +52,7 @@ pictures() {
 # drawn PREFIX   the stack in every monthly style
 drawn() {
   for style in $styles; do
-    xcrun simctl launch --terminate-running-process "$phone" $app -demo 11 -stackStyle $style -pictureDay 2027-06-10 > /dev/null 2>> "$out/log.txt"
+    xcrun simctl launch --terminate-running-process "$phone" $app -demo 11 -stackStyle $style > /dev/null 2>> "$out/log.txt"
     sleep 4
     xcrun simctl io "$phone" screenshot --type=jpeg "$out/$1-$style.jpg" > /dev/null 2>&1
   done
@@ -61,7 +70,7 @@ walk() {
 }
 
 every="1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 4 3"
-styles="loosePile bookshelf pageEdges coverWall bigType midnight"
+styles="loosePile bookshelf"
 xcodebuild -version | tee "$out/log.txt"
 log "code: $(git rev-parse --short HEAD)"
 log "iOS here: $(xcrun simctl list runtimes available | grep -oE "^iOS [0-9.]+" | tr "\n" " ")"
@@ -91,7 +100,7 @@ case $job in
     xcodebuild build -project Pagepile.xcodeproj -scheme Pagepile -configuration Release -derivedDataPath release \
       -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO -quiet > release.txt 2>&1 || { tail -30 release.txt >> "$out/log.txt"; fail=1; }
     real=release/Build/Products/Release-iphoneos/Pagepile.app
-    for word in Middlemarch picturePrice pictureDay startOver "Book number"; do
+    for word in Middlemarch picturePrice startOver "Page edges" "Cover wall" "Big type" Midnight "Book number"; do
       if strings - "$real/Pagepile" | grep -q "$word"; then log "FAILED release build contains $word"; fail=1; else log "release build is free of: $word"; fi
     done
     strings - "$real/Pagepile" | grep -oE "https?://[^ ]+" | sort -u | sed 's/^/address in the app: /' | tee -a "$out/log.txt"
@@ -99,7 +108,8 @@ case $job in
     start random "iPhone 17" 26.2 && {
       ( while sleep 60; do ps axo rss,comm | awk '/Pagepile.app\/Pagepile$/ {print "memory MB:", int($1/1024)}'; done >> "$out/memory.txt" ) &
       watch=$!
-      walk RandomTapTests; kill $watch; } ;;
+      walk RandomTapTests; kill $watch; }
+    next ;;
 esac
 find ~/Library/Logs/DiagnosticReports -name "Pagepile*" -exec cp {} "$out/" \; 2>/dev/null
 log "finished $job, problems: $fail"

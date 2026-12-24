@@ -89,7 +89,7 @@ struct PaidView: View {
         switch waiting {
         case .style: "Thank you. Change it any time with Style on My stack."
         case .month: "Thank you. Find them on the Year tab, one for every month you finish a book."
-        default: "Thank you. \(StackStyle.newest(on: model.today).name) is ready too. Tap Style on My stack."
+        default: "Thank you. \(StackStyle.newest.name) is ready too. Tap Style on My stack."
         }
     }
 
@@ -149,10 +149,9 @@ struct PaidView: View {
 
     /// Everything the plan gives, in full.
     private var gets: some View {
-        let newest = StackStyle.newest(on: model.today)
-        return VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 12) {
             row("infinity", "No limit on books", "Read or finished, as many as you like")
-            row("square.stack.3d.up.fill", "A new stack style every month", "\(newest.name) is here now" + (StackStyle.coming(on: model.today).first.map { ", \($0.name) comes \($0.opens!.short(today: model.today))" } ?? ""))
+            row("square.stack.3d.up.fill", "A new stack style every month", "\(StackStyle.newest.name) is the newest. The next comes in an app update")
             row("calendar", "Your month in books", "A page to share, made from what you read")
         }
     }

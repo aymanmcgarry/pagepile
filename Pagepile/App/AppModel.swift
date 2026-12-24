@@ -44,6 +44,9 @@ final class AppModel {
     /// The stack style the reader picked. It is kept when a plan ends, and comes back with it.
     private var chosenStyle = StackStyle(rawValue: UserDefaults.standard.string(forKey: AppModel.styleKey) ?? "") ?? .bands
     private static let styleKey = "stackStyle"
+    private static let finishedKey = "booksFinishedHere"
+    /// Counts up when it is a good moment for Apple's rating question. The screen under the finished book watches it.
+    private(set) var ratingMoments = 0
 
     init(library: Library, file: LibraryFile?, unreadable: Bool = false, store: Store, photos: PhotoFolder, catalog: Catalog?) {
         self.library = library
@@ -70,6 +73,7 @@ final class AppModel {
             try? FileManager.default.removeItem(at: folder)
             UserDefaults.standard.removeObject(forKey: "opened")
             UserDefaults.standard.removeObject(forKey: AppModel.styleKey)
+            UserDefaults.standard.removeObject(forKey: AppModel.finishedKey)
         }
         #endif
         let file = LibraryFile(url: folder.appending(path: "library.json"))
@@ -89,7 +93,7 @@ final class AppModel {
         return Day(Date())
     }
     var unlimited: Bool { store.unlimited }
-    var style: StackStyle { StackStyle.shown(chosen: chosenStyle, unlimited: unlimited, on: today) }
+    var style: StackStyle { StackStyle.shown(chosen: chosenStyle, unlimited: unlimited) }
 
     func use(_ style: StackStyle) {
         chosenStyle = style
@@ -142,6 +146,13 @@ final class AppModel {
             case .style, .month: break
             }
         }
+    }
+
+    /// The reader finished a book they were tracking. Books added as already finished are part of setting up, so they don't count.
+    func finishedReading() {
+        let count = UserDefaults.standard.integer(forKey: AppModel.finishedKey) + 1
+        UserDefaults.standard.set(count, forKey: AppModel.finishedKey)
+        if [2, 10, 30].contains(count) { ratingMoments += 1 }
     }
 
     func delete(_ book: Book) {

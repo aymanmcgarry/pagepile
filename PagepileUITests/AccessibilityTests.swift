@@ -22,8 +22,8 @@ final class AccessibilityTests: ReaderTest {
     func testLastTenSteps() throws { try check(11...20) }
     func testWhatSubscribersGet() throws { try check(22...25) }
     func testEveryStackStyle() throws {
-        for style in ["loosePile", "bookshelf", "pageEdges", "coverWall", "bigType", "midnight"] {
-            try check(11...11, ["-stackStyle", style, "-pictureDay", "2027-06-10"])
+        for style in ["loosePile", "bookshelf"] {
+            try check(11...11, ["-stackStyle", style])
         }
     }
 }

@@ -278,12 +278,11 @@ final class MoneyTests: ReaderTest {
     // MARK: What the plan gives every month
 
     func testPickingALockedStyleAsksThenDrawsTheStack() {
-        open(step: 11, ["-pictureDay", "2027-02-10"])
+        open(step: 11)
         tap("Style")
-        see("New this month, with Unlimited")
-        see("Since January, with Unlimited")
-        see("Coming Mar 1")
-        XCTAssertFalse(button("Use Page edges").exists, "Not open yet, so it can't be picked")
+        see("Newest, with Unlimited")
+        see("Always free")
+        dontSee("Coming")
         tap("Use Bookshelf")
         see("Part of Pagepile Unlimited.")
         see("$4.99")

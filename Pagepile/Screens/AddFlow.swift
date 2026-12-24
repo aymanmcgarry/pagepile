@@ -9,7 +9,7 @@ struct AddFlow: View {
     @Environment(\.dismiss) private var dismiss
     @State var path: [Step] = []
     @State private var waiting: Waiting?
-    @State private var camera = ScanView.Access.asking
+    @State private var camera = ScanView.Access.current
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -33,7 +33,7 @@ struct AddFlow: View {
                 }
         }
         // Set here because the screens under the top one would otherwise still have a say.
-        .preferredColorScheme(path.last == .scan && camera != .refused ? .dark : .light)
+        .preferredColorScheme(path.last == .scan && camera == .allowed ? .dark : .light)
         .fullScreenCover(item: $waiting) { PaidView(waiting: $0) { dismiss() } }
         .showsProblems(model)
     }

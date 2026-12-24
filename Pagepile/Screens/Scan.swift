@@ -2,9 +2,21 @@
 import PagepileCore
 import SwiftUI
 
-/// Steps 3 to 5. The camera is asked for here, and nowhere else.
+/// Steps 3 to 5. Says what the camera is for, then iPhone asks.
 struct ScanView: View {
-    enum Access { case asking, allowed, refused }
+    enum Access {
+        case asking, allowed, refused
+
+        static var current: Access {
+            switch AVCaptureDevice.authorizationStatus(for: .video) {
+            case .authorized: .allowed
+            case .notDetermined: .asking
+            default: .refused
+            }
+        }
+
+        static func ask() async -> Access { await AVCaptureDevice.requestAccess(for: .video) ? .allowed : .refused }
+    }
 
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -14,17 +26,9 @@ struct ScanView: View {
 
     var body: some View {
         switch access {
-        case .asking: Color.ink.ignoresSafeArea().task { await ask() }
+        case .asking: CameraQuestion(icon: "barcode", title: "Point it at the barcode", text: "It’s on the back of the book. The camera reads the number and fills in the title and author. Nothing is recorded.") { access = $0 }
         case .refused: refused
         case .allowed: scanner
-        }
-    }
-
-    private func ask() async {
-        switch AVCaptureDevice.authorizationStatus(for: .video) {
-        case .authorized: access = .allowed
-        case .notDetermined: access = await AVCaptureDevice.requestAccess(for: .video) ? .allowed : .refused
-        default: access = .refused
         }
     }
 
@@ -93,6 +97,31 @@ struct ScanView: View {
                     if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                 }
                 .buttonStyle(.soft)
+            }
+            .padding(20)
+        }
+        .background(Color.white)
+        .lightScreen()
+    }
+}
+
+/// Comes before iPhone's own camera question. It has one button, because Apple wants its question to follow.
+struct CameraQuestion: View {
+    let icon: String
+    let title: String
+    let text: String
+    let answered: (ScanView.Access) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            ZStack {
+                Color(hex: 0xFFD02E).ignoresSafeArea()
+                Image(systemName: icon).resizable().scaledToFit().frame(width: 190).foregroundStyle(Color.ink).accessibilityHidden(true)
+            }
+            VStack(alignment: .leading, spacing: 14) {
+                Text(title).headline(40)
+                Text(text).hanken(17).foregroundStyle(Color.quiet).fixedSize(horizontal: false, vertical: true)
+                Button("Continue") { Task { answered(await ScanView.Access.ask()) } }.buttonStyle(.main).padding(.top, 10)
             }
             .padding(20)
         }

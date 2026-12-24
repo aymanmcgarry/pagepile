@@ -238,7 +238,8 @@
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Pagepile;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.books";
-				INFOPLIST_KEY_NSCameraUsageDescription = "The camera reads the barcode on the back of a book, or takes a photo of its cover.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Pagepile uses the camera to add books. For example, point it at the barcode on the back of a novel to fill in the title and author, or take a photo of the cover.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Pagepile saves a picture to your photos when you ask it to. For example, tap Share picture, then Save Image, to keep your year in books.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIRequiresFullScreen = YES;
@@ -262,7 +263,8 @@
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Pagepile;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.books";
-				INFOPLIST_KEY_NSCameraUsageDescription = "The camera reads the barcode on the back of a book, or takes a photo of its cover.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Pagepile uses the camera to add books. For example, point it at the barcode on the back of a novel to fill in the title and author, or take a photo of the cover.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Pagepile saves a picture to your photos when you ask it to. For example, tap Share picture, then Save Image, to keep your year in books.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIRequiresFullScreen = YES;

@@ -17,6 +17,7 @@ struct SettingsView: View {
     @State private var settingGoal = false
     @State private var goal = ""
     @State private var managing = false
+    @State private var explainingReminder = false
     @Environment(\.openURL) private var openURL
     @AppStorage("reminderOn") private var reminderOn = false
     @AppStorage("reminderMinutes") private var reminderMinutes = 21 * 60
@@ -35,7 +36,7 @@ struct SettingsView: View {
                     group {
                         DetailRow(label: "Stack styles", value: model.style.name) { sheet = .styles }
                         DetailRow(label: "Books a year", value: "\(model.library.goal)") { goal = String(model.library.goal); settingGoal = true }
-                        Toggle(isOn: Binding(get: { reminderOn }, set: { on in Task { await remind(on) } })) { Text("Reading reminder").hanken(17, .bold) }
+                        Toggle(isOn: Binding(get: { reminderOn }, set: { on in Task { if on, await Reminder.notAskedYet() { explainingReminder = true } else { await remind(on) } } })) { Text("Reading reminder").hanken(17, .bold) }
                             .tint(Color.brand).frame(minHeight: 56)
                         if reminderOn {
                             DatePicker(selection: time, displayedComponents: .hourAndMinute) { Text("Time").hanken(17, .bold) }.frame(minHeight: 56)
@@ -62,6 +63,11 @@ struct SettingsView: View {
             TextField("Books", text: $goal).keyboardType(.numberPad)
             Button("Cancel", role: .cancel) {}
             Button("Set") { if let number = Int(goal), number > 0 { model.change { $0.goal = number } } }
+        }
+        .alert("One reminder a day", isPresented: $explainingReminder) {
+            Button("Continue") { Task { await remind(true) } }
+        } message: {
+            Text("Your iPhone will show “Time to read” at \(time.wrappedValue.formatted(date: .omitted, time: .shortened)). It asks for your permission next. You can turn the reminder off here at any time.")
         }
         .fullScreenCover(item: $sheet) { sheet in
             switch sheet {
