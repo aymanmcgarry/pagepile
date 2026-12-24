@@ -1915,6 +1915,65 @@
         }
       }
     },
+    "A spreadsheet": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una hoja de cálculo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma planilha"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スプレッドシート"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Tabelle"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une feuille de calcul"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una hoja de cálculo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un foglio di calcolo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스프레드시트"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "試算表"
+          }
+        }
+      }
+    },
     "Add": {
       "extractionState": "manual",
       "localizations": {
@@ -9375,6 +9434,65 @@
         }
       }
     },
+    "One row for each book. It opens in any spreadsheet, and other reading apps can bring it in.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una fila por cada libro. Se abre en cualquier hoja de cálculo, y otras apps de lectura pueden importarla."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma linha para cada livro. Abre em qualquer planilha, e outros apps de leitura podem importá-la."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1冊につき1行です。どの表計算アプリでも開け、ほかの読書アプリにも取り込めます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Zeile pro Buch. Sie lässt sich in jeder Tabellen-App öffnen, und andere Lese-Apps können sie importieren."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une ligne par livre. Elle s’ouvre dans tout tableur, et d’autres apps de lecture peuvent l’importer."
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una fila por cada libro. Se abre en cualquier hoja de cálculo, y otras apps de lectura pueden importarla."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una riga per ogni libro. Si apre in qualsiasi foglio di calcolo e altre app di lettura possono importarlo."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "책마다 한 줄입니다. 어떤 스프레드시트 앱에서도 열리고, 다른 독서 앱으로 가져갈 수도 있습니다."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每本書一列。任何試算表 App 都能打開，其他閱讀 App 也可以匯入。"
+          }
+        }
+      }
+    },
     "Open a saved copy": {
       "extractionState": "manual",
       "localizations": {
@@ -11436,6 +11554,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "將所有書籍、日期、星等和你拍的封面照片存成檔案。開啟副本只會補上缺少的內容，不會移除任何東西。"
+          }
+        }
+      }
+    },
+    "Save a spreadsheet": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar una hoja de cálculo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvar uma planilha"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スプレッドシートを保存"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabelle sichern"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer une feuille de calcul"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar una hoja de cálculo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva un foglio di calcolo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스프레드시트 저장"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存試算表"
           }
         }
       }

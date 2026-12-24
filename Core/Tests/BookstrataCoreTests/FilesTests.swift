@@ -161,3 +161,26 @@ private func list(_ rows: String...) throws -> GoodreadsList { try GoodreadsList
         #expect(throws: LibraryFile.Problem.tooNew) { try LibraryFile.decode(Data("{\"version\":2}".utf8)) }
     }
 }
+
+@Suite struct Spreadsheets {
+    @Test func everyBookComesBackFromTheSpreadsheet() throws {
+        let day = try #require(Day("2026-02-03"))
+        let books = [
+            Book(title: "Emma, or \"the match\"\nmaker", author: "Zoë Ünal", pages: 474, isbn: "9780306406157", shelf: .finished,
+                 finishes: [Finish(day: Day("2025-01-02"), stars: 2), Finish(day: Day("2026-07-12"), stars: 4)], added: day.date()),
+            Book(title: "百年孤独", author: "", shelf: .wantToRead, added: day.date()),
+            Book(title: "Dubliners", author: "James Joyce", pages: 207, shelf: .reading, page: 31, added: day.date()),
+        ]
+        let sheet = Library(books: books).spreadsheet()
+        let back = try GoodreadsList(sheet).books
+        #expect(back.map(\.title) == books.map(\.title))
+        #expect(back.map(\.author) == books.map(\.author))
+        #expect(back.map(\.shelf) == books.map(\.shelf))
+        #expect(back.map(\.pages) == books.map(\.pages))
+        #expect(back[0].isbn == "9780306406157")
+        #expect(back[0].finishes == [Finish(day: Day("2026-07-12"), stars: 4)])
+        let rows = CSV.rows(String(decoding: sheet, as: UTF8.self))
+        #expect(rows[1][7] == "2" && rows[3][9] == "31")
+        #expect(rows.allSatisfy { $0.count == rows[0].count })
+    }
+}

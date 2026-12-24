@@ -127,6 +127,9 @@ final class WalkthroughTests: ReaderTest {
             see(words)
             tap("Close")
         }
+        tap("Back up my books")
+        XCTAssertTrue(button("Save a spreadsheet").waitForExistence(timeout: 10))
+        tap("Close")
         XCTAssertTrue(button("Send feedback").exists)
         tap("Import from Goodreads")
         see("Bring your whole list")

@@ -146,10 +146,11 @@ struct SettingsView: View {
 }
 
 struct SavedCopy: FileDocument {
-    static let readableContentTypes: [UTType] = [.json]
+    static let readableContentTypes: [UTType] = [.json, .commaSeparatedText]
     let data: Data
+    var type = UTType.json
 
-    init(data: Data) { self.data = data }
+    init(data: Data, type: UTType = .json) { self.data = data; self.type = type }
     init(configuration: ReadConfiguration) throws { data = configuration.file.regularFileContents ?? Data() }
     func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper { FileWrapper(regularFileWithContents: data) }
 }
@@ -165,14 +166,16 @@ private struct BackupView: View {
         WordsPage(title: String(localized: "Back up my books"), close: { dismiss() }) {
             WordsPart(String(localized: "Your iPhone’s backup"), String(localized: "Your books are part of your iPhone’s own backup. If iCloud Backup is on in iPhone Settings, they come back when you set up a new phone."))
             WordsPart(String(localized: "A copy of your own"), String(localized: "Save a file with every book, date and star, and the cover photos you took. Opening a copy adds what’s missing and never removes anything."))
+            WordsPart(String(localized: "A spreadsheet"), String(localized: "One row for each book. It opens in any spreadsheet, and other reading apps can bring it in."))
         } buttons: {
             Button("Save a copy") {
                 do { copy = SavedCopy(data: try model.savedCopy()); saving = true } catch { model.problem = String(localized: "The copy couldn’t be made.") }
             }
             .buttonStyle(.main)
             Button("Open a saved copy") { opening = true }.buttonStyle(.soft)
+            Button("Save a spreadsheet") { copy = SavedCopy(data: model.library.spreadsheet(), type: .commaSeparatedText); saving = true }.buttonStyle(.soft)
         }
-        .fileExporter(isPresented: $saving, document: copy, contentType: .json, defaultFilename: String(localized: "My books \(model.today.description)")) { result in
+        .fileExporter(isPresented: $saving, document: copy, contentType: copy?.type ?? .json, defaultFilename: String(localized: "My books \(model.today.description)")) { result in
             if case .failure = result { model.problem = String(localized: "The copy didn’t save.") }
         }
         .opensSavedCopy(isPresented: $opening)
