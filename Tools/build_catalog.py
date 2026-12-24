@@ -4,9 +4,12 @@
 Reads Open Library's monthly downloads (https://openlibrary.org/developers/dumps) as streams, so the
 big files never touch the disk. Books are ranked by how many Open Library readers saved or rated them.
 
-    build_catalog.py OUTPUT.sqlite [--books 200000]
+    build_catalog.py OUTPUT.sqlite [--books 200000]     download and build (about an hour)
+    build_catalog.py OUTPUT.sqlite --from raw.json.gz   build again from the kept raw data (a minute)
+
+The first form leaves raw.json.gz next to the output, so the rules below can change without downloading.
 """
-import argparse, collections, gzip, json, os, re, sqlite3, subprocess, sys, time, unicodedata
+import argparse, collections, concurrent.futures, gzip, json, os, re, sqlite3, subprocess, sys, time, unicodedata
 
 SOURCE = "https://openlibrary.org/data/ol_dump_{}_latest.txt.gz"
 WORK = re.compile(r'"/works/(OL\d+W)"')
@@ -75,6 +78,10 @@ def popular(limit):
     return kept
 
 
+# Summaries and bundles that other sellers name after a famous book.
+JUNK = re.compile(r"(?i)^(summary\b|summaries\b|paperback - |companion workbook|reading log of|workbook for|study guide)|\bcollection set\b|\bbooks? set\b")
+
+
 class Work:
     __slots__ = ("title", "authors", "titles", "pages", "isbns")
 
@@ -83,7 +90,8 @@ class Work:
         self.titles, self.pages, self.isbns = collections.Counter(), [], {}
 
 
-def read_editions(works):
+def read_editions(keys):
+    works = {key: Work() for key in keys}
     for line in lines("editions"):
         found = WORK.search(line)
         if not found or (work := works.get(int(found[1][2:-1]))) is None:
@@ -98,15 +106,17 @@ def read_editions(works):
         pages = pages if isinstance(pages, int) and 10 <= pages <= 5000 else None
         if (english or not languages) and edition.get("title"):
             work.titles[tidy(edition["title"])] += 3 if english else 1
-        if english and pages:
+        if pages and (english or not languages):
             work.pages.append(pages)
         if english or not languages:
             for text in (edition.get("isbn_13") or []) + (edition.get("isbn_10") or []):
                 if (isbn := isbn13(text)) and (pages or isbn not in work.isbns):
                     work.isbns[isbn] = pages
+    return works
 
 
-def read_works(works):
+def read_works(keys):
+    works = {key: Work() for key in keys}
     for line in lines("works"):
         parts = line.split("\t", 4)
         if len(parts) < 5 or (work := works.get(number(parts[1]))) is None:
@@ -118,6 +128,23 @@ def read_works(works):
             key = author.get("key") if isinstance(author, dict) else author
             if isinstance(key, str):
                 work.authors.append(number(key))
+    return works
+
+
+def author_name(own, others):
+    """The author's own name in Latin letters, or the plainest other spelling: "Fyodor Dostoyevsky"."""
+    own = [n for n in own if isinstance(n, str) and latin(n)]
+    others = [n for n in others if isinstance(n, str) and latin(n)]
+    if not own and not others:
+        return None
+    name = " ".join((own or sorted(others, key=lambda n: (not n.isascii(), "," in n, "." in n)))[0].split())
+    if name.count(",") == 1:  # "Austen, Jane"
+        last, first = (p.strip() for p in name.split(","))
+        if first and first.lower().strip(".") not in ("jr", "sr", "inc", "ltd", "phd", "md", "iii", "ii"):
+            name = f"{first} {last}"
+    if re.search(r"[^\W\d_]{3,}\.$", name):  # "Homer."
+        name = name[:-1]
+    return name[:80]
 
 
 def read_authors(wanted):
@@ -127,30 +154,35 @@ def read_authors(wanted):
         if len(parts) < 5 or (key := number(parts[1])) not in wanted:
             continue
         data = json.loads(parts[4])
-        options = [data.get("name"), data.get("personal_name")] + (data.get("alternate_names") or [])
-        name = next((o for o in options if isinstance(o, str) and latin(o)), None)
+        name = author_name([data.get("name"), data.get("personal_name")], data.get("alternate_names") or [])
         if name:
-            name = " ".join(name.split())
-            if name.count(",") == 1:  # "Austen, Jane"
-                last, first = (p.strip() for p in name.split(","))
-                if first and first.lower().strip(".") not in ("jr", "sr", "inc", "ltd", "phd", "md", "iii", "ii"):
-                    name = f"{first} {last}"
-            names[key] = name[:80]
+            names[key] = name
     return names
 
 
-def choose_title(work):
-    """The work's own title when English editions use it, otherwise the title most of them use."""
-    if not work.titles:
-        return None
-    if work.title and any(fold(t) == fold(work.title) for t in work.titles):
-        return work.title
-    return work.titles.most_common(1)[0][0]
+def choose_titles(work):
+    """The title to show, then up to three others the book is also sold under.
+
+    The work's own title wins when English editions use it, otherwise the one most of them use.
+    """
+    titles = collections.Counter({t: n for t, n in work.titles.items() if latin(t) or t[:1].isdigit()})
+    if not titles:
+        return []
+    groups = collections.defaultdict(collections.Counter)
+    for title, count in titles.items():
+        groups[fold(title)][title] += count
+    order = sorted(groups, key=lambda f: -sum(groups[f].values()))
+    if fold(work.title) in groups:
+        order.remove(fold(work.title))
+        order.insert(0, fold(work.title))
+    # "The Girl on the Train" over "The girl on the train" and "THE GIRL ON THE TRAIN".
+    best = lambda group: max(group, key=lambda t: (not t.isupper(), sum(w[:1].isupper() for w in t.split()), group[t]))
+    return [best(groups[f]) for f in order[:4]]
 
 
 def searchable(text):
     """What the search index sees: "Handmaid's" as "Handmaids", and "J. K. Rowling" also as "JK"."""
-    text = re.sub("['’‘]", "", text)
+    text = re.sub("['’‘]", "", text).replace("&", " and ")
     initials = re.findall(r"(?:\b\w\b[. ]*){2,}", text)
     return " ".join([text] + [re.sub(r"\W", "", run) for run in initials])
 
@@ -172,10 +204,11 @@ def write(path, readers, works, names):
     books, seen, taken = 0, {}, set()
     for key in sorted(readers, key=lambda k: (-readers[k], k)):
         work = works[key]
-        title = choose_title(work)
+        titles = choose_titles(work)
         author = next((names[a] for a in work.authors if a in names), None)
-        if not title or not author or not latin(title) and not any(c.isdigit() for c in title):
+        if not titles or not author or JUNK.search(titles[0]):
             continue
+        title = titles[0]
         same = (fold(title), fold(author))
         book = seen.get(same)
         typical = median(work.pages)
@@ -183,7 +216,7 @@ def write(path, readers, works, names):
             books += 1
             book = seen[same] = books
             db.execute("INSERT INTO books VALUES(?,?,?,?,?)", (book, title, author, typical, book))
-            db.execute("INSERT INTO search(rowid, title, author) VALUES(?,?,?)", (book, searchable(title), searchable(author)))
+            db.execute("INSERT INTO search(rowid, title, author) VALUES(?,?,?)", (book, " ".join(map(searchable, titles)), searchable(author)))
         # An edition's own page count is only kept when it differs from the usual one.
         for isbn, pages in work.isbns.items():
             if isbn not in taken:
@@ -196,17 +229,49 @@ def write(path, readers, works, names):
     print(f"{books:,} books, {len(taken):,} barcodes, {os.path.getsize(path) / 1e6:.1f} MB")
 
 
+def gather(limit):
+    """Everything worth keeping from the downloads. The two biggest are read side by side."""
+    readers = popular(limit)
+    with concurrent.futures.ProcessPoolExecutor(1) as pool:
+        editions = pool.submit(read_editions, readers)
+        works = read_works(readers)
+        names = read_authors({a for w in works.values() for a in w.authors})
+        for key, work in editions.result().items():
+            work.title, work.authors = works[key].title, works[key].authors
+            works[key] = work
+    return readers, works, names
+
+
+def keep(path, readers, works, names):
+    rows = [[k, n, works[k].title, works[k].authors, works[k].titles, works[k].pages, works[k].isbns] for k, n in readers.items()]
+    with gzip.open(path, "wt") as file:
+        json.dump({"works": rows, "names": names}, file, ensure_ascii=False, separators=(",", ":"))
+
+
+def kept(path):
+    with gzip.open(path, "rt") as file:
+        data = json.load(file)
+    readers, works = {}, {}
+    for key, count, title, authors, titles, pages, isbns in data["works"]:
+        work = works[key] = Work()
+        readers[key] = count
+        work.title, work.authors, work.titles, work.pages = title, authors, collections.Counter(titles), pages
+        work.isbns = {int(isbn): pages for isbn, pages in isbns.items()}
+    return readers, works, {int(key): name for key, name in data["names"].items()}
+
+
 def main():
     options = argparse.ArgumentParser()
     options.add_argument("output")
     options.add_argument("--books", type=int, default=200_000)
+    options.add_argument("--from", dest="raw")
     options = options.parse_args()
-    readers = popular(options.books)
-    works = {key: Work() for key in readers}
-    read_works(works)
-    names = read_authors({a for w in works.values() for a in w.authors})
-    read_editions(works)
-    write(options.output, readers, works, names)
+    if options.raw:
+        found = kept(options.raw)
+    else:
+        found = gather(options.books)
+        keep(os.path.join(os.path.dirname(options.output) or ".", "raw.json.gz"), *found)
+    write(options.output, *found)
 
 
 if __name__ == "__main__":

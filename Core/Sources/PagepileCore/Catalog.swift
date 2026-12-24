@@ -34,14 +34,27 @@ public actor Catalog {
 
     deinit { sqlite3_close(database) }
 
-    /// Best-known books first. The last word may be half typed.
+    /// A book with exactly this title comes first, then the best known. The last word may be half typed.
     public func search(_ text: String, limit: Int = 25) -> [Entry] {
         let words = Catalog.words(text)
-        guard !words.isEmpty else { return [] }
-        let match = words.map { "\"\($0)\"*" }.joined(separator: " ")
-        return rows(
-            "SELECT b.id, b.title, b.author, b.pages FROM search s JOIN books b ON b.id = s.rowid WHERE search MATCH ?1 ORDER BY b.rank LIMIT ?2",
-            { sqlite3_bind_text($0, 1, match, -1, Catalog.copy); sqlite3_bind_int64($0, 2, Int64(limit)) }
+        guard let last = words.last else { return [] }
+        let whole = words.dropLast().map { "\"\($0)\"" } + ["\"\(last)\"*"]
+        let found = matches(whole, title: text, limit: limit)
+        // "handma tal" finds nothing as whole words, so let every word be half typed.
+        return found.isEmpty && words.count > 1 ? matches(words.map { "\"\($0)\"*" }, title: text, limit: limit) : found
+    }
+
+    private func matches(_ words: [String], title: String, limit: Int) -> [Entry] {
+        rows(
+            """
+            SELECT b.id, b.title, b.author, b.pages FROM search s JOIN books b ON b.id = s.rowid
+            WHERE search MATCH ?1 ORDER BY b.title = ?3 COLLATE NOCASE DESC, b.rank LIMIT ?2
+            """,
+            {
+                sqlite3_bind_text($0, 1, words.joined(separator: " "), -1, Catalog.copy)
+                sqlite3_bind_int64($0, 2, Int64(limit))
+                sqlite3_bind_text($0, 3, title.trimmingCharacters(in: .whitespacesAndNewlines), -1, Catalog.copy)
+            }
         )
     }
 
@@ -55,7 +68,7 @@ public actor Catalog {
 
     /// The list is indexed without apostrophes, so "handmaids" and "handmaid’s" both find the book.
     static func words(_ text: String) -> [String] {
-        text.filter { !"'’‘".contains($0) }
+        text.filter { !"'’‘".contains($0) }.replacingOccurrences(of: "&", with: " and ")
             .split { !($0.isLetter || $0.isNumber) }.map(String.init)
     }
 

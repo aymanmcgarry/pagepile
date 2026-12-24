@@ -17,7 +17,7 @@ private func tinyCatalog() throws -> Catalog {
         CREATE TABLE books(id INTEGER PRIMARY KEY, title TEXT NOT NULL, author TEXT NOT NULL, pages INTEGER, rank INTEGER NOT NULL);
         CREATE VIRTUAL TABLE search USING fts5(title, author, content='', detail=none, columnsize=0, tokenize="unicode61 remove_diacritics 2");
         CREATE TABLE isbns(isbn INTEGER PRIMARY KEY, book INTEGER NOT NULL, pages INTEGER);
-        INSERT INTO books VALUES(1,'Pride and Prejudice','Jane Austen',432,1),(2,'Jane Eyre','Charlotte Brontë',532,2),(3,'The Handmaid''s Tale','Margaret Atwood',NULL,3);
+        INSERT INTO books VALUES(1,'Pride and Prejudice','Jane Austen',432,1),(2,'Jane Eyre','Charlotte Brontë',532,2),(3,'The Handmaid''s Tale','Margaret Atwood',NULL,3),(4,'Emma''s Year','Ann Lee',90,4),(5,'Emma','Jane Austen',474,5);
         INSERT INTO search(rowid,title,author) SELECT id,replace(title,'''',''),author FROM books;
         INSERT INTO isbns VALUES(9780306406157,1,480),(9780141439518,1,NULL);
         """
@@ -27,8 +27,11 @@ private func tinyCatalog() throws -> Catalog {
 
 @Test func findsBooksByHalfTypedWordsBestKnownFirst() async throws {
     let catalog = try tinyCatalog()
-    #expect(await catalog.search("jan").map(\.id) == [1, 2])
+    #expect(await catalog.search("jan").map(\.id) == [1, 2, 5])
+    #expect(await catalog.search("emma").map(\.id) == [5, 4])
     #expect(await catalog.search("austen pri").map(\.id) == [1])
+    #expect(await catalog.search("jane eyre").map(\.id) == [2])
+    #expect(await catalog.search("handma tal").map(\.id) == [3])
     #expect(await catalog.search("bronte").map(\.id) == [2])
     #expect(await catalog.search("handmaid’s").map(\.id) == [3])
     #expect(await catalog.search("handmaids").map(\.id) == [3])
