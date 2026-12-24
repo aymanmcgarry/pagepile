@@ -73,6 +73,8 @@ struct FindBookView: View {
     let close: () -> Void
     @State private var text = Demo.searchText
     @State private var found: [Catalog.Entry] = []
+    /// What `found` answers. A book is only missing once the search for it has ended.
+    @State private var searched = ""
     @FocusState private var focused: Bool
 
     private var typed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -98,7 +100,7 @@ struct FindBookView: View {
                         }
                         .buttonStyle(.plain)
                     }
-                    Button(typed.isEmpty ? String(localized: "Type it in instead") : found.isEmpty ? String(localized: "Not in our list. Type it in") : String(localized: "Can’t find it? Type it in")) {
+                    Button(typed.isEmpty ? String(localized: "Type it in instead") : found.isEmpty && searched == typed ? String(localized: "Not in our list. Type it in") : String(localized: "Can’t find it? Type it in")) {
                         path.append(.type(typed))
                     }
                     .buttonStyle(PlainWords())
@@ -115,7 +117,7 @@ struct FindBookView: View {
             try? await Task.sleep(for: .milliseconds(120))
             guard !Task.isCancelled else { return }
             let result = await model.catalog?.search(typed) ?? []
-            if !Task.isCancelled { found = result }
+            if !Task.isCancelled { (found, searched) = (result, model.catalog == nil ? "" : typed) }
         }
     }
 }
@@ -165,6 +167,7 @@ struct ChooseShelfView: View {
     @Environment(\.dismiss) private var dismiss
     let book: Book
     let choose: (Book, Shelf) -> Void
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         let cost = model.unlimited ? nil : String(localized: "Uses 1 of your 10 free books")
@@ -172,7 +175,7 @@ struct ChooseShelfView: View {
             TopBar(title: String(localized: "Add this book"), icon: "chevron.left", label: String(localized: "Back")) { dismiss() }
             ScrollView {
                 VStack(spacing: 0) {
-                    HStack(alignment: .bottom, spacing: 18) {
+                    textSize.row(.bottom, spacing: 18) {
                         CoverView(book: book, width: 128)
                         VStack(alignment: .leading, spacing: 4) {
                             Text(book.title).headline(27).lineLimit(5).minimumScaleFactor(0.7)

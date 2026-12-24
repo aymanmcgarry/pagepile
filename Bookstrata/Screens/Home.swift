@@ -112,15 +112,15 @@ struct HomeHeader<Buttons: View>: View {
     /// Opens the stack styles, when this is the stack.
     var restyle: (() -> Void)?
     @ViewBuilder let buttons: Buttons
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            HStack(spacing: 8) {
-                Text(title).headline(32).lineLimit(1).minimumScaleFactor(0.6)
-                Spacer(minLength: 4)
-                buttons
+            textSize.row(spacing: 8) {
+                Text(title).headline(32).lineLimit(1).minimumScaleFactor(0.6).frame(maxWidth: .infinity, alignment: .leading).layoutPriority(-1)
+                HStack(spacing: 8) { buttons }
             }
-            HStack(spacing: 12) {
+            textSize.row(spacing: 12) {
                 if let note { Text(note).hanken(15, .semibold).foregroundStyle(Color.quiet) }
                 Spacer(minLength: 0)
                 if let restyle {
@@ -131,7 +131,7 @@ struct HomeHeader<Buttons: View>: View {
                 }
             }
         }
-        .padding(.horizontal, 20).padding(.top, 6).padding(.bottom, restyle == nil ? 12 : 2)
+        .padding(.horizontal, 20).padding(.top, 6).padding(.bottom, restyle == nil ? 12 : 2).belowWindowButtons()
     }
 }
 
@@ -210,14 +210,15 @@ struct StackView: View {
 struct ReadingRow: View {
     let book: Book
     let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 18) {
+            textSize.row(spacing: 18) {
                 CoverView(book: book, width: 92)
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Reading now").hanken(15, .semibold).foregroundStyle(Color.quiet)
-                    Text(book.title).hanken(22, .heavy).tracking(-0.5).foregroundStyle(Color.ink).lineLimit(2)
+                    Text(book.title).hanken(22, .heavy).tracking(-0.5).foregroundStyle(Color.ink).lineLimit(textSize.isAccessibilitySize ? 5 : 2)
                     Text(book.pages.map { String(localized: "Page \(book.page) of \($0)") } ?? String(localized: "Page \(book.page)")).hanken(15).foregroundStyle(Color.quiet).padding(.vertical, 4)
                     if let progress = book.progress { ProgressLine(value: progress).padding(.vertical, 6) }
                     Text("Update").hanken(15, .bold).foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 40)
@@ -240,6 +241,7 @@ struct WantToReadView: View {
     @Binding var showsList: Bool
     @Binding var sheet: HomeView.Sheet?
     @Binding var waiting: Waiting?
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         let books = model.library.wantToRead
@@ -275,12 +277,12 @@ struct WantToReadView: View {
     }
 
     private func row(_ book: Book) -> some View {
-        HStack(spacing: 16) {
+        textSize.row(spacing: 16) {
             Button { sheet = .detail(book.id) } label: {
-                HStack(spacing: 16) {
+                textSize.row(spacing: 16) {
                     CoverView(book: book, width: 72)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(book.title).hanken(20, .bold).tracking(-0.5).foregroundStyle(Color.ink).lineLimit(3)
+                        Text(book.title).hanken(20, .bold).tracking(-0.5).foregroundStyle(Color.ink).lineLimit(textSize.isAccessibilitySize ? 6 : 3)
                         if !book.author.isEmpty { Text(book.author).hanken(16).foregroundStyle(Color.quiet) }
                         if let pages = book.pages { Text(pages.pages).hanken(15).foregroundStyle(Color.quiet) }
                     }
@@ -366,13 +368,14 @@ struct BookRow: View {
     let book: Book
     let note: String
     var icon: String?
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         HStack(spacing: 14) {
             CoverView(book: book, width: 46)
             VStack(alignment: .leading, spacing: 2) {
-                Text(book.title).hanken(18, .bold).tracking(-0.3).foregroundStyle(Color.ink).lineLimit(2)
-                Text(note).hanken(15).foregroundStyle(Color.quiet).lineLimit(2)
+                Text(book.title).hanken(18, .bold).tracking(-0.3).foregroundStyle(Color.ink).lineLimit(textSize.isAccessibilitySize ? 6 : 2)
+                Text(note).hanken(15).foregroundStyle(Color.quiet).lineLimit(textSize.isAccessibilitySize ? 6 : 2)
             }
             .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
             if let icon {

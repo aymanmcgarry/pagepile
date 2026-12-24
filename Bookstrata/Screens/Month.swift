@@ -7,6 +7,7 @@ struct MonthView: View {
     @Environment(\.dismiss) private var dismiss
     @State var month: Day
     @State private var picture: UIImage?
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         let books = MonthInBooks(month, in: model.library)
@@ -20,9 +21,10 @@ struct MonthView: View {
                 ForEach(MonthInBooks.months(in: model.library), id: \.self) { one in Button(one.monthAndYear) { month = one } }
             } label: {
                 HStack(spacing: 6) {
-                    Text("Month").hanken(17, .bold).foregroundStyle(Color.ink)
-                    Spacer()
-                    Text(month.monthAndYear).hanken(17, .semibold)
+                    textSize.row(spacing: 6) {
+                        Text("Month").hanken(17, .bold).foregroundStyle(Color.ink).frame(maxWidth: .infinity, alignment: .leading)
+                        Text(month.monthAndYear).hanken(17, .semibold)
+                    }
                     Image(systemName: "chevron.up.chevron.down").font(.system(size: 13, weight: .bold))
                 }
                 .foregroundStyle(Color.brand).frame(minHeight: 52).contentShape(Rectangle())

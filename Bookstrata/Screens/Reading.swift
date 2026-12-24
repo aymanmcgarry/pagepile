@@ -13,6 +13,7 @@ struct PageView: View {
     @State private var finishing = false
     @State private var showsDetails = false
     @State private var showsOtherCopies = false
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         if let book = model.library.book(id) { screen(book) } else { Color.white.onAppear { dismiss() } }
@@ -22,65 +23,67 @@ struct PageView: View {
         let now = page ?? book.page
         let design = book.design
         let share = book.pages.map { min(1, Double(now) / Double(max(1, $0))) } ?? 0
-        return VStack(alignment: .leading, spacing: 0) {
-            HStack {
-                RoundButton(icon: "chevron.left", label: String(localized: "Back"), fill: .white.opacity(0.18), ink: .white) {
-                    // Going back keeps the page too, so nobody loses it by not pressing Save.
-                    if now == book.page { dismiss() } else if model.change({ try $0.setPage(now, for: id) }) {
-                        if now > book.page { model.gotAResult() }
-                        dismiss()
+        return ScrollsWhenHuge {
+            VStack(alignment: .leading, spacing: 0) {
+                HStack {
+                    RoundButton(icon: "chevron.left", label: String(localized: "Back"), fill: .white.opacity(0.18), ink: .white) {
+                        // Going back keeps the page too, so nobody loses it by not pressing Save.
+                        if now == book.page { dismiss() } else if model.change({ try $0.setPage(now, for: id) }) {
+                            if now > book.page { model.gotAResult() }
+                            dismiss()
+                        }
+                    }
+                    Spacer()
+                    RoundButton(icon: "ellipsis", label: String(localized: "Book details"), fill: .white.opacity(0.18), ink: .white) { showsDetails = true }
+                }
+                .padding(.top, 8).belowWindowButtons()
+                textSize.row(.bottom, spacing: 18) {
+                    CoverView(book: book, width: 120)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(book.title).hanken(28, .heavy).tracking(-0.8).lineLimit(4).minimumScaleFactor(0.6)
+                        Text(book.author).hanken(17).lineLimit(2)
                     }
                 }
-                Spacer()
-                RoundButton(icon: "ellipsis", label: String(localized: "Book details"), fill: .white.opacity(0.18), ink: .white) { showsDetails = true }
-            }
-            .padding(.top, 8)
-            HStack(alignment: .bottom, spacing: 18) {
-                CoverView(book: book, width: 120)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(book.title).hanken(28, .heavy).tracking(-0.8).lineLimit(4).minimumScaleFactor(0.6)
-                    Text(book.author).hanken(17).lineLimit(2)
-                }
-            }
-            .padding(.top, 20)
-            Spacer(minLength: 12)
-            Button {
-                typed = ""
-                typing = true
-            } label: {
-                VStack(alignment: .leading, spacing: 0) {
-                    Text("\(now)").font(.custom("HankenGrotesk-ExtraBold", fixedSize: 168)).tracking(-10)
-                        .lineLimit(1).minimumScaleFactor(0.4).contentTransition(.numericText(value: Double(now)))
-                    Text(book.pages.map { String(localized: "of \($0.formatted()) pages") } ?? String(localized: "Tap to type your page")).hanken(20, .semibold)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
-            }
-            .accessibilityLabel(book.pages.map { String(localized: "Page \(now) of \($0)") } ?? String(localized: "Page \(now)")).accessibilityHint("Type your page")
-            if book.pages != nil {
-                Button { showsOtherCopies = true } label: {
-                    Label { Text("Same place in another copy").hanken(17, .bold) } icon: { Image(systemName: "arrow.left.arrow.right").font(.system(size: 14, weight: .bold)) }
-                        .padding(.horizontal, 16).frame(minHeight: 44).background(.white.opacity(0.18), in: Capsule())
-                }
-                .padding(.top, 10)
-            }
-            Spacer(minLength: 12)
-            HStack(spacing: 10) {
-                ForEach([-10, 1, 10, 25], id: \.self) { step in
-                    Button {
-                        withAnimation(.easeOut(duration: 0.25)) { page = clamp(now + step, book) }
-                        UISelectionFeedbackGenerator().selectionChanged()
-                    } label: {
-                        Text(step < 0 ? "−\(-step)" : "+\(step)").hanken(20, .bold).frame(maxWidth: .infinity, minHeight: 58)
-                            .background(.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 14))
+                .padding(.top, 20)
+                Spacer(minLength: 12)
+                Button {
+                    typed = ""
+                    typing = true
+                } label: {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("\(now)").font(.custom("HankenGrotesk-ExtraBold", fixedSize: 168)).tracking(-10)
+                            .lineLimit(1).minimumScaleFactor(0.4).contentTransition(.numericText(value: Double(now)))
+                        Text(book.pages.map { String(localized: "of \($0.formatted()) pages") } ?? String(localized: "Tap to type your page")).hanken(20, .semibold)
                     }
-                    .accessibilityLabel(step < 0 ? String(localized: "Back \((-step).pages)") : String(localized: "Forward \(step.pages)"))
+                    .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
                 }
+                .accessibilityLabel(book.pages.map { String(localized: "Page \(now) of \($0)") } ?? String(localized: "Page \(now)")).accessibilityHint("Type your page")
+                if book.pages != nil {
+                    Button { showsOtherCopies = true } label: {
+                        Label { Text("Same place in another copy").hanken(17, .bold) } icon: { Image(systemName: "arrow.left.arrow.right").font(.system(size: 14, weight: .bold)) }
+                            .padding(.horizontal, 16).frame(minHeight: 44).background(.black.opacity(0.28), in: RoundedRectangle(cornerRadius: 22))
+                    }
+                    .padding(.top, 10)
+                }
+                Spacer(minLength: 12)
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: textSize.isAccessibilitySize ? 2 : 4), spacing: 10) {
+                    ForEach([-10, 1, 10, 25], id: \.self) { step in
+                        Button {
+                            withAnimation(.easeOut(duration: 0.25)) { page = clamp(now + step, book) }
+                            UISelectionFeedbackGenerator().selectionChanged()
+                        } label: {
+                            Text(step < 0 ? "−\(-step)" : "+\(step)").hanken(20, .bold).frame(maxWidth: .infinity, minHeight: 58)
+                                .background(.black.opacity(0.28), in: RoundedRectangle(cornerRadius: 14))
+                        }
+                        .accessibilityLabel(step < 0 ? String(localized: "Back \((-step).pages)") : String(localized: "Forward \(step.pages)"))
+                    }
+                }
+                textSize.row(spacing: 10) {
+                    Button("I finished it") { finishing = true }.buttonStyle(MainButtonStyle(ink: .white, outline: true))
+                    Button("Save") { save(now, book) }.buttonStyle(MainButtonStyle(fill: .white, ink: design.deep))
+                }
+                .padding(.top, 10).padding(.bottom, 10)
             }
-            HStack(spacing: 10) {
-                Button("I finished it") { finishing = true }.buttonStyle(MainButtonStyle(ink: .white, outline: true))
-                Button("Save") { save(now, book) }.buttonStyle(MainButtonStyle(fill: .white, ink: design.deep))
-            }
-            .padding(.top, 10).padding(.bottom, 10)
         }
         .foregroundStyle(.white)
         .padding(.horizontal, 20)
@@ -139,6 +142,7 @@ struct FinishView: View {
     let done: (Day, Int?) -> Void
     @State private var stars: Int?
     @State private var date = Date()
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         VStack(spacing: 0) {
@@ -147,7 +151,7 @@ struct FinishView: View {
                     ZStack(alignment: .top) {
                         book.design.band.padding(.top, -600)
                         CoverView(book: book, width: 169).padding(.top, 28).padding(.bottom, 26)
-                        HStack { RoundButton(icon: "xmark", label: String(localized: "Close"), fill: .white) { dismiss() }; Spacer() }.padding(.horizontal, 16).padding(.top, 8)
+                        HStack { RoundButton(icon: "xmark", label: String(localized: "Close"), fill: .white) { dismiss() }; Spacer() }.padding(.horizontal, 16).padding(.top, 8).belowWindowButtons()
                     }
                     VStack(alignment: .leading, spacing: 20) {
                         VStack(alignment: .leading, spacing: 6) {
@@ -155,8 +159,11 @@ struct FinishView: View {
                             Text([book.title, book.pages?.pages].compactMap { $0 }.listed).hanken(17).foregroundStyle(Color.quiet)
                         }
                         Stars(stars: $stars).padding(.leading, -8)
-                        DatePicker(selection: $date, in: ...Date(), displayedComponents: .date) { Text("Finished on").hanken(17, .bold) }
-                            .padding(.horizontal, 18).frame(minHeight: 56).background(Color.panel, in: RoundedRectangle(cornerRadius: 14))
+                        textSize.row(spacing: 8) {
+                            Text("Finished on").hanken(17, .bold).frame(maxWidth: .infinity, alignment: .leading).accessibilityHidden(true)
+                            DatePicker("Finished on", selection: $date, in: ...Date(), displayedComponents: .date).labelsHidden()
+                        }
+                        .padding(.horizontal, 18).padding(.vertical, 8).frame(minHeight: 56).background(Color.panel, in: RoundedRectangle(cornerRadius: 14))
                     }
                     .foregroundStyle(Color.ink).padding(20).padding(.top, 8)
                 }
@@ -178,6 +185,7 @@ struct BookDetailView: View {
     @State private var writing = false
     @State private var deleting = false
     @State private var waiting: Waiting?
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         if let book = model.library.book(id) { screen(book) } else { Color.white.onAppear { dismiss() } }
@@ -190,7 +198,7 @@ struct BookDetailView: View {
                 VStack(spacing: 0) {
                     VStack(spacing: 24) {
                         TopBar(title: title(book), ink: design.ink, fill: .white) { dismiss() }
-                        HStack(alignment: .bottom, spacing: 18) {
+                        textSize.row(.bottom, spacing: 18) {
                             CoverView(book: book, width: 128)
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(book.title).hanken(34, .heavy).tracking(-1.2).lineLimit(4).minimumScaleFactor(0.5)
@@ -204,22 +212,11 @@ struct BookDetailView: View {
                     .foregroundStyle(design.ink).padding(.bottom, 24)
                     .background { design.band.padding(.top, -600) }
                     rows(book).padding(.horizontal, 20).padding(.top, 10)
+                    // With the largest letters the buttons would cover the rows.
+                    if textSize.isAccessibilitySize { actions(book).padding(.top, 20) }
                 }
             }
-            VStack(spacing: 4) {
-                switch book.shelf {
-                case .finished:
-                    Button("Read it again") { if model.change({ try $0.readAgain(id, on: model.today) }) { dismiss() } }.buttonStyle(.soft)
-                case .wantToRead:
-                    Button("Start reading") {
-                        if !model.hasRoom { waiting = .start(book) } else if model.finish(.start(book)) { dismiss() }
-                    }
-                    .buttonStyle(.main)
-                case .reading: EmptyView()
-                }
-                Button("Delete this book") { deleting = true }.buttonStyle(PlainWords(color: .danger))
-            }
-            .padding(.horizontal, 20)
+            if !textSize.isAccessibilitySize { actions(book) }
         }
         .background(Color.white)
         .lightScreen()
@@ -230,6 +227,23 @@ struct BookDetailView: View {
         .fullScreenCover(isPresented: $writing) { NoteView(book: book) }
         .fullScreenCover(item: $waiting) { PaidView(waiting: $0) { dismiss() } }
         .showsProblems(model)
+    }
+
+    private func actions(_ book: Book) -> some View {
+        VStack(spacing: 4) {
+            switch book.shelf {
+            case .finished:
+                Button("Read it again") { if model.change({ try $0.readAgain(id, on: model.today) }) { dismiss() } }.buttonStyle(.soft)
+            case .wantToRead:
+                Button("Start reading") {
+                    if !model.hasRoom { waiting = .start(book) } else if model.finish(.start(book)) { dismiss() }
+                }
+                .buttonStyle(.main)
+            case .reading: EmptyView()
+            }
+            Button("Delete this book") { deleting = true }.buttonStyle(PlainWords(color: .danger))
+        }
+        .padding(.horizontal, 20)
     }
 
     private func title(_ book: Book) -> String {
@@ -328,16 +342,20 @@ struct DetailRow: View {
     let value: String
     var last = false
     let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         Button(action: action) {
             HStack {
-                Text(label).hanken(17, .bold).foregroundStyle(Color.ink)
-                Spacer()
-                Text(value).hanken(17).foregroundStyle(Color.quiet).lineLimit(1)
+                textSize.row(spacing: 8) {
+                    Text(label).hanken(17, .bold).foregroundStyle(Color.ink)
+                    Spacer(minLength: 0)
+                    Text(value).hanken(17).foregroundStyle(Color.quiet).lineLimit(1)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: "chevron.right").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.quiet)
             }
-            .frame(minHeight: 56).contentShape(Rectangle())
+            .padding(.vertical, 4).frame(minHeight: 56).contentShape(Rectangle())
             .overlay(alignment: .bottom) { if !last { Color.line.frame(height: 1) } }
         }
         .buttonStyle(.plain)
@@ -349,18 +367,18 @@ private struct DayRow: View {
     let label: String
     let day: Day?
     let change: (Day) -> Void
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
-        HStack {
-            Text(label).hanken(17, .bold).foregroundStyle(Color.ink)
-            Spacer()
+        textSize.row(spacing: 8) {
+            Text(label).hanken(17, .bold).foregroundStyle(Color.ink).frame(maxWidth: .infinity, alignment: .leading)
             if let day {
                 DatePicker(label, selection: Binding(get: { day.date() }, set: { change(Day($0)) }), in: ...max(Date(), day.date()), displayedComponents: .date).labelsHidden()
             } else {
                 Button("Add a date") { change(Day(Date())) }.buttonStyle(PlainWords())
             }
         }
-        .frame(minHeight: 56).overlay(alignment: .bottom) { Color.line.frame(height: 1) }
+        .padding(.vertical, 4).frame(minHeight: 56).overlay(alignment: .bottom) { Color.line.frame(height: 1) }
     }
 }
 

@@ -13,6 +13,7 @@ struct YearView: View {
     @State private var waiting: Waiting?
     @State private var settingGoal = false
     @State private var goal = ""
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         let shown = year ?? model.today.year
@@ -39,12 +40,12 @@ struct YearView: View {
                     if books.count > 0 { RoundButton(icon: "square.and.arrow.up", label: String(localized: "Share my year")) { sheet = .share } }
                     RoundButton(icon: "slider.horizontal.3", label: String(localized: "Settings")) { sheet = .settings }
                 }
-                .padding(.top, 6)
+                .padding(.top, 6).belowWindowButtons()
                 Button {
                     goal = String(books.goal)
                     settingGoal = true
                 } label: {
-                    HStack(alignment: .bottom, spacing: 12) {
+                    textSize.row(.bottom, spacing: 12) {
                         Text("\(books.count)").font(.hanken(92, .heavy, relativeTo: .largeTitle)).tracking(-5).foregroundStyle(Color.brand)
                             .lineLimit(1).minimumScaleFactor(0.5).padding(.vertical, -4)
                         VStack(alignment: .leading, spacing: 0) {
@@ -88,12 +89,13 @@ struct YearView: View {
             if model.unlimited { month = Month(id: day) } else { waiting = .month(day) }
         } label: {
             HStack(spacing: 10) {
-                Text("\(day.monthName) in books").hanken(17, .bold)
-                Spacer(minLength: 0)
-                if !model.unlimited { Text("Unlimited").hanken(14, .semibold) }
+                textSize.row(spacing: 10) {
+                    Text("\(day.monthName) in books").hanken(17, .bold).frame(maxWidth: .infinity, alignment: .leading)
+                    if !model.unlimited { Text("Unlimited").hanken(14, .semibold) }
+                }
                 Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold))
             }
-            .foregroundStyle(design.ink).padding(.horizontal, 14).frame(minHeight: 50)
+            .foregroundStyle(design.ink).padding(.horizontal, 14).padding(.vertical, 6).frame(minHeight: 50)
             .background(design.band, in: RoundedRectangle(cornerRadius: 12)).contentShape(Rectangle())
         }
         .buttonStyle(.plain).padding(.bottom, 14)

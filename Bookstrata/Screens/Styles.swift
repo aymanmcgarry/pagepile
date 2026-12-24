@@ -6,6 +6,7 @@ struct StylesView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var waiting: Waiting?
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         VStack(spacing: 0) {
@@ -27,7 +28,7 @@ struct StylesView: View {
     private func card(_ style: StackStyle) -> some View {
         VStack(spacing: 8) {
             StylePicture(style: style)
-            HStack(spacing: 12) {
+            textSize.row(spacing: 12) {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(style.name).hanken(19, .heavy).tracking(-0.4).foregroundStyle(Color.ink)
                     Text(words(style)).hanken(15, style == .newest ? .bold : .medium).foregroundStyle(style == .newest ? Color.brand : Color.quiet)

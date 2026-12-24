@@ -14,6 +14,7 @@ struct OtherCopyView: View {
     @State private var question: Question?
     @State private var first = ""
     @State private var second = ""
+    @Environment(\.dynamicTypeSize) private var textSize
 
     /// The book as it is saved now, with the lengths typed here a moment ago.
     private var saved: Book { model.library.book(book.id) ?? book }
@@ -23,7 +24,7 @@ struct OtherCopyView: View {
             TopBar(title: String(localized: "Same place, any copy"), ink: .white, fill: .white) { dismiss() }
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    HStack(alignment: .bottom, spacing: 16) {
+                    textSize.row(.bottom, spacing: 16) {
                         CoverView(book: book, width: 84)
                         Text("You’re on page \(place.page) of \(place.pages). Here is the same place in your other copies.")
                             .hanken(18, .semibold).fixedSize(horizontal: false, vertical: true)

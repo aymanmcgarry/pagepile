@@ -73,7 +73,7 @@ walk() {
   for test in "$@"; do only+=("-only-testing:BookstrataUITests/$test"); done
   xcodebuild test-without-building -project Bookstrata.xcodeproj -scheme Bookstrata -derivedDataPath build -destination "id=$phone" \
     -parallel-testing-enabled NO -resultBundlePath "$result" "${only[@]}" > walk.txt 2>&1 || fail=1
-  grep -E "error:|Test Case.*(passed|failed)|SUCCEEDED|FAILED|^AUDIT|^FIRST USE" walk.txt | sort -u | tee -a "$out/log.txt"
+  grep -E "error:|Test Case.*(passed|failed)|SUCCEEDED|FAILED|^AUDIT|^NOTE|^FIRST USE" walk.txt | sort -u | tee -a "$out/log.txt"
   xcrun xcresulttool export attachments --path "$result" --output-path all > /dev/null 2>&1
   mkdir -p "$out/walk"; find all \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.heic" -o -name "*.txt" -o -name manifest.json \) -size -5M -exec cp {} "$out/walk/" \; 2>/dev/null
 }
@@ -101,8 +101,8 @@ case $job in
       walk AccessibilityTests; } ;;
   older) start older "iPhone 16" 18.6 && { pictures older 1 8 9 11 13 16 22 23; drawn older; walk WalkthroughTests; } ;;
   newest)
-    start reader27 "iPhone 17" 27 && walk WalkthroughTests MoneyTests
-    xcrun simctl shutdown all
+    start reader27 "iPhone 17" 27 && walk WalkthroughTests MoneyTests ;;
+  wide)
     start big "iPhone 18 Pro Max" 27 && { pictures big $every; drawn big; }
     xcrun simctl shutdown all
     start pad "iPad (A16)" 27 && { pictures ipad 1 2 9 11 16 20; walk WalkthroughTests/testFirstBookFromTypingToTheStack; }

@@ -90,7 +90,7 @@ private struct FoundBooksView: View {
                 RoundButton(icon: "chevron.left", label: String(localized: "Back"), fill: .white, action: back)
                 Spacer()
             }
-            .padding(.leading, 16).padding(.top, 8).frame(maxHeight: 250, alignment: .top)
+            .padding(.leading, 16).padding(.top, 8).belowWindowButtons().frame(maxHeight: 250, alignment: .top)
             .background {
                 VStack(spacing: 0) {
                     ForEach(Array((plan.readOrReading + plan.wantToRead).prefix(48).enumerated()), id: \.offset) { index, book in

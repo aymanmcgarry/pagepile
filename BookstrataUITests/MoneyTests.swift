@@ -285,6 +285,11 @@ final class MoneyTests: ReaderTest {
         type("Walden", in: "Title")
         tap("Next")
         tap("Reading it now")
+        // Apple's pretend App Store can need a moment to forget the plan from the test before.
+        if !words("1 of 10 free books used").waitForExistence(timeout: 10) {
+            app.terminate()
+            open(priceIsNews: true)
+        }
         see("1 of 10 free books used")
     }
 

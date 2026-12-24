@@ -5,7 +5,7 @@ on:
     inputs:
       sets:
         description: 'Which sets, as a list'
-        default: '["current","small","older","newest","random","languages"]'
+        default: '["current","small","older","newest","wide","random","languages"]'
   push:
     branches: [mac]
 permissions:
@@ -20,15 +20,15 @@ jobs:
       # Mac machines are shared, so one at a time.
       max-parallel: 1
       matrix:
-        set: ${{ fromJSON(inputs.sets || '["current","small","older","newest","random","languages"]') }}
-    runs-on: ${{ matrix.set == 'newest' && 'xcode-27' || 'macos-15' }}
-    timeout-minutes: 60
+        set: ${{ fromJSON(inputs.sets || '["current","small","older","newest","wide","random","languages"]') }}
+    runs-on: ${{ (matrix.set == 'newest' || matrix.set == 'wide') && 'xcode-27' || 'macos-15' }}
+    timeout-minutes: 90
     steps:
       # The newest code, not the code from when the run was started, because the wait for a Mac can be long.
       - uses: actions/checkout@v4
         with:
           ref: main
-      - if: matrix.set != 'newest'
+      - if: matrix.set != 'newest' && matrix.set != 'wide'
         run: sudo xcode-select -s /Applications/Xcode_26.2.app
       - run: Tools/uat.sh ${{ matrix.set }} out
       - name: Put the results on their own branch

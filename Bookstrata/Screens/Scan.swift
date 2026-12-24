@@ -79,26 +79,28 @@ struct ScanView: View {
     }
 
     private var refused: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            ZStack(alignment: .top) {
-                Color(hex: 0xFFD02E).ignoresSafeArea()
-                Image(systemName: "barcode").resizable().scaledToFit().frame(width: 190).foregroundStyle(Color.ink)
-                    .overlay { Capsule().fill(Color(hex: 0xFF4A26)).frame(width: 240, height: 14).rotationEffect(.degrees(-32)) }
-                    .frame(maxHeight: .infinity).accessibilityHidden(true)
-                TopBar(icon: "chevron.left", label: String(localized: "Back"), fill: .white) { dismiss() }
-            }
-            .frame(maxHeight: .infinity)
-            VStack(alignment: .leading, spacing: 14) {
-                Text("No camera, no problem").headline(40)
-                Text("Search or type any book instead. You can turn the camera on later in Settings.").hanken(17).foregroundStyle(Color.quiet)
-                Spacer(minLength: 10)
-                Button("Search for a book") { path = [] }.buttonStyle(.main)
-                Button("Open iPhone Settings") {
-                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+        ScrollsWhenHuge {
+            VStack(alignment: .leading, spacing: 0) {
+                ZStack(alignment: .top) {
+                    Color(hex: 0xFFD02E).padding(.top, -200)
+                    Image(systemName: "barcode").resizable().scaledToFit().frame(width: 190).foregroundStyle(Color.ink)
+                        .overlay { Capsule().fill(Color(hex: 0xFF4A26)).frame(width: 240, height: 14).rotationEffect(.degrees(-32)) }
+                        .frame(maxHeight: .infinity).accessibilityHidden(true)
+                    TopBar(icon: "chevron.left", label: String(localized: "Back"), fill: .white) { dismiss() }
                 }
-                .buttonStyle(.soft)
+                .frame(minHeight: 220, maxHeight: .infinity)
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("No camera, no problem").headline(40).fixedSize(horizontal: false, vertical: true)
+                    Text("Search or type any book instead. You can turn the camera on later in Settings.").hanken(17).foregroundStyle(Color.quiet)
+                        .fixedSize(horizontal: false, vertical: true).padding(.bottom, 24)
+                    Button("Search for a book") { path = [] }.buttonStyle(.main)
+                    Button("Open iPhone Settings") {
+                        if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                    }
+                    .buttonStyle(.soft)
+                }
+                .padding(20)
             }
-            .padding(20)
         }
         .background(Color.white)
         .lightScreen()
@@ -113,17 +115,20 @@ struct CameraQuestion: View {
     let answered: (ScanView.Access) -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            ZStack {
-                Color(hex: 0xFFD02E).ignoresSafeArea()
-                Image(systemName: icon).resizable().scaledToFit().frame(width: 190).foregroundStyle(Color.ink).accessibilityHidden(true)
+        ScrollsWhenHuge {
+            VStack(alignment: .leading, spacing: 0) {
+                ZStack {
+                    Color(hex: 0xFFD02E).padding(.top, -200)
+                    Image(systemName: icon).resizable().scaledToFit().frame(width: 190).foregroundStyle(Color.ink).accessibilityHidden(true)
+                }
+                .frame(minHeight: 200, maxHeight: .infinity)
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(title).headline(40).fixedSize(horizontal: false, vertical: true)
+                    Text(text).hanken(17).foregroundStyle(Color.quiet).fixedSize(horizontal: false, vertical: true)
+                    Button("Continue") { Task { answered(await ScanView.Access.ask()) } }.buttonStyle(.main).padding(.top, 10)
+                }
+                .padding(20)
             }
-            VStack(alignment: .leading, spacing: 14) {
-                Text(title).headline(40)
-                Text(text).hanken(17).foregroundStyle(Color.quiet).fixedSize(horizontal: false, vertical: true)
-                Button("Continue") { Task { answered(await ScanView.Access.ask()) } }.buttonStyle(.main).padding(.top, 10)
-            }
-            .padding(20)
         }
         .background(Color.white)
         .lightScreen()

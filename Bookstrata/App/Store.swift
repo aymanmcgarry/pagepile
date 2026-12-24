@@ -87,6 +87,14 @@ final class Store {
                 owned = true
             }
         }
+        // On iOS 27 that list can lag behind, so the plan's own state has the last word.
+        if let state = try? await product?.subscription?.status.first?.state {
+            switch state {
+            case .expired, .revoked, .inBillingRetryPeriod: owned = false
+            case .subscribed, .inGracePeriod: owned = true
+            default: break
+            }
+        }
         set(owned)
         plan = await currentPlan()
     }

@@ -24,7 +24,7 @@ struct PaidView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         if !bought { RoundButton(icon: "xmark", label: String(localized: "Close")) { dismiss() } }
                     }
-                    .padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 12)
+                    .padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 12).belowWindowButtons()
                     picture
                     if bought {
                         VStack(alignment: .leading, spacing: 6) {
@@ -124,7 +124,7 @@ struct PaidView: View {
             if let book = waiting.book { top(book, number: pile.count + 1) }
             ForEach(pile.prefix(11), id: \.book.id) { book, note in
                 if bought {
-                    BandView(book: book, trailing: note, height: 23 + CGFloat(min(book.pages ?? 250, 900)) * 0.025, titleSize: 16).accessibilityHidden(true)
+                    BandView(book: book, trailing: note, height: 23 + CGFloat(min(book.pages ?? 250, 900)) * 0.025, titleSize: 16).dynamicTypeSize(.large).accessibilityHidden(true)
                 } else {
                     BandFill(color: book.design.band).frame(height: 9 + CGFloat(min(book.pages ?? 250, 900)) * 0.012).accessibilityHidden(true)
                 }
@@ -136,12 +136,11 @@ struct PaidView: View {
         if bought {
             BandView(book: book, trailing: String(localized: "Book \(number)"), height: 76, titleSize: 28)
         } else {
-            HStack {
-                Text(book.title).font(book.design.font(21)).lineLimit(1).minimumScaleFactor(0.6)
-                Spacer()
+            textSize.row(spacing: 8) {
+                Text(book.title).font(book.design.font(21)).lineLimit(textSize.isAccessibilitySize ? 3 : 1).minimumScaleFactor(0.6).frame(maxWidth: .infinity, alignment: .leading)
                 Text("Book \(number)").hanken(15, .bold)
             }
-            .foregroundStyle(Color.ink).padding(.horizontal, 14).frame(minHeight: 54)
+            .foregroundStyle(Color.ink).padding(.horizontal, 14).padding(.vertical, 6).frame(minHeight: 54)
             .background { RoundedRectangle(cornerRadius: 6).strokeBorder(Color(hex: 0xFF5A1F), lineWidth: 3) }
             .padding(.horizontal, 20).padding(.bottom, 10)
             .accessibilityElement(children: .combine)

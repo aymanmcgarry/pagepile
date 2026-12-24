@@ -65,7 +65,7 @@ struct Design {
 
     static let all: [Design] = [
         Design(0x0B3F68, 0xFFFFFF, cover: 0xFFFFFF, deep: 0x0B3F68, level: 0x1273B8, .wide),
-        Design(0xE8321F, 0xFFFFFF, cover: 0xFFE9D2, deep: 0x7A160B, level: 0xC4311F, .serif),
+        Design(0xD42A18, 0xFFFFFF, cover: 0xFFE9D2, deep: 0x7A160B, level: 0xC4311F, .serif),
         Design(0xFFB3CB, 0x7A0F3C, cover: 0x7A0F3C, deep: 0x7A0F3C, level: 0xC42A63, .serif, centered: true),
         Design(0xC8F04B, 0x12351F, cover: 0x12351F, deep: 0x12351F, level: 0x4C7A12, .condensed, centered: true),
         Design(0x1A1524, 0xFFFFFF, cover: 0xFFFFFF, deep: 0x0E0B14, level: 0x8E1020, .serif, centered: true),

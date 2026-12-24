@@ -64,6 +64,7 @@ struct RoundButton: View {
 
 /// The bar on top of every screen that opens over another.
 struct TopBar: View {
+    @Environment(\.dynamicTypeSize) private var textSize
     var title = ""
     var icon = "xmark"
     var label = String(localized: "Close")
@@ -73,14 +74,34 @@ struct TopBar: View {
 
     var body: some View {
         ZStack {
-            Text(title).hanken(19, .heavy).tracking(-0.4).foregroundStyle(ink).lineLimit(1).minimumScaleFactor(0.7)
-                .padding(.horizontal, 54).accessibilityAddTraits(.isHeader)
+            Text(title).hanken(19, .heavy).tracking(-0.4).foregroundStyle(ink).lineLimit(textSize.isAccessibilitySize ? 2 : 1).minimumScaleFactor(0.7)
+                .multilineTextAlignment(.center).padding(.horizontal, 54).accessibilityAddTraits(.isHeader)
             HStack {
                 RoundButton(icon: icon, label: label, fill: fill, action: action)
                 Spacer()
             }
         }
         .padding(.horizontal, 16).padding(.top, 8)
+        .belowWindowButtons()
+    }
+}
+
+// MARK: The largest letters
+
+extension DynamicTypeSize {
+    /// Side by side, or one under the other when the letters are too big for that.
+    func row(_ alignment: VerticalAlignment = .center, spacing: CGFloat) -> AnyLayout {
+        isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: min(spacing, 12))) : AnyLayout(HStackLayout(alignment: alignment, spacing: spacing))
+    }
+}
+
+/// Fills the screen, or scrolls when the letters are too big for that.
+struct ScrollsWhenHuge<Content: View>: View {
+    @Environment(\.dynamicTypeSize) private var textSize
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        if textSize.isAccessibilitySize { ScrollView { content } } else { content }
     }
 }
 
@@ -225,6 +246,9 @@ struct Field: View {
 }
 
 extension View {
+    /// On an iPad this app runs in a window, and the window's own buttons sit in the top left corner.
+    func belowWindowButtons() -> some View { padding(.top, WindowButtons.height) }
+
     /// White clock and battery, for screens with a dark top.
     func darkScreen() -> some View { preferredColorScheme(.dark) }
 
@@ -245,6 +269,13 @@ extension View {
             Text("Every book, date, star, note and cover photo goes, and your yearly goal. This can’t be undone. Copies you saved stay where you put them.")
         }
     }
+}
+
+@MainActor private enum WindowButtons {
+    static let height: CGFloat = {
+        guard #available(iOS 26, *), UIDevice.current.model.hasPrefix("iPad") else { return 0 }
+        return 36
+    }()
 }
 
 private struct ShowsProblems: ViewModifier {
