@@ -4053,25 +4053,25 @@
         }
       }
     },
-    "Save a file with every book, date and star. Cover photos you took are not in it. Opening a copy adds what’s missing and never removes anything.": {
+    "Save a file with every book, date and star, and the cover photos you took. Opening a copy adds what’s missing and never removes anything.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guarda un archivo con todos tus libros, fechas y estrellas. No incluye las fotos de portada que tomaste. Abrir una copia agrega lo que falta y nunca quita nada."
+            "value": "Guarda un archivo con todos tus libros, fechas y estrellas, y las fotos de portada que tomaste. Abrir una copia agrega lo que falta y nunca quita nada."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salve um arquivo com todos os livros, datas e estrelas. As fotos de capa que você tirou não vão junto. Abrir uma cópia adiciona o que falta e nunca remove nada."
+            "value": "Salve um arquivo com todos os livros, datas e estrelas, e as fotos de capa que você tirou. Abrir uma cópia adiciona o que falta e nunca remove nada."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "すべての本、日付、星をファイルに保存します。撮影した表紙の写真は含まれません。コピーを開くと、足りないものだけが追加され、何も削除されません。"
+            "value": "すべての本、日付、星と、撮影した表紙の写真をファイルに保存します。コピーを開くと、足りないものだけが追加され、何も削除されません。"
           }
         }
       }
@@ -4233,6 +4233,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "積んだ本を見る"
+          }
+        }
+      }
+    },
+    "Send feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar comentarios"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar comentários"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ご意見を送る"
           }
         }
       }
@@ -5226,25 +5249,25 @@
         }
       }
     },
-    "There is no account and no sign-up. The app has no server, no ads and no tracking, so nothing about you or your books reaches us.": {
+    "There is no account and no sign-up. The app has no server, no ads and no tracking, so nothing about you or your books reaches us unless you write to us.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No hay cuenta ni registro. La app no tiene servidor, anuncios ni rastreo, así que no nos llega nada sobre ti ni sobre tus libros."
+            "value": "No hay cuenta ni registro. La app no tiene servidor, anuncios ni rastreo, así que no nos llega nada sobre ti ni sobre tus libros, a menos que nos escribas."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não há conta nem cadastro. O app não tem servidor, anúncios nem rastreamento, então nada sobre você ou seus livros chega até nós."
+            "value": "Não há conta nem cadastro. O app não tem servidor, anúncios nem rastreamento, então nada sobre você ou seus livros chega até nós, a menos que você nos escreva."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アカウントも登録もありません。サーバー、広告、トラッキングもないので、あなたや本の情報が私たちに届くことはありません。"
+            "value": "アカウントも登録もありません。サーバー、広告、トラッキングもないので、お問い合わせいただいた場合を除き、あなたや本の情報が私たちに届くことはありません。"
           }
         }
       }

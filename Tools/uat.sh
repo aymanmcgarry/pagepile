@@ -64,7 +64,7 @@ walk() {
   for test in "$@"; do only+=("-only-testing:PagepileUITests/$test"); done
   xcodebuild test-without-building -project Pagepile.xcodeproj -scheme Pagepile -derivedDataPath build -destination "id=$phone" \
     -parallel-testing-enabled NO -resultBundlePath "$result" "${only[@]}" > walk.txt 2>&1 || fail=1
-  grep -E "error:|Test Case.*(passed|failed)|SUCCEEDED|FAILED|^AUDIT" walk.txt | sort -u | tee -a "$out/log.txt"
+  grep -E "error:|Test Case.*(passed|failed)|SUCCEEDED|FAILED|^AUDIT|^FIRST USE" walk.txt | sort -u | tee -a "$out/log.txt"
   xcrun xcresulttool export attachments --path "$result" --output-path all > /dev/null 2>&1
   mkdir -p "$out/walk"; find all \( -name "*.png" -o -name "*.jpg" -o -name "*.heic" -o -name manifest.json \) -exec cp {} "$out/walk/" \; 2>/dev/null
 }
@@ -119,12 +119,12 @@ END
     xcodebuild build -project Pagepile.xcodeproj -scheme Pagepile -configuration Release -derivedDataPath release \
       -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO -quiet > release.txt 2>&1 || { tail -30 release.txt >> "$out/log.txt"; fail=1; }
     real=release/Build/Products/Release-iphoneos/Pagepile.app
-    for word in Middlemarch picturePrice startOver "Page edges" "Cover wall" "Big type" Midnight "Book number"; do
+    for word in Middlemarch picturePrice startOver noSpace "Page edges" "Cover wall" "Big type" Midnight "Book number"; do
       if strings - "$real/Pagepile" | grep -q "$word"; then log "FAILED release build contains $word"; fail=1; else log "release build is free of: $word"; fi
     done
     # Spanish, Portuguese and Japanese stay out of the released app until the owner turns them on.
     if [ -n "$(find "$real" -maxdepth 1 -name "*.lproj" ! -name "en.lproj" ! -name "Base.lproj")" ]; then log "FAILED release build contains another language"; fail=1; else log "release build is English only"; fi
-    strings - "$real/Pagepile" | grep -oE "https?://[^ ]+" | sort -u | sed 's/^/address in the app: /' | tee -a "$out/log.txt"
+    strings - "$real/Pagepile" | grep -oE "(https?://|mailto:)[^ ]+" | sort -u | sed 's/^/address in the app: /' | tee -a "$out/log.txt"
     log "release size: $(du -sm "$real" | cut -f1) MB"
     start random "iPhone 17" 26.2 && {
       ( while sleep 60; do ps axo rss,comm | awk '/Pagepile.app\/Pagepile$/ {print "memory MB:", int($1/1024)}'; done >> "$out/memory.txt" ) &

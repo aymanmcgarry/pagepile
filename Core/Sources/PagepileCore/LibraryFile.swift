@@ -5,6 +5,8 @@ public struct LibraryFile: Sendable {
     private struct Saved: Codable {
         var version = 1
         var library: Library
+        /// The reader's cover photos by file name. Only in the copy a reader saves; on the phone they are files of their own.
+        var photos: [String: Data]?
     }
 
     public enum Problem: Error, Equatable {
@@ -44,20 +46,23 @@ public struct LibraryFile: Sendable {
     }
 
     /// The same format is used for the copy a reader saves from Settings.
-    public static func encode(_ library: Library) throws -> Data {
+    public static func encode(_ library: Library, photos: [String: Data]? = nil) throws -> Data {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         encoder.outputFormatting = [.sortedKeys]
-        return try encoder.encode(Saved(library: library))
+        return try encoder.encode(Saved(library: library, photos: photos))
     }
 
-    public static func decode(_ data: Data) throws -> Library {
+    public static func decode(_ data: Data) throws -> Library { try open(data).library }
+
+    /// Everything in a copy the reader saved.
+    public static func open(_ data: Data) throws -> (library: Library, photos: [String: Data]) {
         struct Version: Codable { var version: Int }
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         guard let version = try? decoder.decode(Version.self, from: data).version else { throw Problem.unreadable }
         guard version <= 1 else { throw Problem.tooNew }
         guard let saved = try? decoder.decode(Saved.self, from: data) else { throw Problem.unreadable }
-        return saved.library
+        return (saved.library, saved.photos ?? [:])
     }
 }

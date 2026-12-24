@@ -8,6 +8,11 @@ struct SettingsView: View {
     static let terms = URL(string: "https://jobcatcherapp.com/terms")!
     static let privacy = URL(string: "https://jobcatcherapp.com/privacy/pagepile")!
     static let help = URL(string: "https://jobcatcherapp.com/support/pagepile")!
+    /// Opens an email the reader writes and sends themselves. The version helps to answer it.
+    static var feedback: URL {
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+        return URL(string: "mailto:inquiries@jobcatcherapp.com?subject=Pagepile%20\(version)")!
+    }
 
     private enum Sheet: String, Identifiable { case styles, goodreads, backup, privacy, help; var id: String { rawValue } }
 
@@ -19,6 +24,7 @@ struct SettingsView: View {
     @State private var managing = false
     @State private var explainingReminder = false
     @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
     @AppStorage("reminderOn") private var reminderOn = false
     @AppStorage("reminderMinutes") private var reminderMinutes = 21 * 60
 
@@ -51,7 +57,8 @@ struct SettingsView: View {
                         DetailRow(label: String(localized: "Restore purchase"), value: "") { Task { await restore() } }
                         DetailRow(label: String(localized: "Terms"), value: "") { openURL(SettingsView.terms) }
                         DetailRow(label: String(localized: "Privacy"), value: "") { sheet = .privacy }
-                        DetailRow(label: String(localized: "Get help"), value: "", last: true) { sheet = .help }
+                        DetailRow(label: String(localized: "Get help"), value: "") { sheet = .help }
+                        DetailRow(label: String(localized: "Send feedback"), value: "", last: true) { sendFeedback() }
                     }
                 }
                 .foregroundStyle(Color.ink).padding(16)
@@ -59,6 +66,10 @@ struct SettingsView: View {
         }
         .background(Color(hex: 0xEDEFF4))
         .lightScreen()
+        .task(id: scenePhase) {
+            // Notifications can be turned off later in iPhone Settings. The switch must not say on when nothing will come.
+            if scenePhase == .active, reminderOn, await !Reminder.isAllowed() { await remind(false) }
+        }
         .alert("How many books a year?", isPresented: $settingGoal) {
             TextField("Books", text: $goal).keyboardType(.numberPad)
             Button("Cancel", role: .cancel) {}
@@ -121,6 +132,11 @@ struct SettingsView: View {
         }
     }
 
+    private func sendFeedback() {
+        // Without an email app on the phone, our help page has the address.
+        openURL(SettingsView.feedback) { opened in if !opened { openURL(SettingsView.help) } }
+    }
+
     private func restore() async {
         model.problem = await model.store.restore() ? String(localized: "Unlimited is on.") : String(localized: "No active plan was found for this Apple Account.")
     }
@@ -145,7 +161,7 @@ private struct BackupView: View {
     var body: some View {
         WordsPage(title: String(localized: "Back up my books"), close: { dismiss() }) {
             WordsPart(String(localized: "Your iPhone’s backup"), String(localized: "Your books are part of your iPhone’s own backup. If iCloud Backup is on in iPhone Settings, they come back when you set up a new phone."))
-            WordsPart(String(localized: "A copy of your own"), String(localized: "Save a file with every book, date and star. Cover photos you took are not in it. Opening a copy adds what’s missing and never removes anything."))
+            WordsPart(String(localized: "A copy of your own"), String(localized: "Save a file with every book, date and star, and the cover photos you took. Opening a copy adds what’s missing and never removes anything."))
         } buttons: {
             Button("Save a copy") {
                 do { copy = SavedCopy(data: try model.savedCopy()); saving = true } catch { model.problem = String(localized: "The copy couldn’t be made.") }
@@ -166,7 +182,7 @@ struct PrivacyView: View {
 
     var body: some View {
         WordsPage(title: String(localized: "Privacy"), close: { dismiss() }) {
-            WordsPart(String(localized: "Your books stay on your iPhone"), String(localized: "There is no account and no sign-up. The app has no server, no ads and no tracking, so nothing about you or your books reaches us."))
+            WordsPart(String(localized: "Your books stay on your iPhone"), String(localized: "There is no account and no sign-up. The app has no server, no ads and no tracking, so nothing about you or your books reaches us unless you write to us."))
             WordsPart(String(localized: "Camera and photos"), String(localized: "The camera reads a barcode or takes a cover photo when you ask it to. Cover photos are kept on your iPhone."))
             WordsPart(String(localized: "Paying"), String(localized: "Apple handles the subscription. We never see your name or card."))
         } buttons: {

@@ -10,6 +10,11 @@ enum Reminder {
         await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .notDetermined
     }
 
+    /// False when the reader has since turned notifications off in iPhone Settings.
+    static func isAllowed() async -> Bool {
+        await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .authorized
+    }
+
     /// Asks permission the first time. Returns false when the reader has said no.
     static func turnOn(hour: Int, minute: Int) async -> Bool {
         let center = UNUserNotificationCenter.current()

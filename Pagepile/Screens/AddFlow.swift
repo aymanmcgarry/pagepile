@@ -13,7 +13,7 @@ struct AddFlow: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            FindBookView(path: $path) { dismiss() }
+            FindBookView(path: $path, close: leave)
                 .toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(for: Step.self) { step in
                     Group {
@@ -34,7 +34,7 @@ struct AddFlow: View {
         }
         // Set here because the screens under the top one would otherwise still have a say.
         .preferredColorScheme(path.last == .scan && camera == .allowed ? .dark : .light)
-        .fullScreenCover(item: $waiting) { PaidView(waiting: $0) { dismiss() } }
+        .fullScreenCover(item: $waiting) { PaidView(waiting: $0) { leave() } }
         .showsProblems(model)
     }
 
@@ -57,8 +57,13 @@ struct AddFlow: View {
             waiting = .add(book)
         } else if model.finish(.add(book)) {
             if book.shelf == .finished { model.gotAResult() }
-            dismiss()
+            leave()
         }
+    }
+
+    private func leave() {
+        Draft.forget()
+        dismiss()
     }
 }
 
@@ -125,14 +130,17 @@ struct TypeInView: View {
     init(title: String, isbn: String? = nil, next: @escaping (Book) -> Void) {
         // A scanned number that is not in the list arrives as "isbn:9780306406157".
         let scanned = title.hasPrefix("isbn:") ? String(title.dropFirst(5)) : nil
-        _draft = State(initialValue: Draft(title: scanned == nil ? title : ""))
+        _draft = State(initialValue: title.isEmpty ? Draft.kept ?? Draft(title: "") : Draft(title: scanned == nil ? title : ""))
         self.isbn = isbn ?? scanned
         self.next = next
     }
 
     var body: some View {
         VStack(spacing: 0) {
-            TopBar(title: String(localized: "Type it in"), icon: "chevron.left", label: String(localized: "Back")) { dismiss() }
+            TopBar(title: String(localized: "Type it in"), icon: "chevron.left", label: String(localized: "Back")) {
+                Draft.forget()
+                dismiss()
+            }
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     if isbn != nil {
@@ -147,6 +155,7 @@ struct TypeInView: View {
         }
         .background(Color.white)
         .lightScreen()
+        .onChange(of: draft) { draft.keep() }
     }
 }
 

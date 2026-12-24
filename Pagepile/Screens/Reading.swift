@@ -5,6 +5,7 @@ import SwiftUI
 struct PageView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     let id: Book.ID
     @State private var page: Int?
     @State private var typing = false
@@ -87,6 +88,10 @@ struct PageView: View {
             TextField("Page", text: $typed).keyboardType(.numberPad)
             Button("Cancel", role: .cancel) {}
             Button("Set") { if let number = Int(typed) { withAnimation { page = clamp(number, book) } } }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // A phone call or another app can be the last thing that happens here, so the page is kept now.
+            if phase == .background, now != book.page { model.change { try $0.setPage(now, for: id) } }
         }
         .fullScreenCover(isPresented: $finishing) {
             FinishView(book: book) { day, stars in

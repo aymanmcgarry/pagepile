@@ -81,9 +81,13 @@ final class AppModel {
             UserDefaults.standard.removeObject(forKey: AppModel.styleKey)
             UserDefaults.standard.removeObject(forKey: AppModel.finishedKey)
             UserDefaults.standard.removeObject(forKey: AppModel.priceSeenKey)
+            Draft.forget()
         }
-        #endif
+        // Nothing can be saved here, as on a phone with no space left.
+        let file = LibraryFile(url: UserDefaults.standard.bool(forKey: "noSpace") ? URL(filePath: "/dev/null/library.json") : folder.appending(path: "library.json"))
+        #else
         let file = LibraryFile(url: folder.appending(path: "library.json"))
+        #endif
         let store = Store()
         store.listen()
         do {
@@ -177,27 +181,38 @@ final class AppModel {
 
     // MARK: A copy of everything, saved by the reader
 
-    func savedCopy() throws -> Data { try LibraryFile.encode(library) }
+    func savedCopy() throws -> Data { try LibraryFile.encode(library, photos: photos.files(library.books.compactMap(\.photo))) }
 
     /// Adds the books from a saved copy that are not here yet, and never removes any.
     func open(savedCopy data: Data) {
         do {
-            let copy = try LibraryFile.decode(data)
+            let copy = try LibraryFile.open(data)
             if savedBooksAreUnreadable {
-                try file?.save(copy)
-                library = copy
+                guard bringPhotos(of: copy.library.books, from: copy.photos), change({ $0 = copy.library }) else { return }
                 savedBooksAreUnreadable = false
                 return
             }
-            let plan = library.plan(for: copy.books)
+            let plan = library.plan(for: copy.library.books)
             // These books were already the reader's, so they come back even past the free limit.
-            if change({ $0.bring(plan, unlimited: true) }) {
+            if bringPhotos(of: plan.readOrReading + plan.wantToRead, from: copy.photos), change({ $0.bring(plan, unlimited: true) }) {
                 problem = plan.total == 0 ? String(localized: "Every book in that copy is already here.") : plan.total == 1 ? String(localized: "1 book is back.") : String(localized: "\(plan.total) books are back.")
             }
         } catch LibraryFile.Problem.tooNew {
             problem = String(localized: "That copy was made by a newer version of the app. Update the app, then try again.")
         } catch {
             problem = String(localized: "That file isn’t a copy of your books.")
+        }
+    }
+
+    private func bringPhotos(of books: [Book], from files: [String: Data]) -> Bool {
+        do {
+            for name in books.compactMap(\.photo) {
+                if let data = files[name] { try photos.restore(data, as: name) }
+            }
+            return true
+        } catch {
+            problem = String(localized: "That didn’t save. Your iPhone may be out of space.")
+            return false
         }
     }
 }

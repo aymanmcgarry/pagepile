@@ -105,6 +105,47 @@ private func list(_ rows: String...) throws -> GoodreadsList { try GoodreadsList
         #expect(try file.load() == one)
     }
 
+    /// Every version of the app must open what the versions before it saved. Add a new file here when the format changes, and keep the old ones.
+    @Test(arguments: [
+        #"{"library":{"books":[{"added":"2023-11-14T22:13:20Z","author":"Jane Austen","cover":3,"finishes":[{"day":"2026-07-12","stars":4}],"id":"6B1D3C0E-1111-4A2B-8C3D-000000000001","page":0,"pages":474,"shelf":"finished","title":"Emma"}],"goal":20},"version":1}"#,
+    ])
+    func opensWhatEarlierVersionsSaved(text: String) throws {
+        let file = file()
+        try FileManager.default.createDirectory(at: file.url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data(text.utf8).write(to: file.url)
+        let library = try file.load()
+        #expect(library.goal == 20)
+        #expect(library.books.map(\.title) == ["Emma"])
+        #expect(library.books[0].finishes == [Finish(day: Day("2026-07-12"), stars: 4)])
+        // Saving it again and opening it loses nothing.
+        try file.save(library)
+        #expect(try file.load() == library)
+    }
+
+    @Test func theFileOnThePhoneCarriesItsVersion() throws {
+        let file = file()
+        try file.save(one)
+        let saved = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file.url)) as? [String: Any])
+        #expect(saved["version"] as? Int == 1)
+    }
+
+    @Test func aSavedCopyCarriesTheCoverPhotos() throws {
+        let photos = ["a.jpg": Data([1, 2, 3])]
+        let copy = try LibraryFile.open(try LibraryFile.encode(one, photos: photos))
+        #expect(copy.library == one && copy.photos == photos)
+        #expect(try LibraryFile.open(try LibraryFile.encode(one)).photos.isEmpty)
+    }
+
+    @Test func aSaveThatFailsLeavesTheBooksThatWereThere() throws {
+        let file = file()
+        try file.save(one)
+        // A folder in the way stops the save, as a full phone does.
+        let previous = file.url.appendingPathExtension("previous")
+        try FileManager.default.createDirectory(at: previous.appendingPathComponent("full"), withIntermediateDirectories: true)
+        #expect(throws: (any Error).self) { try file.save(Library()) }
+        #expect(try file.load() == one)
+    }
+
     @Test func refusesFilesItCannotUnderstand() {
         #expect(throws: LibraryFile.Problem.unreadable) { try LibraryFile.decode(Data("hello".utf8)) }
         #expect(throws: LibraryFile.Problem.tooNew) { try LibraryFile.decode(Data("{\"version\":2}".utf8)) }

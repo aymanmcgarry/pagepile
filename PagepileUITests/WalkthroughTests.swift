@@ -127,6 +127,7 @@ final class WalkthroughTests: ReaderTest {
             see(words)
             tap("Close")
         }
+        XCTAssertTrue(button("Send feedback").exists)
         tap("Import from Goodreads")
         see("Bring your whole list")
         tap("Back")
@@ -174,5 +175,66 @@ final class WalkthroughTests: ReaderTest {
         for _ in 0..<6 { app.swipeUp(velocity: .fast) }
         tap("Year")
         see("100")
+    }
+
+    // MARK: First use, and what can interrupt it
+
+    /// The goal for a new person is 2 minutes from first opening to a book on the stack. A robot is quicker, so this only proves there is room.
+    func testTheFirstBookIsOnTheStackWellWithinTwoMinutes() {
+        openFresh()
+        let start = Date()
+        tap("Add your first book")
+        type("pride and prej", in: "Title or author")
+        tap("Cover of Pride and Prejudice")
+        tap("Finished it")
+        tap("Add to my stack")
+        see("1 finished, 1 of 10 free books used")
+        let seconds = Date().timeIntervalSince(start)
+        print("FIRST USE \(Int(seconds)) seconds")
+        XCTAssertLessThan(seconds, 60)
+    }
+
+    func testLeavingForAPhoneCallKeepsThePage() {
+        openFresh()
+        typeInFirstBook("Emma")
+        tap("Reading it now")
+        tap("Cover of Emma")
+        tap("Forward 25 pages")
+        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 10) || app.state == .runningBackgroundSuspended)
+        sleep(1)
+        app.terminate()
+        open()
+        see("Page 25")
+    }
+
+    func testAHalfTypedBookSurvivesTheAppClosing() {
+        openFresh()
+        tap("Add your first book")
+        tap("Type it in instead")
+        type("Dubliners", in: "Title")
+        type("James Joyce", in: "Author (optional)")
+        app.terminate()
+        open()
+        tap("Add your first book")
+        tap("Type it in instead")
+        XCTAssertTrue(app.textFields["Title"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.textFields["Title"].value as? String, "Dubliners")
+        XCTAssertEqual(app.textFields["Author (optional)"].value as? String, "James Joyce")
+        // Leaving on purpose lets it go.
+        tap("Back")
+        tap("Type it in instead")
+        XCTAssertTrue(app.textFields["Title"].waitForExistence(timeout: 10))
+        XCTAssertNotEqual(app.textFields["Title"].value as? String, "Dubliners")
+    }
+
+    func testAFullPhoneSaysSoAndKeepsTheBookOnScreen() {
+        openFresh(["-noSpace", "YES"])
+        typeInFirstBook("Emma")
+        tap("Reading it now")
+        see("That didn’t save. Your iPhone may be out of space.")
+        app.alerts.buttons["OK"].tap()
+        see("Emma")
+        see("0 of 10 free books used")
     }
 }

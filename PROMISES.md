@@ -29,6 +29,34 @@ Core tests run on Linux after every change. The others run on simulated iPhones 
 | Opening a saved copy never removes anything | Back up my books | `importingTwiceAddsNothing`, `aDamagedFileFallsBackToTheSaveBefore` |
 | No account, no server, no tracking | Privacy | `random` set lists every internet address in the app: only our terms, privacy and help pages |
 
+## Why someone comes back next week
+
+They have read more pages, and moving the page on takes two taps and shows how far they are. When the book is done it lands on their stack, which they want to see grow. The reminder is off until they turn it on, so none of this depends on it.
+
+## When something interrupts
+
+Nothing the reader made may be lost.
+
+| What happens | What the app does | Test |
+| --- | --- | --- |
+| No internet | Everything works except buying. The paid screen says the App Store can't be reached | `testNoAppStoreMeansTryAgainAndNeverABlankPrice`, `testWithNoPriceTheStackStaysOpen` |
+| A phone call or another app while moving a page | The new page is saved at once | `testLeavingForAPhoneCallKeepsThePage` |
+| The app closes while a new book is being typed | The title, author, pages and photo are still there next time | `testAHalfTypedBookSurvivesTheAppClosing` |
+| The app closes while a saved book is being edited | The last saved version stays. The unsaved edit is gone | By hand |
+| The app closes during a purchase | Apple finishes it later, and nobody pays twice | `testAnInterruptedPurchaseFinishesLaterWithoutPayingTwice` |
+| Camera permission removed later | Search and typing still work, with a way to iPhone Settings | `testRefusingTheCameraStillLeadsToABook` |
+| Notification permission removed later | The reminder switch in Settings turns off, so it never says on when nothing will come | By hand |
+| The phone is full | The app says it didn't save. The books that were there stay | `testAFullPhoneSaysSoAndKeepsTheBookOnScreen`, `aSaveThatFailsLeavesTheBooksThatWereThere` |
+| The saved file is damaged | The save before it is used | `aDamagedFileFallsBackToTheSaveBefore` |
+| The plan ends | Every book stays and can be edited, saved to a file and deleted | `thePlanEndingLocksNoBook`, `testAPlanThatRanOutKeepsEveryBook` |
+
+## Saved data
+
+- The file on the phone and the copy a reader saves carry a version number (`theFileOnThePhoneCarriesItsVersion`). It is 1.
+- Every update must open what earlier versions saved: `opensWhatEarlierVersionsSaved` holds one real file for each version.
+- The free copy holds every book, date, star and cover photo (`aSavedCopyCarriesTheCoverPhotos`). Deleting a book deletes its photo.
+- Oldest iPhone software: iOS 18.
+
 ## Limits
 
 - Books 1 to 10 are free. A book counts once it is being read or finished.
@@ -65,8 +93,10 @@ Core tests run on Linux after every change. The others run on simulated iPhones 
 | Tap the book | Same |
 | Reading it now, Finished it or Want to read | Decides where it goes and shows what it costs |
 
+`testTheFirstBookIsOnTheStackWellWithinTwoMinutes` times this on a fresh install. A new person must do it within 2 minutes, which only a person can prove.
+
 Four taps and a few letters. Updating a page is two taps: the book, then a page button.
 
 ## Left to a person
 
-Real barcodes, Home Screen backup and restore, VoiceOver by ear, and a new person trying it unaided.
+Real barcodes, scanning in Low Power Mode and on a warm phone, Send feedback opening the email app, notification permission removed later, a new person timed from first opening, Home Screen backup and restore, VoiceOver by ear, and a new person trying it unaided.
