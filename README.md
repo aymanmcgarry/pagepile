@@ -23,9 +23,9 @@ Launch with `-demo 11` to open step 11 with sample books (1 to 25, debug builds 
 
 ## Languages
 
-Every sentence is in `Pagepile/Resources/Localizable.xcstrings` in English, Spanish (Mexico), Portuguese (Brazil) and Japanese. `Tools/words.py` fails when one is missing.
+Every sentence is in `Pagepile/Resources/Localizable.xcstrings` in English and nine other languages. `es` is the Spanish of Mexico and Latin America, `es-ES` is Spain's, `fr` is for France and Canada. `Tools/words.py` fails when one is missing.
 
-The released app is English only. The Release setting `EXCLUDED_SOURCE_FILE_NAMES = "*.xcstrings"` leaves the other languages out. Delete that line to turn them on, after:
+The released app is English only. The Release setting `EXCLUDED_SOURCE_FILE_NAMES = "*.xcstrings"` leaves the other languages out. They go live in two updates: first Spanish (Mexico), Portuguese (Brazil), Japanese and German, then French, Spanish (Spain), Italian, Korean and Traditional Chinese. To turn some on, delete that line and run `Tools/words.py --keep es,pt-BR,ja,de` in the release branch, which takes the others out of the lists. A language goes live only after:
 
 - a fluent reader has checked the paid screen, the renewal words and Settings in each language
 - the store page, its pictures, the subscription's name and the web pages are in that language

@@ -27,6 +27,42 @@
             "state": "translated",
             "value": "Pagepileは本を追加するためにカメラを使います。たとえば、小説の裏表紙のバーコードにかざすとタイトルと著者名が入力され、表紙を撮影することもできます。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagepile nutzt die Kamera, um Bücher hinzuzufügen. Richte sie zum Beispiel auf den Strichcode hinten auf einem Roman, um Titel und Autor einzutragen, oder fotografiere das Cover."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagepile utilise l’appareil photo pour ajouter des livres. Par exemple, visez le code-barres au dos d’un roman pour remplir le titre et l’auteur, ou prenez la couverture en photo."
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagepile usa la cámara para añadir libros. Por ejemplo, apunta al código de barras de una novela para poner el título y el autor, o haz una foto de la portada."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagepile usa la fotocamera per aggiungere libri. Per esempio, inquadra il codice a barre sul retro di un romanzo per inserire titolo e autore, oppure fotografa la copertina."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagepile은 책을 추가하기 위해 카메라를 사용합니다. 예를 들어 소설 뒤표지의 바코드를 비추면 제목과 저자가 입력되고, 표지를 촬영할 수도 있습니다."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagepile 使用相機來加入書籍。例如，對準小說背面的條碼即可填入書名和作者，也可以拍攝封面。"
+          }
         }
       }
     },
@@ -55,6 +91,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pagepileは、あなたが操作したときに画像を写真に保存します。たとえば「画像を共有」から「画像を保存」を選ぶと、1年の読書記録を残せます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagepile sichert ein Bild in deinen Fotos, wenn du es möchtest. Tippe zum Beispiel auf „Bild teilen“ und dann auf „Bild sichern“, um dein Jahr in Büchern zu behalten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagepile enregistre une image dans vos photos quand vous le demandez. Par exemple, touchez « Partager l’image », puis « Enregistrer l’image », pour garder votre année en livres."
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagepile guarda una imagen en tus fotos cuando se lo pides. Por ejemplo, toca «Compartir imagen» y luego «Guardar imagen» para conservar tu año en libros."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagepile salva un’immagine nelle tue foto quando lo chiedi tu. Per esempio, tocca “Condividi immagine” e poi “Salva immagine” per conservare il tuo anno in libri."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagepile은 사용자가 원할 때 이미지를 사진에 저장합니다. 예를 들어 ‘이미지 공유’를 탭한 다음 ‘이미지 저장’을 탭하면 1년의 독서 기록을 간직할 수 있습니다."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagepile 會在你要求時將圖片儲存到照片。例如，點一下「分享圖片」，再點「儲存影像」，即可保留你的年度閱讀回顧。"
           }
         }
       }

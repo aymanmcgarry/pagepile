@@ -3,11 +3,12 @@
 
   Tools/words.py            check
   Tools/words.py --list     print every sentence the code uses
+  Tools/words.py --keep es,pt-BR,ja,de     take every other language out of the lists, for a release
 """
 import json, pathlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
-languages = ["es", "pt-BR", "ja"]
+languages = ["es", "pt-BR", "ja", "de", "fr", "es-ES", "it", "ko", "zh-Hant"]
 views = r"(?:Text|Button|Link|TextField|SharePreview|String|\.alert|\.confirmationDialog|\.accessibilityLabel|\.accessibilityHint)"
 
 
@@ -53,6 +54,14 @@ def main():
     if "--list" in sys.argv:
         for key, file in words.items():
             print(f"{file}\t{key}")
+        return 0
+    if "--keep" in sys.argv:
+        kept = {"en", *sys.argv[sys.argv.index("--keep") + 1].split(",")}
+        for file in (root / "Pagepile/Resources").glob("*.xcstrings"):
+            content = json.loads(file.read_text())
+            for entry in content["strings"].values():
+                entry["localizations"] = {language: words for language, words in entry["localizations"].items() if language in kept}
+            file.write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n")
         return 0
     problems = []
     app = json.loads((root / "Pagepile/Resources/Localizable.xcstrings").read_text())["strings"]

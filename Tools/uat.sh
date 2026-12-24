@@ -107,7 +107,7 @@ for file in tree.parse(sys.argv[1]).iter(space + "file"):
         if unit.find(space + "target") is None and re.search(r"[^\W\d_]", re.sub(r"%(\d\$)?(@|lld)|Pagepile", "", words)):
             print("NOT TRANSLATED", file.get("original"), repr(words))
 END
-    start words "iPhone SE (3rd generation)" 26.2 && for language in "es MX" "pt-BR BR" "ja JP"; do
+    start words "iPhone SE (3rd generation)" 26.2 && for language in "es MX" "pt-BR BR" "ja JP" "de DE" "fr FR" "es-ES ES" "it IT" "ko KR" "zh-Hant TW"; do
       set -- $language
       xcrun simctl spawn "$phone" defaults write -g AppleLanguages -array "$1"
       xcrun simctl spawn "$phone" defaults write -g AppleLocale -string "${1%-*}_$2"
@@ -122,7 +122,7 @@ END
     for word in Middlemarch picturePrice startOver noSpace "Page edges" "Cover wall" "Big type" Midnight "Book number"; do
       if strings - "$real/Pagepile" | grep -q "$word"; then log "FAILED release build contains $word"; fail=1; else log "release build is free of: $word"; fi
     done
-    # Spanish, Portuguese and Japanese stay out of the released app until the owner turns them on.
+    # The other languages stay out of the released app until the owner turns them on.
     if [ -n "$(find "$real" -maxdepth 1 -name "*.lproj" ! -name "en.lproj" ! -name "Base.lproj")" ]; then log "FAILED release build contains another language"; fail=1; else log "release build is English only"; fi
     strings - "$real/Pagepile" | grep -oE "(https?://|mailto:)[^ ]+" | sort -u | sed 's/^/address in the app: /' | tee -a "$out/log.txt"
     log "release size: $(du -sm "$real" | cut -f1) MB"
