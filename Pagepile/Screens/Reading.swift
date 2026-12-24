@@ -76,6 +76,7 @@ struct PageView: View {
             }
             .ignoresSafeArea()
         }
+        .darkScreen()
         .alert("What page are you on?", isPresented: $typing) {
             TextField("Page", text: $typed).keyboardType(.numberPad)
             Button("Cancel", role: .cancel) {}
@@ -132,6 +133,7 @@ struct FinishView: View {
             Button("Add to my stack") { done(Day(date), stars) }.buttonStyle(.main).padding(.horizontal, 20).padding(.vertical, 10)
         }
         .background(Color.white)
+        .lightScreen()
         .showsProblems(model)
     }
 }
@@ -188,6 +190,7 @@ struct BookDetailView: View {
             .padding(.horizontal, 20)
         }
         .background(Color.white)
+        .lightScreen()
         .confirmationDialog("Delete \(book.title)?", isPresented: $deleting, titleVisibility: .visible) {
             Button("Delete", role: .destructive) { model.delete(book); dismiss() }
         } message: { Text(deleteNote(book)) }
@@ -305,6 +308,7 @@ struct EditBookView: View {
             Button("Save", action: save).buttonStyle(.main).disabled(!draft.isComplete).padding(.horizontal, 20).padding(.vertical, 10)
         }
         .background(Color.white)
+        .lightScreen()
         .showsProblems(model)
     }
 

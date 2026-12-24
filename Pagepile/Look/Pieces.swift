@@ -225,6 +225,12 @@ struct Field: View {
 }
 
 extension View {
+    /// White clock and battery, for screens with a dark top.
+    func darkScreen() -> some View { preferredColorScheme(.dark) }
+
+    /// Said out loud because these can open over a dark screen, and Apple's date picker would follow it.
+    func lightScreen() -> some View { preferredColorScheme(.light).environment(\.colorScheme, .light) }
+
     /// Shows `model.problem` when there is one. Screens stack up, and only the one on top may show it.
     func showsProblems(_ model: AppModel) -> some View { modifier(ShowsProblems(model: model)) }
 

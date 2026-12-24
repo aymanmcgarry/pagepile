@@ -8,7 +8,6 @@ struct PagepileApp: App {
         WindowGroup {
             RootView()
                 .environment(model)
-                .preferredColorScheme(.light)
                 .tint(Color.brand)
         }
     }

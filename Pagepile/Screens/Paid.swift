@@ -34,7 +34,7 @@ struct PaidView: View {
             }
         }
         .background(Color.white)
-        .interactiveDismissDisabled()
+        .lightScreen()
         .showsProblems(model)
     }
 

@@ -31,6 +31,7 @@ struct HomeView: View {
         }
         .background(Color.white)
         .overlay(alignment: .bottom) { tabs }
+        .lightScreen()
         .fullScreenCover(item: $sheet) { sheet in
             switch sheet {
             case .add: AddFlow()

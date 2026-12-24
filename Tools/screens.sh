@@ -14,16 +14,18 @@ if [ $built -ne 0 ]; then tail -40 build.txt >> "$out/log.txt"; cat "$out/log.tx
 
 phone=$(xcrun simctl list devices available | grep -E "iPhone 1[67] Pro \(" | tail -1 | grep -oE "[0-9A-F-]{36}")
 xcrun simctl boot "$phone"; xcrun simctl bootstatus "$phone" -b > /dev/null
-xcrun simctl status_bar "$phone" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+xcrun simctl status_bar "$phone" override --time 9:41 --batteryState discharging --batteryLevel 100 --cellularBars 4 --wifiBars 3
 xcrun simctl install "$phone" build/Build/Products/Debug-iphonesimulator/Pagepile.app
-for step in $(seq 1 20); do
-  [ "$step" = 4 ] && xcrun simctl privacy "$phone" grant camera $app
-  xcrun simctl launch --terminate-running-process "$phone" $app -demo "$step" >> "$out/log.txt" 2>&1
-  sleep $([ "$step" -le 2 ] && echo 6 || echo 3)
-  xcrun simctl io "$phone" screenshot --type=jpeg "$out/$(printf %02d "$step").jpg" > /dev/null 2>&1
+# The keyboard's own welcome message would cover step 2.
+xcrun simctl spawn "$phone" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+xcrun simctl privacy "$phone" grant camera $app
+# Step 3 is the permission question, which stays up until it is answered, so it goes last.
+# "real" is the true first start, with nothing saved and no sample books.
+for step in 1 2 $(seq 4 20) real 3; do
+  [ "$step" = 3 ] && xcrun simctl privacy "$phone" reset camera $app
+  xcrun simctl launch --terminate-running-process "$phone" $app $([ "$step" = real ] || echo "-demo $step") >> "$out/log.txt" 2>&1
+  case $step in 1|2) sleep 6;; *) sleep 3;; esac
+  xcrun simctl io "$phone" screenshot --type=jpeg "$out/$step.jpg" > /dev/null 2>&1
 done
-# The real first start, with nothing saved and no sample books.
-xcrun simctl launch --terminate-running-process "$phone" $app >> "$out/log.txt" 2>&1; sleep 3
-xcrun simctl io "$phone" screenshot --type=jpeg "$out/real-start.jpg" > /dev/null 2>&1
 find ~/Library/Logs/DiagnosticReports -name "Pagepile*" -exec cp {} "$out/" \; 2>/dev/null
 ls "$out"

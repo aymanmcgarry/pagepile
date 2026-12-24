@@ -38,6 +38,7 @@ struct FirstOpenView: View {
             .padding(.horizontal, 20).layoutPriority(2)
         }
         .background { VStack(spacing: 0) { Color(hex: 0x1A1524).frame(height: 200); Color.white }.ignoresSafeArea() }
+        .darkScreen()
         .fullScreenCover(item: $sheet) { sheet in
             switch sheet {
             case .add: AddFlow()

@@ -30,7 +30,7 @@ struct GoodreadsFlow: View {
                 VStack(alignment: .leading, spacing: 0) {
                     VStack(alignment: .leading, spacing: 12) {
                         TopBar(title: "Goodreads", icon: "chevron.left", label: "Back", ink: .white, fill: .white) { dismiss() }.padding(.horizontal, -20).padding(.bottom, 16)
-                        Text("Bring your whole list").font(.hanken(44, .heavy, relativeTo: .largeTitle)).tracking(-1.8).lineSpacing(-5).foregroundStyle(.white).accessibilityAddTraits(.isHeader)
+                        Text("Bring your whole list").font(.hanken(44, .heavy, relativeTo: .largeTitle)).tracking(-1.8).foregroundStyle(.white).accessibilityAddTraits(.isHeader)
                         Text("Titles, dates, stars and pages come across. Reviews stay behind.").hanken(17).foregroundStyle(Color(hex: 0xFFF0BF))
                     }
                     .padding(.horizontal, 20).padding(.bottom, 26)
@@ -46,6 +46,7 @@ struct GoodreadsFlow: View {
             Button("Choose the file") { choosing = true }.buttonStyle(.main).padding(.horizontal, 20).padding(.vertical, 10)
         }
         .background(Color.white)
+        .darkScreen()
     }
 
     private func step(_ number: Int, _ text: String) -> some View {
@@ -84,17 +85,19 @@ private struct FoundBooksView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            ZStack(alignment: .topLeading) {
+            HStack {
+                RoundButton(icon: "chevron.left", label: "Back", fill: .white, action: back)
+                Spacer()
+            }
+            .padding(.leading, 16).padding(.top, 8).frame(maxHeight: 250, alignment: .top)
+            .background {
                 VStack(spacing: 0) {
                     ForEach(Array((plan.readOrReading + plan.wantToRead).prefix(48).enumerated()), id: \.offset) { index, book in
                         book.design.band.frame(minHeight: 2, maxHeight: CGFloat(5 + index % 4 * 2))
                     }
-                    Spacer(minLength: 0)
                 }
-                .ignoresSafeArea().accessibilityHidden(true)
-                RoundButton(icon: "chevron.left", label: "Back", fill: .white, action: back).padding(.leading, 16).padding(.top, 8)
+                .ignoresSafeArea(edges: .top).accessibilityHidden(true)
             }
-            .frame(maxHeight: 280).clipped()
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     Text("We found \(plan.total) \(plan.total == 1 ? "book" : "books")").headline(44)
@@ -113,6 +116,7 @@ private struct FoundBooksView: View {
             }
         }
         .background(Color.white)
+        .lightScreen()
     }
 
     /// The same action for both buttons: how much comes in depends on whether unlimited is on.

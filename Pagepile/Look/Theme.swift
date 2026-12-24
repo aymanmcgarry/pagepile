@@ -34,7 +34,7 @@ extension View {
 extension Text {
     /// The big tight titles.
     func headline(_ size: CGFloat) -> some View {
-        font(.hanken(size, .heavy, relativeTo: .largeTitle)).tracking(-size * 0.04).lineSpacing(-size * 0.12)
+        font(.hanken(size, .heavy, relativeTo: .largeTitle)).tracking(-size * 0.04)
             .foregroundStyle(Color.ink).accessibilityAddTraits(.isHeader)
     }
 }

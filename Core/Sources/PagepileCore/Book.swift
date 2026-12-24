@@ -107,6 +107,8 @@ public enum CoverDesign {
         for byte in (Book.key(title) + "|" + Book.key(author)).utf8 {
             hash = (hash ^ UInt64(byte)) &* 1_099_511_628_211
         }
-        return Int(hash % UInt64(count))
+        // Close titles only differ in the low bits, so mix in the high ones before choosing.
+        hash = (hash ^ (hash >> 33)) &* 0xff51_afd7_ed55_8ccd
+        return Int((hash >> 33) % UInt64(count))
     }
 }

@@ -99,6 +99,7 @@ struct FindBookView: View {
             .scrollDismissesKeyboard(.immediately)
         }
         .background(Color.white)
+        .lightScreen()
         .onAppear { focused = true }
         .task(id: typed) {
             // A short pause, so a fast typist does not start a search for every letter.
@@ -141,6 +142,7 @@ struct TypeInView: View {
             Button("Next") { next(draft.book(isbn: isbn)) }.buttonStyle(.main).disabled(!draft.isComplete).padding(.horizontal, 20).padding(.vertical, 10)
         }
         .background(Color.white)
+        .lightScreen()
     }
 }
 
@@ -179,6 +181,7 @@ struct ChooseShelfView: View {
             }
         }
         .background(Color.white)
+        .lightScreen()
     }
 
     private func already(_ saved: Book) -> String {

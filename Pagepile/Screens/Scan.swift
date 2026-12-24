@@ -50,6 +50,7 @@ struct ScanView: View {
             .background { LinearGradient(colors: [.black.opacity(0.55), .clear, .clear, .black.opacity(0.6)], startPoint: .top, endPoint: .bottom).ignoresSafeArea().allowsHitTesting(false) }
         }
         .background(Color.ink)
+        .darkScreen()
     }
 
     private func result(_ isbn: String, _ book: Book?) -> some View {
@@ -97,6 +98,7 @@ struct ScanView: View {
             .padding(20)
         }
         .background(Color.white)
+        .lightScreen()
     }
 }
 

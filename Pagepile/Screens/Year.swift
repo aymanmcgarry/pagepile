@@ -43,7 +43,7 @@ struct YearView: View {
                 } label: {
                     HStack(alignment: .bottom, spacing: 12) {
                         Text("\(books.count)").font(.hanken(92, .heavy, relativeTo: .largeTitle)).tracking(-5).foregroundStyle(Color.brand)
-                            .lineLimit(1).minimumScaleFactor(0.5).padding(.vertical, -14)
+                            .lineLimit(1).minimumScaleFactor(0.5).padding(.vertical, -4)
                         VStack(alignment: .leading, spacing: 0) {
                             Text("of \(books.goal) \(books.goal == 1 ? "book" : "books")").hanken(19, .bold).foregroundStyle(Color.ink)
                             Text(books.pagesPerBook.map { "\(books.pages.pages), \($0) a book" } ?? "Tap to change your goal").hanken(16).foregroundStyle(Color.quiet)
@@ -175,7 +175,7 @@ struct ShareCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("My \(String(books.year)) in books").font(fixed("Bold", 20))
                 HStack(alignment: .bottom, spacing: 12) {
-                    Text("\(books.count)").font(fixed("ExtraBold", 108)).tracking(-6).foregroundStyle(Color.brand).padding(.vertical, -16)
+                    Text("\(books.count)").font(fixed("ExtraBold", 108)).tracking(-6).foregroundStyle(Color.brand).padding(.vertical, -5)
                     VStack(alignment: .leading, spacing: 0) {
                         Text(books.count == 1 ? "book" : "books").font(fixed("Bold", 20))
                         Text(books.pages.pages).font(fixed("Medium", 17)).foregroundStyle(Color.quiet)

@@ -1,0 +1,1 @@
+HankenGrotesk-ExtraBold.ttf in this app was changed: its line height is tighter (ascender 878, descender -182). The letters are the original ones.

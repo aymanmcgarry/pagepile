@@ -50,6 +50,7 @@ struct SettingsView: View {
             }
         }
         .background(Color(hex: 0xEDEFF4))
+        .lightScreen()
         .alert("How many books a year?", isPresented: $settingGoal) {
             TextField("Books", text: $goal).keyboardType(.numberPad)
             Button("Cancel", role: .cancel) {}
