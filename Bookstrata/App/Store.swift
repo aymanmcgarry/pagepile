@@ -1,0 +1,143 @@
+import Foundation
+import Observation
+import BookstrataCore
+import StoreKit
+
+/// The one plan in the app: Bookstrata Unlimited, paid monthly.
+@MainActor @Observable
+final class Store {
+    static let monthlyID = "app.bookstrata.books.unlimited.monthly"
+
+    enum Outcome { case bought, waitingForApproval, cancelled, failed }
+
+    /// What Apple says about the plan, for the words in Settings.
+    enum Plan: Equatable {
+        case none
+        case renews(Date?)
+        /// Cancelled, and still on until the date.
+        case ends(Date?)
+        /// Apple could not take the payment and keeps trying.
+        case paymentProblem
+        case ended
+    }
+
+    private(set) var unlimited: Bool
+    private(set) var plan = Plan.none
+    private(set) var product: Product?
+    private(set) var busy = false
+    /// The App Store was asked for the price and did not answer.
+    private(set) var unreachable = false
+
+    /// Remembered so the app opens unlimited with no internet. The App Store's answer replaces it.
+    private static let remembered = "unlimited"
+
+    init() { unlimited = UserDefaults.standard.bool(forKey: Store.remembered) }
+
+    #if DEBUG
+    private var fixed = false
+    init(unlimited: Bool) {
+        self.unlimited = unlimited
+        fixed = unlimited
+        if unlimited { plan = .renews(Day("2027-03-10")?.date()) }
+    }
+    #endif
+
+    /// The price of a month in the reader's own currency, once the App Store has answered.
+    var price: String? {
+        #if DEBUG
+        // The pictures of each screen are taken with no App Store to ask.
+        if product == nil, UserDefaults.standard.bool(forKey: "picturePrice") { return "$4.99" }
+        #endif
+        return product?.displayPrice
+    }
+
+    /// Starts watching for renewals, purchases made elsewhere, approvals by a parent, and refunds.
+    func listen() {
+        Task {
+            for await update in Transaction.updates {
+                if case .verified(let transaction) = update { await transaction.finish() }
+                await refresh()
+            }
+        }
+        Task {
+            for await _ in Product.SubscriptionInfo.Status.updates { await refresh() }
+        }
+        Task {
+            await refresh()
+            await load()
+            await refresh()
+        }
+    }
+
+    func load() async {
+        guard product == nil else { return }
+        product = try? await Product.products(for: [Store.monthlyID]).first
+        unreachable = product == nil
+    }
+
+    /// Also called each time the app comes to the front, because a plan can run out while it is closed.
+    func refresh() async {
+        #if DEBUG
+        if fixed { return }
+        #endif
+        var owned = false
+        // Apple leaves out plans that have expired or been refunded, and keeps ones in the grace period.
+        for await entitlement in Transaction.currentEntitlements {
+            if case .verified(let transaction) = entitlement, transaction.productID == Store.monthlyID, transaction.revocationDate == nil {
+                owned = true
+            }
+        }
+        set(owned)
+        plan = await currentPlan()
+    }
+
+    private func currentPlan() async -> Plan {
+        guard let status = try? await product?.subscription?.status.first else { return unlimited ? .renews(nil) : .none }
+        let until = (try? status.transaction.payloadValue)?.expirationDate
+        switch status.state {
+        case .subscribed: return (try? status.renewalInfo.payloadValue)?.willAutoRenew == false ? .ends(until) : .renews(until)
+        case .inGracePeriod, .inBillingRetryPeriod: return .paymentProblem
+        default: return unlimited ? .renews(nil) : .ended
+        }
+    }
+
+    func buy() async -> Outcome {
+        guard !busy else { return .cancelled }
+        busy = true
+        defer { busy = false }
+        await load()
+        guard let product else { return .failed }
+        do {
+            switch try await product.purchase() {
+            case .success(.verified(let transaction)):
+                await transaction.finish()
+                set(true)
+                plan = await currentPlan()
+                return .bought
+            case .success(.unverified): return .failed
+            case .pending: return .waitingForApproval
+            case .userCancelled: return .cancelled
+            @unknown default: return .failed
+            }
+        } catch StoreKitError.userCancelled {
+            return .cancelled
+        } catch {
+            return .failed
+        }
+    }
+
+    /// Returns true when a plan that is still on was found.
+    func restore() async -> Bool {
+        guard !busy else { return unlimited }
+        busy = true
+        defer { busy = false }
+        try? await AppStore.sync()
+        await refresh()
+        return unlimited
+    }
+
+    private func set(_ owned: Bool) {
+        unlimited = owned
+        UserDefaults.standard.set(owned, forKey: Store.remembered)
+    }
+}

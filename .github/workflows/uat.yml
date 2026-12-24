@@ -30,12 +30,6 @@ jobs:
           ref: main
       - if: matrix.set != 'newest'
         run: sudo xcode-select -s /Applications/Xcode_26.2.app
-      - name: Get the newest book list if it is not in the app yet
-        run: |
-          if [ ! -f Pagepile/Resources/catalog.sqlite ]; then
-            git fetch -q --depth 1 origin catalog && mkdir -p Pagepile/Resources
-            git show FETCH_HEAD:catalog.sqlite > Pagepile/Resources/catalog.sqlite
-          fi
       - run: Tools/uat.sh ${{ matrix.set }} out
       - name: Put the results on their own branch
         if: always()

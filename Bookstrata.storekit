@@ -1,0 +1,33 @@
+{
+  "identifier" : "5C1E7A20",
+  "nonRenewingSubscriptions" : [],
+  "products" : [],
+  "settings" : {},
+  "subscriptionGroups" : [
+    {
+      "id" : "21500001",
+      "localizations" : [],
+      "name" : "Bookstrata Unlimited",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "4.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6A0B1C2E",
+          "introductoryOffer" : null,
+          "localizations" : [
+            { "description" : "No book limit and a new style every month", "displayName" : "Bookstrata Unlimited", "locale" : "en_US" }
+          ],
+          "productID" : "app.bookstrata.books.unlimited.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Unlimited monthly",
+          "subscriptionGroupID" : "21500001",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : { "major" : 3, "minor" : 0 }
+}

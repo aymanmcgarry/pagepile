@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds Pagepile/Resources/catalog.sqlite, the list of well-known books that ships inside the app.
+"""Builds Bookstrata/Resources/catalog.sqlite, the list of well-known books that ships inside the app.
 
 Reads Open Library's monthly downloads (https://openlibrary.org/developers/dumps) as streams, so the
 big files never touch the disk. Books are ranked by how many Open Library readers saved or rated them.

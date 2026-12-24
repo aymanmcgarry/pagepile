@@ -1,4 +1,4 @@
-import PagepileCore
+import BookstrataCore
 import SwiftUI
 
 // case: pageEdges

@@ -1,0 +1,395 @@
+import StoreKitTest
+import XCTest
+
+/// Everything about the monthly plan, against Apple's pretend App Store.
+final class MoneyTests: ReaderTest {
+    private var store: SKTestSession!
+    private static let plan = "app.bookstrata.books.unlimited.monthly"
+
+    /// Every test starts with nothing bought.
+    override func setUpWithError() throws {
+        try super.setUpWithError()
+        store = try SKTestSession(configurationFileNamed: "Bookstrata")
+        store.resetToDefaultState()
+        store.clearTransactions()
+        store.disableDialogs = true
+    }
+
+    override func tearDown() {
+        app.terminate()
+        store.clearTransactions()
+        store.resetToDefaultState()
+    }
+
+    /// Ten books are used, and book 11 is asked for.
+    private func reachThePaidScreen() {
+        open(step: 11)
+        see("10 of 10 free books used")
+        tap("Want to read")
+        tap("Start The Odyssey")
+        see("Keep stacking")
+    }
+
+    func testBookElevenAsksOnceThenGoesIn() {
+        reachThePaidScreen()
+        see("$4.99")
+        for words in ["a month", "Unlimited. Renews every month until you cancel.", "No limit on books", "A new stack style every month", "Your month in books", "Restore purchase", "Terms", "Privacy", "Not now"] { see(words) }
+        picture("paid screen")
+        tap("Not now")
+        see("3 waiting")
+        tap("Start The Odyssey")
+        tap("Subscribe for $4.99 a month")
+        see("The Odyssey is in.")
+        picture("bought")
+        tap("Start reading")
+        see("2 waiting")
+        dontSee("free books used")
+        // No more selling: the next one just starts.
+        tap("Start Walden")
+        see("1 waiting")
+        tap("My stack")
+        see("Cover of The Odyssey")
+        XCTAssertEqual(store.allTransactions().count, 1)
+    }
+
+    func testCancellingChangesNothingAndSaysNothing() async throws {
+        reachThePaidScreen()
+        try await store.setSimulatedError(.generic(.userCancelled), forAPI: .purchase)
+        tap("Subscribe for $4.99 a month")
+        XCTAssertFalse(app.alerts.firstMatch.waitForExistence(timeout: 3))
+        see("Keep stacking")
+        tap("Not now")
+        see("3 waiting, 10 of 10 free books used")
+    }
+
+    func testAFailedPaymentSaysNothingWasCharged() async throws {
+        reachThePaidScreen()
+        try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .purchase)
+        tap("Subscribe for $4.99 a month")
+        see("Nothing was charged")
+        app.alerts.buttons["OK"].tap()
+        tap("Not now")
+        see("3 waiting, 10 of 10 free books used")
+    }
+
+    func testAParentCanApprove() throws {
+        store.askToBuyEnabled = true
+        reachThePaidScreen()
+        tap("Subscribe for $4.99 a month")
+        see("Waiting for approval")
+        app.alerts.buttons["OK"].tap()
+        see("Keep stacking")
+        let asked = try XCTUnwrap(store.allTransactions().first)
+        try store.approveAskToBuyTransaction(identifier: asked.identifier)
+        see("The Odyssey is in.")
+        tap("Start reading")
+        see("2 waiting")
+    }
+
+    func testAParentCanSayNo() throws {
+        store.askToBuyEnabled = true
+        reachThePaidScreen()
+        tap("Subscribe for $4.99 a month")
+        see("Waiting for approval")
+        app.alerts.buttons["OK"].tap()
+        let asked = try XCTUnwrap(store.allTransactions().first)
+        try store.declineAskToBuyTransaction(identifier: asked.identifier)
+        see("Keep stacking")
+        tap("Not now")
+        see("3 waiting, 10 of 10 free books used")
+    }
+
+    func testAnInterruptedPurchaseFinishesLaterWithoutPayingTwice() throws {
+        store.interruptedPurchasesEnabled = true
+        reachThePaidScreen()
+        tap("Subscribe for $4.99 a month")
+        if app.alerts.buttons["OK"].waitForExistence(timeout: 5) { app.alerts.buttons["OK"].tap() }
+        dontSee("The Odyssey is in.")
+        store.interruptedPurchasesEnabled = false
+        let held = try XCTUnwrap(store.allTransactions().first)
+        try store.resolveIssueForTransaction(identifier: held.identifier)
+        see("The Odyssey is in.")
+        XCTAssertEqual(store.allTransactions().filter { $0.state == .purchased }.count, 1)
+    }
+
+    func testRestoring() throws {
+        reachThePaidScreen()
+        tap("Restore purchase")
+        see("No active plan was found")
+        app.alerts.buttons["OK"].tap()
+        tap("Not now")
+        app.terminate()
+
+        // Bought on another iPhone.
+        try store.buyProduct(productIdentifier: Self.plan)
+        open(step: 11)
+        see("9 finished")
+        let count = words("free books used")
+        XCTAssertTrue(count.waitForNonExistence(timeout: 10))
+    }
+
+    func testARefundLocksAgainAndKeepsEveryBook() throws {
+        reachThePaidScreen()
+        tap("Subscribe for $4.99 a month")
+        see("The Odyssey is in.")
+        tap("Start reading")
+        let paid = try XCTUnwrap(store.allTransactions().first)
+        try store.refundTransaction(identifier: paid.identifier)
+        see("10 of 10 free books used")
+        tap("My stack")
+        see("9 finished")
+        see("Cover of The Odyssey")
+        see("Cover of Moby Dick")
+    }
+
+    func testNoAppStoreMeansTryAgainAndNeverABlankPrice() async throws {
+        try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
+        reachThePaidScreen()
+        tap("Try again")
+        see("can’t be reached")
+        dontSee("$")
+        try await store.setSimulatedError(nil, forAPI: .loadProducts)
+        tap("Try again")
+        see("$4.99")
+        tap("Subscribe for $4.99 a month")
+        see("The Odyssey is in.")
+    }
+
+    func testAPaidReaderStaysUnlimitedAfterReopening() {
+        openFresh()
+        tap("I have a Goodreads list")
+        tap("Back")
+        app.terminate()
+        reachThePaidScreen()
+        tap("Subscribe for $4.99 a month")
+        see("The Odyssey is in.")
+        app.terminate()
+        open(step: 11)
+        see("9 finished")
+        XCTAssertTrue(words("free books used").waitForNonExistence(timeout: 10))
+    }
+
+    func testImportOffersAllForThePriceOrTheNewestTenFree() {
+        open(step: 19)
+        see("Unlimited brings in all 143.")
+        see("$4.99")
+        see("Renews every month until you cancel.")
+        see("Bring my newest 10 and want to read, free")
+        tap("Subscribe for $4.99 a month")
+        XCTAssertTrue(words("We found 143").waitForNonExistence(timeout: 10))
+    }
+
+    // MARK: Renewing, ending and payment trouble
+
+    private func subscribe() {
+        reachThePaidScreen()
+        tap("Subscribe for $4.99 a month")
+        see("The Odyssey is in.")
+        tap("Start reading")
+        see("2 waiting")
+        tap("My stack")
+    }
+
+    private func openSettings() {
+        tap("Year")
+        tap("Settings")
+    }
+
+    /// Everything the reader made is still there and still works. Only adding stops.
+    private func checkNothingIsLostAndOnlyAddingStops() {
+        see("10 of 10 free books used")
+        see("9 finished")
+        tap("Cover of The Odyssey")
+        tap("Forward 25 pages")
+        tap("Save")
+        see("Page 25 of 541")
+        tap("Persuasion")
+        see("Pages")
+        tap("Close")
+        tap("Want to read")
+        tap("Start Walden")
+        see("Keep stacking")
+        tap("Not now")
+        see("2 waiting")
+    }
+
+    func testARenewalKeepsThePlanOn() throws {
+        subscribe()
+        try store.forceRenewalOfSubscription(productIdentifier: Self.plan)
+        openSettings()
+        see("Unlimited is on")
+        see("Renews")
+        see("Manage subscription")
+    }
+
+    func testAPlanThatRanOutKeepsEveryBook() throws {
+        subscribe()
+        try store.expireSubscription(productIdentifier: Self.plan)
+        checkNothingIsLostAndOnlyAddingStops()
+        tap("My stack")
+        openSettings()
+        see("Your plan has ended. Every book is still here.")
+    }
+
+    func testCancellingKeepsThePaidMonth() throws {
+        subscribe()
+        let paid = try XCTUnwrap(store.allTransactions().last)
+        try store.disableAutoRenewForTransaction(identifier: paid.identifier)
+        openSettings()
+        see("Unlimited is on")
+        see("Cancelled. Stays on until")
+    }
+
+    func testAPaymentThatFailsIsExplainedAndNothingIsLost() throws {
+        store.shouldEnterBillingRetryOnRenewal = true
+        subscribe()
+        try store.forceRenewalOfSubscription(productIdentifier: Self.plan)
+        checkNothingIsLostAndOnlyAddingStops()
+        tap("Start Walden")
+        see("Apple couldn’t take your last payment.")
+        see("Update how I pay")
+        tap("Not now")
+        // Paid after all.
+        let held = try XCTUnwrap(store.allTransactions().last)
+        try store.resolveIssueForTransaction(identifier: held.identifier)
+        XCTAssertTrue(words("free books used").waitForNonExistence(timeout: 15))
+    }
+
+    func testTheGracePeriodKeepsThePlanOnWhileAppleTriesAgain() throws {
+        store.billingGracePeriodIsEnabled = true
+        store.shouldEnterBillingRetryOnRenewal = true
+        subscribe()
+        try store.forceRenewalOfSubscription(productIdentifier: Self.plan)
+        openSettings()
+        see("Unlimited is on")
+        see("Apple couldn’t take your last payment.")
+    }
+
+    func testSubscribingAgainAfterItEnded() throws {
+        subscribe()
+        try store.expireSubscription(productIdentifier: Self.plan)
+        see("10 of 10 free books used")
+        tap("Want to read")
+        tap("Start Walden")
+        tap("Subscribe for $4.99 a month")
+        see("Walden is in.")
+    }
+
+    // MARK: The price page that shows by itself once
+
+    private func addFirstBook() {
+        openFresh(priceIsNews: true)
+        tap("Add your first book")
+        tap("Type it in instead")
+        type("Walden", in: "Title")
+        tap("Next")
+        tap("Reading it now")
+        see("1 of 10 free books used")
+    }
+
+    private func readTenPages() {
+        tap("Cover of Walden")
+        tap("Forward 10 pages")
+        tap("Save")
+    }
+
+    private func dontMeetThePrice(file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertFalse(words("All your books, one stack").waitForExistence(timeout: 6), "The price page came by itself", file: file, line: line)
+    }
+
+    func testThePricePageComesOnceAfterTheFirstResult() {
+        addFirstBook()
+        dontMeetThePrice()
+        readTenPages()
+        see("All your books, one stack")
+        see("$4.99")
+        picture("price page once")
+        tap("Close")
+        see("Page 10")
+        readTenPages()
+        see("Page 20")
+        dontMeetThePrice()
+        app.terminate()
+        open(priceIsNews: true)
+        readTenPages()
+        see("Page 30")
+        dontMeetThePrice()
+    }
+
+    func testThePricePageStaysAwayOnceSeenAnotherWay() {
+        addFirstBook()
+        tap("Year")
+        tap("Settings")
+        tap("Stack styles")
+        tap("Use Bookshelf")
+        see("$4.99")
+        tap("Close")
+        tap("Close")
+        tap("Back")
+        tap("Books")
+        readTenPages()
+        see("Page 10")
+        dontMeetThePrice()
+    }
+
+    func testWithNoPriceTheStackStaysOpen() async throws {
+        try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
+        addFirstBook()
+        readTenPages()
+        see("Page 10")
+        dontMeetThePrice()
+    }
+
+    // MARK: What the plan gives every month
+
+    func testPickingALockedStyleAsksThenDrawsTheStack() {
+        open(step: 11)
+        tap("Style")
+        see("Newest, with Unlimited")
+        see("Always free")
+        dontSee("Coming")
+        tap("Use Bookshelf")
+        see("Part of Bookstrata Unlimited.")
+        see("$4.99")
+        tap("Not now")
+        tap("Use Bookshelf")
+        tap("Subscribe for $4.99 a month")
+        see("Bookshelf is yours.")
+        tap("See my stack")
+        picture("bookshelf")
+        tap("Style")
+        see("Bookshelf is in use")
+        tap("Use Color bands")
+        tap("Style")
+        see("Color bands is in use")
+    }
+
+    func testTheStyleGoesWithThePlanAndComesBackWithIt() throws {
+        open(step: 11)
+        tap("Style")
+        tap("Use Loose pile")
+        tap("Subscribe for $4.99 a month")
+        tap("See my stack")
+        try store.expireSubscription(productIdentifier: Self.plan)
+        see("free books used")
+        tap("Style")
+        see("Color bands is in use")
+        tap("Close")
+        see("9 finished")
+    }
+
+    func testTheMonthPageAsksThenOpens() {
+        open(step: 13)
+        tap("November in books")
+        see("Part of Bookstrata Unlimited.")
+        see("November 2026: 1 book, 249 pages")
+        tap("Subscribe for $4.99 a month")
+        see("Your months are ready.")
+        tap("See November")
+        see("Share picture")
+        tap("Month")
+        tap("July 2026")
+        see("July 2026: 1 book, 474 pages. Loved most, Emma. Read in, 23 days")
+        picture("month")
+    }
+}

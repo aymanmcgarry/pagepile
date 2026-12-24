@@ -3,12 +3,17 @@
 #   Tools/uat.sh SET OUTPUT_FOLDER
 set -uo pipefail
 job=$1; out=$2; mkdir -p "$out"
-app=app.pagepile.books
+app=app.bookstrata.books
 log() { echo "$@" | tee -a "$out/log.txt"; }
 fail=0
 
+# The newest book list, when it is not in the app yet.
+if [ ! -f Bookstrata/Resources/catalog.sqlite ]; then
+  git fetch -q --depth 1 origin catalog && git show FETCH_HEAD:catalog.sqlite > Bookstrata/Resources/catalog.sqlite
+fi
+
 build() {
-  xcodebuild build-for-testing -project Pagepile.xcodeproj -scheme Pagepile -configuration Debug -derivedDataPath build \
+  xcodebuild build-for-testing -project Bookstrata.xcodeproj -scheme Bookstrata -configuration Debug -derivedDataPath build \
     -destination 'generic/platform=iOS Simulator' ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO -quiet > build.txt 2>&1
   local ok=$?
   grep -E "error:|warning:" build.txt | grep -v "not stripping" | sort -u | tee -a "$out/log.txt"
@@ -17,11 +22,11 @@ build() {
 
 # The styles that wait for their month must keep working with the newest code. Nothing from this build is tested or sent.
 next() {
-  cp Next/*.swift Pagepile/Look/
-  if xcodebuild build -project Pagepile.xcodeproj -scheme Pagepile -configuration Debug -derivedDataPath next \
+  cp Next/*.swift Bookstrata/Look/
+  if xcodebuild build -project Bookstrata.xcodeproj -scheme Bookstrata -configuration Debug -derivedDataPath next \
     -destination 'generic/platform=iOS Simulator' ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO -quiet > next.txt 2>&1; then log "waiting styles compile"
   else grep "error:" next.txt | sort -u | tee -a "$out/log.txt"; log "FAILED waiting styles"; fail=1; fi
-  for file in Next/*.swift; do rm "Pagepile/Look/$(basename "$file")"; done
+  for file in Next/*.swift; do rm "Bookstrata/Look/$(basename "$file")"; done
 }
 
 # start NAME DEVICE_TYPE IOS   sets $phone
@@ -37,7 +42,7 @@ start() {
   xcrun simctl boot "$phone"; xcrun simctl bootstatus "$phone" -b > /dev/null
   xcrun simctl status_bar "$phone" override --time 9:41 --batteryState discharging --batteryLevel 100 --cellularBars 4 --wifiBars 3 2>/dev/null
   xcrun simctl spawn "$phone" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
-  xcrun simctl install "$phone" build/Build/Products/Debug-iphonesimulator/Pagepile.app
+  xcrun simctl install "$phone" build/Build/Products/Debug-iphonesimulator/Bookstrata.app
 }
 
 # pictures PREFIX STEP...   step 3 is the page before iPhone's camera question, so it needs the answer forgotten and comes last
@@ -65,8 +70,8 @@ drawn() {
 # walk TEST...
 walk() {
   local only=() result="walk-$RANDOM.xcresult"
-  for test in "$@"; do only+=("-only-testing:PagepileUITests/$test"); done
-  xcodebuild test-without-building -project Pagepile.xcodeproj -scheme Pagepile -derivedDataPath build -destination "id=$phone" \
+  for test in "$@"; do only+=("-only-testing:BookstrataUITests/$test"); done
+  xcodebuild test-without-building -project Bookstrata.xcodeproj -scheme Bookstrata -derivedDataPath build -destination "id=$phone" \
     -parallel-testing-enabled NO -resultBundlePath "$result" "${only[@]}" > walk.txt 2>&1 || fail=1
   grep -E "error:|Test Case.*(passed|failed)|SUCCEEDED|FAILED|^AUDIT|^FIRST USE" walk.txt | sort -u | tee -a "$out/log.txt"
   xcrun xcresulttool export attachments --path "$result" --output-path all > /dev/null 2>&1
@@ -101,14 +106,14 @@ case $job in
     start duo "iPhone Duo" 27 && pictures duo 1 2 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 23 && drawn duo ;;
   languages)
     # Apple's own list of every sentence in the app, to catch one that Tools/words.py misses or reads wrong.
-    xcodebuild -exportLocalizations -project Pagepile.xcodeproj -localizationPath exported -exportLanguage es > export.txt 2>&1 || { tail -20 export.txt >> "$out/log.txt"; fail=1; }
+    xcodebuild -exportLocalizations -project Bookstrata.xcodeproj -localizationPath exported -exportLanguage es > export.txt 2>&1 || { tail -20 export.txt >> "$out/log.txt"; fail=1; }
     python3 - exported/es.xcloc/Localized\ Contents/es.xliff <<'END' | tee -a "$out/log.txt"
 import re, sys, xml.etree.ElementTree as tree
 space = "{urn:oasis:names:tc:xliff:document:1.2}"
 for file in tree.parse(sys.argv[1]).iter(space + "file"):
     for unit in file.iter(space + "trans-unit"):
         words = unit.find(space + "source").text or ""
-        if unit.find(space + "target") is None and re.search(r"[^\W\d_]", re.sub(r"%(\d\$)?(@|lld)|Pagepile", "", words)):
+        if unit.find(space + "target") is None and re.search(r"[^\W\d_]", re.sub(r"%(\d\$)?(@|lld)|Bookstrata", "", words)):
             print("NOT TRANSLATED", file.get("original"), repr(words))
 END
     start words "iPhone SE (3rd generation)" 26.2 && for language in "es MX" "pt-BR BR" "ja JP" "de DE" "fr FR" "es-ES ES" "it IT" "ko KR" "zh-Hant TW"; do
@@ -120,22 +125,22 @@ END
     done ;;
   random)
     # The app people download must hold no sample data and no shortcuts.
-    xcodebuild build -project Pagepile.xcodeproj -scheme Pagepile -configuration Release -derivedDataPath release \
+    xcodebuild build -project Bookstrata.xcodeproj -scheme Bookstrata -configuration Release -derivedDataPath release \
       -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO -quiet > release.txt 2>&1 || { tail -30 release.txt >> "$out/log.txt"; fail=1; }
-    real=release/Build/Products/Release-iphoneos/Pagepile.app
+    real=release/Build/Products/Release-iphoneos/Bookstrata.app
     for word in Middlemarch picturePrice startOver noSpace "Page edges" "Cover wall" "Big type" Midnight "Book number"; do
-      if strings - "$real/Pagepile" | grep -q "$word"; then log "FAILED release build contains $word"; fail=1; else log "release build is free of: $word"; fi
+      if strings - "$real/Bookstrata" | grep -q "$word"; then log "FAILED release build contains $word"; fail=1; else log "release build is free of: $word"; fi
     done
     # The other languages stay out of the released app until the owner turns them on.
     if [ -n "$(find "$real" -maxdepth 1 -name "*.lproj" ! -name "en.lproj" ! -name "Base.lproj")" ]; then log "FAILED release build contains another language"; fail=1; else log "release build is English only"; fi
-    strings - "$real/Pagepile" | grep -oE "(https?://|mailto:)[^ ]+" | sort -u | sed 's/^/address in the app: /' | tee -a "$out/log.txt"
+    strings - "$real/Bookstrata" | grep -oE "(https?://|mailto:)[^ ]+" | sort -u | sed 's/^/address in the app: /' | tee -a "$out/log.txt"
     log "release size: $(du -sm "$real" | cut -f1) MB"
     start random "iPhone 17" 26.2 && {
-      ( while sleep 60; do ps axo rss,comm | awk '/Pagepile.app\/Pagepile$/ {print "memory MB:", int($1/1024)}'; done >> "$out/memory.txt" ) &
+      ( while sleep 60; do ps axo rss,comm | awk '/Bookstrata.app\/Bookstrata$/ {print "memory MB:", int($1/1024)}'; done >> "$out/memory.txt" ) &
       watch=$!
       walk RandomTapTests; kill $watch; }
     next ;;
 esac
-find ~/Library/Logs/DiagnosticReports -name "Pagepile*" -exec cp {} "$out/" \; 2>/dev/null
+find ~/Library/Logs/DiagnosticReports -name "Bookstrata*" -exec cp {} "$out/" \; 2>/dev/null
 log "finished $job, problems: $fail"
 exit $fail

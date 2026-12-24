@@ -2,7 +2,7 @@ name: Languages
 on:
   push:
     branches: [main]
-    paths: [Pagepile/**, Pagepile.xcodeproj/**, Tools/words.py, .github/workflows/words.yml]
+    paths: [Bookstrata/**, Bookstrata.xcodeproj/**, Tools/words.py, .github/workflows/words.yml]
 jobs:
   check:
     runs-on: ubuntu-latest

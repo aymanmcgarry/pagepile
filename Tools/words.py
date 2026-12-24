@@ -30,13 +30,13 @@ def literal(text, start):
 
 def used():
     found = {}
-    for file in sorted((root / "Pagepile").rglob("*.swift")):
+    for file in sorted((root / "Bookstrata").rglob("*.swift")):
         if file.name == "Demo.swift":
             continue
         code = re.sub(r"^\s*///?.*$", "", file.read_text(), flags=re.M)
         for match in re.finditer(views + r'\((?:localized: )?(?=")', code):
             words = literal(code, match.end())
-            if re.search(r"[^\W\d_]", words.replace("%", "")) and words != "Pagepile":
+            if re.search(r"[^\W\d_]", words.replace("%", "")) and words != "Bookstrata":
                 found.setdefault(words, file.name)
             elif words.strip() == ",":
                 found.setdefault(words, file.name)
@@ -57,19 +57,19 @@ def main():
         return 0
     if "--keep" in sys.argv:
         kept = {"en", *sys.argv[sys.argv.index("--keep") + 1].split(",")}
-        for file in (root / "Pagepile/Resources").glob("*.xcstrings"):
+        for file in (root / "Bookstrata/Resources").glob("*.xcstrings"):
             content = json.loads(file.read_text())
             for entry in content["strings"].values():
                 entry["localizations"] = {language: words for language, words in entry["localizations"].items() if language in kept}
             file.write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n")
         return 0
     problems = []
-    app = json.loads((root / "Pagepile/Resources/Localizable.xcstrings").read_text())["strings"]
+    app = json.loads((root / "Bookstrata/Resources/Localizable.xcstrings").read_text())["strings"]
     plain = {re.sub(r"%(?:\d\$)?(?:@|lld)", "%", key): key for key in app}
     problems += [f"not in the list: {key!r} ({file})" for key, file in words.items() if key not in plain]
     problems += [f"no longer used: {plain[key]!r}" for key in plain if key not in words]
-    permissions = json.loads((root / "Pagepile/Resources/InfoPlist.xcstrings").read_text())["strings"]
-    project = (root / "Pagepile.xcodeproj/project.pbxproj").read_text()
+    permissions = json.loads((root / "Bookstrata/Resources/InfoPlist.xcstrings").read_text())["strings"]
+    project = (root / "Bookstrata.xcodeproj/project.pbxproj").read_text()
     problems += [f"permission text is missing: {key}" for key in set(re.findall(r"INFOPLIST_KEY_(NS\w+UsageDescription)", project)) - set(permissions)]
     for key, entry in {**app, **permissions}.items():
         for language in languages:

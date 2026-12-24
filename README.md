@@ -1,8 +1,8 @@
-# Pagepile
+# Bookstrata
 
 A book tracker for iPhone. Add a book, update your page, and finished books stack up as bands of color.
 
-- 10 books free, want-to-read unlimited. Pagepile Unlimited is $4.99 a month: no limit on books, a new stack style every month, and a page for each month of reading.
+- 10 books free, want-to-read unlimited. Bookstrata Unlimited is $4.99 a month: no limit on books, a new stack style every month, and a page for each month of reading.
 - No account, no server, no ads, no tracking. Everything stays on the phone.
 - SwiftUI, iOS 18 and later, no outside packages.
 
@@ -11,19 +11,19 @@ A book tracker for iPhone. Add a book, update your page, and finished books stac
 | Folder | What it holds |
 | --- | --- |
 | `Core/` | The rules with no screens: books, the free limit, the year, Goodreads files, the book list. Builds and tests on Linux. |
-| `Pagepile/` | The app: `App/` (start, saving, purchase), `Look/` (colors, type, shared pieces), `Screens/`. |
+| `Bookstrata/` | The app: `App/` (start, saving, purchase), `Look/` (colors, type, shared pieces), `Screens/`. |
 | `Next/` | Stack styles for coming updates. Not in the app. |
 | `Tools/` | `build_catalog.py` makes the book list, `uat.sh` tests the app on simulated iPhones and iPads. |
 | `Licenses/` | Font licenses (all SIL Open Font License). |
 
 ## Running it
 
-Open `Pagepile.xcodeproj` in Xcode 26 or later. `Pagepile.storekit` lets you test the purchase without the App Store.
+Open `Bookstrata.xcodeproj` in Xcode 26 or later. `Bookstrata.storekit` lets you test the purchase without the App Store.
 Launch with `-demo 11` to open step 11 with sample books (1 to 25, debug builds only).
 
 ## Languages
 
-Every sentence is in `Pagepile/Resources/Localizable.xcstrings` in English and nine other languages. `es` is the Spanish of Mexico and Latin America, `es-ES` is Spain's, `fr` is for France and Canada. `Tools/words.py` fails when one is missing.
+Every sentence is in `Bookstrata/Resources/Localizable.xcstrings` in English and nine other languages. `es` is the Spanish of Mexico and Latin America, `es-ES` is Spain's, `fr` is for France and Canada. `Tools/words.py` fails when one is missing.
 
 The released app is English only. The Release setting `EXCLUDED_SOURCE_FILE_NAMES = "*.xcstrings"` leaves the other languages out. They go live in two updates: first Spanish (Mexico), Portuguese (Brazil), Japanese and German, then French, Spanish (Spain), Italian, Korean and Traditional Chinese. To turn some on, delete that line and run `Tools/words.py --keep es,pt-BR,ja,de` in the release branch, which takes the others out of the lists. A language goes live only after:
 

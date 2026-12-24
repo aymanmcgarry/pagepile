@@ -1,4 +1,4 @@
-# What Pagepile promises, and the test that proves it
+# What Bookstrata promises, and the test that proves it
 
 Core tests run on Linux after every change. The others run on simulated iPhones (`Tools/uat.sh`).
 
@@ -12,7 +12,7 @@ Core tests run on Linux after every change. The others run on simulated iPhones 
 | Reading a book again does not use another free book | Get help | `finishingAndReadingAgainNeverNeedPayment`, `testFirstBookFromTypingToTheStack` |
 | Deleting a book frees its place | Get help, delete question | `deletingFreesAPlace`, `testFirstBookFromTypingToTheStack` |
 | Finish a book and it joins your stack | First screen | `testFirstBookFromTypingToTheStack` |
-| No limit on books with Pagepile Unlimited, $4.99 a month | Paid screen | `testBookElevenAsksOnceThenGoesIn`, `testAPaidReaderStaysUnlimitedAfterReopening` |
+| No limit on books with Bookstrata Unlimited, $4.99 a month | Paid screen | `testBookElevenAsksOnceThenGoesIn`, `testAPaidReaderStaysUnlimitedAfterReopening` |
 | A new stack style every month, in an app update. Two are there from the start | Paid screen, Stack styles | `onlyColorBandsAreFreeAndTheNewestStyleIsLast`, `testPickingALockedStyleAsksThenDrawsTheStack` |
 | Your month in books, a page made from what you read | Paid screen, Year | `aMonthIsMadeFromTheReadersOwnBooks`, `testTheMonthPageAsksThenOpens` |
 | Renews every month until you cancel | Paid screen | `testARenewalKeepsThePlanOn` |

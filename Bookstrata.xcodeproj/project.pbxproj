@@ -1,0 +1,319 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+		000000000000000000B10001 /* BookstrataUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BookstrataUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000B10002 /* BookstrataUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BookstrataUITests;
+			sourceTree = "<group>";
+		};
+		000000000000000000B10003 /* Bookstrata.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000A1000C /* Bookstrata.storekit */; };
+		000000000000000000B10004 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000B10005 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000B10003 /* Bookstrata.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000B10006 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000A10000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000000A10001;
+			remoteInfo = Bookstrata;
+		};
+		000000000000000000B10007 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 000000000000000000A10001 /* Bookstrata */;
+			targetProxy = 000000000000000000B10006 /* PBXContainerItemProxy */;
+		};
+		000000000000000000B10008 /* BookstrataUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000B10009;
+			buildPhases = (
+				000000000000000000B10004,
+				000000000000000000B10005,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				000000000000000000B10007 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				000000000000000000B10002 /* BookstrataUITests */,
+			);
+			name = BookstrataUITests;
+			productName = BookstrataUITests;
+			productReference = 000000000000000000B10001 /* BookstrataUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		000000000000000000B1000A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = app.bookstrata.books.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Bookstrata;
+			};
+			name = Debug;
+		};
+		000000000000000000B1000B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = app.bookstrata.books.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Bookstrata;
+			};
+			name = Release;
+		};
+		000000000000000000B10009 /* Build configuration list for tests */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000B1000A /* Debug */,
+				000000000000000000B1000B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000A1000A /* BookstrataCore in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000A10009 /* BookstrataCore */; };
+		000000000000000000A10004 /* Bookstrata.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Bookstrata.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000A1000B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		000000000000000000A1000C /* Bookstrata.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Bookstrata.storekit; sourceTree = "<group>"; };
+		000000000000000000A10002 /* Bookstrata */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Bookstrata;
+			sourceTree = "<group>";
+		};
+		000000000000000000A10003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000A10004 /* Bookstrata.app */,
+				000000000000000000B10001 /* BookstrataUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		000000000000000000A100FF = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000A10002 /* Bookstrata */,
+				000000000000000000B10002 /* BookstrataUITests */,
+				000000000000000000A1000B /* Info.plist */,
+				000000000000000000A1000C /* Bookstrata.storekit */,
+				000000000000000000A10003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000A10001 /* Bookstrata */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000A1000E;
+			buildPhases = (
+				000000000000000000A10005,
+				000000000000000000A10006,
+				000000000000000000A10007,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				000000000000000000A10002 /* Bookstrata */,
+			);
+			name = Bookstrata;
+			packageProductDependencies = (
+				000000000000000000A10009 /* BookstrataCore */,
+			);
+			productName = Bookstrata;
+			productReference = 000000000000000000A10004 /* Bookstrata.app */;
+			productType = "com.apple.product-type.application";
+		};
+		000000000000000000A10000 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 000000000000000000A1000D;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				es,
+				"pt-BR",
+				ja,
+				de,
+				fr,
+				"es-ES",
+				it,
+				ko,
+				"zh-Hant",
+			);
+			mainGroup = 000000000000000000A100FF;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				000000000000000000A10008 /* XCLocalSwiftPackageReference "Core" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 000000000000000000A10003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000A10001 /* Bookstrata */,
+				000000000000000000B10008 /* BookstrataUITests */,
+			);
+		};
+		000000000000000000A10005 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000A10007 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000A10006 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000A1000A /* BookstrataCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000A1000F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		000000000000000000A10010 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		000000000000000000A10011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Bookstrata;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.books";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Bookstrata uses the camera to add books. For example, point it at the barcode on the back of a novel to fill in the title and author, or take a photo of the cover.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Bookstrata saves a picture to your photos when you ask it to. For example, tap Share picture, then Save Image, to keep your year in books.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.bookstrata.books;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		000000000000000000A10012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				EXCLUDED_SOURCE_FILE_NAMES = "*.xcstrings";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Bookstrata;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.books";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Bookstrata uses the camera to add books. For example, point it at the barcode on the back of a novel to fill in the title and author, or take a photo of the cover.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Bookstrata saves a picture to your photos when you ask it to. For example, tap Share picture, then Save Image, to keep your year in books.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.bookstrata.books;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		000000000000000000A1000D /* Build configuration list for project */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000A1000F /* Debug */,
+				000000000000000000A10010 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000A1000E /* Build configuration list for target */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000A10011 /* Debug */,
+				000000000000000000A10012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000A10008 /* XCLocalSwiftPackageReference "Core" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Core;
+		};
+		000000000000000000A10009 /* BookstrataCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BookstrataCore;
+		};
+	};
+	rootObject = 000000000000000000A10000 /* Project object */;
+}
