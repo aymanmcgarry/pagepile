@@ -12,6 +12,7 @@ struct PageView: View {
     @State private var typed = ""
     @State private var finishing = false
     @State private var showsDetails = false
+    @State private var showsOtherCopies = false
 
     var body: some View {
         if let book = model.library.book(id) { screen(book) } else { Color.white.onAppear { dismiss() } }
@@ -55,6 +56,13 @@ struct PageView: View {
                 .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
             }
             .accessibilityLabel(book.pages.map { String(localized: "Page \(now) of \($0)") } ?? String(localized: "Page \(now)")).accessibilityHint("Type your page")
+            if book.pages != nil {
+                Button { showsOtherCopies = true } label: {
+                    Label { Text("Same place in another copy").hanken(17, .bold) } icon: { Image(systemName: "arrow.left.arrow.right").font(.system(size: 14, weight: .bold)) }
+                        .padding(.horizontal, 16).frame(minHeight: 44).background(.white.opacity(0.18), in: Capsule())
+                }
+                .padding(.top, 10)
+            }
             Spacer(minLength: 12)
             HStack(spacing: 10) {
                 ForEach([-10, 1, 10, 25], id: \.self) { step in
@@ -103,6 +111,9 @@ struct PageView: View {
             }
         }
         .fullScreenCover(isPresented: $showsDetails) { BookDetailView(id: id) }
+        .fullScreenCover(isPresented: $showsOtherCopies) {
+            if let place = Place(page: now, pages: book.pages) { OtherCopyView(book: book, place: place) { page = $0 } }
+        }
         .showsProblems(model)
     }
 

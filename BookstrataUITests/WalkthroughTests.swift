@@ -228,6 +228,47 @@ final class WalkthroughTests: ReaderTest {
         XCTAssertNotEqual(app.textFields["Title"].value as? String, "Dubliners")
     }
 
+    private func fill(_ field: String, _ text: String) {
+        let box = app.alerts.textFields[field]
+        XCTAssertTrue(box.waitForExistence(timeout: 10), "No box \(field)")
+        box.tap()
+        box.typeText(text)
+    }
+
+    func testTheSamePlaceIsFoundInEveryCopyAndBack() {
+        openFresh()
+        typeInFirstBook("Pride and Prejudice", pages: "400")
+        tap("Reading it now")
+        tap("Cover of Pride")
+        for _ in 0..<4 { tap("Forward 25 pages") }
+        tap("Same place in another copy")
+        see("You’re on page 100 of 400.")
+        see("25%")
+        tap("How many pages does it have?")
+        fill("Pages", "200")
+        app.alerts.buttons["Set"].tap()
+        see("Page 50")
+        tap("How long is it?")
+        fill("Hours", "10")
+        fill("Minutes", "0")
+        app.alerts.buttons["Set"].tap()
+        see("2h 30m")
+        picture("same place in every copy")
+
+        // Read on with the e-reader, then come back to paper.
+        app.buttons["further-ereader"].tap()
+        fill("Percent", "50")
+        app.alerts.buttons["Set"].tap()
+        see("Page 200 of 400")
+
+        // Going on with the other paper copy.
+        tap("Same place in another copy")
+        tap("Read this copy now")
+        see("Page 100 of 200")
+        tap("Save")
+        see("Page 100 of 200")
+    }
+
     func testDeletingAllMyBooksEmptiesTheApp() {
         openFresh()
         typeInFirstBook("Emma")

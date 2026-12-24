@@ -78,7 +78,7 @@ walk() {
   mkdir -p "$out/walk"; find all \( -name "*.png" -o -name "*.jpg" -o -name "*.heic" -o -name manifest.json \) -exec cp {} "$out/walk/" \; 2>/dev/null
 }
 
-every="1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 4 3"
+every="1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 4 3"
 styles="loosePile bookshelf"
 xcodebuild -version | tee "$out/log.txt"
 log "code: $(git rev-parse --short HEAD)"
@@ -91,7 +91,7 @@ case $job in
       pictures small $every
       drawn small
       xcrun simctl ui "$phone" content_size accessibility-extra-extra-extra-large
-      pictures small-hugetext 1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 23 25
+      pictures small-hugetext 1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 23 25 26
       drawn small-hugetext
       xcrun simctl ui "$phone" content_size large
       walk AccessibilityTests; } ;;

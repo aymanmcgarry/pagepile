@@ -20,7 +20,7 @@ final class AccessibilityTests: ReaderTest {
 
     func testFirstTenSteps() throws { try check(1...10) }
     func testLastTenSteps() throws { try check(11...20) }
-    func testWhatSubscribersGet() throws { try check(22...25) }
+    func testWhatSubscribersGet() throws { try check(22...26) }
     func testEveryStackStyle() throws {
         for style in ["loosePile", "bookshelf"] {
             try check(11...11, ["-stackStyle", style])

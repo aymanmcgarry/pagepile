@@ -2,11 +2,11 @@ import BookstrataCore
 import SwiftUI
 
 #if DEBUG
-/// Opens one screen with sample books, for checking the design and taking pictures: `-demo 11`. Number 21 is a very full library, 22 to 25 are what subscribers get and what is left when a plan ends.
+/// Opens one screen with sample books, for checking the design and taking pictures: `-demo 11`. Number 21 is a very full library, 22 to 25 are what subscribers get and what is left when a plan ends, 26 is the same place in other copies.
 /// `-stackStyle bookshelf` draws the stack another way.
 /// None of this is in the app people download.
 enum Demo: Int {
-    case first = 1, find, camera, scan, refused, type, shelf, firstBook, page, finish, stack, detail, year, share, list, paid, bought, goodreads, found, settings, heavy, styles, month, month1, planEnded
+    case first = 1, find, camera, scan, refused, type, shelf, firstBook, page, finish, stack, detail, year, share, list, paid, bought, goodreads, found, settings, heavy, styles, month, month1, planEnded, otherCopy
 
     static let requested = Demo(rawValue: UserDefaults.standard.integer(forKey: "demo"))
     /// The sample books are from 2026, so the date stays there too.
@@ -44,7 +44,7 @@ enum Demo: Int {
         switch self {
         case .first, .find, .camera, .scan, .refused, .type, .shelf, .goodreads, .found: Library()
         case .firstBook: Library(books: [Demo.now])
-        case .page, .finish: Library(books: [Demo.nowLater])
+        case .page, .finish, .otherCopy: Library(books: [Demo.nowLater])
         case .heavy: Library(books: Demo.twoThousand)
         case .month: Library(books: Demo.ten + Demo.busyMonth)
         case .planEnded: Library(books: Demo.ten + Demo.busyMonth + Demo.waiting)
@@ -76,8 +76,14 @@ enum Demo: Int {
         case .month: MonthView(month: Day("2026-12-01")!)
         case .month1: MonthView(month: Day("2026-07-01")!)
         case .planEnded: HomeView()
+        case .otherCopy: Demo.otherCopies
         }
     }
+
+    @MainActor private static var otherCopies: some View {
+        OtherCopyView(book: nowLater, place: Place(page: nowLater.page, pages: nowLater.pages)!) { _ in }
+    }
+    static var lengths: [Book.ID: OtherCopies] { requested == .otherCopy ? [nowLater.id: OtherCopies(pages: 232, minutes: 695)] : [:] }
 
     /// 2,000 books over 20 years, ten times what a keen reader keeps.
     private static var twoThousand: [Book] {

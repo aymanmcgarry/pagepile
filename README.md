@@ -19,7 +19,7 @@ A book tracker for iPhone. Add a book, update your page, and finished books stac
 ## Running it
 
 Open `Bookstrata.xcodeproj` in Xcode 26 or later. `Bookstrata.storekit` lets you test the purchase without the App Store.
-Launch with `-demo 11` to open step 11 with sample books (1 to 25, debug builds only).
+Launch with `-demo 11` to open step 11 with sample books (1 to 26, debug builds only).
 
 ## Languages
 

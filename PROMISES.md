@@ -11,6 +11,7 @@ Core tests run on Linux after every change. The others run on simulated iPhones 
 | Finishing or reading again never asks for money | Plan | `finishingAndReadingAgainNeverNeedPayment` |
 | Reading a book again does not use another free book | Get help | `finishingAndReadingAgainNeverNeedPayment`, `testFirstBookFromTypingToTheStack` |
 | Deleting a book frees its place | Get help, delete question | `deletingFreesAPlace`, `testFirstBookFromTypingToTheStack` |
+| Your page in another paper copy, on an e-reader and in the audiobook, and back again. Free | Page, store page | `findsThePagePercentAndMinute`, `goingThereAndBackLosesNothing`, `testTheSamePlaceIsFoundInEveryCopyAndBack` |
 | Finish a book and it joins your stack | First screen | `testFirstBookFromTypingToTheStack` |
 | No limit on books with Bookstrata Unlimited, $4.99 a month | Paid screen | `testBookElevenAsksOnceThenGoesIn`, `testAPaidReaderStaysUnlimitedAfterReopening` |
 | A new stack style every month, in an app update. Two are there from the start | Paid screen, Stack styles | `onlyColorBandsAreFreeAndTheNewestStyleIsLast`, `testPickingALockedStyleAsksThenDrawsTheStack` |
@@ -78,6 +79,7 @@ Nothing the reader made may be lost.
 | Add a book | nothing typed, found, not found |
 | Scan | asking, allowed, refused |
 | Page | with and without a page count |
+| Same place, any copy | nothing known yet, all lengths known |
 | Year | empty, normal, another country's dates |
 | Paid screen | by itself once, from book 11, from a style, from a month, price, no App Store, waiting for approval, payment problem, bought |
 | Stack styles | free, paid |
