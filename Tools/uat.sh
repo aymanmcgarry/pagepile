@@ -85,6 +85,10 @@ log "code: $(git rev-parse --short HEAD)"
 log "iOS here: $(xcrun simctl list runtimes available | grep -oE "^iOS [0-9.]+" | tr "\n" " ")"
 build
 case $job in
+  # Only what failed last time. The list changes with every run.
+  failed)
+    start reader "iPhone 17" 26.2 && walk MoneyTests/{testAFailedPaymentSaysNothingWasCharged,testCancellingChangesNothingAndSaysNothing,testNoAppStoreMeansTryAgainAndNeverABlankPrice,testWithNoPriceTheStackStaysOpen,testImportOffersAllForThePriceOrTheNewestTenFree,testThePricePageStaysAwayOnceSeenAnotherWay} \
+      WalkthroughTests/{testAVeryFullLibraryOpensQuickly,testSearchFindsAWellKnownBook} ;;
   current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; walk WalkthroughTests MoneyTests; } ;;
   small)
     start small "iPhone SE (3rd generation)" 26.2 && {
