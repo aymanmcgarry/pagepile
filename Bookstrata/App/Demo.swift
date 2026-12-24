@@ -79,7 +79,7 @@ enum Demo: Int {
         case .paid: PaidView(waiting: .start(Demo.odyssey))
         case .bought: PaidView(waiting: .start(Demo.odyssey), bought: true)
         case .goodreads: GoodreadsFlow()
-        case .found: GoodreadsFlow(found: (Demo.bigPlan, 0))
+        case .found: FoundOverHome(found: (Demo.bigPlan, 0))
         case .settings: SettingsView()
         case .styles: StylesView()
         case .month: MonthView(month: Day("2026-12-01")!)
@@ -105,6 +105,16 @@ enum Demo: Int {
         let read = (1...128).map { Book(title: "Read \($0)", author: "Writer \($0)", pages: 300, shelf: .finished, finishes: [Finish(day: nil)]) }
         let want = (1...15).map { Book(title: "Want \($0)", author: "Writer \($0)", shelf: .wantToRead) }
         return Library().plan(for: read + want)
+    }
+}
+
+/// The import opened over the main screen, so closing it shows what came in.
+private struct FoundOverHome: View {
+    let found: (plan: Library.ImportPlan, otherShelves: Int)
+    @State private var isOpen = true
+
+    var body: some View {
+        HomeView().fullScreenCover(isPresented: $isOpen) { GoodreadsFlow(found: found) }
     }
 }
 #else

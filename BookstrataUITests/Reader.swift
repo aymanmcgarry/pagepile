@@ -22,7 +22,10 @@ class ReaderTest: XCTestCase {
     func tap(_ start: String, file: StaticString = #filePath, line: UInt = #line) {
         let found = button(start)
         XCTAssertTrue(found.waitForExistence(timeout: 10), "No button \(start)", file: file, line: line)
-        found.tap()
+        if found.isHittable { return found.tap() }
+        // A screen underneath can have a button with the same name. A person can only tap the one on top.
+        let all = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", start)).allElementsBoundByIndex
+        (all.first { $0.isHittable } ?? found).tap()
     }
 
     func see(_ text: String, file: StaticString = #filePath, line: UInt = #line) {

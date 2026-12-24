@@ -52,7 +52,7 @@ final class MoneyTests: ReaderTest {
         XCTAssertEqual(store.allTransactions().count, 1)
     }
 
-    func testCancellingChangesNothingAndSaysNothing() async throws {
+    @MainActor func testCancellingChangesNothingAndSaysNothing() async throws {
         reachThePaidScreen()
         try await store.setSimulatedError(.generic(.userCancelled), forAPI: .purchase)
         tap("Subscribe for $4.99 a month")
@@ -62,7 +62,7 @@ final class MoneyTests: ReaderTest {
         see("3 waiting, 10 of 10 free books used")
     }
 
-    func testAFailedPaymentSaysNothingWasCharged() async throws {
+    @MainActor func testAFailedPaymentSaysNothingWasCharged() async throws {
         reachThePaidScreen()
         try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .purchase)
         tap("Subscribe for $4.99 a month")
@@ -142,7 +142,7 @@ final class MoneyTests: ReaderTest {
         see("Cover of Moby Dick")
     }
 
-    func testNoAppStoreMeansTryAgainAndNeverABlankPrice() async throws {
+    @MainActor func testNoAppStoreMeansTryAgainAndNeverABlankPrice() async throws {
         try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
         reachThePaidScreen()
         tap("Try again")
@@ -176,7 +176,8 @@ final class MoneyTests: ReaderTest {
         see("Renews every month until you cancel.")
         see("Bring my newest 10 and want to read, free")
         tap("Subscribe for $4.99 a month")
-        XCTAssertTrue(words("We found 143").waitForNonExistence(timeout: 10))
+        see("128 finished")
+        dontSee("We found 143")
     }
 
     // MARK: Renewing, ending and payment trouble
@@ -324,15 +325,19 @@ final class MoneyTests: ReaderTest {
         tap("Use Bookshelf")
         see("$4.99")
         tap("Close")
+        XCTAssertTrue(words("$4.99").waitForNonExistence(timeout: 10), "One tap closes the price page")
+        see("Always free")
         tap("Close")
+        XCTAssertTrue(words("Always free").waitForNonExistence(timeout: 10), "One tap closes the styles")
         tap("Back")
+        XCTAssertTrue(words("Back up my books").waitForNonExistence(timeout: 10), "Settings is closed")
         tap("Books")
         readTenPages()
         see("Page 10")
         dontMeetThePrice()
     }
 
-    func testWithNoPriceTheStackStaysOpen() async throws {
+    @MainActor func testWithNoPriceTheStackStaysOpen() async throws {
         try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
         addFirstBook()
         readTenPages()

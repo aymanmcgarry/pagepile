@@ -75,7 +75,7 @@ walk() {
     -parallel-testing-enabled NO -resultBundlePath "$result" "${only[@]}" > walk.txt 2>&1 || fail=1
   grep -E "error:|Test Case.*(passed|failed)|SUCCEEDED|FAILED|^AUDIT|^FIRST USE" walk.txt | sort -u | tee -a "$out/log.txt"
   xcrun xcresulttool export attachments --path "$result" --output-path all > /dev/null 2>&1
-  mkdir -p "$out/walk"; find all \( -name "*.png" -o -name "*.jpg" -o -name "*.heic" -o -name manifest.json \) -exec cp {} "$out/walk/" \; 2>/dev/null
+  mkdir -p "$out/walk"; find all \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.heic" -o -name "*.txt" -o -name manifest.json \) -size -5M -exec cp {} "$out/walk/" \; 2>/dev/null
 }
 
 every="1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 4 3"

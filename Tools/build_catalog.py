@@ -120,6 +120,20 @@ def tidy(text):
     return text[:160]
 
 
+SMALL = {"And", "Of", "The", "In", "To", "For", "With", "From", "On", "By", "As", "At", "Into", "Or"}
+
+
+def small_words(title):
+    """"Pride And Prejudice" becomes "Pride and Prejudice". First and last words, and words that start a new part, stay as they are."""
+    words = title.split(" ")
+    # In a long title an "A" usually starts a subtitle whose colon got lost.
+    small = SMALL | {"A", "An"} if len(title) < 50 else SMALL
+    for at in range(1, len(words) - 1):
+        if words[at] in small and words[at - 1][-1:].isalnum():
+            words[at] = words[at].lower()
+    return " ".join(words)
+
+
 def popular(limit):
     readers = collections.Counter()
     for name in ("reading-log", "ratings"):
@@ -262,7 +276,7 @@ def write(path, readers, works, names):
         author = next((names[a] for a in work.authors if a in names), None)
         if not titles or not author or JUNK.search(titles[0]):
             continue
-        title = titles[0]
+        title = small_words(titles[0])
         same = (fold(title), fold(author))
         book = seen.get(same)
         typical = median(work.pages)

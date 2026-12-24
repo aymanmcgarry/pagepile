@@ -173,7 +173,7 @@ final class WalkthroughTests: ReaderTest {
     func testAVeryFullLibraryOpensQuickly() {
         let start = Date()
         open(step: 21)
-        see("2000 finished")
+        see("2,000 finished")
         XCTAssertLessThan(Date().timeIntervalSince(start), 12, "Includes the simulator starting the app")
         for _ in 0..<6 { app.swipeUp(velocity: .fast) }
         tap("Year")
