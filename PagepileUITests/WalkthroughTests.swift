@@ -5,7 +5,18 @@ import XCTest
 final class WalkthroughTests: XCTestCase {
     private let app = XCUIApplication()
 
-    override func setUp() { continueAfterFailure = false }
+    private var store: SKTestSession!
+
+    /// Every test starts with nothing bought.
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        store = try SKTestSession(configurationFileNamed: "Pagepile")
+        store.resetToDefaultState()
+        store.clearTransactions()
+        store.disableDialogs = true
+    }
+
+    override func tearDown() { store.clearTransactions() }
 
     private func tap(_ start: String, file: StaticString = #filePath, line: UInt = #line) {
         let button = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", start)).firstMatch
@@ -68,11 +79,7 @@ final class WalkthroughTests: XCTestCase {
         see("Your stack starts with one book")
     }
 
-    func testBookElevenAsksOnceThenGoesIn() throws {
-        let session = try SKTestSession(configurationFileNamed: "Pagepile")
-        session.resetToDefaultState()
-        session.clearTransactions()
-        session.disableDialogs = true
+    func testBookElevenAsksOnceThenGoesIn() {
         app.launchArguments = ["-demo", "11"]
         app.launch()
         tap("Want to read")
