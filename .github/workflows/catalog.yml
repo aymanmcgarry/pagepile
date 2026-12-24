@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [Tools/build_catalog.py, .github/workflows/catalog.yml]
+    paths: [Tools/build_catalog.py]
 permissions:
   contents: write
 concurrency: catalog

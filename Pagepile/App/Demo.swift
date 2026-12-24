@@ -2,10 +2,10 @@ import PagepileCore
 import SwiftUI
 
 #if DEBUG
-/// Opens one screen with sample books, for checking the design and taking pictures: `-demo 11`.
+/// Opens one screen with sample books, for checking the design and taking pictures: `-demo 11`. Number 21 is a very full library.
 /// None of this is in the app people download.
 enum Demo: Int {
-    case first = 1, find, camera, scan, refused, type, shelf, firstBook, page, finish, stack, detail, year, share, list, paid, bought, goodreads, found, settings
+    case first = 1, find, camera, scan, refused, type, shelf, firstBook, page, finish, stack, detail, year, share, list, paid, bought, goodreads, found, settings, heavy
 
     static let requested = Demo(rawValue: UserDefaults.standard.integer(forKey: "demo"))
     static var searchText: String { requested == .find ? "pri" : "" }
@@ -29,13 +29,14 @@ enum Demo: Int {
     ]
     private static let waiting = [odyssey, book("Walden", "Henry David Thoreau", 352, 12, shelf: .wantToRead), book("Middlemarch", "George Eliot", 880, 11, shelf: .wantToRead)]
 
-    var unlimited: Bool { self == .bought || self == .settings }
+    var unlimited: Bool { self == .bought || self == .settings || self == .heavy }
 
     var library: Library {
         switch self {
         case .first, .find, .camera, .scan, .refused, .type, .shelf, .goodreads, .found: Library()
         case .firstBook: Library(books: [Demo.now])
         case .page, .finish: Library(books: [Demo.nowLater])
+        case .heavy: Library(books: Demo.heavy)
         default: Library(books: Demo.ten + Demo.waiting)
         }
     }
@@ -48,7 +49,7 @@ enum Demo: Int {
         case .refused: ScanView(path: .constant([.scan]), access: .constant(.refused))
         case .type: TypeInView(title: "Pride and Prejudice") { _ in }
         case .shelf: ChooseShelfView(book: Demo.pride) { _, _ in }
-        case .firstBook, .stack: HomeView()
+        case .firstBook, .stack, .heavy: HomeView()
         case .page: PageView(id: Demo.nowLater.id)
         case .finish: FinishView(book: Demo.nowLater) { _, _ in }
         case .detail: BookDetailView(id: Demo.emma.id)
@@ -60,6 +61,14 @@ enum Demo: Int {
         case .goodreads: GoodreadsFlow()
         case .found: GoodreadsFlow(found: (Demo.bigPlan, 0))
         case .settings: SettingsView()
+        }
+    }
+
+    /// 2,000 books over 20 years, ten times what a keen reader keeps.
+    private static var heavy: [Book] {
+        (0..<2000).map { number in
+            let day = Day(year: 2007 + number / 100, month: number % 12 + 1, day: number % 28 + 1)
+            return Book(title: "Book number \(number)", author: "Writer \(number % 300)", pages: 100 + number % 700, shelf: .finished, finishes: [Finish(day: day, stars: number % 5 + 1)])
         }
     }
 

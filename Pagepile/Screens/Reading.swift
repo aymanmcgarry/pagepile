@@ -22,7 +22,10 @@ struct PageView: View {
         let share = book.pages.map { min(1, Double(now) / Double(max(1, $0))) } ?? 0
         return VStack(alignment: .leading, spacing: 0) {
             HStack {
-                RoundButton(icon: "chevron.left", label: "Back", fill: .white.opacity(0.18), ink: .white) { dismiss() }
+                RoundButton(icon: "chevron.left", label: "Back", fill: .white.opacity(0.18), ink: .white) {
+                    // Going back keeps the page too, so nobody loses it by not pressing Save.
+                    if now == book.page || model.change({ try $0.setPage(now, for: id) }) { dismiss() }
+                }
                 Spacer()
                 RoundButton(icon: "ellipsis", label: "Book details", fill: .white.opacity(0.18), ink: .white) { showsDetails = true }
             }

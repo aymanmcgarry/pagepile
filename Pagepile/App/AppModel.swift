@@ -52,7 +52,15 @@ final class AppModel {
         let catalog = Bundle.main.path(forResource: "catalog", ofType: "sqlite").flatMap { try? Catalog(path: $0) }
         #if DEBUG
         if let demo = Demo.requested {
-            return AppModel(library: demo.library, file: nil, store: Store(unlimited: demo.unlimited), photos: photos, catalog: catalog)
+            let store = Store(unlimited: demo.unlimited)
+            if !demo.unlimited { store.listen() }
+            return AppModel(library: demo.library, file: nil, store: store, photos: photos, catalog: catalog)
+        }
+        #endif
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "startOver") {
+            try? FileManager.default.removeItem(at: folder)
+            UserDefaults.standard.removeObject(forKey: "opened")
         }
         #endif
         let file = LibraryFile(url: folder.appending(path: "library.json"))

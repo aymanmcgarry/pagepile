@@ -20,6 +20,25 @@ private func full() -> Library { Library(books: (1...10).map { finished("Book \(
         #expect(library.freeBooksUsed == 11)
     }
 
+    @Test func addingTheSameBookTwiceByDoubleTapKeepsOne() throws {
+        var library = Library()
+        let book = Book(title: "Emma", shelf: .reading)
+        try library.add(book, unlimited: false)
+        try library.add(book, unlimited: false)
+        #expect(library.books.count == 1)
+    }
+
+    @Test func twoThousandBooksStayQuick() throws {
+        let books = (0..<2000).map { Book(title: "Book \($0)", author: "Writer", pages: 300, shelf: .finished, finishes: [Finish(day: Day(year: 2007 + $0 / 100, month: $0 % 12 + 1, day: 1))]) }
+        let library = Library(books: books)
+        let start = ContinuousClock.now
+        #expect(library.stack.count == 2000)
+        #expect(library.search("book 1999").count == 1)
+        #expect(YearInBooks(2026, in: library).count == 100)
+        #expect(try LibraryFile.decode(LibraryFile.encode(library)).books.count == 2000)
+        #expect(ContinuousClock.now - start < .seconds(3))
+    }
+
     @Test func wantToReadIsAlwaysFreeButStartingOneUsesAPlace() throws {
         var library = full()
         let book = Book(title: "The Odyssey", shelf: .wantToRead)

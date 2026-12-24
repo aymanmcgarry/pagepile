@@ -1,0 +1,40 @@
+name: Full test
+# Simulated iPhones and iPads. Runs only when started by hand or by a push to the "mac" branch, so changes go in batches.
+on:
+  workflow_dispatch:
+    inputs:
+      sets:
+        description: 'Which sets, as a list'
+        default: '["current","small","older","newest","random"]'
+  push:
+    branches: [mac]
+permissions:
+  contents: write
+concurrency:
+  group: uat
+  cancel-in-progress: true
+jobs:
+  set:
+    strategy:
+      fail-fast: false
+      matrix:
+        set: ${{ fromJSON(inputs.sets || '["current","small","older","newest","random"]') }}
+    runs-on: ${{ matrix.set == 'newest' && 'xcode-27' || 'macos-15' }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - if: matrix.set != 'newest'
+        run: sudo xcode-select -s /Applications/Xcode_26.2.app
+      - name: Get the newest book list if it is not in the app yet
+        run: |
+          if [ ! -f Pagepile/Resources/catalog.sqlite ]; then
+            git fetch -q --depth 1 origin catalog && mkdir -p Pagepile/Resources
+            git show FETCH_HEAD:catalog.sqlite > Pagepile/Resources/catalog.sqlite
+          fi
+      - run: Tools/uat.sh ${{ matrix.set }} out
+      - name: Put the results on their own branch
+        if: always()
+        run: |
+          mkdir -p out && cd out && git init -q -b results && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "${{ matrix.set }} at ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" results:results-${{ matrix.set }}

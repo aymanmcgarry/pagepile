@@ -78,7 +78,8 @@ private struct YearBars: View {
     let books: YearInBooks
 
     var body: some View {
-        let names = Calendar.current.shortMonthSymbols
+        // Always twelve months, whichever calendar the iPhone is set to.
+        let names = YearBars.months
         // A year of long books still fits: the fullest month sets the scale, down to a sensible size.
         let fullest = books.months.map { $0.reduce(0) { $0 + YearBars.weight($1.book) } }.max() ?? 0
         VStack(spacing: 3) {
@@ -110,6 +111,12 @@ private struct YearBars: View {
             }
         }
     }
+
+    private static let months: [String] = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = .current
+        return calendar.shortStandaloneMonthSymbols
+    }()
 
     /// Books with no page count get a middling bar.
     static func weight(_ book: Book) -> CGFloat { CGFloat(max(60, book.pages ?? 250)) }

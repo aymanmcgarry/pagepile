@@ -4,7 +4,7 @@ A book tracker for iPhone. Add a book, update your page, and finished books stac
 
 - 10 books free with every feature, want-to-read unlimited, then $9.99 once.
 - No account, no server, no ads, no tracking. Everything stays on the phone.
-- SwiftUI, iOS 17 and later, no outside packages.
+- SwiftUI, iOS 18 and later, no outside packages.
 
 ## Where things are
 
@@ -12,7 +12,7 @@ A book tracker for iPhone. Add a book, update your page, and finished books stac
 | --- | --- |
 | `Core/` | The rules with no screens: books, the free limit, the year, Goodreads files, the book list. Builds and tests on Linux. |
 | `Pagepile/` | The app: `App/` (start, saving, purchase), `Look/` (colors, type, shared pieces), `Screens/`. |
-| `Tools/` | `build_catalog.py` makes the book list, `screens.sh` builds the app and photographs all 20 steps. |
+| `Tools/` | `build_catalog.py` makes the book list, `uat.sh` tests the app on simulated iPhones and iPads. |
 | `Licenses/` | Font licenses (all SIL Open Font License). |
 
 ## Running it
@@ -26,6 +26,6 @@ Core tests: `swift test --package-path Core` (Linux needs `libsqlite3-dev`).
 
 - **Core tests**: on every change to `Core/`.
 - **Book list**: rebuilds `catalog.sqlite` from Open Library's monthly downloads and puts it on the `catalog` branch.
-- **Mac build**: only when pushed to the `mac` branch or started by hand. Pictures land on the `screens` branch.
+- **Full test**: only when pushed to the `mac` branch or started by hand. Results land on the `results-…` branches. What is tested and why: `PROMISES.md`.
 
 Book titles, authors, page counts and ISBNs come from [Open Library](https://openlibrary.org).

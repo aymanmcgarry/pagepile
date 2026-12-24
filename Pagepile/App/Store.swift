@@ -12,6 +12,8 @@ final class Store {
     private(set) var unlimited: Bool
     private(set) var product: Product?
     private(set) var busy = false
+    /// The App Store was asked for the price and did not answer.
+    private(set) var unreachable = false
 
     /// Remembered so the app opens unlimited with no internet. The App Store's answer replaces it.
     private static let remembered = "unlimited"
@@ -25,7 +27,8 @@ final class Store {
     /// The price in the reader's own currency, once the App Store has answered.
     var price: String? {
         #if DEBUG
-        if Demo.requested != nil { return "$9.99" }
+        // The pictures of each screen are taken with no App Store to ask.
+        if product == nil, UserDefaults.standard.bool(forKey: "picturePrice") { return "$9.99" }
         #endif
         return product?.displayPrice
     }
@@ -47,6 +50,7 @@ final class Store {
     func load() async {
         guard product == nil else { return }
         product = try? await Product.products(for: [Store.unlimitedID]).first
+        unreachable = product == nil
     }
 
     func refresh() async {
@@ -76,6 +80,8 @@ final class Store {
             case .userCancelled: return .cancelled
             @unknown default: return .failed
             }
+        } catch StoreKitError.userCancelled {
+            return .cancelled
         } catch {
             return .failed
         }

@@ -1,0 +1,92 @@
+#!/bin/bash
+# One set of simulator checks. The sets run side by side on GitHub (.github/workflows/uat.yml).
+#   Tools/uat.sh SET OUTPUT_FOLDER
+set -uo pipefail
+job=$1; out=$2; mkdir -p "$out"
+app=app.pagepile.books
+log() { echo "$@" | tee -a "$out/log.txt"; }
+fail=0
+
+build() {
+  xcodebuild build-for-testing -project Pagepile.xcodeproj -scheme Pagepile -configuration Debug -derivedDataPath build \
+    -destination 'generic/platform=iOS Simulator' ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO -quiet > build.txt 2>&1
+  local ok=$?
+  grep -E "error:|warning:" build.txt | grep -v "not stripping" | sort -u | tee -a "$out/log.txt"
+  [ $ok -eq 0 ] || { tail -30 build.txt >> "$out/log.txt"; exit 1; }
+}
+
+# start NAME DEVICE_TYPE IOS   sets $phone
+start() {
+  local runtime
+  runtime=$(xcrun simctl list runtimes available | grep -E "iOS $3" | tail -1 | grep -oE "com\.apple\.CoreSimulator\.SimRuntime\.[A-Za-z0-9-]+")
+  phone=$(xcrun simctl create "$1" "$2" "$runtime") || { log "FAILED no $2 on iOS $3"; xcrun simctl list runtimes >> "$out/log.txt"; xcrun simctl list devicetypes | grep -E "iPhone|iPad" >> "$out/log.txt"; fail=1; return 1; }
+  log "$2, $runtime"
+  xcrun simctl boot "$phone"; xcrun simctl bootstatus "$phone" -b > /dev/null
+  xcrun simctl status_bar "$phone" override --time 9:41 --batteryState discharging --batteryLevel 100 --cellularBars 4 --wifiBars 3 2>/dev/null
+  xcrun simctl spawn "$phone" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+  xcrun simctl install "$phone" build/Build/Products/Debug-iphonesimulator/Pagepile.app
+}
+
+# pictures PREFIX STEP...   step 3 is the camera question, which stays up, so it is always last
+pictures() {
+  local prefix=$1; shift
+  xcrun simctl privacy "$phone" grant camera $app
+  for step in "$@"; do
+    [ "$step" = 3 ] && xcrun simctl privacy "$phone" reset camera $app
+    xcrun simctl launch --terminate-running-process "$phone" $app -demo "$step" -picturePrice YES > /dev/null 2>> "$out/log.txt"
+    sleep 4
+    xcrun simctl io "$phone" screenshot --type=jpeg "$out/$prefix-$step.jpg" > /dev/null 2>&1
+  done
+  xcrun simctl terminate "$phone" $app 2> /dev/null
+}
+
+# walk TEST...
+walk() {
+  local only=() result="walk-$RANDOM.xcresult"
+  for test in "$@"; do only+=("-only-testing:PagepileUITests/$test"); done
+  xcodebuild test-without-building -project Pagepile.xcodeproj -scheme Pagepile -derivedDataPath build -destination "id=$phone" \
+    -parallel-testing-enabled NO -resultBundlePath "$result" "${only[@]}" > walk.txt 2>&1 || fail=1
+  grep -E "error:|Test Case.*(passed|failed)|SUCCEEDED|FAILED|^AUDIT" walk.txt | sort -u | tee -a "$out/log.txt"
+  xcrun xcresulttool export attachments --path "$result" --output-path all > /dev/null 2>&1
+  mkdir -p "$out/walk"; find all \( -name "*.png" -o -name "*.jpg" -o -name "*.heic" -o -name manifest.json \) -exec cp {} "$out/walk/" \; 2>/dev/null
+}
+
+every="1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 4 3"
+xcodebuild -version | tee "$out/log.txt"
+build
+case $job in
+  current) start reader "iPhone 17" 26.2 && { pictures normal $every; walk WalkthroughTests MoneyTests; } ;;
+  small)
+    start small "iPhone SE (3rd generation)" 26.2 && {
+      pictures small $every
+      xcrun simctl ui "$phone" content_size accessibility-extra-extra-extra-large
+      pictures small-hugetext 1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+      xcrun simctl ui "$phone" content_size large
+      walk AccessibilityTests; } ;;
+  older) start older "iPhone 16" 18.6 && { pictures older 1 8 9 11 13 16; walk WalkthroughTests; } ;;
+  newest)
+    start reader27 "iPhone 17" 27 && walk WalkthroughTests MoneyTests
+    xcrun simctl shutdown all
+    start big "iPhone 18 Pro Max" 27 && pictures big $every
+    xcrun simctl shutdown all
+    start pad "iPad (A16)" 27 && { pictures ipad 1 2 9 11 16 20; walk WalkthroughTests/testFirstBookFromTypingToTheStack; }
+    xcrun simctl shutdown all
+    start duo "iPhone Duo" 27 && pictures duo 1 2 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 ;;
+  random)
+    # The app people download must hold no sample data and no shortcuts.
+    xcodebuild build -project Pagepile.xcodeproj -scheme Pagepile -configuration Release -derivedDataPath release \
+      -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO -quiet > release.txt 2>&1 || { tail -30 release.txt >> "$out/log.txt"; fail=1; }
+    real=release/Build/Products/Release-iphoneos/Pagepile.app
+    for word in Middlemarch picturePrice startOver "Book number"; do
+      if strings - "$real/Pagepile" | grep -q "$word"; then log "FAILED release build contains $word"; fail=1; else log "release build is free of: $word"; fi
+    done
+    strings - "$real/Pagepile" | grep -oE "https?://[^ ]+" | sort -u | sed 's/^/address in the app: /' | tee -a "$out/log.txt"
+    log "release size: $(du -sm "$real" | cut -f1) MB"
+    start random "iPhone 17" 26.2 && {
+      ( while sleep 60; do ps axo rss,comm | awk '/Pagepile.app\/Pagepile$/ {print "memory MB:", int($1/1024)}'; done >> "$out/memory.txt" ) &
+      watch=$!
+      walk RandomTapTests; kill $watch; } ;;
+esac
+find ~/Library/Logs/DiagnosticReports -name "Pagepile*" -exec cp {} "$out/" \; 2>/dev/null
+log "finished $job, problems: $fail"
+exit $fail

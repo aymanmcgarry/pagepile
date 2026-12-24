@@ -35,12 +35,15 @@ struct PaidView: View {
         }
         .background(Color.white)
         .lightScreen()
+        // A parent's approval, or Apple finishing a held-up payment, can arrive while this is open.
+        .onChange(of: model.unlimited) { _, unlimited in if unlimited { finish() } }
         .showsProblems(model)
     }
 
     private var offer: String { model.store.price.map { "Unlimited books. \($0) once, not every year." } ?? "Unlimited books. Pay once, not every year." }
 
     private func finish() {
+        guard !bought else { return }
         // If saving fails the reader sees why, and the purchase is kept either way.
         if model.finish(waiting) { withAnimation(.easeOut(duration: 0.35)) { bought = true } }
     }
@@ -84,10 +87,10 @@ struct BuyButtons: View {
     var body: some View {
         VStack(spacing: 4) {
             Button { Task { await buy() } } label: {
-                if model.store.busy { ProgressView().tint(.white) } else { Text(title) }
+                if model.store.busy { ProgressView().tint(.white) } else { Text(noPrice ? "Try again" : title) }
             }
             .buttonStyle(.main).disabled(model.store.busy)
-            Text("Pay once. No subscription, nothing to cancel.").hanken(13).foregroundStyle(Color.quiet).padding(.top, 6)
+            Text(noPrice ? "The App Store can’t be reached right now. Your books are safe." : "Pay once. No subscription, nothing to cancel.").hanken(13).foregroundStyle(Color.quiet).padding(.top, 6)
             Button(later, action: onLater).buttonStyle(PlainWords(color: .quiet, size: 16))
             HStack(spacing: 20) {
                 Button("Restore purchase") { Task { await restore() } }
@@ -101,7 +104,14 @@ struct BuyButtons: View {
         .sheet(isPresented: $showsPrivacy) { PrivacyView() }
     }
 
+    /// Never offer to buy without showing what it costs.
+    private var noPrice: Bool { model.store.price == nil && model.store.unreachable }
+
     private func buy() async {
+        if model.store.price == nil {
+            await model.store.load()
+            return
+        }
         switch await model.store.buy() {
         case .bought: onBuy()
         case .cancelled: break

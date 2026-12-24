@@ -1,53 +1,19 @@
-import StoreKitTest
 import XCTest
 
-/// Uses the app the way a reader does, on the simulator.
-final class WalkthroughTests: XCTestCase {
-    private let app = XCUIApplication()
-
-    private var store: SKTestSession!
-
-    /// Every test starts with nothing bought.
-    override func setUpWithError() throws {
-        continueAfterFailure = false
-        store = try SKTestSession(configurationFileNamed: "Pagepile")
-        store.resetToDefaultState()
-        store.clearTransactions()
-        store.disableDialogs = true
-    }
-
-    override func tearDown() { store.clearTransactions() }
-
-    private func tap(_ start: String, file: StaticString = #filePath, line: UInt = #line) {
-        let button = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", start)).firstMatch
-        XCTAssertTrue(button.waitForExistence(timeout: 6), "No button \(start)", file: file, line: line)
-        button.tap()
-    }
-
-    private func see(_ words: String, file: StaticString = #filePath, line: UInt = #line) {
-        let found = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
-        XCTAssertTrue(found.waitForExistence(timeout: 6), "Can't see \(words)", file: file, line: line)
-    }
-
-    private func picture(_ name: String) {
-        let shot = XCTAttachment(screenshot: app.screenshot())
-        shot.name = name
-        shot.lifetime = .keepAlways
-        add(shot)
+/// The free part of the app, used the way a reader uses it.
+final class WalkthroughTests: ReaderTest {
+    private func typeInFirstBook(_ title: String, pages: String = "") {
+        tap("Add your first book")
+        tap("Type it in instead")
+        type(title, in: "Title")
+        if !pages.isEmpty { type(pages, in: "Pages (optional)") }
+        tap("Next")
     }
 
     func testFirstBookFromTypingToTheStack() {
-        app.launch()
-        tap("Add your first book")
-        tap("Type it in instead")
-        let title = app.textFields["Title"]
-        XCTAssertTrue(title.waitForExistence(timeout: 6))
-        title.tap()
-        title.typeText("A Room of Ones Own")
-        app.textFields["Pages (optional)"].tap()
-        app.textFields["Pages (optional)"].typeText("40")
-        picture("typing")
-        tap("Next")
+        openFresh()
+        typeInFirstBook("A Room of Ones Own", pages: "40")
+        see("0 of 10 free books used")
         tap("Reading it now")
         see("1 of 10 free books used")
         see("Page 0 of 40")
@@ -59,51 +25,148 @@ final class WalkthroughTests: XCTestCase {
 
         // Saved for real: it is still there after the app is closed.
         app.terminate()
-        app.launch()
+        open([])
         see("Page 25 of 40")
 
+        // Going back keeps the page too, so an update is two taps.
         tap("Cover of A Room")
-        tap("Forward 25 pages")
+        tap("Forward 10 pages")
+        tap("Back")
+        see("Page 35 of 40")
+
+        tap("Cover of A Room")
+        tap("Forward 10 pages")
         tap("Save")
         see("Finished.")
         tap("4 stars")
-        picture("finish")
         tap("Add to my stack")
         see("1 finished, 1 of 10 free books used")
         tap("A Room of Ones Own")
-        see("Read it again")
         see("4 stars")
+        tap("Read it again")
+        see("Page 0 of 40")
+        see("1 finished, 1 of 10 free books used")
+        tap("A Room of Ones Own, ")
         tap("Delete this book")
-        XCTAssertTrue(app.buttons["Delete"].waitForExistence(timeout: 6))
+        XCTAssertTrue(app.buttons["Delete"].waitForExistence(timeout: 10))
         app.buttons["Delete"].firstMatch.tap()
         see("Your stack starts with one book")
+        see("0 of 10 free books used")
     }
 
-    func testBookElevenAsksOnceThenGoesIn() {
-        app.launchArguments = ["-demo", "11"]
-        app.launch()
-        tap("Want to read")
-        tap("Start The Odyssey")
-        see("Keep stacking.")
-        tap("Not now")
-        see("Want to read")
-        tap("Start The Odyssey")
-        tap("Go unlimited")
-        see("The Odyssey is in.")
-        tap("Start reading")
-        see("2 waiting")
-        tap("My stack")
-        see("9 finished")
-        see("Cover of The Odyssey")
+    func testDoubleTapAddsOneBook() {
+        openFresh()
+        typeInFirstBook("Emma")
+        let choice = button("Reading it now")
+        XCTAssertTrue(choice.waitForExistence(timeout: 10))
+        choice.doubleTap()
+        see("1 of 10 free books used")
+    }
+
+    func testOddTitlesAreKeptWhole() {
+        for title in ["📚 Ünïcode & “quotes” 本", "كتاب الف ليلة وليلة", String(repeating: "A very long title ", count: 12)] {
+            openFresh()
+            typeInFirstBook(title)
+            tap("Reading it now")
+            see(title.trimmingCharacters(in: .whitespaces))
+            picture("odd title")
+            app.terminate()
+        }
     }
 
     func testSearchFindsAWellKnownBook() {
-        app.launchArguments = ["-demo", "2"]
-        app.launch()
-        app.textFields["Title or author"].tap()
-        app.textFields["Title or author"].typeText("de and prej")
+        openFresh()
+        tap("Add your first book")
+        type("pride and prej", in: "Title or author")
         tap("Cover of Pride and Prejudice")
-        see("Want to read")
-        picture("found")
+        see("Jane Austen")
+        tap("Want to read")
+        see("Your stack starts with one book")
+        tap("Want to read")
+        see("1 waiting, 0 of 10 free books used")
+        // The same book is noticed instead of being saved twice without a word.
+        tap("Add a book")
+        type("pride and prej", in: "Title or author")
+        tap("Cover of Pride and Prejudice")
+        see("already on your want-to-read list")
+    }
+
+    func testRefusingTheCameraStillLeadsToABook() {
+        app.resetAuthorizationStatus(for: .camera)
+        openFresh()
+        tap("Add your first book")
+        tap("Scan barcode")
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let refuse = system.alerts.buttons.element(boundBy: 0)
+        XCTAssertTrue(refuse.waitForExistence(timeout: 10))
+        refuse.tap()
+        see("No camera, no problem")
+        XCTAssertTrue(button("Open iPhone Settings").exists)
+        tap("Search for a book")
+        XCTAssertTrue(app.textFields["Title or author"].waitForExistence(timeout: 10))
+    }
+
+    func testGoalCanBeChanged() {
+        open(step: 13)
+        tap("9, of 12 books")
+        let box = app.alerts.textFields.firstMatch
+        XCTAssertTrue(box.waitForExistence(timeout: 10))
+        box.tap()
+        box.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "20")
+        app.alerts.buttons["Set"].tap()
+        see("of 20 books")
+    }
+
+    func testEverySettingOpensAndCloses() {
+        open(step: 20)
+        see("Unlimited is on")
+        for (row, words) in [("Back up my books", "Your iPhone’s backup"), ("Privacy", "Your books stay on your iPhone"), ("Get help", "My book isn’t in the list")] {
+            tap(row)
+            see(words)
+            tap("Close")
+        }
+        tap("Import from Goodreads")
+        see("Bring your whole list")
+        tap("Back")
+        see("Unlimited is on")
+    }
+
+    func testShareTurnsTitlesOff() {
+        open(step: 14)
+        let titles = app.switches.firstMatch
+        XCTAssertTrue(titles.waitForExistence(timeout: 10))
+        titles.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
+        XCTAssertEqual(titles.value as? String, "0")
+        tap("Share picture")
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 15) || app.navigationBars["UIActivityContentView"].exists)
+    }
+
+    func testFreeImportBringsTheNewestTen() {
+        open(step: 19)
+        see("We found 143 books")
+        see("128")
+        see("15")
+    }
+
+    func testAnotherCountrysDatesAndNumbers() {
+        for place in [["-AppleLocale", "de_DE"], ["-AppleLocale", "th_TH@calendar=buddhist"], ["-AppleLocale", "en_GB", "-AppleICUForce24HourTime", "YES"]] {
+            open(step: 13, place)
+            see("2026")
+            see("of 12 books")
+            tap("Books")
+            see("Pride and Prejudice")
+            picture("place \(place[1])")
+            app.terminate()
+        }
+    }
+
+    func testAVeryFullLibraryOpensQuickly() {
+        let start = Date()
+        open(step: 21)
+        see("2000 finished")
+        XCTAssertLessThan(Date().timeIntervalSince(start), 12, "Includes the simulator starting the app")
+        for _ in 0..<6 { app.swipeUp(velocity: .fast) }
+        tap("Year")
+        see("100")
     }
 }

@@ -4,7 +4,7 @@ import PackageDescription
 // The rules of the app, with no screens. It builds on Linux too, so it can be tested without a Mac.
 let package = Package(
     name: "PagepileCore",
-    platforms: [.iOS(.v17), .macOS(.v14)],
+    platforms: [.iOS(.v18), .macOS(.v15)],
     products: [.library(name: "PagepileCore", targets: ["PagepileCore"])],
     targets: [
         .systemLibrary(name: "CSQLite"),

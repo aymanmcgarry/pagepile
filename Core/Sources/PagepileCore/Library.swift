@@ -82,6 +82,8 @@ public struct Library: Codable, Equatable, Sendable {
 
     public mutating func add(_ book: Book, unlimited: Bool) throws {
         guard !book.title.isEmpty else { throw LibraryError.titleMissing }
+        // A double tap must not add it twice.
+        guard self.book(book.id) == nil else { return }
         guard book.shelf == .wantToRead || hasRoom(unlimited: unlimited) else { throw LibraryError.freeLimitReached }
         books.append(book)
     }

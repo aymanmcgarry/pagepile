@@ -1,0 +1,52 @@
+import XCTest
+
+/// A pretend reader: opens the app, taps by name and looks for words.
+class ReaderTest: XCTestCase {
+    let app = XCUIApplication()
+
+    override func setUpWithError() throws { continueAfterFailure = false }
+
+    func open(step: Int? = nil, _ more: [String] = []) {
+        app.launchArguments = (step.map { ["-demo", "\($0)"] } ?? []) + more
+        app.launch()
+    }
+
+    /// Removes everything saved by an earlier test.
+    func openFresh(_ more: [String] = []) { open(["-startOver", "YES"] + more) }
+
+    func button(_ start: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", start)).firstMatch
+    }
+
+    func tap(_ start: String, file: StaticString = #filePath, line: UInt = #line) {
+        let found = button(start)
+        XCTAssertTrue(found.waitForExistence(timeout: 10), "No button \(start)", file: file, line: line)
+        found.tap()
+    }
+
+    func see(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(words(text).waitForExistence(timeout: 10), "Can't see \(text)", file: file, line: line)
+    }
+
+    func dontSee(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertFalse(words(text).exists, "Should not see \(text)", file: file, line: line)
+    }
+
+    func words(_ text: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+    }
+
+    func type(_ text: String, in field: String, file: StaticString = #filePath, line: UInt = #line) {
+        let box = app.textFields[field]
+        XCTAssertTrue(box.waitForExistence(timeout: 10), "No box \(field)", file: file, line: line)
+        box.tap()
+        box.typeText(text)
+    }
+
+    func picture(_ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+}
