@@ -27,6 +27,15 @@ for step in 1 2 $(seq 4 20) real 3; do
   case $step in 1|2) sleep 6;; *) sleep 3;; esac
   xcrun simctl io "$phone" screenshot --type=jpeg "$out/$step.jpg" > /dev/null 2>&1
 done
+# iPhone apps also open on an iPad, so the main screens must hold up there.
+pad=$(xcrun simctl create pad "iPad Air 11-inch (M3)" com.apple.CoreSimulator.SimRuntime.iOS-26-2)
+xcrun simctl boot "$pad"; xcrun simctl bootstatus "$pad" -b > /dev/null
+xcrun simctl install "$pad" build/Build/Products/Debug-iphonesimulator/Pagepile.app
+for step in 1 2 9 11 16; do
+  xcrun simctl launch --terminate-running-process "$pad" $app -demo $step >> "$out/log.txt" 2>&1; sleep 5
+  xcrun simctl io "$pad" screenshot --type=jpeg "$out/ipad-$step.jpg" > /dev/null 2>&1
+done
+xcrun simctl shutdown "$pad"
 # Then use the app like a reader does: add, read, finish, close, reopen, pay.
 xcrun simctl terminate "$phone" $app 2>/dev/null
 xcodebuild test-without-building -project Pagepile.xcodeproj -scheme Pagepile -derivedDataPath build \
