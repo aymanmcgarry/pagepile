@@ -31,7 +31,7 @@ struct GoodreadsFlow: View {
                     VStack(alignment: .leading, spacing: 12) {
                         TopBar(title: String(localized: "Goodreads"), icon: "chevron.left", label: String(localized: "Back"), ink: .white, fill: .white) { dismiss() }.padding(.horizontal, -20).padding(.bottom, 16)
                         Text("Bring your whole list").font(.hanken(44, .heavy, relativeTo: .largeTitle)).tracking(-1.8).foregroundStyle(.white).accessibilityAddTraits(.isHeader)
-                        Text("Titles, dates, stars and pages come across. Reviews stay behind.").hanken(17).foregroundStyle(Color(hex: 0xFFF0BF))
+                        Text("Titles, dates, stars, pages and private notes come across. Reviews stay behind.").hanken(17).foregroundStyle(Color(hex: 0xFFF0BF))
                     }
                     .padding(.horizontal, 20).padding(.bottom, 26)
                     .background { Color(hex: 0x0B6E4F).padding(.top, -600) }

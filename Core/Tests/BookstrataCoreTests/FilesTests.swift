@@ -118,6 +118,7 @@ private func list(_ rows: String...) throws -> GoodreadsList { try GoodreadsList
     /// Every version of the app must open what the versions before it saved. Add a new file here when the format changes, and keep the old ones.
     @Test(arguments: [
         #"{"library":{"books":[{"added":"2023-11-14T22:13:20Z","author":"Jane Austen","cover":3,"finishes":[{"day":"2026-07-12","stars":4}],"id":"6B1D3C0E-1111-4A2B-8C3D-000000000001","page":0,"pages":474,"shelf":"finished","title":"Emma"}],"goal":20},"version":1}"#,
+        #"{"library":{"books":[{"added":"2023-11-14T22:13:20Z","author":"Jane Austen","cover":3,"finishes":[{"day":"2026-07-12","stars":4}],"id":"6B1D3C0E-1111-4A2B-8C3D-000000000001","note":"Lent by Ana","otherMinutes":695,"otherPages":232,"page":0,"pages":474,"shelf":"finished","title":"Emma"}],"goal":20},"version":1}"#,
     ])
     func opensWhatEarlierVersionsSaved(text: String) throws {
         let file = file()
@@ -130,6 +131,17 @@ private func list(_ rows: String...) throws -> GoodreadsList { try GoodreadsList
         // Saving it again and opening it loses nothing.
         try file.save(library)
         #expect(try file.load() == library)
+    }
+
+    @Test func theNoteAndTheOtherCopiesAreSaved() throws {
+        let book = Book(title: "Emma", pages: 474, shelf: .reading, page: 20, note: "  Chapter 3 is the best.\n\nAsk Ana. \n", otherPages: 232, otherMinutes: 695)
+        #expect(book.note == "Chapter 3 is the best.\n\nAsk Ana.")
+        #expect(Book(title: "Emma", shelf: .reading, note: " \n").note == nil)
+        let file = file()
+        try file.save(Library(books: [book]))
+        let back = try #require(try file.load().books.first)
+        #expect(back.note == book.note && back.otherPages == 232 && back.otherMinutes == 695)
+        #expect(try LibraryFile.decode(try LibraryFile.encode(Library(books: [book]))).books[0].note == book.note)
     }
 
     @Test func theFileOnThePhoneCarriesItsVersion() throws {
@@ -169,7 +181,7 @@ private func list(_ rows: String...) throws -> GoodreadsList { try GoodreadsList
             Book(title: "Emma, or \"the match\"\nmaker", author: "Zoë Ünal", pages: 474, isbn: "9780306406157", shelf: .finished,
                  finishes: [Finish(day: Day("2025-01-02"), stars: 2), Finish(day: Day("2026-07-12"), stars: 4)], added: day.date()),
             Book(title: "百年孤独", author: "", shelf: .wantToRead, added: day.date()),
-            Book(title: "Dubliners", author: "James Joyce", pages: 207, shelf: .reading, page: 31, added: day.date()),
+            Book(title: "Dubliners", author: "James Joyce", pages: 207, shelf: .reading, page: 31, added: day.date(), note: "Read \"The Dead\", slowly\nTwice"),
         ]
         let sheet = Library(books: books).spreadsheet()
         let back = try GoodreadsList(sheet).books
@@ -178,6 +190,7 @@ private func list(_ rows: String...) throws -> GoodreadsList { try GoodreadsList
         #expect(back.map(\.shelf) == books.map(\.shelf))
         #expect(back.map(\.pages) == books.map(\.pages))
         #expect(back[0].isbn == "9780306406157")
+        #expect(back.map(\.note) == books.map(\.note))
         #expect(back[0].finishes == [Finish(day: Day("2026-07-12"), stars: 4)])
         let rows = CSV.rows(String(decoding: sheet, as: UTF8.self))
         #expect(rows[1][7] == "2" && rows[3][9] == "31")

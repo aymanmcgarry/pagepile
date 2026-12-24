@@ -5835,61 +5835,61 @@
         }
       }
     },
-    "Every book, date, star and cover photo goes, and your yearly goal. This can’t be undone. Copies you saved stay where you put them.": {
+    "Every book, date, star, note and cover photo goes, and your yearly goal. This can’t be undone. Copies you saved stay where you put them.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se eliminan todos los libros, fechas, estrellas y fotos de portada, y tu meta anual. Esto no se puede deshacer. Las copias que guardaste se quedan donde las pusiste."
+            "value": "Se eliminan todos los libros, fechas, estrellas, notas y fotos de portada, y tu meta anual. Esto no se puede deshacer. Las copias que guardaste se quedan donde las pusiste."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todos os livros, datas, estrelas e fotos de capa são apagados, e também sua meta anual. Isso não pode ser desfeito. As cópias que você salvou ficam onde você as colocou."
+            "value": "Todos os livros, datas, estrelas, notas e fotos de capa são apagados, e também sua meta anual. Isso não pode ser desfeito. As cópias que você salvou ficam onde você as colocou."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "すべての本、日付、星、表紙の写真と、年間目標が削除されます。この操作は取り消せません。保存したコピーは、保存先にそのまま残ります。"
+            "value": "すべての本、日付、星、メモ、表紙の写真と、年間目標が削除されます。この操作は取り消せません。保存したコピーは、保存先にそのまま残ります。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alle Bücher, Daten, Sterne und Coverfotos werden gelöscht, auch dein Jahresziel. Das lässt sich nicht rückgängig machen. Kopien, die du gesichert hast, bleiben, wo sie sind."
+            "value": "Alle Bücher, Daten, Sterne, Notizen und Coverfotos werden gelöscht, auch dein Jahresziel. Das lässt sich nicht rückgängig machen. Kopien, die du gesichert hast, bleiben, wo sie sind."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tous les livres, dates, étoiles et photos de couverture sont supprimés, ainsi que votre objectif annuel. Cette action est irréversible. Les copies que vous avez enregistrées restent où vous les avez mises."
+            "value": "Tous les livres, dates, étoiles, notes et photos de couverture sont supprimés, ainsi que votre objectif annuel. Cette action est irréversible. Les copies que vous avez enregistrées restent où vous les avez mises."
           }
         },
         "es-ES": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se eliminan todos los libros, fechas, estrellas y fotos de portada, y tu meta anual. Esto no se puede deshacer. Las copias que has guardado se quedan donde las pusiste."
+            "value": "Se eliminan todos los libros, fechas, estrellas, notas y fotos de portada, y tu meta anual. Esto no se puede deshacer. Las copias que has guardado se quedan donde las pusiste."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vengono eliminati tutti i libri, le date, le stelle e le foto di copertina, e anche il tuo obiettivo annuale. L’operazione non può essere annullata. Le copie che hai salvato restano dove le hai messe."
+            "value": "Vengono eliminati tutti i libri, le date, le stelle, le note e le foto di copertina, e anche il tuo obiettivo annuale. L’operazione non può essere annullata. Le copie che hai salvato restano dove le hai messe."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "모든 책, 날짜, 별점, 표지 사진과 연간 목표가 삭제됩니다. 이 작업은 되돌릴 수 없습니다. 저장해 둔 사본은 그대로 남습니다."
+            "value": "모든 책, 날짜, 별점, 메모, 표지 사진과 연간 목표가 삭제됩니다. 이 작업은 되돌릴 수 없습니다. 저장해 둔 사본은 그대로 남습니다."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "所有書籍、日期、星等、封面照片和年度目標都會刪除，且無法復原。你儲存的副本會留在原處。"
+            "value": "所有書籍、日期、星等、筆記、封面照片和年度目標都會刪除，且無法復原。你儲存的副本會留在原處。"
           }
         }
       }
@@ -7487,6 +7487,124 @@
         }
       }
     },
+    "Its dates, stars and note go too. This can’t be undone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También se eliminan sus fechas, sus estrellas y su nota. Esto no se puede deshacer."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As datas, as estrelas e a nota também serão apagadas. Isso não pode ser desfeito."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日付、星、メモも削除されます。この操作は取り消せません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daten, Sterne und Notiz werden auch gelöscht. Das kann nicht rückgängig gemacht werden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses dates, ses étoiles et sa note sont aussi supprimées. Cette action est irréversible."
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También se eliminan sus fechas, sus estrellas y su nota. Esto no se puede deshacer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si eliminano anche le date, le stelle e la nota. L’operazione non può essere annullata."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "날짜, 별점, 메모도 삭제됩니다. 이 작업은 취소할 수 없습니다."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日期、星等和筆記也會一併刪除。此動作無法還原。"
+          }
+        }
+      }
+    },
+    "Its note goes too. This can’t be undone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También se elimina su nota. Esto no se puede deshacer."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A nota também será apagada. Isso não pode ser desfeito."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモも削除されます。この操作は取り消せません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Notiz wird auch gelöscht. Das kann nicht rückgängig gemacht werden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sa note est aussi supprimée. Cette action est irréversible."
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También se elimina su nota. Esto no se puede deshacer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si elimina anche la nota. L’operazione non può essere annullata."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모도 삭제됩니다. 이 작업은 취소할 수 없습니다."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "筆記也會一併刪除。此動作無法還原。"
+          }
+        }
+      }
+    },
     "It’s on the back of the book. The camera reads the number and fills in the title and author. Nothing is recorded.": {
       "extractionState": "manual",
       "localizations": {
@@ -8250,6 +8368,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "我的書籍 %@"
+          }
+        }
+      }
+    },
+    "My note": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi nota"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minha nota"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自分のメモ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meine Notiz"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ma note"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi nota"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mia nota"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 메모"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我的筆記"
           }
         }
       }
@@ -11499,61 +11676,61 @@
         }
       }
     },
-    "Save a file with every book, date and star, and the cover photos you took. Opening a copy adds what’s missing and never removes anything.": {
+    "Save a file with every book, date, star and note, and the cover photos you took. Opening a copy adds what’s missing and never removes anything.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guarda un archivo con todos tus libros, fechas y estrellas, y las fotos de portada que tomaste. Abrir una copia agrega lo que falta y nunca quita nada."
+            "value": "Guarda un archivo con todos tus libros, fechas, estrellas y notas, y las fotos de portada que tomaste. Abrir una copia agrega lo que falta y nunca quita nada."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salve um arquivo com todos os livros, datas e estrelas, e as fotos de capa que você tirou. Abrir uma cópia adiciona o que falta e nunca remove nada."
+            "value": "Salve um arquivo com todos os livros, datas, estrelas e notas, e as fotos de capa que você tirou. Abrir uma cópia adiciona o que falta e nunca remove nada."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "すべての本、日付、星と、撮影した表紙の写真をファイルに保存します。コピーを開くと、足りないものだけが追加され、何も削除されません。"
+            "value": "すべての本、日付、星、メモと、撮影した表紙の写真をファイルに保存します。コピーを開くと、足りないものだけが追加され、何も削除されません。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sichere eine Datei mit allen Büchern, Daten und Sternen und den Coverfotos, die du gemacht hast. Beim Öffnen einer Kopie wird ergänzt, was fehlt, und nie etwas entfernt."
+            "value": "Sichere eine Datei mit allen Büchern, Daten, Sternen und Notizen und den Coverfotos, die du gemacht hast. Beim Öffnen einer Kopie wird ergänzt, was fehlt, und nie etwas entfernt."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistrez un fichier avec tous vos livres, dates et étoiles, et les photos de couverture que vous avez prises. Ouvrir une copie ajoute ce qui manque et ne supprime jamais rien."
+            "value": "Enregistrez un fichier avec tous vos livres, dates, étoiles et notes, et les photos de couverture que vous avez prises. Ouvrir une copie ajoute ce qui manque et ne supprime jamais rien."
           }
         },
         "es-ES": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guarda un archivo con todos tus libros, fechas y estrellas, y las fotos de portada que has hecho. Abrir una copia añade lo que falta y nunca quita nada."
+            "value": "Guarda un archivo con todos tus libros, fechas, estrellas y notas, y las fotos de portada que has hecho. Abrir una copia añade lo que falta y nunca quita nada."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salva un file con tutti i libri, le date e le stelle, e le foto delle copertine che hai scattato. Aprire una copia aggiunge ciò che manca e non toglie mai nulla."
+            "value": "Salva un file con tutti i libri, le date, le stelle e le note, e le foto delle copertine che hai scattato. Aprire una copia aggiunge ciò che manca e non toglie mai nulla."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "모든 책, 날짜, 별점과 직접 찍은 표지 사진을 파일로 저장합니다. 사본을 열면 없는 것만 추가되고 아무것도 삭제되지 않습니다."
+            "value": "모든 책, 날짜, 별점, 메모와 직접 찍은 표지 사진을 파일로 저장합니다. 사본을 열면 없는 것만 추가되고 아무것도 삭제되지 않습니다."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "將所有書籍、日期、星等和你拍的封面照片存成檔案。開啟副本只會補上缺少的內容，不會移除任何東西。"
+            "value": "將所有書籍、日期、星等、筆記和你拍的封面照片存成檔案。開啟副本只會補上缺少的內容，不會移除任何東西。"
           }
         }
       }
@@ -15275,61 +15452,61 @@
         }
       }
     },
-    "Titles, dates, stars and pages come across. Reviews stay behind.": {
+    "Titles, dates, stars, pages and private notes come across. Reviews stay behind.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se pasan títulos, fechas, estrellas y páginas. Las reseñas no."
+            "value": "Se pasan títulos, fechas, estrellas, páginas y notas privadas. Las reseñas no."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Títulos, datas, estrelas e páginas vêm junto. As resenhas não."
+            "value": "Títulos, datas, estrelas, páginas e notas particulares vêm junto. As resenhas não."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "タイトル、日付、星、ページ数を取り込みます。レビューは取り込みません。"
+            "value": "タイトル、日付、星、ページ数、非公開メモを取り込みます。レビューは取り込みません。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Titel, Daten, Sterne und Seiten kommen mit. Rezensionen nicht."
+            "value": "Titel, Daten, Sterne, Seiten und private Notizen kommen mit. Rezensionen nicht."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les titres, dates, étoiles et pages sont repris. Pas les critiques."
+            "value": "Les titres, dates, étoiles, pages et notes privées sont repris. Pas les critiques."
           }
         },
         "es-ES": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se pasan títulos, fechas, estrellas y páginas. Las reseñas no."
+            "value": "Se pasan títulos, fechas, estrellas, páginas y notas privadas. Las reseñas no."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Titoli, date, stelle e pagine arrivano qui. Le recensioni no."
+            "value": "Titoli, date, stelle, pagine e note private arrivano qui. Le recensioni no."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "제목, 날짜, 별점, 쪽수를 가져옵니다. 리뷰는 가져오지 않습니다."
+            "value": "제목, 날짜, 별점, 쪽수, 비공개 메모를 가져옵니다. 리뷰는 가져오지 않습니다."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "會帶入書名、日期、星等和頁數，不包含書評。"
+            "value": "會帶入書名、日期、星等、頁數和私人筆記，不包含書評。"
           }
         }
       }
@@ -16864,6 +17041,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "哪些書會計入免費額度？"
+          }
+        }
+      }
+    },
+    "What do you want to remember about %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué quieres recordar de %@?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que você quer lembrar sobre %@?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "『%@』について覚えておきたいことは？"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was möchtest du dir zu %@ merken?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Que voulez-vous retenir de %@ ?"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué quieres recordar de %@?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cosa vuoi ricordare di %@?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@에서 기억하고 싶은 것은 무엇인가요?"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關於《%@》，你想記住什麼？"
           }
         }
       }

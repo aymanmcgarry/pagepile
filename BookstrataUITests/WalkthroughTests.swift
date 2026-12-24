@@ -270,6 +270,40 @@ final class WalkthroughTests: ReaderTest {
         see("Page 100 of 200")
         tap("Save")
         see("Page 100 of 200")
+
+        // Both lengths are still known after the app is closed.
+        app.terminate()
+        open([])
+        tap("Cover of Pride")
+        tap("Same place in another copy")
+        see("of 400 pages")
+        see("10h long")
+    }
+
+    func testANoteIsKeptAndCanBeTakenAway() {
+        openFresh()
+        typeInFirstBook("Emma")
+        tap("Reading it now")
+        tap("Cover of Emma")
+        tap("Book details")
+        tap("My note")
+        let page = app.textViews["My note"]
+        XCTAssertTrue(page.waitForExistence(timeout: 10))
+        page.typeText("Lent by Ana")
+        // Closing keeps it, the same as Save.
+        tap("Close")
+        see("Lent by Ana")
+        picture("a note on a book")
+        app.terminate()
+        open([])
+        tap("Cover of Emma")
+        tap("Book details")
+        see("Lent by Ana")
+        tap("My note")
+        XCTAssertTrue(page.waitForExistence(timeout: 10))
+        page.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 11))
+        tap("Save")
+        XCTAssertTrue(app.staticTexts["Lent by Ana"].waitForNonExistence(timeout: 10))
     }
 
     func testDeletingAllMyBooksEmptiesTheApp() {

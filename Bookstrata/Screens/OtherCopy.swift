@@ -1,12 +1,6 @@
 import BookstrataCore
 import SwiftUI
 
-/// The lengths of a reader's other copies. Kept while the app is open, not saved.
-struct OtherCopies: Equatable {
-    var pages: Int?
-    var minutes: Int?
-}
-
 /// Where the reader's page is in another paper copy, on an e-reader and in the audiobook, and the way back.
 struct OtherCopyView: View {
     private enum Question: Identifiable { case pages, length, percent, time; var id: Self { self } }
@@ -21,7 +15,8 @@ struct OtherCopyView: View {
     @State private var first = ""
     @State private var second = ""
 
-    private var copies: OtherCopies { model.otherCopies[book.id] ?? OtherCopies() }
+    /// The book as it is saved now, with the lengths typed here a moment ago.
+    private var saved: Book { model.library.book(book.id) ?? book }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -62,7 +57,7 @@ struct OtherCopyView: View {
 
     private var paper: some View {
         panel(String(localized: "Another paper copy"), icon: "book.closed.fill") {
-            if let pages = copies.pages {
+            if let pages = saved.otherPages {
                 result(String(localized: "Page \(place.page(inCopyOf: pages))"))
                 length(String(localized: "of \(pages.formatted()) pages"), .pages)
                 action(String(localized: "Read this copy now")) { switchCopy(to: pages) }
@@ -82,7 +77,7 @@ struct OtherCopyView: View {
 
     private var audiobook: some View {
         panel(String(localized: "Audiobook"), icon: "headphones") {
-            if let minutes = copies.minutes {
+            if let minutes = saved.otherMinutes {
                 result(clock(place.minutes(inRecordingOf: minutes)))
                 length(String(localized: "\(clock(minutes)) long"), .length)
                 action(String(localized: "I’m further along here")) { ask(.time) }
@@ -143,11 +138,17 @@ struct OtherCopyView: View {
         let number = Int(first) ?? 0
         let minutes = min(number, 999) * 60 + min(Int(second) ?? 0, 59)
         switch question {
-        case .pages: if number > 0 { model.otherCopies[book.id, default: OtherCopies()].pages = min(number, 99_999) }
-        case .length: if minutes > 0 { model.otherCopies[book.id, default: OtherCopies()].minutes = minutes }
+        case .pages: if number > 0 { keep { $0.otherPages = min(number, 99_999) } }
+        case .length: if minutes > 0 { keep { $0.otherMinutes = minutes } }
         case .percent: if !first.isEmpty { go(to: Place.page(at: number, of: 100, pages: place.pages)) }
-        case .time: if let whole = copies.minutes, !(first + second).isEmpty { go(to: Place.page(at: minutes, of: whole, pages: place.pages)) }
+        case .time: if let whole = saved.otherMinutes, !(first + second).isEmpty { go(to: Place.page(at: minutes, of: whole, pages: place.pages)) }
         }
+    }
+
+    @discardableResult private func keep(_ change: (inout Book) -> Void) -> Bool {
+        var changed = saved
+        change(&changed)
+        return model.change { try $0.update(changed) }
     }
 
     private func go(to page: Int?) {
@@ -158,11 +159,7 @@ struct OtherCopyView: View {
 
     /// The other copy takes over, and the one that was read becomes the other one.
     private func switchCopy(to pages: Int) {
-        var changed = book
-        changed.pages = pages
-        changed.page = place.page(inCopyOf: pages)
-        guard model.change({ try $0.update(changed) }) else { return }
-        model.otherCopies[book.id, default: OtherCopies()].pages = place.pages
-        go(to: changed.page)
+        let page = place.page(inCopyOf: pages)
+        if keep({ $0.pages = pages; $0.page = page; $0.otherPages = place.pages }) { go(to: page) }
     }
 }

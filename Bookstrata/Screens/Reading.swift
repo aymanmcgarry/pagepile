@@ -175,6 +175,7 @@ struct BookDetailView: View {
     @Environment(\.dismiss) private var dismiss
     let id: Book.ID
     @State private var editing = false
+    @State private var writing = false
     @State private var deleting = false
     @State private var waiting: Waiting?
 
@@ -226,6 +227,7 @@ struct BookDetailView: View {
             Button("Delete", role: .destructive) { model.delete(book); dismiss() }
         } message: { Text(deleteNote(book)) }
         .fullScreenCover(isPresented: $editing) { EditBookView(book: book) }
+        .fullScreenCover(isPresented: $writing) { NoteView(book: book) }
         .fullScreenCover(item: $waiting) { PaidView(waiting: $0) { dismiss() } }
         .showsProblems(model)
     }
@@ -239,7 +241,12 @@ struct BookDetailView: View {
     }
 
     private func deleteNote(_ book: Book) -> String {
-        let dates = book.finishes.isEmpty ? String(localized: "This can’t be undone.") : String(localized: "Its dates and stars go too. This can’t be undone.")
+        let dates = switch (book.finishes.isEmpty, book.note == nil) {
+        case (true, true): String(localized: "This can’t be undone.")
+        case (false, true): String(localized: "Its dates and stars go too. This can’t be undone.")
+        case (true, false): String(localized: "Its note goes too. This can’t be undone.")
+        case (false, false): String(localized: "Its dates, stars and note go too. This can’t be undone.")
+        }
         return book.shelf == .wantToRead || model.unlimited ? dates : dates + " " + String(localized: "It frees one of your 10 books.")
     }
 
@@ -257,6 +264,8 @@ struct BookDetailView: View {
             }
             if book.shelf != .wantToRead { DayRow(label: String(localized: "Started"), day: book.started) { day in edit { $0.started = day } } }
             DetailRow(label: String(localized: "Pages"), value: book.pages?.formatted() ?? String(localized: "Add")) { editing = true }
+            // Line breaks would push the row open.
+            DetailRow(label: String(localized: "My note"), value: book.note?.replacing("\n", with: " ") ?? String(localized: "Add")) { writing = true }
             DetailRow(label: book.finishes.isEmpty ? String(localized: "Cover and details") : String(localized: "Cover, stars and details"), value: String(localized: "Edit"), last: true) { editing = true }
         }
     }
@@ -265,6 +274,52 @@ struct BookDetailView: View {
         guard var book = model.library.book(id) else { return }
         change(&book)
         model.change { try $0.update(book) }
+    }
+}
+
+/// The reader's own words about one book. Kept without asking, so nothing typed is lost.
+struct NoteView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
+    let book: Book
+    @State private var text: String
+    @FocusState private var focused: Bool
+
+    init(book: Book) {
+        self.book = book
+        _text = State(initialValue: book.note ?? "")
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            TopBar(title: String(localized: "My note")) { close() }
+            TextEditor(text: $text).font(.hanken(18)).foregroundStyle(Color.ink).focused($focused)
+                .scrollContentBackground(.hidden).accessibilityLabel("My note")
+                .overlay(alignment: .topLeading) {
+                    if text.isEmpty {
+                        Text("What do you want to remember about \(book.title)?").hanken(18).foregroundStyle(Color.quiet)
+                            .padding(.horizontal, 5).padding(.vertical, 8).allowsHitTesting(false).accessibilityHidden(true)
+                    }
+                }
+                .padding(.horizontal, 15).padding(.top, 12)
+            Button("Save") { close() }.buttonStyle(.main).padding(.horizontal, 20).padding(.vertical, 10)
+        }
+        .background(Color.white)
+        .lightScreen()
+        .onAppear { focused = true }
+        .onChange(of: scenePhase) { _, phase in if phase == .background { keep() } }
+        .showsProblems(model)
+    }
+
+    private func close() { if keep() { dismiss() } }
+
+    @discardableResult private func keep() -> Bool {
+        guard var changed = model.library.book(book.id) else { return true }
+        let note = Book.kept(text)
+        guard note != changed.note else { return true }
+        changed.note = note
+        return model.change { try $0.update(changed) }
     }
 }
 
@@ -279,7 +334,7 @@ struct DetailRow: View {
             HStack {
                 Text(label).hanken(17, .bold).foregroundStyle(Color.ink)
                 Spacer()
-                Text(value).hanken(17).foregroundStyle(Color.quiet)
+                Text(value).hanken(17).foregroundStyle(Color.quiet).lineLimit(1)
                 Image(systemName: "chevron.right").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.quiet)
             }
             .frame(minHeight: 56).contentShape(Rectangle())

@@ -165,7 +165,7 @@ private struct BackupView: View {
     var body: some View {
         WordsPage(title: String(localized: "Back up my books"), close: { dismiss() }) {
             WordsPart(String(localized: "Your iPhone’s backup"), String(localized: "Your books are part of your iPhone’s own backup. If iCloud Backup is on in iPhone Settings, they come back when you set up a new phone."))
-            WordsPart(String(localized: "A copy of your own"), String(localized: "Save a file with every book, date and star, and the cover photos you took. Opening a copy adds what’s missing and never removes anything."))
+            WordsPart(String(localized: "A copy of your own"), String(localized: "Save a file with every book, date, star and note, and the cover photos you took. Opening a copy adds what’s missing and never removes anything."))
             WordsPart(String(localized: "A spreadsheet"), String(localized: "One row for each book. It opens in any spreadsheet, and other reading apps can bring it in."))
         } buttons: {
             Button("Save a copy") {

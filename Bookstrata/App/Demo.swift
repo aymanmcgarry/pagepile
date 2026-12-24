@@ -20,9 +20,18 @@ enum Demo: Int {
 
     private static let pride = book("Pride and Prejudice", "Jane Austen", 432, 2, shelf: .wantToRead)
     private static let odyssey = book("The Odyssey", "Homer", 541, 13, shelf: .wantToRead)
-    private static let emma = book("Emma", "Jane Austen", 474, 7, "2026-07-12", stars: 4)
+    private static let emma = {
+        var one = book("Emma", "Jane Austen", 474, 7, "2026-07-12", stars: 4)
+        one.note = "The picnic on Box Hill. Read it again in summer."
+        return one
+    }()
     private static let now = book("Pride and Prejudice", "Jane Austen", 432, 2, shelf: .reading)
-    private static let nowLater = book("Pride and Prejudice", "Jane Austen", 432, 2, shelf: .reading, page: 120)
+    private static let nowLater = {
+        var one = book("Pride and Prejudice", "Jane Austen", 432, 2, shelf: .reading, page: 120)
+        one.otherPages = 232
+        one.otherMinutes = 695
+        return one
+    }()
     private static let ten = [
         book("Pride and Prejudice", "Jane Austen", 432, 2, "2026-01-18"), book("Frankenstein", "Mary Shelley", 280, 3, "2026-03-07"),
         book("Dracula", "Bram Stoker", 418, 4, "2026-04-21"), book("Jane Eyre", "Charlotte Brontë", 532, 5, "2026-05-09"),
@@ -83,7 +92,6 @@ enum Demo: Int {
     @MainActor private static var otherCopies: some View {
         OtherCopyView(book: nowLater, place: Place(page: nowLater.page, pages: nowLater.pages)!) { _ in }
     }
-    static var lengths: [Book.ID: OtherCopies] { requested == .otherCopy ? [nowLater.id: OtherCopies(pages: 232, minutes: 695)] : [:] }
 
     /// 2,000 books over 20 years, ten times what a keen reader keeps.
     private static var twoThousand: [Book] {

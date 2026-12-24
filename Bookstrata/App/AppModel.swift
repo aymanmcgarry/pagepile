@@ -37,8 +37,6 @@ final class AppModel {
     private(set) var savedBooksAreUnreadable: Bool
     /// A plain sentence to show the reader when something failed.
     var problem: String?
-    /// The other copies of a book the reader told us about since the app opened.
-    var otherCopies: [Book.ID: OtherCopies] = [:]
     /// The screens that can show `problem`, the one on top last.
     var openScreens: [UUID] = []
 
@@ -73,9 +71,7 @@ final class AppModel {
         if let demo = Demo.requested {
             let store = Store(unlimited: demo.unlimited)
             if !demo.unlimited { store.listen() }
-            let model = AppModel(library: demo.library, file: nil, store: store, photos: photos, catalog: catalog)
-            model.otherCopies = Demo.lengths
-            return model
+            return AppModel(library: demo.library, file: nil, store: store, photos: photos, catalog: catalog)
         }
         #endif
         #if DEBUG
@@ -194,7 +190,6 @@ final class AppModel {
         photos.deleteAll()
         Draft.forget()
         library = Library()
-        otherCopies = [:]
         savedBooksAreUnreadable = false
     }
 

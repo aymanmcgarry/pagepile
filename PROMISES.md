@@ -12,6 +12,8 @@ Core tests run on Linux after every change. The others run on simulated iPhones 
 | Reading a book again does not use another free book | Get help | `finishingAndReadingAgainNeverNeedPayment`, `testFirstBookFromTypingToTheStack` |
 | Deleting a book frees its place | Get help, delete question | `deletingFreesAPlace`, `testFirstBookFromTypingToTheStack` |
 | Your page in another paper copy, on an e-reader and in the audiobook, and back again. Free | Page, store page | `findsThePagePercentAndMinute`, `goingThereAndBackLosesNothing`, `testTheSamePlaceIsFoundInEveryCopyAndBack` |
+| The lengths of your other copies are remembered | Page | `theNoteAndTheOtherCopiesAreSaved`, `testTheSamePlaceIsFoundInEveryCopyAndBack` |
+| One note on each book, free | Book details | `theNoteAndTheOtherCopiesAreSaved`, `testANoteIsKeptAndCanBeTakenAway` |
 | Finish a book and it joins your stack | First screen | `testFirstBookFromTypingToTheStack` |
 | No limit on books with Bookstrata Unlimited, $4.99 a month | Paid screen | `testBookElevenAsksOnceThenGoesIn`, `testAPaidReaderStaysUnlimitedAfterReopening` |
 | A new stack style every month, in an app update. Two are there from the start | Paid screen, Stack styles | `onlyColorBandsAreFreeAndTheNewestStyleIsLast`, `testPickingALockedStyleAsksThenDrawsTheStack` |
@@ -23,7 +25,7 @@ Core tests run on Linux after every change. The others run on simulated iPhones 
 | The price comes from Apple | Paid screen | `testNoAppStoreMeansTryAgainAndNeverABlankPrice` |
 | An earlier purchase can be restored | Paid screen, Settings | `testRestoring` |
 | Not now keeps the 10 free books | Paid screen | `testCancellingChangesNothingAndSaysNothing` |
-| Titles, dates, stars and pages come from Goodreads | Goodreads | `readsARealLookingExport`, `readBooksWithNoDateOrRatingStillComeIn` |
+| Titles, dates, stars, pages and private notes come from Goodreads | Goodreads | `readsARealLookingExport`, `readBooksWithNoDateOrRatingStillComeIn` |
 | Bring my newest 10 and want to read, free | Goodreads | `freeImportBringsTheNewestTenAndTheWholeList` |
 | Any book works, even one that is not in the list | Type it in | `testFirstBookFromTypingToTheStack`, `testOddTitlesAreKeptWhole` |
 | No camera, no problem | Camera refused | `testRefusingTheCameraStillLeadsToABook` |
@@ -44,6 +46,7 @@ Nothing the reader made may be lost.
 | No internet | Everything works except buying. The paid screen says the App Store can't be reached | `testNoAppStoreMeansTryAgainAndNeverABlankPrice`, `testWithNoPriceTheStackStaysOpen` |
 | A phone call or another app while moving a page | The new page is saved at once | `testLeavingForAPhoneCallKeepsThePage` |
 | The app closes while a new book is being typed | The title, author, pages and photo are still there next time | `testAHalfTypedBookSurvivesTheAppClosing` |
+| Another app opens while a note is being typed | The note is saved at once, and closing the page saves it too | `testANoteIsKeptAndCanBeTakenAway` for closing |
 | The app closes while a saved book is being edited | The last saved version stays. The unsaved edit is gone | By hand |
 | The app closes during a purchase | Apple finishes it later, and nobody pays twice | `testAnInterruptedPurchaseFinishesLaterWithoutPayingTwice` |
 | Camera permission removed later | Search and typing still work, with a way to iPhone Settings | `testRefusingTheCameraStillLeadsToABook` |
@@ -56,7 +59,7 @@ Nothing the reader made may be lost.
 
 - The file on the phone and the copy a reader saves carry a version number (`theFileOnThePhoneCarriesItsVersion`). It is 1.
 - Every update must open what earlier versions saved: `opensWhatEarlierVersionsSaved` holds one real file for each version.
-- The free copy holds every book, date, star and cover photo (`aSavedCopyCarriesTheCoverPhotos`). Deleting a book deletes its photo.
+- The free copy holds every book, date, star, note, other-copy length and cover photo (`aSavedCopyCarriesTheCoverPhotos`). Deleting a book deletes its photo.
 - “Delete all my books” in Settings removes every book, photo, half-typed book and the fallback file, always free (`erasingLeavesNoCopyBehind`, `testDeletingAllMyBooksEmptiesTheApp`). It is also offered when the saved file can't be read, so nobody gets stuck there.
 - Oldest iPhone software: iOS 18.
 
@@ -81,6 +84,7 @@ Nothing the reader made may be lost.
 | Scan | asking, allowed, refused |
 | Page | with and without a page count |
 | Same place, any copy | nothing known yet, all lengths known |
+| My note | empty, written, taken away |
 | Year | empty, normal, another country's dates |
 | Paid screen | by itself once, from book 11, from a style, from a month, price, no App Store, waiting for approval, payment problem, bought |
 | Stack styles | free, paid |

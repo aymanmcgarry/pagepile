@@ -35,11 +35,16 @@ public struct Book: Codable, Identifiable, Hashable, Sendable {
     public var cover: Int
     /// The file name of the reader's own photo of the cover.
     public var photo: String?
+    /// The reader's own words, or nil. Never empty.
+    public var note: String?
+    /// How long the reader's other copies are: another paper copy in pages, the audiobook in minutes.
+    public var otherPages: Int?
+    public var otherMinutes: Int?
 
     public init(
         id: UUID = UUID(), title: String, author: String = "", pages: Int? = nil, isbn: String? = nil,
         shelf: Shelf, page: Int = 0, started: Day? = nil, finishes: [Finish] = [], added: Date = Date(),
-        cover: Int? = nil, photo: String? = nil
+        cover: Int? = nil, photo: String? = nil, note: String? = nil, otherPages: Int? = nil, otherMinutes: Int? = nil
     ) {
         self.id = id
         self.title = title.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -53,6 +58,15 @@ public struct Book: Codable, Identifiable, Hashable, Sendable {
         self.added = added
         self.cover = cover ?? CoverDesign.pick(title: title, author: author)
         self.photo = photo
+        self.note = Book.kept(note)
+        self.otherPages = otherPages
+        self.otherMinutes = otherMinutes
+    }
+
+    /// A note with nothing in it is no note.
+    public static func kept(_ note: String?) -> String? {
+        guard let text = note?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty else { return nil }
+        return text
     }
 
     /// 0 to 1, or nil when the book has no page count.

@@ -43,7 +43,7 @@ public struct GoodreadsList: Sendable {
                 pages: Int(field("Number of Pages")), isbn: ISBN.normalize(field("ISBN13")) ?? ISBN.normalize(field("ISBN")),
                 shelf: shelf, started: shelf == .reading ? added : nil,
                 finishes: shelf == .finished ? [Finish(day: Day(field("Date Read")), stars: Int(field("My Rating")))] : [],
-                added: added?.date() ?? now
+                added: added?.date() ?? now, note: field("Private Notes")
             ))
         }
         guard !books.isEmpty else { throw Problem.empty }

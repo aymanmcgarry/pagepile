@@ -242,7 +242,7 @@ extension View {
         self.confirmationDialog("Delete all your books?", isPresented: isPresented, titleVisibility: .visible) {
             Button("Delete", role: .destructive) { model.deleteEverything() }
         } message: {
-            Text("Every book, date, star and cover photo goes, and your yearly goal. This can’t be undone. Copies you saved stay where you put them.")
+            Text("Every book, date, star, note and cover photo goes, and your yearly goal. This can’t be undone. Copies you saved stay where you put them.")
         }
     }
 }
