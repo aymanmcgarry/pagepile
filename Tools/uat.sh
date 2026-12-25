@@ -110,9 +110,7 @@ case $job in
     start small "iPhone SE (3rd generation)" 26.2 && walk AccessibilityTests/testNothingRunsOffTheSidesAtTheLargestLetters ;;
   # The same for iOS 27, which needs the newer Mac.
   failed27)
-    start reader27 "iPhone 17" 27 && walk MoneyTests/{testAPlanThatRanOutKeepsEveryBook,testSubscribingAgainAfterItEnded,testTheStyleGoesWithThePlanAndComesBackWithIt,testAParentCanSayNo}
-    xcrun simctl shutdown all
-    duo ;;
+    start reader27 "iPhone 17" 27 && walk MoneyTests ;;
   current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; walk WalkthroughTests MoneyTests; } ;;
   small)
     start small "iPhone SE (3rd generation)" 26.2 && {

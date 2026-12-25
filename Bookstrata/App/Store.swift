@@ -101,6 +101,8 @@ final class Store {
             case .expired, .revoked, .inBillingRetryPeriod: owned = false
             case .inGracePeriod: owned = true
             case .subscribed: if let transaction = try? status.transaction.payloadValue { owned = isStillOn(transaction) }
+            // On iOS 27 a purchase that a parent refused is in the list above, and only its missing state gives it away.
+            case let state where state.rawValue == 0: owned = false
             default: break
             }
         }
@@ -147,6 +149,7 @@ final class Store {
         switch status.state {
         case .subscribed: return (try? status.renewalInfo.payloadValue)?.willAutoRenew == false ? .ends(until) : .renews(until)
         case .inGracePeriod, .inBillingRetryPeriod: return .paymentProblem
+        case let state where state.rawValue == 0: return .none
         default: return unlimited ? .renews(nil) : .ended
         }
     }
