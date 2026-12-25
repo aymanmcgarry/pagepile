@@ -1,0 +1,80 @@
+Application, 0x106cd1e00, pid: 13817, label: 'Bookstrata' <App element pid: 13817>
+  Window (Main), 0x106cd1f40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 13817, elementOrHash.elementID: 4381507584.3>
+    Other, 0x106cd2080, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 13817, elementOrHash.elementID: 4425622912.4>
+      Other, 0x106cd2940, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 13817, elementOrHash.elementID: 4425624192.5>
+        Other, 0x106cd2f80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 13817, elementOrHash.elementID: 4381526528.6>
+          Other, 0x106cd3480, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 13817, elementOrHash.elementID: 4560572960.7>
+            ScrollView, 0x106cd2a80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 13817, elementOrHash.elementID: 4381461504.161>
+              Other, 0x106cd2d00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 13817, elementOrHash.elementID: 4428759488.165>
+                Other, 0x106cd2300, {{0.0, 0.0}, {402.0, 102.0}} <AX element pid: 13817, elementOrHash.elementID: 4428760384.173>
+              Other, 0x106cd3200, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 13817, elementOrHash.elementID: 4428766208.166>
+              Other, 0x106cd26c0, {{0.0, 62.0}, {402.0, 939.0}} <AX element pid: 13817, elementOrHash.elementID: 4559979136.167>
+                StaticText, 0x106cd2800, {{20.0, 73.0}, {122.7, 34.0}}, label: 'My stack' <AX element pid: 13817, elementOrHash.elementID: 4598422560.174>
+                Button, 0x106cd2e40, {{209.0, 68.0}, {121.0, 44.0}}, label: 'Want to read' <AX element pid: 13817, elementOrHash.elementID: 4598422880.175>
+                Button, 0x106cd2580, {{338.0, 68.0}, {44.0, 44.0}}, identifier: 'magnifyingglass', label: 'Search my books' <AX element pid: 13817, elementOrHash.elementID: 4598423040.176>
+                StaticText, 0x106cd30c0, {{20.0, 126.2}, {64.7, 19.7}}, label: '9 finished' <AX element pid: 13817, elementOrHash.elementID: 4598423200.177>
+                Button, 0x106cd21c0, {{338.0, 114.0}, {44.0, 44.0}}, label: 'Style' <AX element pid: 13817, elementOrHash.elementID: 4598422720.178>
+                Button, 0x106cd2bc0, {{0.0, 160.0}, {402.0, 170.0}}, label: 'Cover of The Odyssey by Homer, Reading now, The Odyssey, Page 0 of 541, Progress, Update', value: 0% <AX element pid: 13817, elementOrHash.elementID: 4598424480.179>
+                  Other, 0x106cd2440, {{20.0, 176.0}, {92.0, 138.0}}, label: 'Cover of The Odyssey by Homer' <AX element pid: 13817, elementOrHash.elementID: 4598417440.183>
+                    Image, 0x106cd3340, {{20.0, 176.0}, {92.0, 138.0}}, label: 'cover13' <AX element pid: 13817, elementOrHash.elementID: 4598423360.203>
+                    StaticText, 0x106cd35c0, {{26.4, 182.4}, {77.3, 30.0}}, label: 'The Odyssey' <AX element pid: 13817, elementOrHash.elementID: 4598423520.204>
+                    StaticText, 0x106cd3700, {{26.4, 214.3}, {15.3, 6.7}}, label: 'Homer' <AX element pid: 13817, elementOrHash.elementID: 4598417600.205>
+                  StaticText, 0x106cd3840, {{130.0, 178.2}, {85.7, 19.7}}, label: 'Reading now' <AX element pid: 13817, elementOrHash.elementID: 4598416800.184>
+                  StaticText, 0x106cd3980, {{130.0, 197.8}, {122.3, 23.3}}, label: 'The Odyssey' <AX element pid: 13817, elementOrHash.elementID: 4598416320.185>
+                  StaticText, 0x106cd3ac0, {{130.0, 225.2}, {91.0, 19.7}}, label: 'Page 0 of 541' <AX element pid: 13817, elementOrHash.elementID: 4598423680.186>
+                  Other, 0x106cd3c00, {{130.0, 255.0}, {252.0, 6.0}}, label: 'Progress', value: 0% <AX element pid: 13817, elementOrHash.elementID: 4598424160.187>
+                  StaticText, 0x106cd3d40, {{231.5, 282.0}, {49.0, 19.7}}, label: 'Update' <AX element pid: 13817, elementOrHash.elementID: 4598424320.188>
+                Button, 0x106cd3e80, {{0.0, 330.0}, {402.0, 170.0}}, label: 'Cover of Moby Dick by Herman Melville, Reading now, Moby Dick, Page 212 of 635, Progress, Update', value: 33% <AX element pid: 13817, elementOrHash.elementID: 4598426080.180>
+                  Other, 0x10764cdc0, {{20.0, 346.0}, {92.0, 138.0}}, label: 'Cover of Moby Dick by Herman Melville' <AX element pid: 13817, elementOrHash.elementID: 4598425120.189>
+                    Image, 0x10fe00000, {{20.0, 346.0}, {92.0, 138.0}}, label: 'cover0' <AX element pid: 13817, elementOrHash.elementID: 4598424640.206>
+                    StaticText, 0x10fe00140, {{26.4, 352.4}, {52.7, 30.0}}, label: 'Moby Dick' <AX element pid: 13817, elementOrHash.elementID: 4598424800.207>
+                    StaticText, 0x10fe00280, {{26.4, 384.3}, {37.0, 6.7}}, label: 'Herman Melville' <AX element pid: 13817, elementOrHash.elementID: 4598424960.208>
+                  StaticText, 0x10fe003c0, {{130.0, 348.2}, {85.7, 19.7}}, label: 'Reading now' <AX element pid: 13817, elementOrHash.elementID: 4598425280.190>
+                  StaticText, 0x10fe00500, {{130.0, 367.8}, {101.3, 23.3}}, label: 'Moby Dick' <AX element pid: 13817, elementOrHash.elementID: 4598425440.191>
+                  StaticText, 0x10fe00640, {{130.0, 395.2}, {108.0, 19.7}}, label: 'Page 212 of 635' <AX element pid: 13817, elementOrHash.elementID: 4598425600.192>
+                  Other, 0x10fe00780, {{130.0, 425.0}, {252.0, 6.0}}, label: 'Progress', value: 33% <AX element pid: 13817, elementOrHash.elementID: 4598425760.193>
+                  StaticText, 0x10fe008c0, {{231.5, 452.0}, {49.0, 19.7}}, label: 'Update' <AX element pid: 13817, elementOrHash.elementID: 4598425920.194>
+                Other, 0x10fe00a00, {{0.0, 500.0}, {402.0, 384.7}} <AX element pid: 13817, elementOrHash.elementID: 4598431360.181>
+                  Button, 0x10fe00b40, {{0.0, 500.0}, {402.0, 44.0}}, label: 'Persuasion, Nov 16' <AX element pid: 13817, elementOrHash.elementID: 4598426720.195>
+                    Button, 0x10fe00c80, {{0.0, 500.0}, {402.0, 44.0}}, label: 'Persuasion, Nov 16' <AX element pid: 13817, elementOrHash.elementID: 4598426560.209>
+                      StaticText, 0x10fe00dc0, {{20.0, 507.0}, {85.0, 30.0}}, label: 'Persuasion' <AX element pid: 13817, elementOrHash.elementID: 4598426240.217>
+                      StaticText, 0x10fe00f00, {{341.0, 513.5}, {41.0, 17.0}}, label: 'Nov 16' <AX element pid: 13817, elementOrHash.elementID: 4598426400.218>
+                  Button, 0x10fe01040, {{0.0, 544.0}, {402.0, 44.0}}, label: 'Dubliners, Oct 5' <AX element pid: 13817, elementOrHash.elementID: 4598427360.196>
+                    Button, 0x10fe01180, {{0.0, 544.0}, {402.0, 44.0}}, label: 'Dubliners, Oct 5' <AX element pid: 13817, elementOrHash.elementID: 4598427200.210>
+                      StaticText, 0x10fe012c0, {{20.0, 551.5}, {90.7, 29.0}}, label: 'Dubliners' <AX element pid: 13817, elementOrHash.elementID: 4598426880.219>
+                      StaticText, 0x10fe01400, {{350.0, 557.5}, {32.0, 17.0}}, label: 'Oct 5' <AX element pid: 13817, elementOrHash.elementID: 4598427040.220>
+                  Button, 0x10fe01540, {{0.0, 588.0}, {402.0, 44.0}}, label: 'Treasure Island, Aug 3' <AX element pid: 13817, elementOrHash.elementID: 4598428000.197>
+                    Button, 0x10fe01680, {{0.0, 588.0}, {402.0, 44.0}}, label: 'Treasure Island, Aug 3' <AX element pid: 13817, elementOrHash.elementID: 4598427840.211>
+                      StaticText, 0x10fe017c0, {{20.0, 598.5}, {174.0, 23.0}}, label: 'Treasure Island' <AX element pid: 13817, elementOrHash.elementID: 4598427520.221>
+                      StaticText, 0x10fe01900, {{348.7, 601.5}, {33.3, 17.0}}, label: 'Aug 3' <AX element pid: 13817, elementOrHash.elementID: 4598427680.222>
+                  Button, 0x10fe01a40, {{0.0, 632.0}, {402.0, 54.7}}, label: 'Emma, Jul 12' <AX element pid: 13817, elementOrHash.elementID: 4598428640.198>
+                    Button, 0x10fe01b80, {{0.0, 632.0}, {402.0, 54.7}}, label: 'Emma, Jul 12' <AX element pid: 13817, elementOrHash.elementID: 4598428480.212>
+                      StaticText, 0x10fe01cc0, {{20.0, 644.8}, {59.0, 29.0}}, label: 'Emma' <AX element pid: 13817, elementOrHash.elementID: 4598428160.223>
+                      StaticText, 0x10fe01e00, {{346.0, 650.8}, {36.0, 17.0}}, label: 'Jul 12' <AX element pid: 13817, elementOrHash.elementID: 4598428320.224>
+                  Button, 0x10fe01f40, {{0.0, 686.7}, {402.0, 44.0}}, label: 'The Invisible Man, May 25' <AX element pid: 13817, elementOrHash.elementID: 4598429280.199>
+                    Button, 0x10fe02080, {{0.0, 686.7}, {402.0, 44.0}}, label: 'The Invisible Man, May 25' <AX element pid: 13817, elementOrHash.elementID: 4598429120.213>
+                      StaticText, 0x10fe021c0, {{20.0, 697.1}, {195.0, 23.0}}, label: 'The Invisible Man' <AX element pid: 13817, elementOrHash.elementID: 4598428800.225>
+                      StaticText, 0x10fe02300, {{339.0, 700.1}, {43.0, 17.0}}, label: 'May 25' <AX element pid: 13817, elementOrHash.elementID: 4598428960.226>
+                  Button, 0x10fe02440, {{0.0, 730.7}, {402.0, 57.7}}, label: 'Jane Eyre, May 9' <AX element pid: 13817, elementOrHash.elementID: 4598429920.200>
+                    Button, 0x10fe02580, {{0.0, 730.7}, {402.0, 57.7}}, label: 'Jane Eyre, May 9' <AX element pid: 13817, elementOrHash.elementID: 4598429760.214>
+                      StaticText, 0x10fe026c0, {{20.0, 744.5}, {71.7, 30.0}}, label: 'Jane Eyre' <AX element pid: 13817, elementOrHash.elementID: 4598429440.227>
+                      StaticText, 0x10fe02800, {{346.3, 751.0}, {35.7, 17.0}}, label: 'May 9' <AX element pid: 13817, elementOrHash.elementID: 4598429600.228>
+                  Button, 0x10fe02940, {{0.0, 788.3}, {402.0, 51.7}}, label: 'Dracula, Apr 21' <AX element pid: 13817, elementOrHash.elementID: 4598430560.201>
+                    Button, 0x10fe02a80, {{0.0, 788.3}, {402.0, 51.7}}, label: 'Dracula, Apr 21' <AX element pid: 13817, elementOrHash.elementID: 4598430400.215>
+                      StaticText, 0x10fe02bc0, {{20.0, 799.7}, {72.3, 29.0}}, label: 'Dracula' <AX element pid: 13817, elementOrHash.elementID: 4598430080.229>
+                      StaticText, 0x10fe02d00, {{342.3, 805.7}, {39.7, 17.0}}, label: 'Apr 21' <AX element pid: 13817, elementOrHash.elementID: 4598430240.230>
+                  Button, 0x10fe02e40, {{0.0, 840.0}, {402.0, 44.7}}, label: 'Frankenstein, Mar 7' <AX element pid: 13817, elementOrHash.elementID: 4598431200.202>
+                    Button, 0x10fe02f80, {{0.0, 840.0}, {402.0, 44.7}}, label: 'Frankenstein, Mar 7' <AX element pid: 13817, elementOrHash.elementID: 4598431040.216>
+                      StaticText, 0x10fe030c0, {{20.0, 850.8}, {149.7, 23.0}}, label: 'Frankenstein' <AX element pid: 13817, elementOrHash.elementID: 4598430720.231>
+                      StaticText, 0x10fe03200, {{347.7, 853.8}, {34.3, 17.0}}, label: 'Mar 7' <AX element pid: 13817, elementOrHash.elementID: 4598430880.232>
+              Other, 0x10fe03340, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 13817, elementOrHash.elementID: 4425530368.168>
+                Other, 0x10fe03480, {{396.0, 65.0}, {3.0, 628.3}} <AX element pid: 13817, elementOrHash.elementID: 4428759936.182>
+              Other, 0x10fe035c0, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 13817, elementOrHash.elementID: 4425530368.168>
+                Other, 0x10fe03700, {{396.0, 65.0}, {3.0, 628.3}} <AX element pid: 13817, elementOrHash.elementID: 4428759936.182>
+            Button, 0x10fe03840, {{24.0, 778.0}, {92.0, 54.0}}, label: 'Books', Selected <AX element pid: 13817, elementOrHash.elementID: 4380747936.162>
+              Image, 0x10fe03980, {{58.0, 786.3}, {24.0, 21.0}}, identifier: 'books.vertical.fill', label: 'Bookshelf' <AX element pid: 13817, elementOrHash.elementID: 4380740576.169>
+              StaticText, 0x10fe03ac0, {{54.7, 811.0}, {30.7, 14.3}}, label: 'Books' <AX element pid: 13817, elementOrHash.elementID: 4380750816.170>
+            Button, 0x10fe03c00, {{116.0, 778.0}, {92.0, 54.0}}, label: 'Year' <AX element pid: 13817, elementOrHash.elementID: 4560569120.163>
+              Image, 0x10fe03d40, {{149.7, 788.0}, {24.7, 17.7}}, identifier: 'chart.bar.fill', label: 'Chart Column' <AX element pid: 13817, elementOrHash.elementID: 4560576160.171>
+              StaticText, 0x10fe03e80, {{150.7, 809.3}, {22.7, 14.3}}, label: 'Year' <AX element pid: 13817, elementOrHash.elementID: 4560574880.172>
+            Button, 0x10fe04000, {{320.0, 774.0}, {62.0, 62.0}}, identifier: 'plus', label: 'Add a book' <AX element pid: 13817, elementOrHash.elementID: 4560571360.164>

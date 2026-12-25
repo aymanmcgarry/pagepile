@@ -1,0 +1,60 @@
+Xcode 27.1
+Build version 27A9275
+code: 2754916
+iOS here: iOS 27.0 iOS 27.1 iOS 27.2 iOS 27.2 
+    |                   `- warning: 'buyProduct(productIdentifier:)' was deprecated in iOS 17.0: Use the Swift API: SKTestSession.buyProduct(identifier:, options:) [#DeprecatedDeclaration]
+   |                                `- warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks/StoreKitTest.framework/Headers/SKTestTransaction.h:34:32: warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/MoneyTests.swift:124:19: warning: 'buyProduct(productIdentifier:)' was deprecated in iOS 17.0: Use the Swift API: SKTestSession.buyProduct(identifier:, options:) [#DeprecatedDeclaration]
+error: the following command failed with exit code 0 but produced no further output
+iPhone 17, com.apple.CoreSimulator.SimRuntime.iOS-27-2
+** TEST EXECUTE FAILED **
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/MoneyTests.swift:200: error: -[BookstrataUITests.MoneyTests testAPlanThatRanOutKeepsEveryBook] : XCTAssertTrue failed - Can't see Your 10 free books are used.
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/MoneyTests.swift:272: error: -[BookstrataUITests.MoneyTests testSubscribingAgainAfterItEnded] : XCTAssertTrue failed - Can't see Your 10 free books are used.
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/MoneyTests.swift:384: error: -[BookstrataUITests.MoneyTests testTheStyleGoesWithThePlanAndComesBackWithIt] : XCTAssertTrue failed - Can't see free books used
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/MoneyTests.swift:97: error: -[BookstrataUITests.MoneyTests testAParentCanSayNo] : XCTAssertTrue failed - Can't see Keep stacking
+2026-12-25 01:33:04.301850+0000 BookstrataUITests-Runner[4704:20169] [Default] [c3ca5305_SK1] Error updating Storefront: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("Sandbox"), storefront: Optional("USA"))
+FIRST USE 13 seconds
+Test Case '-[BookstrataUITests.MoneyTests testAFailedPaymentSaysNothingWasCharged]' passed (29.794 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAnInterruptedPurchaseFinishesLaterWithoutPayingTwice]' passed (27.369 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAPaidReaderStaysUnlimitedAfterReopening]' passed (59.602 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAParentCanApprove]' passed (28.823 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAParentCanSayNo]' failed (34.426 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAPaymentThatFailsIsExplainedAndNothingIsLost]' passed (54.940 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAPlanThatRanOutKeepsEveryBook]' failed (35.428 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testARefundLocksAgainAndKeepsEveryBook]' passed (27.571 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testARenewalKeepsThePlanOn]' passed (32.782 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testBookElevenAsksOnceThenGoesIn]' passed (45.257 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testCancellingChangesNothingAndSaysNothing]' passed (26.899 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testCancellingKeepsThePaidMonth]' passed (31.698 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testImportOffersAllForThePriceOrTheNewestTenFree]' passed (19.320 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testNoAppStoreMeansTryAgainAndNeverABlankPrice]' passed (24.000 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testPickingALockedStyleAsksThenDrawsTheStack]' passed (37.112 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testRestoring]' passed (37.474 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testSubscribingAgainAfterItEnded]' failed (39.230 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testTheGracePeriodKeepsThePlanOnWhileAppleTriesAgain]' passed (36.313 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testTheMonthPageAsksThenOpens]' passed (167.206 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testThePricePageComesOnceAfterTheFirstResult]' passed (133.929 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testThePricePageStaysAwayOnceSeenAnotherWay]' passed (69.058 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testTheStyleGoesWithThePlanAndComesBackWithIt]' failed (28.278 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testWithNoPriceTheStackStaysOpen]' passed (36.342 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testAFarPageCanBeTyped]' passed (35.267 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testAFullPhoneSaysSoAndKeepsTheBookOnScreen]' passed (25.944 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testAHalfTypedBookSurvivesTheAppClosing]' passed (38.303 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testANoteIsKeptAndCanBeTakenAway]' passed (53.016 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testAnotherCountrysDatesAndNumbers]' passed (47.570 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testAVeryFullLibraryOpensQuickly]' passed (30.207 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testDeletingAllMyBooksEmptiesTheApp]' passed (44.585 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testDoubleTapAddsOneBook]' passed (22.785 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testEverySettingOpensAndCloses]' passed (42.886 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testFirstBookFromTypingToTheStack]' passed (80.000 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testFreeImportBringsTheNewestTen]' passed (11.550 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testGoalCanBeChanged]' passed (17.512 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testLeavingForAPhoneCallKeepsThePage]' passed (34.706 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testOddTitlesAreKeptWhole]' passed (73.325 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testRefusingTheCameraStillLeadsToABook]' passed (25.011 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testSearchFindsAWellKnownBook]' passed (35.973 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testShareTurnsTitlesOff]' passed (24.324 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testTheFirstBookIsOnTheStackWellWithinTwoMinutes]' passed (22.789 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testTheSamePlaceIsFoundInEveryCopyAndBack]' passed (86.626 seconds).
+finished newest, problems: 1
