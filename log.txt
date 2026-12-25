@@ -1,0 +1,30 @@
+Xcode 26.2
+Build version 17C52
+code: 18b6cc0
+iOS here: iOS 18.5 iOS 18.6 iOS 26.0 iOS 26.1 iOS 26.2 
+   |                                `- warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks/StoreKitTest.framework/Headers/SKTestTransaction.h:34:32: warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/MoneyTests.swift:126:19: warning: 'buyProduct(productIdentifier:)' was deprecated in iOS 17.0: Use the Swift API: SKTestSession.buyProduct(identifier:, options:)
+iPhone 16, com.apple.CoreSimulator.SimRuntime.iOS-18-6
+** TEST EXECUTE SUCCEEDED **
+FIRST USE 14 seconds
+Test Case '-[BookstrataUITests.WalkthroughTests testAFarPageCanBeTyped]' passed (35.896 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testAFullPhoneSaysSoAndKeepsTheBookOnScreen]' passed (20.586 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testAHalfTypedBookSurvivesTheAppClosing]' passed (32.095 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testANoteIsKeptAndCanBeTakenAway]' passed (45.663 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testAnotherCountrysDatesAndNumbers]' passed (30.171 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testAVeryFullLibraryOpensQuickly]' passed (25.393 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testDeletingAllMyBooksEmptiesTheApp]' passed (31.123 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testDoubleTapAddsOneBook]' passed (17.380 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testEverySettingOpensAndCloses]' passed (37.863 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testFirstBookFromTypingToTheStack]' passed (71.288 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testFreeImportBringsTheNewestTen]' passed (9.428 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testGoalCanBeChanged]' passed (14.181 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testLeavingForAPhoneCallKeepsThePage]' passed (34.259 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testOddTitlesAreKeptWhole]' passed (66.414 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testRefusingTheCameraStillLeadsToABook]' passed (21.543 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testSearchFindsAWellKnownBook]' passed (30.697 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testShareTurnsTitlesOff]' passed (12.729 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testTheFirstBookIsOnTheStackWellWithinTwoMinutes]' passed (20.743 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testTheSamePlaceIsFoundInEveryCopyAndBack]' passed (84.352 seconds).
+finished older, problems: 0
