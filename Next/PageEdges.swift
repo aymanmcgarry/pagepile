@@ -10,7 +10,7 @@ extension StyledStack {
     func pageEdges(_ band: Library.Band) -> some View {
         let paper = Color(hex: 0xF7F3EA)
         return HStack {
-            Text(band.book.title).font(band.book.design.font(min(21, height(band.book) * 0.4))).lineLimit(1).minimumScaleFactor(0.6)
+            Text(band.book.title).font(band.book.titleFont(min(21, height(band.book) * 0.4))).lineLimit(1).minimumScaleFactor(0.6)
                 .padding(.horizontal, 6).padding(.vertical, 1).background(paper)
             Spacer(minLength: 8)
             Text(date(band)).hanken(13, .semibold).lineLimit(1).fixedSize().padding(.horizontal, 6).background(paper)

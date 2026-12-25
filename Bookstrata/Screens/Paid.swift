@@ -137,7 +137,7 @@ struct PaidView: View {
             BandView(book: book, trailing: String(localized: "Book \(number)"), height: 76, titleSize: 28)
         } else {
             textSize.row(spacing: 8) {
-                Text(book.title).font(book.design.font(21)).lineLimit(textSize.isAccessibilitySize ? 3 : 1).minimumScaleFactor(0.6).frame(maxWidth: .infinity, alignment: .leading)
+                Text(book.title).font(book.titleFont(21)).lineLimit(textSize.isAccessibilitySize ? 3 : 1).minimumScaleFactor(0.6).frame(maxWidth: .infinity, alignment: .leading)
                 Text("Book \(number)").hanken(15, .bold)
             }
             .foregroundStyle(Color.ink).padding(.horizontal, 14).padding(.vertical, 6).frame(minHeight: 54)
@@ -169,7 +169,7 @@ struct PaidView: View {
             Image(systemName: icon).font(.system(size: 19, weight: .bold)).foregroundStyle(Color.brand)
                 .frame(width: 44, height: 44).background(Color.brandSoft, in: RoundedRectangle(cornerRadius: 12)).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).hanken(17, .bold).tracking(-0.2).foregroundStyle(Color.ink)
+                Text(title).hanken(17, .bold).tight(-0.2).foregroundStyle(Color.ink)
                 Text(text).hanken(15).foregroundStyle(Color.quiet)
             }
             .fixedSize(horizontal: false, vertical: true)
@@ -193,7 +193,7 @@ struct BuyButtons: View {
             VStack(alignment: .leading, spacing: 2) {
                 if let price = model.store.price {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text(price).font(.hanken(38, .heavy, relativeTo: .title)).tracking(-1.8)
+                        Text(price).font(.hanken(38, .heavy, relativeTo: .title)).tight(-1.8)
                         Text("a month").hanken(18, .bold)
                     }
                     .foregroundStyle(Color.ink).accessibilityElement(children: .combine)

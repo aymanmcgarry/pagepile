@@ -44,7 +44,7 @@ struct MonthView: View {
         .background(Color(hex: 0xE9EBF1))
         .lightScreen()
         .task(id: month) {
-            let renderer = ImageRenderer(content: MonthCard(books: MonthInBooks(month, in: model.library), today: model.today).environment(model))
+            let renderer = ImageRenderer(content: MonthCard(books: MonthInBooks(month, in: model.library), today: model.today).environment(model).environment(\.layoutDirection, Arabic.direction))
             renderer.scale = 3
             renderer.isOpaque = true
             picture = renderer.uiImage
@@ -79,8 +79,8 @@ struct MonthCard: View {
         let panel = design.deep == design.band ? design.level : design.deep
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 0) {
-                Text("\(books.month.yearName) in books").font(fixed("Bold", 17))
-                Text(books.month.monthName).font(fixed("ExtraBold", 62)).tracking(-3).lineLimit(1).minimumScaleFactor(0.5)
+                Text("\(books.month.yearName) in books").font(.hanken(fixed: 17, .bold))
+                Text(books.month.monthName).font(.hanken(fixed: 62, .heavy)).tight(-3).lineLimit(1).minimumScaleFactor(0.5)
                 covers.padding(.top, 14)
                 Spacer(minLength: 0)
             }
@@ -96,11 +96,11 @@ struct MonthCard: View {
                     HStack(spacing: 16) {
                         Text(fact.label).fixedSize()
                         Spacer(minLength: 0)
-                        Text(fact.value).font(fixed("Bold", 15)).lineLimit(1).minimumScaleFactor(0.7)
+                        Text(fact.value).font(.hanken(fixed: 15, .bold)).lineLimit(1).minimumScaleFactor(0.7)
                     }
-                    .font(fixed("Medium", 15)).padding(.vertical, 3)
+                    .font(.hanken(fixed: 15, .medium)).padding(.vertical, 3)
                 }
-                Text("Bookstrata").font(fixed("ExtraBold", 15)).padding(.top, 10)
+                Text("Bookstrata").font(.hanken(fixed: 15, .heavy)).padding(.top, 10)
             }
             .foregroundStyle(.white).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 24).padding(.top, 16).padding(.bottom, 18)
             .background(panel)
@@ -123,12 +123,10 @@ struct MonthCard: View {
 
     private func number(_ value: String, _ label: String) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(value).font(fixed("ExtraBold", 44)).tracking(-2).lineLimit(1).minimumScaleFactor(0.6)
-            Text(label).font(fixed("Medium", 15))
+            Text(value).font(.hanken(fixed: 44, .heavy)).tight(-2).lineLimit(1).minimumScaleFactor(0.6)
+            Text(label).font(.hanken(fixed: 15, .medium))
         }
     }
-
-    private func fixed(_ weight: String, _ size: CGFloat) -> Font { .custom("HankenGrotesk-\(weight)", fixedSize: size) }
 
     /// Only what the reader's own books can say.
     static func facts(_ books: MonthInBooks, today: Day) -> [(label: String, value: String)] {

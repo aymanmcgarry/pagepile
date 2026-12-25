@@ -31,18 +31,18 @@ struct SettingsView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            TopBar(title: String(localized: "Settings"), icon: "chevron.left", label: String(localized: "Back"), fill: .white) { dismiss() }
+            TopBar(title: String(localized: "Settings"), icon: "chevron.backward", label: String(localized: "Back"), fill: .white) { dismiss() }
             ScrollView {
                 VStack(spacing: 16) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(model.unlimited ? String(localized: "Unlimited is on") : model.freeCount ?? "").hanken(24, .heavy).tracking(-0.7)
+                        Text(model.unlimited ? String(localized: "Unlimited is on") : model.freeCount ?? "").hanken(24, .heavy).tight(-0.7)
                         Text(planWords).hanken(16)
                     }
                     .foregroundStyle(.white).frame(maxWidth: .infinity, alignment: .leading).padding(20)
                     .background(Color.brand, in: RoundedRectangle(cornerRadius: 14)).accessibilityElement(children: .combine)
                     group {
                         DetailRow(label: String(localized: "Stack styles"), value: model.style.name) { sheet = .styles }
-                        DetailRow(label: String(localized: "Books a year"), value: "\(model.library.goal)") { goal = String(model.library.goal); settingGoal = true }
+                        DetailRow(label: String(localized: "Books a year"), value: model.library.goal.formatted()) { goal = String(model.library.goal); settingGoal = true }
                         Toggle(isOn: Binding(get: { reminderOn }, set: { on in Task { if on, await Reminder.notAskedYet() { explainingReminder = true } else { await remind(on) } } })) { Text("Reading reminder").hanken(17, .bold) }
                             .tint(Color.brand).frame(minHeight: 56)
                         if reminderOn {
@@ -75,7 +75,7 @@ struct SettingsView: View {
         .alert("How many books a year?", isPresented: $settingGoal) {
             TextField("Books", text: $goal).keyboardType(.numberPad)
             Button("Cancel", role: .cancel) {}
-            Button("Set") { if let number = Int(goal), number > 0 { model.change { $0.goal = number } } }
+            Button("Set") { if let number = Int(typed: goal), number > 0 { model.change { $0.goal = number } } }
         }
         .alert("One reminder a day", isPresented: $explainingReminder) {
             Button("Continue") { Task { await remind(true) } }
@@ -236,7 +236,7 @@ private struct WordsPart: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).hanken(22, .heavy).tracking(-0.5).foregroundStyle(Color.ink).accessibilityAddTraits(.isHeader)
+            Text(title).hanken(22, .heavy).tight(-0.5).foregroundStyle(Color.ink).accessibilityAddTraits(.isHeader)
             Text(text).hanken(17).foregroundStyle(Color.quiet)
         }
     }

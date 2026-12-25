@@ -30,7 +30,7 @@ struct Draft: Codable, Equatable {
     func keep() { UserDefaults.standard.set(try? JSONEncoder().encode(self), forKey: Draft.key) }
 
     func book(isbn: String? = nil) -> Book {
-        Book(title: title, author: author, pages: Int(pages), isbn: isbn, shelf: .wantToRead, cover: cover, photo: photo)
+        Book(title: title, author: author, pages: Int(typed: pages), isbn: isbn, shelf: .wantToRead, cover: cover, photo: photo)
     }
 }
 

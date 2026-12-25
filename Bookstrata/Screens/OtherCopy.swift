@@ -60,7 +60,7 @@ struct OtherCopyView: View {
         panel(String(localized: "Another paper copy"), icon: "book.closed.fill") {
             if let pages = saved.otherPages {
                 result(String(localized: "Page \(place.page(inCopyOf: pages))"))
-                length(String(localized: "of \(pages.formatted()) pages"), .pages)
+                length(String(localized: "of \(pages) pages"), .pages)
                 action(String(localized: "Read this copy now")) { switchCopy(to: pages) }
             } else {
                 action(String(localized: "How many pages does it have?")) { ask(.pages) }
@@ -99,7 +99,7 @@ struct OtherCopyView: View {
     }
 
     private func result(_ text: String) -> some View {
-        Text(text).font(.hanken(52, .heavy)).tracking(-2).lineLimit(1).minimumScaleFactor(0.5)
+        Text(text).font(.hanken(52, .heavy)).tight(-2).lineLimit(1).minimumScaleFactor(0.5)
     }
 
     private func length(_ text: String, _ change: Question) -> some View {
@@ -136,8 +136,8 @@ struct OtherCopyView: View {
     }
 
     private func answer(_ question: Question) {
-        let number = Int(first) ?? 0
-        let minutes = min(number, 999) * 60 + min(Int(second) ?? 0, 59)
+        let number = Int(typed: first) ?? 0
+        let minutes = min(number, 999) * 60 + min(Int(typed: second) ?? 0, 59)
         switch question {
         case .pages: if number > 0 { keep { $0.otherPages = min(number, 99_999) } }
         case .length: if minutes > 0 { keep { $0.otherMinutes = minutes } }

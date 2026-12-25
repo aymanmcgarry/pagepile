@@ -8,7 +8,7 @@
 import json, pathlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
-languages = ["es", "pt-BR", "ja", "de", "fr", "es-ES", "it", "ko", "zh-Hant"]
+languages = ["es", "pt-BR", "ja", "de", "fr", "es-ES", "it", "ko", "zh-Hant", "ar"]
 views = r"(?:Text|Button|Link|TextField|SharePreview|String|\.alert|\.confirmationDialog|\.accessibilityLabel|\.accessibilityHint)"
 
 
@@ -78,10 +78,12 @@ def main():
                 problems.append(f"{language} is missing: {key!r}")
                 continue
             forms = {"other": local} if "stringUnit" in local else local["variations"]["plural"]
+            if language == "ar" and "stringUnit" not in local and set(forms) != {"zero", "one", "two", "few", "many", "other"}:
+                problems.append(f"ar needs all six counting forms: {key!r}")
             for form, unit in forms.items():
                 value = unit["stringUnit"]["value"]
-                # "My newest book" needs no number when there is one.
-                if form == "one" and not places(value):
+                # "My newest book" needs no number when there is one, and Arabic has a word for two books.
+                if form in ("zero", "one", "two") and not places(value):
                     continue
                 if not value.strip() or places(value) != places(key):
                     problems.append(f"{language} takes different values: {key!r} -> {value!r}")

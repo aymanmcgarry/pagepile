@@ -1,4 +1,5 @@
 import BookstrataCore
+import CoreText
 import SwiftUI
 
 extension Color {
@@ -15,26 +16,54 @@ extension Color {
     static let danger = Color(hex: 0xC4183C)
 }
 
+/// Arabic has its own letters. They join up, so they never get tighter spacing, and they look larger, so they are set a little smaller.
+enum Arabic {
+    /// The app is shown in Arabic.
+    static let isOn = Bundle.main.preferredLocalizations.first?.hasPrefix("ar") == true
+    static let size: CGFloat = 0.92
+
+    /// The fonts come with the Arabic app only. Without them an Arabic title gets iPhone's own letters.
+    static let hasLetters: Bool = {
+        let files = (Bundle.main.urls(forResourcesWithExtension: "ttf", subdirectory: nil) ?? []).filter { $0.lastPathComponent.hasPrefix("Arabic-") }
+        for file in files { CTFontManagerRegisterFontsForURL(file as CFURL, .process, nil) }
+        return !files.isEmpty
+    }()
+
+    static let shows = isOn && hasLetters
+    /// For pictures, which are drawn outside the screen and do not know the direction by themselves.
+    static let direction: LayoutDirection = isOn ? .rightToLeft : .leftToRight
+}
+
 extension Font {
+    enum Heft: String { case medium = "Medium", semibold = "SemiBold", bold = "Bold", heavy = "ExtraBold" }
+
     static func hanken(_ size: CGFloat, _ weight: Font.Weight = .medium, relativeTo style: Font.TextStyle = .body) -> Font {
-        let name = switch weight {
-        case .heavy, .black: "HankenGrotesk-ExtraBold"
-        case .bold: "HankenGrotesk-Bold"
-        case .semibold: "HankenGrotesk-SemiBold"
-        default: "HankenGrotesk-Medium"
+        let heft: Heft = switch weight {
+        case .heavy, .black: .heavy
+        case .bold: .bold
+        case .semibold: .semibold
+        default: .medium
         }
-        return .custom(name, size: size, relativeTo: style)
+        return Arabic.shows ? .custom("Alexandria-\(heft.rawValue)", size: size * Arabic.size, relativeTo: style) : .custom("HankenGrotesk-\(heft.rawValue)", size: size, relativeTo: style)
+    }
+
+    /// The same size whatever text size the reader picked, for pictures and drawn words.
+    static func hanken(fixed size: CGFloat, _ heft: Heft) -> Font {
+        Arabic.shows ? .custom("Alexandria-\(heft.rawValue)", fixedSize: size * Arabic.size) : .custom("HankenGrotesk-\(heft.rawValue)", fixedSize: size)
     }
 }
 
 extension View {
     func hanken(_ size: CGFloat, _ weight: Font.Weight = .medium) -> some View { font(.hanken(size, weight)) }
+
+    /// Letters closer together, or further apart. Never in Arabic, whether that is the app's language or only this title's.
+    func tight(_ amount: CGFloat, _ title: String = "") -> some View { tracking(Arabic.isOn || title.readsFromRight ? 0 : amount) }
 }
 
 extension Text {
     /// The big tight titles.
     func headline(_ size: CGFloat) -> some View {
-        font(.hanken(size, .heavy, relativeTo: .largeTitle)).tracking(-size * 0.04)
+        font(.hanken(size, .heavy, relativeTo: .largeTitle)).tight(-size * 0.04)
             .foregroundStyle(Color.ink).accessibilityAddTraits(.isHeader)
     }
 }
@@ -94,32 +123,69 @@ struct Design {
 extension Book {
     var coverIndex: Int { ((cover % Design.all.count) + Design.all.count) % Design.all.count }
     var design: Design { Design.all[coverIndex] }
+
+    /// A title in its cover's letters. The covers' own fonts have no Arabic.
+    func titleFont(_ size: CGFloat, onCover: Bool = false) -> Font {
+        guard title.readsFromRight, Arabic.hasLetters else { return design.font(size, onCover: onCover) }
+        let name = switch design.face {
+        case .serif, .slim: "ElMessiri-Bold"
+        default: "Alexandria-Black"
+        }
+        return onCover ? .custom(name, size: size * Arabic.size) : .custom(name, size: size * Arabic.size, relativeTo: .headline)
+    }
+
     /// The two ribs on a spine.
     var ribs: Color { Color(hex: ([0xFF7F6B, 0xFFE9D2, 0xFF4D7E, 0x12351F, 0xFF4A3D, 0xFF7A4D, 0x9AA3B8, 0xFF5A36, 0xF9CF6B, 0xFFB04D, 0xFF7AA2, 0xFFC94D, 0xFF7F50, 0xFFF1DC] as [UInt32])[coverIndex]) }
+}
+
+extension Calendar {
+    /// Books are counted in the same twelve months everywhere, so every date on screen uses that calendar too, whichever one the iPhone is set to.
+    static var books: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = .current
+        calendar.timeZone = .current
+        calendar.firstWeekday = Calendar.current.firstWeekday
+        return calendar
+    }
+}
+
+extension Date.FormatStyle {
+    static var books: Date.FormatStyle {
+        var style = Date.FormatStyle.dateTime
+        style.calendar = .books
+        return style
+    }
 }
 
 extension Day {
     /// "July", on its own or at the start of a line. Spanish and Portuguese write months small, so the first letter is raised here.
     var monthName: String { monthInside.firstRaised }
     /// "July" in the middle of a sentence.
-    var monthInside: String { date().formatted(.dateTime.month(.wide)) }
+    var monthInside: String { date().formatted(Date.FormatStyle.books.month(.wide)) }
     /// "July 2026"
-    var monthAndYear: String { date().formatted(.dateTime.month(.wide).year()).firstRaised }
+    var monthAndYear: String { date().formatted(Date.FormatStyle.books.month(.wide).year()).firstRaised }
     /// "2026"
-    var yearName: String { date().formatted(.dateTime.year()) }
+    var yearName: String { date().formatted(Date.FormatStyle.books.year()) }
 
     /// "Jan 18" this year, "Jan 18, 2025" in others.
     func short(today: Day) -> String {
-        let format = Date.FormatStyle.dateTime.month(.abbreviated).day()
+        let format = Date.FormatStyle.books.month(.abbreviated).day()
         return date().formatted(year == today.year ? format : format.year())
     }
 }
 
 extension Int {
-    var pages: String { self == 1 ? String(localized: "1 page") : String(localized: "\(formatted()) pages") }
-    var books: String { self == 1 ? String(localized: "1 book") : String(localized: "\(formatted()) books") }
-    var stars: String { self == 1 ? String(localized: "1 star") : String(localized: "\(formatted()) stars") }
-    var days: String { self == 1 ? String(localized: "1 day") : String(localized: "\(formatted()) days") }
+    var pages: String { self == 1 ? String(localized: "1 page") : String(localized: "\(self) pages") }
+    var books: String { self == 1 ? String(localized: "1 book") : String(localized: "\(self) books") }
+    var stars: String { self == 1 ? String(localized: "1 star") : String(localized: "\(self) stars") }
+    var days: String { self == 1 ? String(localized: "1 day") : String(localized: "\(self) days") }
+}
+
+extension Int {
+    /// "2026" with the reader's own digits, and never "2,026".
+    var asYear: String { formatted(.number.grouping(.never)) }
+    /// "+10" and "−10", with the sign on the side the language wants it.
+    var asStep: String { formatted(.number.sign(strategy: .always())).replacingOccurrences(of: "-", with: "−") }
 }
 
 extension String {
@@ -128,5 +194,10 @@ extension String {
 
 extension [String] {
     /// "Emma, Dubliners"
-    var listed: String { joined(separator: String(localized: ", ")) }
+    var listed: String {
+        let comma = String(localized: ", ")
+        guard Arabic.isOn else { return joined(separator: comma) }
+        // Starts from the right and keeps each part whole, also when an English title comes first.
+        return "\u{200F}" + map { "\u{2068}\($0)\u{2069}" }.joined(separator: comma)
+    }
 }

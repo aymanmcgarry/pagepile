@@ -9,6 +9,7 @@ struct BookstrataApp: App {
             RootView()
                 .environment(model)
                 .tint(Color.brand)
+                .environment(\.calendar, .books)
         }
     }
 }

@@ -57,123 +57,11 @@
             "state": "translated",
             "value": "每月 %@。"
           }
-        }
-      }
-    },
-    "%@ books": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ libros"
-          }
         },
-        "pt-BR": {
+        "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ livros"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@冊"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ Bücher"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ livres"
-          }
-        },
-        "es-ES": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ libros"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ libri"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@권"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 本書"
-          }
-        }
-      }
-    },
-    "%@ days": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ días"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ dias"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@日"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ Tage"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ jours"
-          }
-        },
-        "es-ES": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ días"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ giorni"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@일"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 天"
+            "value": "⁨%@⁩ شهريًا."
           }
         }
       }
@@ -234,6 +122,12 @@
             "state": "translated",
             "value": "少 %@"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أقل: ⁨%@⁩"
+          }
         }
       }
     },
@@ -292,6 +186,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@閱讀回顧"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%@⁩ في كتب"
           }
         }
       }
@@ -352,6 +252,12 @@
             "state": "translated",
             "value": "「%@」使用中"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%@⁩: قيد الاستخدام"
+          }
         }
       }
     },
@@ -410,6 +316,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "已加入《%@》。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُضيف ⁨%@⁩."
           }
         }
       }
@@ -470,6 +382,12 @@
             "state": "translated",
             "value": "最新的是「%@」。下一種會隨 App 更新推出"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأحدث هو ⁨%@⁩. والتالي يصل مع تحديث للتطبيق"
+          }
         }
       }
     },
@@ -528,6 +446,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "現在可以使用「%@」。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%@⁩ صار متاحًا لك."
           }
         }
       }
@@ -588,6 +512,12 @@
             "state": "translated",
             "value": "全長 %@"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المدة ⁨%@⁩"
+          }
         }
       }
     },
@@ -647,123 +577,11 @@
             "state": "translated",
             "value": "多 %@"
           }
-        }
-      }
-    },
-    "%@ pages": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ páginas"
-          }
         },
-        "pt-BR": {
+        "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ páginas"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ページ"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ Seiten"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ pages"
-          }
-        },
-        "es-ES": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ páginas"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ pagine"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@쪽"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 頁"
-          }
-        }
-      }
-    },
-    "%@ stars": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ estrellas"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ estrelas"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "星%@つ"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ Sterne"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ étoiles"
-          }
-        },
-        "es-ES": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ estrellas"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ stelle"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "별 %@개"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 顆星"
+            "value": "أكثر: ⁨%@⁩"
           }
         }
       }
@@ -824,6 +642,12 @@
             "state": "translated",
             "value": "平均每本 %lld 頁"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld للكتاب"
+          }
         }
       }
     },
@@ -883,6 +707,149 @@
             "state": "translated",
             "value": "已有 %lld 本"
           }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld كتاب موجود هنا من قبل"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "كتاب واحد موجود هنا من قبل"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "كتابان موجودان هنا من قبل"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld كتب موجودة هنا من قبل"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld كتابًا موجودًا هنا من قبل"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld كتاب موجود هنا من قبل"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld books": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld libros"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld livros"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld冊"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Bücher"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld livres"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld libros"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld libri"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld권"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 本書"
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لا كتب"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "كتاب واحد"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "كتابان"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld كتب"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld كتابًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld كتاب"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -941,6 +908,149 @@
           "stringUnit": {
             "state": "translated",
             "value": "已找回 %lld 本書。"
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لم يعد أي كتاب."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "عاد كتاب واحد."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "عاد كتابان."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "عادت %lld كتب."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "عاد %lld كتابًا."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "عاد %lld كتاب."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld days": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld días"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dias"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld日"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Tage"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld jours"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld días"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld giorni"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld일"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 天"
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أقل من يوم"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يوم واحد"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يومان"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld أيام"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يومًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يوم"
+                }
+              }
+            }
           }
         }
       }
@@ -1073,6 +1183,48 @@
             "state": "translated",
             "value": "已讀完 %lld 本"
           }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لا كتب مقروءة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "كتاب واحد مقروء"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "كتابان مقروءان"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld كتب مقروءة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld كتابًا مقروءًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld كتاب مقروء"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1132,6 +1284,12 @@
             "state": "translated",
             "value": "已使用 %lld／%lld 本免費額度"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استُخدم %1$lld من %2$lld كتب مجانية"
+          }
         }
       }
     },
@@ -1190,6 +1348,250 @@
           "stringUnit": {
             "state": "translated",
             "value": "自訂書架上的 %lld 本"
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld كتاب على رفوف أنشأتها بنفسك"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "كتاب واحد على رفوف أنشأتها بنفسك"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "كتابان على رفوف أنشأتها بنفسك"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld كتب على رفوف أنشأتها بنفسك"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld كتابًا على رفوف أنشأتها بنفسك"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld كتاب على رفوف أنشأتها بنفسك"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld pages": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld páginas"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld páginas"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lldページ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Seiten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pages"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld páginas"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pagine"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld쪽"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 頁"
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لا صفحات"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "صفحة واحدة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "صفحتان"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld صفحات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld صفحة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld صفحة"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld stars": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld estrellas"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld estrelas"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "星%lldつ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Sterne"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld étoiles"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld estrellas"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld stelle"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "별 %lld개"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 顆星"
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "بلا نجوم"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نجمة واحدة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "نجمتان"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نجوم"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نجمة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld نجمة"
+                }
+              }
+            }
           }
         }
       }
@@ -1322,6 +1724,48 @@
             "state": "translated",
             "value": "%lld 本等待閱讀"
           }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لا كتب في الانتظار"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "كتاب واحد في الانتظار"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "كتابان في الانتظار"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld كتب في الانتظار"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld كتابًا في الانتظار"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld كتاب في الانتظار"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1380,6 +1824,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "、"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "، "
           }
         }
       }
@@ -1440,6 +1890,12 @@
             "state": "translated",
             "value": "1 本書"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كتاب واحد"
+          }
         }
       }
     },
@@ -1498,6 +1954,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "已找回 1 本書。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عاد كتاب واحد."
           }
         }
       }
@@ -1558,6 +2020,12 @@
             "state": "translated",
             "value": "1 天"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوم واحد"
+          }
         }
       }
     },
@@ -1616,6 +2084,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 頁"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صفحة واحدة"
           }
         }
       }
@@ -1676,6 +2150,12 @@
             "state": "translated",
             "value": "1 顆星"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نجمة واحدة"
+          }
         }
       }
     },
@@ -1734,6 +2214,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "自己保存一份副本"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخة خاصة بك"
           }
         }
       }
@@ -1794,6 +2280,12 @@
             "state": "translated",
             "value": "每月一種新的書堆樣式"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شكل جديد للرصّة كل شهر"
+          }
         }
       }
     },
@@ -1852,6 +2344,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "用你讀過的書做成的一頁，可以分享"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صفحة للمشاركة من واقع قراءاتك"
           }
         }
       }
@@ -1912,6 +2410,12 @@
             "state": "translated",
             "value": "%@ 年的圖片：%@"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صورة لعام ⁨%1$@⁩: ⁨%2$@⁩"
+          }
         }
       }
     },
@@ -1970,6 +2474,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "試算表"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جدول بيانات"
           }
         }
       }
@@ -2030,6 +2540,12 @@
             "state": "translated",
             "value": "加入"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة"
+          }
         }
       }
     },
@@ -2088,6 +2604,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "加入一本書"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة كتاب"
           }
         }
       }
@@ -2148,6 +2670,12 @@
             "state": "translated",
             "value": "加入日期"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة تاريخ"
+          }
         }
       }
     },
@@ -2206,6 +2734,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "在這裡加入以後想讀的書。這份清單永遠免費。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف هنا كتبًا لوقت لاحق. هذه القائمة مجانية دائمًا."
           }
         }
       }
@@ -2266,6 +2800,12 @@
             "state": "translated",
             "value": "加入這本書"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة هذا الكتاب"
+          }
         }
       }
     },
@@ -2324,6 +2864,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "加入我的書堆"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة إلى رصّتي"
           }
         }
       }
@@ -2384,6 +2930,12 @@
             "state": "translated",
             "value": "加入第一本書"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة أول كتاب"
+          }
         }
       }
     },
@@ -2442,6 +2994,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "所有的書，一座書堆"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل كتبك في رصّة واحدة"
           }
         }
       }
@@ -2502,6 +3060,12 @@
             "state": "translated",
             "value": "永遠免費"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجانية دائمًا"
+          }
         }
       }
     },
@@ -2560,6 +3124,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "永遠免費，沒有上限"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجانية دائمًا وبلا حد"
           }
         }
       }
@@ -2620,6 +3190,12 @@
             "state": "translated",
             "value": "另一本紙本書"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخة ورقية أخرى"
+          }
         }
       }
     },
@@ -2678,6 +3254,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple 無法收取你最近一次的款項。請點一下「管理訂閱」來處理。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر على Apple تحصيل آخر دفعة. اضغط على «إدارة الاشتراك» لحل المشكلة."
           }
         }
       }
@@ -2738,6 +3320,12 @@
             "state": "translated",
             "value": "Apple 無法收取你最近一次的款項。更新付款方式後，方案就會恢復。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر على Apple تحصيل آخر دفعة. حدّث طريقة الدفع لتعود خطتك."
+          }
         }
       }
     },
@@ -2796,6 +3384,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "訂閱由 Apple 處理。我們不會看到你的姓名或信用卡。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتولى Apple أمر الاشتراك. لا نرى اسمك ولا بطاقتك أبدًا."
           }
         }
       }
@@ -2856,6 +3450,12 @@
             "state": "translated",
             "value": "有聲書"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كتاب صوتي"
+          }
         }
       }
     },
@@ -2914,6 +3514,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "作者（選填）"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المؤلف (اختياري)"
           }
         }
       }
@@ -2974,6 +3580,12 @@
             "state": "translated",
             "value": "返回"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رجوع"
+          }
         }
       }
     },
@@ -3032,6 +3644,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "後退 %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رجوع ⁨%@⁩"
           }
         }
       }
@@ -3092,6 +3710,12 @@
             "state": "translated",
             "value": "備份我的書籍"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النسخ الاحتياطي لكتبي"
+          }
         }
       }
     },
@@ -3150,6 +3774,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "第 %lld 本"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكتاب %lld"
           }
         }
       }
@@ -3210,6 +3840,12 @@
             "state": "translated",
             "value": "書籍詳細資訊"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تفاصيل الكتاب"
+          }
         }
       }
     },
@@ -3268,6 +3904,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "書籍"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكتب"
           }
         }
       }
@@ -3328,6 +3970,12 @@
             "state": "translated",
             "value": "每年目標本數"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكتب في السنة"
+          }
         }
       }
     },
@@ -3386,6 +4034,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在讀和已讀完的書。「想讀」不會計入，重讀同一本書也不會。刪除一本書就會空出一個位置。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكتب التي تقرؤها أو أنهيتها. كتب «للقراءة لاحقًا» لا تُحسب أبدًا، ولا إعادة قراءة كتاب. وحذف كتاب يخلي مكانه."
           }
         }
       }
@@ -3446,6 +4100,12 @@
             "state": "translated",
             "value": "書架"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رفّ الكتب"
+          }
         }
       }
     },
@@ -3505,6 +4165,12 @@
             "state": "translated",
             "value": "匯入全部 %lld 本"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة الكل (%lld)"
+          }
         }
       }
     },
@@ -3563,6 +4229,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "匯入這本書"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة الكتاب"
           }
         }
       }
@@ -3695,6 +4367,48 @@
             "state": "translated",
             "value": "免費匯入最近的 %lld 本和「想讀」"
           }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إضافة «للقراءة لاحقًا» مجانًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إضافة أحدث كتاب و«للقراءة لاحقًا»، مجانًا"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إضافة أحدث كتابين و«للقراءة لاحقًا»، مجانًا"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إضافة أحدث %lld كتب و«للقراءة لاحقًا»، مجانًا"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إضافة أحدث %lld كتابًا و«للقراءة لاحقًا»، مجانًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إضافة أحدث %lld كتاب و«للقراءة لاحقًا»، مجانًا"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -3826,6 +4540,48 @@
             "state": "translated",
             "value": "免費匯入最近的 %lld 本"
           }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إضافة %lld كتاب، مجانًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إضافة أحدث كتاب، مجانًا"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إضافة أحدث كتابين، مجانًا"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إضافة أحدث %lld كتب، مجانًا"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إضافة أحدث %lld كتابًا، مجانًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إضافة أحدث %lld كتاب، مجانًا"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -3884,6 +4640,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "只匯入「想讀」，免費"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة «للقراءة لاحقًا» فقط، مجانًا"
           }
         }
       }
@@ -3944,6 +4706,12 @@
             "state": "translated",
             "value": "帶入你的整份書單"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أحضر قائمتك كاملة"
+          }
         }
       }
     },
@@ -4002,6 +4770,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "相機與照片"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكاميرا والصور"
           }
         }
       }
@@ -4062,6 +4836,12 @@
             "state": "translated",
             "value": "取消"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء"
+          }
         }
       }
     },
@@ -4120,6 +4900,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "已取消。可使用到%@。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُلغي الاشتراك، ويبقى فعالًا حتى ⁨%@⁩."
           }
         }
       }
@@ -4180,6 +4966,12 @@
             "state": "translated",
             "value": "已取消。可使用到已付款的月份結束。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُلغي الاشتراك، ويبقى فعالًا حتى نهاية الشهر المدفوع."
+          }
         }
       }
     },
@@ -4238,6 +5030,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "找不到嗎？手動輸入"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تجده؟ أدخله يدويًا"
           }
         }
       }
@@ -4298,6 +5096,12 @@
             "state": "translated",
             "value": "改變書堆的外觀"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يغيّر شكل رصّتك"
+          }
         }
       }
     },
@@ -4356,6 +5160,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "更改你的目標"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يغيّر هدفك"
           }
         }
       }
@@ -4416,6 +5226,12 @@
             "state": "translated",
             "value": "選擇照片"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار صورة"
+          }
         }
       }
     },
@@ -4474,6 +5290,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "在這裡選擇檔案"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختره هنا"
           }
         }
       }
@@ -4534,6 +5356,12 @@
             "state": "translated",
             "value": "選擇檔案"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار الملف"
+          }
         }
       }
     },
@@ -4592,6 +5420,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "清除"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح"
           }
         }
       }
@@ -4652,6 +5486,12 @@
             "state": "translated",
             "value": "關閉"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إغلاق"
+          }
         }
       }
     },
@@ -4710,6 +5550,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "彩色色帶"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أشرطة ملوّنة"
           }
         }
       }
@@ -4770,6 +5616,12 @@
             "state": "translated",
             "value": "繼續"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متابعة"
+          }
         }
       }
     },
@@ -4828,6 +5680,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "封面"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الغلاف"
           }
         }
       }
@@ -4888,6 +5746,12 @@
             "state": "translated",
             "value": "封面 %lld"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الغلاف %lld"
+          }
         }
       }
     },
@@ -4946,6 +5810,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "封面與詳細資訊"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الغلاف والتفاصيل"
           }
         }
       }
@@ -5006,6 +5876,12 @@
             "state": "translated",
             "value": "《%@》的封面"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غلاف ⁨%@⁩"
+          }
         }
       }
     },
@@ -5064,6 +5940,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%2$@《%1$@》的封面"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غلاف ⁨%1$@⁩، تأليف ⁨%2$@⁩"
           }
         }
       }
@@ -5124,6 +6006,12 @@
             "state": "translated",
             "value": "封面、星等與詳細資訊"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الغلاف والنجوم والتفاصيل"
+          }
         }
       }
     },
@@ -5182,6 +6070,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "刪除"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف"
           }
         }
       }
@@ -5242,6 +6136,12 @@
             "state": "translated",
             "value": "要刪除《%@》嗎？"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد حذف ⁨%@⁩؟"
+          }
         }
       }
     },
@@ -5300,6 +6200,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "刪除我所有的書"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف كل كتبي"
           }
         }
       }
@@ -5360,6 +6266,12 @@
             "state": "translated",
             "value": "要刪除你所有的書嗎？"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد حذف كل كتبك؟"
+          }
         }
       }
     },
@@ -5418,6 +6330,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "刪除這本書"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف هذا الكتاب"
           }
         }
       }
@@ -5478,6 +6396,12 @@
             "state": "translated",
             "value": "電子閱讀器"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قارئ إلكتروني"
+          }
         }
       }
     },
@@ -5536,6 +6460,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "編輯"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل"
           }
         }
       }
@@ -5596,6 +6526,12 @@
             "state": "translated",
             "value": "只讀幾頁也很好。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حتى بضع صفحات تُحسب."
+          }
         }
       }
     },
@@ -5654,6 +6590,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "現在每本書都放得下。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صار المكان يتسع لكل كتاب."
           }
         }
       }
@@ -5714,6 +6656,12 @@
             "state": "translated",
             "value": "該副本中的書都已經在這裡了。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل الكتب في تلك النسخة موجودة هنا من قبل."
+          }
         }
       }
     },
@@ -5772,6 +6720,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "該檔案中的書都已經在這裡了。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل الكتب في ذلك الملف موجودة هنا من قبل."
           }
         }
       }
@@ -5832,6 +6786,12 @@
             "state": "translated",
             "value": "讀過的書，一本一本堆疊起來。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل كتاب تقرؤه، في رصّة واحدة أنيقة."
+          }
         }
       }
     },
@@ -5890,6 +6850,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "所有書籍、日期、星等、筆記、封面照片和年度目標都會刪除，且無法復原。你儲存的副本會留在原處。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيُحذف كل كتاب وتاريخ ونجمة وملاحظة وصورة غلاف، وكذلك هدفك السنوي. لا يمكن التراجع عن ذلك. النسخ التي حفظتها تبقى في مكانها."
           }
         }
       }
@@ -5950,6 +6916,12 @@
             "state": "translated",
             "value": "已全部加入。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُضيف كل شيء."
+          }
         }
       }
     },
@@ -6008,6 +6980,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "讀過|的書，|一本|一本|堆疊|起來。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل|كتاب|تقرؤه،|في رصّة|واحدة|أنيقة."
           }
         }
       }
@@ -6068,6 +7046,12 @@
             "state": "translated",
             "value": "最快讀完"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأسرع"
+          }
         }
       }
     },
@@ -6126,6 +7110,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "讀完一本書，它就會加入你的書堆。前 10 本免費。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل كتاب تنهيه ينضم إلى رصّتك. أول عشرة كتب مجانية."
           }
         }
       }
@@ -6186,6 +7176,12 @@
             "state": "translated",
             "value": "讀完後會出現在這裡"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنهِه ليظهر هنا"
+          }
         }
       }
     },
@@ -6244,6 +7240,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "已讀完"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتملت القراءة"
           }
         }
       }
@@ -6304,6 +7306,12 @@
             "state": "translated",
             "value": "%@讀完"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتملت القراءة ⁨%@⁩"
+          }
         }
       }
     },
@@ -6362,6 +7370,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "讀完了"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنهيته"
           }
         }
       }
@@ -6422,6 +7436,12 @@
             "state": "translated",
             "value": "讀完日期"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تاريخ الإنهاء"
+          }
         }
       }
     },
@@ -6480,6 +7500,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "讀完了。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتمل."
           }
         }
       }
@@ -6540,6 +7566,12 @@
             "state": "translated",
             "value": "前進 %@"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقدّم ⁨%@⁩"
+          }
         }
       }
     },
@@ -6598,6 +7630,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "取得協助"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المساعدة"
           }
         }
       }
@@ -6658,6 +7696,12 @@
             "state": "translated",
             "value": "請先輸入書名。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل عنوان الكتاب أولًا."
+          }
         }
       }
     },
@@ -6716,6 +7760,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Goodreads"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨Goodreads⁩"
           }
         }
       }
@@ -6776,6 +7826,12 @@
             "state": "translated",
             "value": "小時"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الساعات"
+          }
         }
       }
     },
@@ -6834,6 +7890,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "你讀到哪裡了？"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلى أين وصلت فيه؟"
           }
         }
       }
@@ -6894,6 +7956,12 @@
             "state": "translated",
             "value": "它有多長？"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كم مدته؟"
+          }
         }
       }
     },
@@ -6952,6 +8020,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "一年想讀幾本書？"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كم كتابًا في السنة؟"
           }
         }
       }
@@ -7012,6 +8086,12 @@
             "state": "translated",
             "value": "它有幾頁？"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كم عدد صفحاتها؟"
+          }
         }
       }
     },
@@ -7070,6 +8150,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "我讀完了"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنهيته"
           }
         }
       }
@@ -7130,6 +8216,12 @@
             "state": "translated",
             "value": "我有 Goodreads 書單"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لديّ قائمة من Goodreads"
+          }
         }
       }
     },
@@ -7188,6 +8280,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "我在另一部 iPhone 上付過款"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دفعت على iPhone آخر"
           }
         }
       }
@@ -7248,6 +8346,12 @@
             "state": "translated",
             "value": "我不小心點了「我讀完了」"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضغطت على «أنهيته» بالخطأ"
+          }
         }
       }
     },
@@ -7306,6 +8410,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "從 Goodreads 匯入"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاستيراد من Goodreads"
           }
         }
       }
@@ -7366,6 +8476,12 @@
             "state": "translated",
             "value": "使用中"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قيد الاستخدام"
+          }
         }
       }
     },
@@ -7424,6 +8540,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "這會空出 10 本免費額度中的 1 本。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيخلي ذلك مكانًا من أماكن كتبك العشرة."
           }
         }
       }
@@ -7484,6 +8606,12 @@
             "state": "translated",
             "value": "日期和星等也會一併刪除。此動作無法還原。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستُحذف تواريخه ونجومه أيضًا. لا يمكن التراجع عن ذلك."
+          }
         }
       }
     },
@@ -7542,6 +8670,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "日期、星等和筆記也會一併刪除。此動作無法還原。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستُحذف تواريخه ونجومه وملاحظته أيضًا. لا يمكن التراجع عن ذلك."
           }
         }
       }
@@ -7602,6 +8736,12 @@
             "state": "translated",
             "value": "筆記也會一併刪除。此動作無法還原。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستُحذف ملاحظته أيضًا. لا يمكن التراجع عن ذلك."
+          }
         }
       }
     },
@@ -7660,6 +8800,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "條碼在書的背面。相機會讀取號碼並填入書名和作者，不會錄下任何內容。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجده على ظهر الكتاب. تقرأ الكاميرا الرقم وتملأ العنوان والمؤلف. لا يُسجَّل أي شيء."
           }
         }
       }
@@ -7720,6 +8866,12 @@
             "state": "translated",
             "value": "我在這裡讀得更後面"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وصلت هنا إلى أبعد من ذلك"
+          }
         }
       }
     },
@@ -7778,6 +8930,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "繼續堆疊"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "واصل بناء رصّتك"
           }
         }
       }
@@ -7838,6 +8996,12 @@
             "state": "translated",
             "value": "未匯入：%@。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُضَف: ⁨%@⁩."
+          }
         }
       }
     },
@@ -7896,6 +9060,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "最長"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأطول"
           }
         }
       }
@@ -7956,6 +9126,12 @@
             "state": "translated",
             "value": "隨意堆疊"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كومة حرة"
+          }
         }
       }
     },
@@ -8014,6 +9190,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "最喜歡"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأحب إليك"
           }
         }
       }
@@ -8074,6 +9256,12 @@
             "state": "translated",
             "value": "管理訂閱"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إدارة الاشتراك"
+          }
         }
       }
     },
@@ -8132,6 +9320,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "分鐘"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدقائق"
           }
         }
       }
@@ -8192,6 +9386,12 @@
             "state": "translated",
             "value": "月份"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشهر"
+          }
         }
       }
     },
@@ -8250,6 +9450,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "我的%@閱讀回顧"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عامي ⁨%@⁩ في كتب"
           }
         }
       }
@@ -8310,6 +9516,12 @@
             "state": "translated",
             "value": "書單中沒有我的書"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كتابي ليس في القائمة"
+          }
         }
       }
     },
@@ -8368,6 +9580,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "我的書籍 %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كتبي ⁨%@⁩"
           }
         }
       }
@@ -8428,6 +9646,12 @@
             "state": "translated",
             "value": "我的筆記"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملاحظتي"
+          }
         }
       }
     },
@@ -8486,6 +9710,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "我的書堆"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رصّتي"
           }
         }
       }
@@ -8546,6 +9776,12 @@
             "state": "translated",
             "value": "較新或較少見的書可能不在書單中。點一下「手動輸入」並加入書名，使用起來完全一樣。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القائمة الجاهزة تضم حاليًا كتبًا بالإنجليزية فقط، وقد لا تجد فيها الكتب الأحدث أو الأقل شهرة. اضغط على «إدخال يدوي» وأضف العنوان. سيعمل كأي كتاب آخر."
+          }
         }
       }
     },
@@ -8604,6 +9840,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "最新"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأحدث"
           }
         }
       }
@@ -8664,6 +9906,12 @@
             "state": "translated",
             "value": "最新，需要 Unlimited"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأحدث، مع بلا حدود"
+          }
         }
       }
     },
@@ -8722,6 +9970,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "下一步"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التالي"
           }
         }
       }
@@ -8782,6 +10036,12 @@
             "state": "translated",
             "value": "與%@相比"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقارنةً بشهر ⁨%@⁩"
+          }
         }
       }
     },
@@ -8840,6 +10100,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "這個 Apple 帳號沒有有效的方案。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم نعثر على خطة فعالة لحساب Apple هذا."
           }
         }
       }
@@ -8900,6 +10166,12 @@
             "state": "translated",
             "value": "沒有書"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا كتب"
+          }
         }
       }
     },
@@ -8958,6 +10230,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "沒有相機也沒關係"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا كاميرا؟ لا مشكلة"
           }
         }
       }
@@ -9018,6 +10296,12 @@
             "state": "translated",
             "value": "書籍數量無上限"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بلا حد لعدد الكتب"
+          }
         }
       }
     },
@@ -9076,6 +10360,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "沒有符合的書。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد تطابق بين كتبك."
           }
         }
       }
@@ -9136,6 +10426,12 @@
             "state": "translated",
             "value": "書單中還沒有"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس في قائمتنا بعد"
+          }
         }
       }
     },
@@ -9194,6 +10490,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "書單中沒有，手動輸入"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس في قائمتنا. أدخله يدويًا"
           }
         }
       }
@@ -9254,6 +10556,12 @@
             "state": "translated",
             "value": "現在不要"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس الآن"
+          }
         }
       }
     },
@@ -9312,6 +10620,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "現在不要，保留 10 本免費額度"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس الآن، سأبقى مع كتبي المجانية العشرة"
           }
         }
       }
@@ -9372,6 +10686,12 @@
             "state": "translated",
             "value": "目前沒有等待閱讀的書"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا شيء في الانتظار"
+          }
         }
       }
     },
@@ -9430,6 +10750,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "這個 App 的通知已關閉。你可以在 iPhone「設定」中開啟。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإشعارات متوقفة لهذا التطبيق. يمكنك تشغيلها من إعدادات iPhone."
           }
         }
       }
@@ -9490,6 +10816,12 @@
             "state": "translated",
             "value": "好"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موافق"
+          }
         }
       }
     },
@@ -9548,6 +10880,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "在電腦上開啟 goodreads.com/review/import，選擇 Export Library"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "على الكمبيوتر، افتح ⁨goodreads.com/review/import⁩ واختر ⁨Export Library⁩"
           }
         }
       }
@@ -9608,6 +10946,12 @@
             "state": "translated",
             "value": "每天一則提醒"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تذكير واحد في اليوم"
+          }
         }
       }
     },
@@ -9666,6 +11010,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "每本書一列。任何試算表 App 都能打開，其他閱讀 App 也可以匯入。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صف لكل كتاب. يُفتح في أي برنامج جداول، ويمكن لتطبيقات قراءة أخرى استيراده."
           }
         }
       }
@@ -9726,6 +11076,12 @@
             "state": "translated",
             "value": "開啟已儲存的副本"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح نسخة محفوظة"
+          }
         }
       }
     },
@@ -9784,6 +11140,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "開啟 iPhone 設定"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح إعدادات iPhone"
           }
         }
       }
@@ -9844,6 +11206,12 @@
             "state": "translated",
             "value": "頁數"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصفحة"
+          }
         }
       }
     },
@@ -9902,6 +11270,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "第 %lld 頁"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صفحة %lld"
           }
         }
       }
@@ -9962,6 +11336,12 @@
             "state": "translated",
             "value": "第 %lld 頁，共 %lld 頁"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صفحة %1$lld من %2$lld"
+          }
         }
       }
     },
@@ -10020,6 +11400,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "頁數"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصفحات"
           }
         }
       }
@@ -10080,6 +11466,12 @@
             "state": "translated",
             "value": "頁數（選填）"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصفحات (اختياري)"
+          }
         }
       }
     },
@@ -10138,6 +11530,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bookstrata Unlimited 的功能。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جزء من ⁨Bookstrata بلا حدود⁩."
           }
         }
       }
@@ -10198,6 +11596,12 @@
             "state": "translated",
             "value": "Unlimited 的功能"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جزء من بلا حدود"
+          }
         }
       }
     },
@@ -10256,6 +11660,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "付款"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدفع"
           }
         }
       }
@@ -10316,6 +11726,12 @@
             "state": "translated",
             "value": "百分比"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النسبة المئوية"
+          }
         }
       }
     },
@@ -10374,6 +11790,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "拍下你的書"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصوير نسختك"
           }
         }
       }
@@ -10434,6 +11856,12 @@
             "state": "translated",
             "value": "對準條碼"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وجّه الكاميرا نحو الباركود"
+          }
         }
       }
     },
@@ -10492,6 +11920,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "隱私權"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخصوصية"
           }
         }
       }
@@ -10552,6 +11986,12 @@
             "state": "translated",
             "value": "進度"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقدم"
+          }
         }
       }
     },
@@ -10610,6 +12050,48 @@
           "stringUnit": {
             "state": "translated",
             "value": "讀過 %lld 次"
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لم يُقرأ بعد"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "قُرئ مرة واحدة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "قُرئ مرتين"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "قُرئ %lld مرات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "قُرئ %lld مرة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "قُرئ %lld مرة"
+                }
+              }
+            }
           }
         }
       }
@@ -10670,6 +12152,12 @@
             "state": "translated",
             "value": "閱讀時間"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدة القراءة"
+          }
         }
       }
     },
@@ -10728,6 +12216,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "再讀一次"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءته مرة أخرى"
           }
         }
       }
@@ -10788,6 +12282,12 @@
             "state": "translated",
             "value": "在我們的網站上閱讀"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القراءة على موقعنا"
+          }
         }
       }
     },
@@ -10846,6 +12346,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在讀或已讀完，想加多少都可以"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقروءة أو قيد القراءة، بأي عدد تريد"
           }
         }
       }
@@ -10906,6 +12412,12 @@
             "state": "translated",
             "value": "改讀這一本"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متابعة القراءة في هذه النسخة"
+          }
         }
       }
     },
@@ -10964,6 +12476,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在讀"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قيد القراءة"
           }
         }
       }
@@ -11024,6 +12542,12 @@
             "state": "translated",
             "value": "正在讀"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أقرؤه الآن"
+          }
         }
       }
     },
@@ -11082,6 +12606,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在讀"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قيد القراءة الآن"
           }
         }
       }
@@ -11142,6 +12672,12 @@
             "state": "translated",
             "value": "閱讀提醒"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تذكير بالقراءة"
+          }
         }
       }
     },
@@ -11200,6 +12736,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在讀，第 %lld 頁"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قيد القراءة، صفحة %lld"
           }
         }
       }
@@ -11260,6 +12802,12 @@
             "state": "translated",
             "value": "將於%@續訂。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتجدد في ⁨%@⁩."
+          }
         }
       }
     },
@@ -11318,6 +12866,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "每月自動續訂。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتجدد كل شهر."
           }
         }
       }
@@ -11378,6 +12932,12 @@
             "state": "translated",
             "value": "重新掃描"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح مجددًا"
+          }
         }
       }
     },
@@ -11436,6 +12996,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "回復購買項目"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استعادة الشراء"
           }
         }
       }
@@ -11496,6 +13062,12 @@
             "state": "translated",
             "value": "在另一個版本找同一處"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المكان نفسه في نسخة أخرى"
+          }
         }
       }
     },
@@ -11554,6 +13126,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "任何版本的同一處"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المكان نفسه في أي نسخة"
           }
         }
       }
@@ -11614,6 +13192,12 @@
             "state": "translated",
             "value": "儲存"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ"
+          }
         }
       }
     },
@@ -11672,6 +13256,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "儲存副本"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ نسخة"
           }
         }
       }
@@ -11732,6 +13322,12 @@
             "state": "translated",
             "value": "將所有書籍、日期、星等、筆記和你拍的封面照片存成檔案。開啟副本只會補上缺少的內容，不會移除任何東西。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احفظ ملفًا يضم كل كتاب وتاريخ ونجمة وملاحظة، وصور الأغلفة التي التقطتها. فتح نسخة يضيف الناقص ولا يحذف أي شيء أبدًا."
+          }
         }
       }
     },
@@ -11790,6 +13386,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "儲存試算表"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ جدول بيانات"
           }
         }
       }
@@ -11850,6 +13452,12 @@
             "state": "translated",
             "value": "掃描條碼"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح الباركود"
+          }
         }
       }
     },
@@ -11908,6 +13516,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "掃描條碼"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح الباركود"
           }
         }
       }
@@ -11968,6 +13582,12 @@
             "state": "translated",
             "value": "搜尋書籍"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البحث عن كتاب"
+          }
         }
       }
     },
@@ -12026,6 +13646,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "搜尋我的書"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البحث في كتبي"
           }
         }
       }
@@ -12086,6 +13712,12 @@
             "state": "translated",
             "value": "你可以搜尋或手動輸入任何一本書。之後可以在「設定」中開啟相機。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابحث عن أي كتاب أو أدخله يدويًا. يمكنك تشغيل الكاميرا لاحقًا من الإعدادات."
+          }
         }
       }
     },
@@ -12144,6 +13776,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "查看%@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض ⁨%@⁩"
           }
         }
       }
@@ -12204,6 +13842,12 @@
             "state": "translated",
             "value": "查看我的書堆"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض رصّتي"
+          }
         }
       }
     },
@@ -12262,6 +13906,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "傳送意見"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال ملاحظات"
           }
         }
       }
@@ -12322,6 +13972,12 @@
             "state": "translated",
             "value": "用電子郵件或 iCloud 雲碟將檔案傳到這部 iPhone"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرسل الملف إلى هذا الـ iPhone بالبريد الإلكتروني أو عبر iCloud Drive"
+          }
         }
       }
     },
@@ -12380,6 +14036,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "設定"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعيين"
           }
         }
       }
@@ -12440,6 +14102,12 @@
             "state": "translated",
             "value": "設定"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإعدادات"
+          }
         }
       }
     },
@@ -12498,6 +14166,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "分享我的一年"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة عامي"
           }
         }
       }
@@ -12558,6 +14232,12 @@
             "state": "translated",
             "value": "分享圖片"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة الصورة"
+          }
         }
       }
     },
@@ -12616,6 +14296,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "顯示書名"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار عناوين الكتب"
           }
         }
       }
@@ -12676,6 +14362,12 @@
             "state": "translated",
             "value": "顯示另一個年度"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض سنة أخرى"
+          }
         }
       }
     },
@@ -12734,6 +14426,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "書堆樣式"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أشكال الرصّة"
           }
         }
       }
@@ -12794,6 +14492,12 @@
             "state": "translated",
             "value": "星等"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النجوم"
+          }
         }
       }
     },
@@ -12852,6 +14556,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "開始"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدء"
           }
         }
       }
@@ -12912,6 +14622,12 @@
             "state": "translated",
             "value": "開始讀《%@》"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدء ⁨%@⁩"
+          }
         }
       }
     },
@@ -12970,6 +14686,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "開始閱讀"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدء القراءة"
           }
         }
       }
@@ -13030,6 +14752,12 @@
             "state": "translated",
             "value": "開始日期"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تاريخ البدء"
+          }
         }
       }
     },
@@ -13088,6 +14816,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "樣式"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشكل"
           }
         }
       }
@@ -13148,6 +14882,12 @@
             "state": "translated",
             "value": "訂閱"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اشتراك"
+          }
         }
       }
     },
@@ -13206,6 +14946,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "以每月 %@ 訂閱"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اشتراك مقابل ⁨%@⁩ شهريًا"
           }
         }
       }
@@ -13266,6 +15012,12 @@
             "state": "translated",
             "value": "拍一張照片"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصوير الغلاف"
+          }
         }
       }
     },
@@ -13324,6 +15076,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "讀了幾頁後，點一下「更新」。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط على «تحديث» بعد أن تقرأ قليلًا."
           }
         }
       }
@@ -13384,6 +15142,12 @@
             "state": "translated",
             "value": "在書堆中點一下那本書，然後點「再讀一次」。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط على الكتاب في رصّتك، ثم على «قراءته مرة أخرى»."
+          }
         }
       }
     },
@@ -13442,6 +15206,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "點一下加號來加入。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط على علامة الزائد لإضافته."
           }
         }
       }
@@ -13502,6 +15272,12 @@
             "state": "translated",
             "value": "點一下更改目標"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط لتغيير هدفك"
+          }
         }
       }
     },
@@ -13560,6 +15336,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "點一下輸入頁數"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط لكتابة رقم صفحتك"
           }
         }
       }
@@ -13620,6 +15402,12 @@
             "state": "translated",
             "value": "條款"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشروط"
+          }
         }
       }
     },
@@ -13678,6 +15466,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "謝謝你。「%@」也可以使用了。請在「我的書堆」點一下「樣式」。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شكرًا لك. ⁨%@⁩ متاح أيضًا. اضغط على «الشكل» في «رصّتي»."
           }
         }
       }
@@ -13738,6 +15532,12 @@
             "state": "translated",
             "value": "謝謝你。隨時可以在「我的書堆」用「樣式」更改。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شكرًا لك. يمكنك تغييره في أي وقت من «الشكل» في «رصّتي»."
+          }
         }
       }
     },
@@ -13796,6 +15596,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "謝謝你。你可以在「年度」標籤頁找到，每個讀完書的月份都有一頁。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شكرًا لك. تجدها في «السنة»، صفحة لكل شهر تنهي فيه كتابًا."
           }
         }
       }
@@ -13856,6 +15662,12 @@
             "state": "translated",
             "value": "書單中還沒有這個條碼。輸入書名就可以了。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا الباركود ليس في قائمتنا بعد. أضف العنوان وينتهي الأمر."
+          }
         }
       }
     },
@@ -13914,6 +15726,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "這本書已經不在這裡了。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يعد هذا الكتاب هنا."
           }
         }
       }
@@ -13974,6 +15792,12 @@
             "state": "translated",
             "value": "這份副本由較新版本的 App 建立。請更新 App 後再試一次。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُنشئت تلك النسخة بإصدار أحدث من التطبيق. حدّث التطبيق ثم حاول مرة أخرى."
+          }
         }
       }
     },
@@ -14032,6 +15856,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "未能儲存。你的 iPhone 可能空間不足。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُحفظ ذلك. ربما امتلأت مساحة الـ iPhone."
           }
         }
       }
@@ -14092,6 +15922,12 @@
             "state": "translated",
             "value": "無法開啟該檔案。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُفتح ذلك الملف."
+          }
         }
       }
     },
@@ -14150,6 +15986,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "該檔案中沒有書。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد كتب في ذلك الملف."
           }
         }
       }
@@ -14210,6 +16052,12 @@
             "state": "translated",
             "value": "這個檔案不是你的書籍副本。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ذلك الملف ليس نسخة من كتبك."
+          }
         }
       }
     },
@@ -14268,6 +16116,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "這不是 Goodreads 檔案。請尋找 goodreads_library_export.csv。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا ليس ملفًا من Goodreads. ابحث عن ⁨goodreads_library_export.csv⁩."
           }
         }
       }
@@ -14328,6 +16182,12 @@
             "state": "translated",
             "value": "無法開啟該照片。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تُفتح تلك الصورة."
+          }
         }
       }
     },
@@ -14386,6 +16246,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "照片未能儲存。你的 iPhone 可能空間不足。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تُحفظ تلك الصورة. ربما امتلأت مساحة الـ iPhone."
           }
         }
       }
@@ -14446,6 +16312,12 @@
             "state": "translated",
             "value": "目前無法連線到 App Store。你的書籍很安全。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن الوصول إلى App Store الآن. كتبك في أمان."
+          }
         }
       }
     },
@@ -14504,6 +16376,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "App Store 沒有回應。沒有向你收費。請再試一次。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يستجب App Store. لم يُخصم أي مبلغ. يُرجى المحاولة مرة أخرى."
           }
         }
       }
@@ -14564,6 +16442,12 @@
             "state": "translated",
             "value": "這個 App 的相機已關閉。請在 iPhone「設定」中開啟，或改為選擇照片。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكاميرا متوقفة لهذا التطبيق. شغّلها من إعدادات iPhone، أو اختر صورة بدلًا من ذلك."
+          }
         }
       }
     },
@@ -14622,6 +16506,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "只有在你要求時，相機才會讀取條碼或拍攝封面。封面照片會保存在你的 iPhone 上。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقرأ الكاميرا الباركود أو تلتقط صورة الغلاف عندما تطلب ذلك. تُحفظ صور الأغلفة على الـ iPhone."
           }
         }
       }
@@ -14682,6 +16572,12 @@
             "state": "translated",
             "value": "無法建立副本。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر إنشاء النسخة."
+          }
         }
       }
     },
@@ -14740,6 +16636,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "副本未能儲存。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تُحفظ النسخة."
           }
         }
       }
@@ -14800,6 +16702,12 @@
             "state": "translated",
             "value": "照片會成為這本書在書堆中的封面，只會保存在你的 iPhone 上。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصبح الصورة غلاف الكتاب في رصّتك، وتبقى على الـ iPhone."
+          }
         }
       }
     },
@@ -14858,6 +16766,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "數量相同"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العدد نفسه"
           }
         }
       }
@@ -14918,6 +16832,12 @@
             "state": "translated",
             "value": "無法讀取已儲存的檔案。請先更新 App，或開啟你在 App 設定中儲存的副本。沒有刪除任何資料。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن قراءة الملف المحفوظ. حدّث التطبيق أولًا، أو افتح نسخة حفظتها من الإعدادات. لم يُحذف أي شيء."
+          }
         }
       }
     },
@@ -14976,6 +16896,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "不需要帳號，也不用註冊。這個 App 沒有伺服器、廣告或追蹤，除非你寫信給我們，否則我們不會收到任何關於你或你的書籍的資料。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا حساب ولا تسجيل. لا خادم للتطبيق ولا إعلانات ولا تتبّع، فلا يصلنا شيء عنك أو عن كتبك إلا إذا كتبت إلينا."
           }
         }
       }
@@ -15036,6 +16962,12 @@
             "state": "translated",
             "value": "由於前頁和註解不同，位置只是大約。請往前或往後找一下。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه أماكن قريبة وليست دقيقة، لأن الصفحات الأولى والحواشي تختلف. ابحث قبلها أو بعدها بقليل."
+          }
         }
       }
     },
@@ -15094,6 +17026,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "此動作無法還原。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن التراجع عن ذلك."
           }
         }
       }
@@ -15154,6 +17092,12 @@
             "state": "translated",
             "value": "這本書已經在你的書堆中。想再讀一次，請在書堆中點一下它。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا الكتاب في رصّتك من قبل. لقراءته مرة أخرى، اضغط عليه هناك."
+          }
         }
       }
     },
@@ -15212,6 +17156,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "這本書已經在「想讀」清單中，可以從那裡開始閱讀。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا الكتاب في قائمة «للقراءة لاحقًا» من قبل. يمكنك بدؤه من هناك."
           }
         }
       }
@@ -15272,6 +17222,12 @@
             "state": "translated",
             "value": "時間"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوقت"
+          }
         }
       }
     },
@@ -15330,6 +17286,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "閱讀時間到了"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حان وقت القراءة"
           }
         }
       }
@@ -15390,6 +17352,12 @@
             "state": "translated",
             "value": "書名"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العنوان"
+          }
         }
       }
     },
@@ -15448,6 +17416,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "書名或作者"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العنوان أو المؤلف"
           }
         }
       }
@@ -15508,6 +17482,12 @@
             "state": "translated",
             "value": "會帶入書名、日期、星等、頁數和私人筆記，不包含書評。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنتقل العناوين والتواريخ والنجوم والصفحات والملاحظات الخاصة. أما المراجعات فلا تنتقل."
+          }
         }
       }
     },
@@ -15566,6 +17546,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "再試一次"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المحاولة مرة أخرى"
           }
         }
       }
@@ -15626,6 +17612,12 @@
             "state": "translated",
             "value": "輸入"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إدخال"
+          }
         }
       }
     },
@@ -15684,6 +17676,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "手動輸入"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إدخال يدوي"
           }
         }
       }
@@ -15744,6 +17742,12 @@
             "state": "translated",
             "value": "改用手動輸入"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإدخال يدويًا"
+          }
         }
       }
     },
@@ -15802,6 +17806,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "輸入書名，我們會一併記住條碼。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل العنوان وسنحفظ الباركود."
           }
         }
       }
@@ -15862,6 +17872,12 @@
             "state": "translated",
             "value": "輸入你的頁數"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب رقم صفحتك"
+          }
         }
       }
     },
@@ -15920,6 +17936,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unlimited"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بلا حدود"
           }
         }
       }
@@ -15980,6 +18002,12 @@
             "state": "translated",
             "value": "使用 Unlimited 可匯入全部 %lld 本。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مع بلا حدود تُضاف كلها، وعددها %lld."
+          }
         }
       }
     },
@@ -16038,6 +18066,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unlimited 每月都會隨 App 更新增加一種新樣式。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحصل خطة بلا حدود على شكل جديد كل شهر، مع تحديث للتطبيق."
           }
         }
       }
@@ -16098,6 +18132,12 @@
             "state": "translated",
             "value": "Unlimited 已啟用"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطة بلا حدود فعالة"
+          }
         }
       }
     },
@@ -16156,6 +18196,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unlimited 已啟用。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطة بلا حدود فعالة."
           }
         }
       }
@@ -16216,6 +18262,12 @@
             "state": "translated",
             "value": "Unlimited 會持續到已付款的月份結束。之後所有的書都會保留，你仍然可以查看、修改和儲存。只是不能再加入超過 10 本，書堆也會回到彩色色帶。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبقى خطة بلا حدود فعالة حتى نهاية الشهر المدفوع. بعدها يبقى كل كتاب، ويمكنك الاستمرار في قراءة كتبك وتغييرها وحفظها. ما يتوقف هو الإضافة بعد عشرة كتب فقط، وتعود رصّتك إلى الأشرطة الملوّنة."
+          }
         }
       }
     },
@@ -16274,6 +18326,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unlimited。每月自動續訂，直到你取消為止。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بلا حدود. يتجدد كل شهر حتى تلغيه."
           }
         }
       }
@@ -16334,6 +18392,12 @@
             "state": "translated",
             "value": "更新"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحديث"
+          }
         }
       }
     },
@@ -16392,6 +18456,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "更新付款方式"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحديث طريقة الدفع"
           }
         }
       }
@@ -16452,6 +18522,12 @@
             "state": "translated",
             "value": "更新你的頁數"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحدّث صفحتك"
+          }
         }
       }
     },
@@ -16510,6 +18586,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدام"
           }
         }
       }
@@ -16570,6 +18652,12 @@
             "state": "translated",
             "value": "使用「%@」"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدام ⁨%@⁩"
+          }
         }
       }
     },
@@ -16628,6 +18716,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用繪製的封面"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدام غلاف مرسوم"
           }
         }
       }
@@ -16688,6 +18782,12 @@
             "state": "translated",
             "value": "使用同一個 Apple 帳號，然後在 App 設定中點一下「回復購買項目」。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدم حساب Apple نفسه، ثم اضغط على «استعادة الشراء» في الإعدادات."
+          }
         }
       }
     },
@@ -16746,6 +18846,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用 10 本免費額度中的 1 本"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم مكانًا من أماكن كتبك المجانية العشرة"
           }
         }
       }
@@ -16806,6 +18912,12 @@
             "state": "translated",
             "value": "等待核准中。核准後 Unlimited 會自動啟用。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في انتظار الموافقة. تعمل خطة بلا حدود من تلقاء نفسها بعد الموافقة."
+          }
         }
       }
     },
@@ -16864,6 +18976,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "想讀"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للقراءة لاحقًا"
           }
         }
       }
@@ -16924,6 +19042,12 @@
             "state": "translated",
             "value": "「想讀」永遠免費。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قائمة «للقراءة لاحقًا» مجانية دائمًا."
+          }
         }
       }
     },
@@ -16982,6 +19106,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "找到 %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما وجدناه: ⁨%@⁩"
           }
         }
       }
@@ -17042,6 +19172,12 @@
             "state": "translated",
             "value": "哪些書會計入免費額度？"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما الذي يُحسب كتابًا مجانيًا؟"
+          }
         }
       }
     },
@@ -17100,6 +19236,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "關於《%@》，你想記住什麼？"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ماذا تريد أن تتذكر عن ⁨%@⁩؟"
           }
         }
       }
@@ -17160,6 +19302,12 @@
             "state": "translated",
             "value": "取消後會怎麼樣？"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ماذا يحدث إذا ألغيت الاشتراك؟"
+          }
         }
       }
     },
@@ -17218,6 +19366,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "你讀到第幾頁？"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في أي صفحة أنت؟"
           }
         }
       }
@@ -17278,6 +19432,12 @@
             "state": "translated",
             "value": "使用 Unlimited"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مع بلا حدود"
+          }
         }
       }
     },
@@ -17336,6 +19496,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "寫信給我們"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مراسلتنا"
           }
         }
       }
@@ -17396,6 +19562,12 @@
             "state": "translated",
             "value": "年度"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السنة"
+          }
         }
       }
     },
@@ -17454,6 +19626,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 年"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سنة ⁨%@⁩"
           }
         }
       }
@@ -17514,6 +19692,12 @@
             "state": "translated",
             "value": "你的 10 本免費額度已用完。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدمت كتبك المجانية العشرة."
+          }
         }
       }
     },
@@ -17572,6 +19756,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的書籍包含在 iPhone 的備份中。如果 iPhone「設定」中已開啟 iCloud 備份，設定新 iPhone 時就會回來。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كتبك جزء من النسخة الاحتياطية للـ iPhone نفسه. إذا كانت «نسخة iCloud الاحتياطية» مشغّلة في إعدادات iPhone، فستعود كتبك عند إعداد هاتف جديد."
           }
         }
       }
@@ -17632,6 +19822,12 @@
             "state": "translated",
             "value": "未能刪除你的書。請再試一次。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر حذف كتبك. حاول مرة أخرى."
+          }
         }
       }
     },
@@ -17690,6 +19886,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "無法開啟你的書籍"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تُفتح كتبك"
           }
         }
       }
@@ -17750,6 +19952,12 @@
             "state": "translated",
             "value": "你的書籍只留在 iPhone 上"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبقى كتبك على الـ iPhone"
+          }
         }
       }
     },
@@ -17808,6 +20016,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "前 10 本免費。Unlimited 讓你讀的每一本書都有位置。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أول عشرة كتب مجانية. وخطة بلا حدود تتسع لكل كتاب تقرؤه."
           }
         }
       }
@@ -17868,6 +20082,12 @@
             "state": "translated",
             "value": "你的 iPhone 會在%@顯示「閱讀時間到了」。接下來 iPhone 會詢問你是否允許。你隨時可以在這裡關閉提醒。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيعرض الـ iPhone «حان وقت القراءة» عند ⁨%@⁩. سيطلب إذنك بعد هذه الخطوة. يمكنك إيقاف التذكير هنا في أي وقت."
+          }
         }
       }
     },
@@ -17926,6 +20146,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "iPhone 的備份"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النسخة الاحتياطية للـ iPhone"
           }
         }
       }
@@ -17986,6 +20212,12 @@
             "state": "translated",
             "value": "你的每月閱讀回顧"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شهرك في كتب"
+          }
         }
       }
     },
@@ -18044,6 +20276,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的每月回顧已準備好。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صفحات شهورك جاهزة."
           }
         }
       }
@@ -18104,6 +20342,12 @@
             "state": "translated",
             "value": "你的方案已結束。所有的書都還在。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت خطتك. كل كتبك ما زالت هنا."
+          }
         }
       }
     },
@@ -18162,6 +20406,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "書堆從一本書開始"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبدأ رصّتك بكتاب واحد"
           }
         }
       }
@@ -18222,6 +20472,12 @@
             "state": "translated",
             "value": "你已經在讀這本書了。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنت تقرأ هذا الكتاب الآن."
+          }
         }
       }
     },
@@ -18280,6 +20536,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "你在第 %lld 頁，共 %lld 頁。以下是其他版本中的同一處。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنت في الصفحة %1$lld من %2$lld. إليك المكان نفسه في نسخك الأخرى."
           }
         }
       }
@@ -18340,6 +20602,12 @@
             "state": "translated",
             "value": "／月"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شهريًا"
+          }
         }
       }
     },
@@ -18398,6 +20666,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "還有 %lld 本"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "و%lld غيرها"
           }
         }
       }
@@ -18458,6 +20732,12 @@
             "state": "translated",
             "value": "本書"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من الكتب"
+          }
         }
       }
     },
@@ -18516,6 +20796,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "本書"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من الكتب"
           }
         }
       }
@@ -18576,64 +20862,112 @@
             "state": "translated",
             "value": "目標 %@"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الهدف: ⁨%@⁩"
+          }
         }
       }
     },
-    "of %@ pages": {
+    "of %lld pages": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "de %@ páginas"
+            "value": "de %lld páginas"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "de %@ páginas"
+            "value": "de %lld páginas"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "全%@ページ"
+            "value": "全%lldページ"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "von %@ Seiten"
+            "value": "von %lld Seiten"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "sur %@ pages"
+            "value": "sur %lld pages"
           }
         },
         "es-ES": {
           "stringUnit": {
             "state": "translated",
-            "value": "de %@ páginas"
+            "value": "de %lld páginas"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "di %@ pagine"
+            "value": "di %lld pagine"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "전체 %@쪽"
+            "value": "전체 %lld쪽"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "共 %@ 頁"
+            "value": "共 %lld 頁"
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "من %lld صفحة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "من صفحة واحدة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "من صفحتين"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "من %lld صفحات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "من %lld صفحة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "من %lld صفحة"
+                }
+              }
+            }
           }
         }
       }
@@ -18694,6 +21028,12 @@
             "state": "translated",
             "value": "頁"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من الصفحات"
+          }
         }
       }
     },
@@ -18752,6 +21092,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "已讀或正在讀"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقروءة أو قيد القراءة"
           }
         }
       }
@@ -18812,6 +21158,12 @@
             "state": "translated",
             "value": "顆星"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من النجوم"
+          }
         }
       }
     },
@@ -18870,6 +21222,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "想讀"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للقراءة لاحقًا"
           }
         }
       }

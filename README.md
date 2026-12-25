@@ -23,9 +23,9 @@ Launch with `-demo 11` to open step 11 with sample books (1 to 26, debug builds 
 
 ## Languages
 
-Every sentence is in `Bookstrata/Resources/Localizable.xcstrings` in English and nine other languages. `es` is the Spanish of Mexico and Latin America, `es-ES` is Spain's, `fr` is for France and Canada. `Tools/words.py` fails when one is missing.
+Every sentence is in `Bookstrata/Resources/Localizable.xcstrings` in English and ten other languages. `es` is the Spanish of Mexico and Latin America, `es-ES` is Spain's, `fr` is for France and Canada. `Tools/words.py` fails when one is missing.
 
-The released app is English only. The Release setting `EXCLUDED_SOURCE_FILE_NAMES = "*.xcstrings"` leaves the other languages out. They go live in two updates: first Spanish (Mexico), Portuguese (Brazil), Japanese and German, then French, Spanish (Spain), Italian, Korean and Traditional Chinese. To turn some on, delete that line and run `Tools/words.py --keep es,pt-BR,ja,de` in the release branch, which takes the others out of the lists. A language goes live only after:
+The released app is English only. The Release setting `EXCLUDED_SOURCE_FILE_NAMES = "*.xcstrings Arabic-*.ttf"` leaves the other languages and the Arabic letters out. They go live in two updates: first Spanish (Mexico), Portuguese (Brazil), Japanese and German, then French, Spanish (Spain), Italian, Korean, Traditional Chinese and Arabic. To turn some on, delete that line and run `Tools/words.py --keep es,pt-BR,ja,de` in the release branch, which takes the others out of the lists. A language goes live only after:
 
 - a fluent reader has checked the paid screen, the renewal words and Settings in each language
 - the store page, its pictures, the subscription's name and the web pages are in that language
@@ -35,6 +35,10 @@ The released app is English only. The Release setting `EXCLUDED_SOURCE_FILE_NAME
 
 - Every month needs an update with a new stack style. Four are drawn and waiting in `Next/`, which is not part of the app. `Next/README.md` says how to add one.
 - Turn on the billing grace period in App Store Connect. The app already handles it.
+
+## Arabic
+
+The Arabic app runs from right to left. Its letters are Alexandria and El Messiri (SIL Open Font License), saved as `Arabic-*.ttf` with more room above and below each line. Dates always use the calendar the app counts in, numbers use the reader's own digits, and a typed `١٢٠` is page 120. A cover and a spine follow their own title, so an English book keeps its fold on the left. `Tools/uat.sh arabic` opens every screen.
 
 Core tests: `swift test --package-path Core` (Linux needs `libsqlite3-dev`).
 

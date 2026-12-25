@@ -18,7 +18,7 @@ struct FirstOpenView: View {
                 VStack(spacing: 0) {
                     ForEach(FirstOpenView.words, id: \.0) { word, band, ink, share in
                         GeometryReader { space in
-                            Text(word).font(.custom("HankenGrotesk-ExtraBold", fixedSize: space.size.height * 0.76)).tracking(-space.size.height * 0.034)
+                            Text(word).font(.hanken(fixed: space.size.height * 0.76, .heavy)).tight(-space.size.height * 0.034)
                                 .foregroundStyle(Color(hex: ink)).lineLimit(1).fixedSize()
                                 .frame(width: space.size.width, height: space.size.height, alignment: .leading).padding(.leading, 24)
                         }

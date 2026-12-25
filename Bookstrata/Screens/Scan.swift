@@ -46,7 +46,7 @@ struct ScanView: View {
             .ignoresSafeArea()
             RoundedRectangle(cornerRadius: 22).strokeBorder(.white, lineWidth: 5).frame(width: 290, height: 168).accessibilityHidden(true)
             VStack {
-                TopBar(title: String(localized: "Scan the barcode"), icon: "chevron.left", label: String(localized: "Back"), ink: .white, fill: .white) { dismiss() }
+                TopBar(title: String(localized: "Scan the barcode"), icon: "chevron.backward", label: String(localized: "Back"), ink: .white, fill: .white) { dismiss() }
                 Spacer()
                 if let found { result(found.isbn, found.book) }
                 Button("Type it in instead") { path.append(.type("")) }.buttonStyle(PlainWords(color: .white))
@@ -86,7 +86,7 @@ struct ScanView: View {
                     Image(systemName: "barcode").resizable().scaledToFit().frame(width: 190).foregroundStyle(Color.ink)
                         .overlay { Capsule().fill(Color(hex: 0xFF4A26)).frame(width: 240, height: 14).rotationEffect(.degrees(-32)) }
                         .frame(maxHeight: .infinity).accessibilityHidden(true)
-                    TopBar(icon: "chevron.left", label: String(localized: "Back"), fill: .white) { dismiss() }
+                    TopBar(icon: "chevron.backward", label: String(localized: "Back"), fill: .white) { dismiss() }
                 }
                 .frame(minHeight: 220, maxHeight: .infinity)
                 VStack(alignment: .leading, spacing: 14) {

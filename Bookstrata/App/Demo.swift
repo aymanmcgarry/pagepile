@@ -14,15 +14,24 @@ enum Demo: Int {
     static var searchText: String { requested == .find ? "pri" : "" }
 
     private static func book(_ title: String, _ author: String, _ pages: Int, _ cover: Int, _ finished: String? = nil, stars: Int? = nil, shelf: Shelf = .finished, page: Int = 0) -> Book {
-        Book(title: title, author: author, pages: pages, shelf: shelf, page: page, started: shelf == .reading ? Day("2026-11-20") : finished == "2026-07-12" ? Day("2026-06-20") : nil,
+        let (title, author) = Arabic.isOn ? arabic[title] ?? (title, author) : (title, author)
+        return Book(title: title, author: author, pages: pages, shelf: shelf, page: page, started: shelf == .reading ? Day("2026-11-20") : finished == "2026-07-12" ? Day("2026-06-20") : nil,
              finishes: finished.map { [Finish(day: Day($0), stars: stars)] } ?? [], cover: cover)
     }
+
+    /// Old books in Arabic. Two stay in English, because a reader's list can hold both.
+    private static let arabic = [
+        "Pride and Prejudice": ("طوق الحمامة", "ابن حزم الأندلسي"), "The Odyssey": ("رحلة ابن بطوطة", "ابن بطوطة"), "Emma": ("ألف ليلة وليلة", "حكايات شعبية"),
+        "Frankenstein": ("حي بن يقظان", "ابن طفيل"), "Jane Eyre": ("البخلاء", "الجاحظ"), "The Invisible Man": ("المقدمة", "ابن خلدون"),
+        "Dubliners": ("كليلة ودمنة", "ابن المقفع"), "Persuasion": ("رسالة الغفران", "أبو العلاء المعري"), "Moby Dick": ("موبي ديك", "هرمان ملفيل"),
+        "The Time Machine": ("آلة الزمن", "هربرت جورج ويلز"), "Walden": ("النبي", "جبران خليل جبران"), "Middlemarch": ("الأجنحة المتكسرة", "جبران خليل جبران"),
+    ]
 
     private static let pride = book("Pride and Prejudice", "Jane Austen", 432, 2, shelf: .wantToRead)
     private static let odyssey = book("The Odyssey", "Homer", 541, 13, shelf: .wantToRead)
     private static let emma = {
         var one = book("Emma", "Jane Austen", 474, 7, "2026-07-12", stars: 4)
-        one.note = "The picnic on Box Hill. Read it again in summer."
+        one.note = Arabic.isOn ? "الليلة الأولى أجملها. أعيد قراءته في الصيف." : "The picnic on Box Hill. Read it again in summer."
         return one
     }()
     private static let now = book("Pride and Prejudice", "Jane Austen", 432, 2, shelf: .reading)
@@ -67,7 +76,7 @@ enum Demo: Int {
         case .find: AddFlow()
         case .camera, .scan: AddFlow(path: [.scan])
         case .refused: ScanView(path: .constant([.scan]), access: .constant(.refused))
-        case .type: TypeInView(title: "Pride and Prejudice") { _ in }
+        case .type: TypeInView(title: Demo.pride.title) { _ in }
         case .shelf: ChooseShelfView(book: Demo.pride) { _, _ in }
         case .firstBook, .stack, .heavy: HomeView()
         case .page: PageView(id: Demo.nowLater.id)
@@ -97,7 +106,7 @@ enum Demo: Int {
     private static var twoThousand: [Book] {
         (0..<2000).map { number in
             let day = Day(year: 2007 + number / 100, month: number % 12 + 1, day: number % 28 + 1)
-            return Book(title: "Book number \(number)", author: "Writer \(number % 300)", pages: 100 + number % 700, shelf: .finished, finishes: [Finish(day: day, stars: number % 5 + 1)])
+            return Book(title: (Arabic.isOn ? "كتاب رقم" : "Book number") + " \(number)", author: "Writer \(number % 300)", pages: 100 + number % 700, shelf: .finished, finishes: [Finish(day: day, stars: number % 5 + 1)])
         }
     }
 

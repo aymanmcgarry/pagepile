@@ -139,7 +139,7 @@ struct TypeInView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            TopBar(title: String(localized: "Type it in"), icon: "chevron.left", label: String(localized: "Back")) {
+            TopBar(title: String(localized: "Type it in"), icon: "chevron.backward", label: String(localized: "Back")) {
                 Draft.forget()
                 dismiss()
             }
@@ -172,7 +172,7 @@ struct ChooseShelfView: View {
     var body: some View {
         let cost = model.unlimited ? nil : String(localized: "Uses 1 of your 10 free books")
         VStack(spacing: 0) {
-            TopBar(title: String(localized: "Add this book"), icon: "chevron.left", label: String(localized: "Back")) { dismiss() }
+            TopBar(title: String(localized: "Add this book"), icon: "chevron.backward", label: String(localized: "Back")) { dismiss() }
             ScrollView {
                 VStack(spacing: 0) {
                     textSize.row(.bottom, spacing: 18) {
@@ -212,11 +212,11 @@ struct ChooseShelfView: View {
         Button { choose(book, shelf) } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title).hanken(27, .heavy).tracking(-0.9)
+                    Text(title).hanken(27, .heavy).tight(-0.9)
                     if let note { Text(note).hanken(16, .semibold) }
                 }
                 Spacer()
-                Image(systemName: "chevron.right").font(.system(size: 20, weight: .bold))
+                Image(systemName: "chevron.forward").font(.system(size: 20, weight: .bold))
             }
             .foregroundStyle(ink).padding(.horizontal, 20).padding(.vertical, 12).frame(minHeight: 116).background(Color(hex: color)).contentShape(Rectangle())
         }

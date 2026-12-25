@@ -74,7 +74,7 @@ struct TopBar: View {
 
     var body: some View {
         ZStack {
-            Text(title).hanken(19, .heavy).tracking(-0.4).foregroundStyle(ink).lineLimit(textSize.isAccessibilitySize ? 2 : 1).minimumScaleFactor(0.7)
+            Text(title).hanken(19, .heavy).tight(-0.4).foregroundStyle(ink).lineLimit(textSize.isAccessibilitySize ? 2 : 1).minimumScaleFactor(0.7)
                 .multilineTextAlignment(.center).padding(.horizontal, 54).accessibilityAddTraits(.isHeader)
             HStack {
                 RoundButton(icon: icon, label: label, fill: fill, action: action)
@@ -121,24 +121,27 @@ struct CoverView: View {
             } else {
                 Image("cover\(book.coverIndex)").resizable()
                 VStack(alignment: design.centered ? .center : .leading, spacing: width * 0.02) {
-                    Text(book.title.isEmpty ? String(localized: "Title") : book.title).font(design.font(width * 0.165, onCover: true))
-                        .lineSpacing(-width * 0.03).lineLimit(3).minimumScaleFactor(0.35)
+                    Text(book.title.isEmpty ? String(localized: "Title") : book.title).font(book.titleFont(width * 0.165, onCover: true))
+                        .lineSpacing(book.title.readsFromRight ? 0 : -width * 0.03).lineLimit(3).minimumScaleFactor(0.35)
                         .multilineTextAlignment(design.centered ? .center : .leading)
                     if width > 80, !book.author.isEmpty {
-                        Text(book.author).font(.custom("HankenGrotesk-SemiBold", size: width * 0.055)).lineLimit(1).minimumScaleFactor(0.6)
+                        Text(book.author).font(.custom(Arabic.hasLetters && book.author.readsFromRight ? "Alexandria-SemiBold" : "HankenGrotesk-SemiBold", size: width * 0.055)).lineLimit(1).minimumScaleFactor(0.6)
                     }
                 }
                 .foregroundStyle(design.coverInk)
                 .padding(.horizontal, width * 0.07).padding(.top, width * 0.07)
                 .frame(width: width, height: width * 0.49, alignment: design.centered ? .top : .topLeading)
             }
-            // The fold down the left edge that makes it read as a book.
+            // The fold down the bound edge that makes it read as a book. An Arabic book is bound on the right.
             LinearGradient(stops: [
                 .init(color: .black.opacity(0.16), location: 0), .init(color: .white.opacity(0.28), location: 0.016),
                 .init(color: .black.opacity(0.14), location: 0.044), .init(color: .white.opacity(0.1), location: 0.065),
                 .init(color: .clear, location: 0.14),
             ], startPoint: .leading, endPoint: .trailing)
+            .environment(\.layoutDirection, .leftToRight).scaleEffect(x: book.title.readsFromRight ? -1 : 1)
         }
+        // A cover looks like the book, whichever language the app is in.
+        .environment(\.layoutDirection, book.title.readsFromRight ? .rightToLeft : .leftToRight)
         .frame(width: width, height: width * 1.5)
         .clipShape(RoundedRectangle(cornerRadius: max(2, width * 0.03)))
         .shadow(color: .black.opacity(0.22), radius: width * 0.07, y: width * 0.05)
@@ -162,7 +165,7 @@ struct BandView: View {
         let design = book.design
         let tall = height ?? BandView.height(pages: book.pages) * min(scale, 1.8)
         HStack(spacing: 12) {
-            Text(book.title).font(design.font(titleSize ?? min(21, tall * 0.5))).lineLimit(1).minimumScaleFactor(0.6)
+            Text(book.title).font(book.titleFont(titleSize ?? min(21, tall * 0.5))).lineLimit(1).minimumScaleFactor(0.6)
             Spacer(minLength: 0)
             Text(trailing).hanken(13, .semibold).lineLimit(1).fixedSize()
         }
@@ -195,7 +198,7 @@ struct ProgressLine: View {
         Capsule().fill(track).frame(height: height)
             .overlay(alignment: .leading) {
                 GeometryReader { space in
-                    Capsule().fill(Color.brand).frame(width: space.size.width * min(1, max(0, value)))
+                    Capsule().fill(Color.brand).frame(width: space.size.width * min(1, max(0, value))).frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
             .accessibilityElement()

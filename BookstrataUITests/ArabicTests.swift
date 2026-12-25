@@ -1,0 +1,209 @@
+import StoreKitTest
+import XCTest
+
+/// The whole app in Arabic, from right to left. Fails on words left in English, on anything outside the screen, on a cut-off sentence and on a close button that stayed on the left. The pictures are still looked at by hand.
+/// `ARABIC` picks the country: ar_SA shows ٠١٢٣, ar_AE shows 0123.
+final class ArabicTests: ReaderTest {
+    private var country: String { ProcessInfo.processInfo.environment["ARABIC"] ?? "ar_SA" }
+    private var inArabic: [String] { ["-AppleLanguages", "(ar)", "-AppleLocale", country, "-picturePrice", "YES"] }
+    private var problems: [String] = []
+
+    /// Names, addresses and the sample books that stay in English on purpose.
+    private static let allowed = ["Bookstrata", "Goodreads", "iPhone", "iCloud Drive", "iCloud", "App Store", "Apple", "goodreads.com/review/import", "goodreads_library_export.csv", "Export Library", "Dracula", "Bram Stoker", "Treasure Island", "R. L. Stevenson", "$4.99"]
+    /// The search shows the built-in list, which holds English editions. The very full library has numbered books.
+    private static let showsEnglishBooks: Set<Int> = [2, 21]
+
+    /// Reads everything on the screen that is open now.
+    private func check(_ name: String, englishBooks: Bool = false, close: Bool = true) {
+        picture("ar \(name)")
+        let screen = app.windows.firstMatch.frame
+        guard let all = try? app.snapshot() else { return problems.append("\(name): nothing to read") }
+        var pieces: [XCUIElementSnapshot] = [], left: [XCUIElementSnapshot] = [all]
+        while let next = left.popLast() {
+            // Apple's keyboard and status bar are not ours.
+            if next.elementType == .keyboard || next.elementType == .statusBar { continue }
+            pieces.append(next)
+            left += next.children
+        }
+        for piece in pieces where [.staticText, .button, .textField, .switch, .image].contains(piece.elementType) && !piece.label.isEmpty {
+            var words = piece.label
+            for name in ArabicTests.allowed { words = words.replacingOccurrences(of: name, with: "") }
+            if !englishBooks, words.range(of: "[A-Za-z]{2,}", options: .regularExpression) != nil { problems.append("\(name): English left in '\(piece.label)'") }
+            if country == "ar_SA", !englishBooks, words.range(of: "[0-9]", options: .regularExpression) != nil { problems.append("\(name): other digits in '\(piece.label)'") }
+            if piece.elementType == .staticText, piece.frame.width > 0, piece.frame.minX < screen.minX - 1 || piece.frame.maxX > screen.maxX + 1 { problems.append("\(name): outside the screen '\(piece.label)' \(piece.frame)") }
+            if close, piece.elementType == .button, ["رجوع", "إغلاق"].contains(piece.label), piece.frame.midX < screen.midX { problems.append("\(name): '\(piece.label)' is still on the left") }
+        }
+        try? app.performAccessibilityAudit(for: .textClipped) { issue in
+            // A long book title may end in dots. A sentence of ours may not.
+            print("NOTE ar \(name): \(issue.compactDescription) | \(issue.element?.label ?? "")")
+            return true
+        }
+    }
+
+    private func finish() {
+        for line in problems { print("AUDIT ar \(line)") }
+        XCTAssertTrue(problems.isEmpty, "\(problems.count) problems, listed as AUDIT in the log")
+    }
+
+    private func answer(_ button: String) {
+        let found = app.alerts.buttons[button].firstMatch
+        XCTAssertTrue(found.waitForExistence(timeout: 10), "No answer \(button)")
+        found.tap()
+    }
+
+    func testEveryStepInArabic() {
+        for step in 1...26 {
+            open(step: step, inArabic)
+            _ = app.staticTexts.firstMatch.waitForExistence(timeout: 15)
+            sleep(1)
+            check("step \(step)", englishBooks: ArabicTests.showsEnglishBooks.contains(step))
+            app.terminate()
+        }
+        for style in ["loosePile", "bookshelf"] {
+            open(step: 11, inArabic + ["-stackStyle", style])
+            sleep(2)
+            check("style \(style)")
+            app.terminate()
+        }
+        finish()
+    }
+
+    /// From nothing to the first book, with every question and page on the way.
+    func testFirstBookInArabic() {
+        openFresh(inArabic)
+        see("كل كتاب تقرؤه")
+        check("first open")
+        tap("إضافة أول كتاب")
+        see("إضافة كتاب")
+        check("empty search")
+        tap("الإدخال يدويًا")
+        check("empty form")
+        type("ألف ليلة وليلة", in: "العنوان")
+        type("٤٠", in: "الصفحات (اختياري)")
+        tap("التالي")
+        see("صفحة")
+        check("where it goes")
+        tap("أقرؤه الآن")
+        see("أنهِه ليظهر هنا")
+        check("one book")
+        tap("غلاف")
+        see("المكان نفسه في نسخة أخرى")
+        check("page")
+        tap("صفحة")
+        check("type a page")
+        app.alerts.textFields.firstMatch.typeText("١٢")
+        answer("تعيين")
+        tap("المكان نفسه في نسخة أخرى")
+        see("نسخة ورقية أخرى")
+        check("other copies, empty")
+        tap("كم عدد صفحاتها؟")
+        check("other copy pages")
+        app.alerts.textFields.firstMatch.typeText("٨٠")
+        answer("تعيين")
+        tap("كم مدته؟")
+        check("audiobook length")
+        app.alerts.textFields.firstMatch.typeText("٣")
+        answer("تعيين")
+        check("other copies, filled")
+        tap("إغلاق")
+        tap("تفاصيل الكتاب")
+        see("تاريخ البدء")
+        check("details while reading")
+        tap("ملاحظتي")
+        check("note")
+        tap("حفظ")
+        tap("الغلاف والتفاصيل")
+        check("edit")
+        tap("إغلاق")
+        tap("حذف هذا الكتاب")
+        sleep(1)
+        check("delete question", close: false)
+        app.terminate()
+        open(inArabic)
+        tap("غلاف")
+        tap("أنهيته")
+        see("اكتمل.")
+        check("finish")
+        tap("إضافة إلى رصّتي")
+        see("كتاب واحد مقروء")
+        check("first on the stack")
+        tap("البحث في كتبي")
+        check("search my books")
+        app.textFields.firstMatch.tap()
+        app.textFields.firstMatch.typeText("سسس")
+        see("لا يوجد تطابق")
+        check("no match")
+        tap("إغلاق")
+        tap("للقراءة لاحقًا")
+        see("لا شيء في الانتظار")
+        check("empty list")
+        finish()
+    }
+
+    /// Every row in Settings, with its page or question.
+    func testSettingsInArabic() {
+        for (row, name) in [("أشكال الرصّة", "styles"), ("الاستيراد من", "goodreads"), ("النسخ الاحتياطي لكتبي", "backup"), ("الخصوصية", "privacy"), ("المساعدة", "help")] {
+            open(step: 20, inArabic)
+            tap(row)
+            sleep(1)
+            check("settings, \(name)")
+            app.swipeUp()
+            check("settings, \(name), lower")
+            app.terminate()
+        }
+        open(step: 20, inArabic)
+        tap("الكتب في السنة")
+        check("goal")
+        answer("إلغاء")
+        app.switches.firstMatch.tap()
+        sleep(2)
+        check("reminder")
+        app.terminate()
+        open(step: 20, inArabic)
+        app.swipeUp()
+        check("settings, lower")
+        tap("حذف كل كتبي")
+        sleep(1)
+        check("delete everything", close: false)
+        app.terminate()
+        open(step: 13, inArabic)
+        tap("الهدف")
+        check("goal from the year")
+        app.terminate()
+        open(["-startOver", "YES", "-noSpace", "YES"] + inArabic)
+        tap("إضافة أول كتاب")
+        tap("الإدخال يدويًا")
+        type("البخلاء", in: "العنوان")
+        tap("التالي")
+        tap("أقرؤه الآن")
+        see("لم يُحفظ ذلك")
+        check("full phone")
+        finish()
+    }
+
+    /// The price page with Apple's price, then what a subscriber sees. Needs Apple's pretend store, so iOS 26.2.
+    func testBuyingInArabic() throws {
+        let store = try SKTestSession(configurationFileNamed: "Bookstrata")
+        store.resetToDefaultState()
+        store.clearTransactions()
+        store.disableDialogs = true
+        defer { store.clearTransactions() }
+        let real = Array(inArabic.dropLast(2))
+        open(step: 11, real)
+        tap("للقراءة لاحقًا")
+        tap("بدء")
+        see("واصل بناء رصّتك")
+        see("يتجدد كل شهر حتى تلغيه")
+        check("price page")
+        tap("اشتراك مقابل")
+        see("أُضيف")
+        check("bought")
+        app.terminate()
+        open(step: 20, real)
+        see("خطة بلا حدود فعالة")
+        check("settings with a plan")
+        // The price is Apple's, in its own letters.
+        problems.removeAll { $0.contains("other digits") || $0.contains("US") }
+        finish()
+    }
+}

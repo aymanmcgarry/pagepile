@@ -29,8 +29,8 @@ struct GoodreadsFlow: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     VStack(alignment: .leading, spacing: 12) {
-                        TopBar(title: String(localized: "Goodreads"), icon: "chevron.left", label: String(localized: "Back"), ink: .white, fill: .white) { dismiss() }.padding(.horizontal, -20).padding(.bottom, 16)
-                        Text("Bring your whole list").font(.hanken(44, .heavy, relativeTo: .largeTitle)).tracking(-1.8).foregroundStyle(.white).accessibilityAddTraits(.isHeader)
+                        TopBar(title: String(localized: "Goodreads"), icon: "chevron.backward", label: String(localized: "Back"), ink: .white, fill: .white) { dismiss() }.padding(.horizontal, -20).padding(.bottom, 16)
+                        Text("Bring your whole list").font(.hanken(44, .heavy, relativeTo: .largeTitle)).tight(-1.8).foregroundStyle(.white).accessibilityAddTraits(.isHeader)
                         Text("Titles, dates, stars, pages and private notes come across. Reviews stay behind.").hanken(17).foregroundStyle(Color(hex: 0xFFF0BF))
                     }
                     .padding(.horizontal, 20).padding(.bottom, 26)
@@ -87,7 +87,7 @@ private struct FoundBooksView: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                RoundButton(icon: "chevron.left", label: String(localized: "Back"), fill: .white, action: back)
+                RoundButton(icon: "chevron.backward", label: String(localized: "Back"), fill: .white, action: back)
                 Spacer()
             }
             .padding(.leading, 16).padding(.top, 8).belowWindowButtons().frame(maxHeight: 250, alignment: .top)

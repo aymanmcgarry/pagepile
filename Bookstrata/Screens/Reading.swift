@@ -26,7 +26,7 @@ struct PageView: View {
         return ScrollsWhenHuge {
             VStack(alignment: .leading, spacing: 0) {
                 HStack {
-                    RoundButton(icon: "chevron.left", label: String(localized: "Back"), fill: .white.opacity(0.18), ink: .white) {
+                    RoundButton(icon: "chevron.backward", label: String(localized: "Back"), fill: .white.opacity(0.18), ink: .white) {
                         // Going back keeps the page too, so nobody loses it by not pressing Save.
                         if now == book.page { dismiss() } else if model.change({ try $0.setPage(now, for: id) }) {
                             if now > book.page { model.gotAResult() }
@@ -40,7 +40,7 @@ struct PageView: View {
                 textSize.row(.bottom, spacing: 18) {
                     CoverView(book: book, width: 120)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(book.title).hanken(28, .heavy).tracking(-0.8).lineLimit(4).minimumScaleFactor(0.6)
+                        Text(book.title).hanken(28, .heavy).tight(-0.8, book.title).lineLimit(4).minimumScaleFactor(0.6)
                         Text(book.author).hanken(17).lineLimit(2)
                     }
                 }
@@ -51,9 +51,9 @@ struct PageView: View {
                     typing = true
                 } label: {
                     VStack(alignment: .leading, spacing: 0) {
-                        Text("\(now)").font(.custom("HankenGrotesk-ExtraBold", fixedSize: 168)).tracking(-10)
+                        Text("\(now)").font(.hanken(fixed: 168, .heavy)).tight(-10)
                             .lineLimit(1).minimumScaleFactor(0.4).contentTransition(.numericText(value: Double(now)))
-                        Text(book.pages.map { String(localized: "of \($0.formatted()) pages") } ?? String(localized: "Tap to type your page")).hanken(20, .semibold)
+                        Text(book.pages.map { String(localized: "of \($0) pages") } ?? String(localized: "Tap to type your page")).hanken(20, .semibold)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
                 }
@@ -72,7 +72,7 @@ struct PageView: View {
                             withAnimation(.easeOut(duration: 0.25)) { page = clamp(now + step, book) }
                             UISelectionFeedbackGenerator().selectionChanged()
                         } label: {
-                            Text(step < 0 ? "−\(-step)" : "+\(step)").hanken(20, .bold).frame(maxWidth: .infinity, minHeight: 58)
+                            Text(step.asStep).hanken(20, .bold).frame(maxWidth: .infinity, minHeight: 58)
                                 .background(.black.opacity(0.28), in: RoundedRectangle(cornerRadius: 14))
                         }
                         .accessibilityLabel(step < 0 ? String(localized: "Back \((-step).pages)") : String(localized: "Forward \(step.pages)"))
@@ -98,7 +98,7 @@ struct PageView: View {
         .alert("What page are you on?", isPresented: $typing) {
             TextField("Page", text: $typed).keyboardType(.numberPad)
             Button("Cancel", role: .cancel) {}
-            Button("Set") { if let number = Int(typed) { withAnimation { page = clamp(number, book) } } }
+            Button("Set") { if let number = Int(typed: typed) { withAnimation { page = clamp(number, book) } } }
         }
         .onChange(of: scenePhase) { _, phase in
             // A phone call or another app can be the last thing that happens here, so the page is kept now.
@@ -201,7 +201,7 @@ struct BookDetailView: View {
                         textSize.row(.bottom, spacing: 18) {
                             CoverView(book: book, width: 128)
                             VStack(alignment: .leading, spacing: 4) {
-                                Text(book.title).hanken(34, .heavy).tracking(-1.2).lineLimit(4).minimumScaleFactor(0.5)
+                                Text(book.title).hanken(34, .heavy).tight(-1.2, book.title).lineLimit(4).minimumScaleFactor(0.5)
                                 if !book.author.isEmpty { Text(book.author).hanken(17, .semibold) }
                                 if let stars = book.latestFinish?.stars { rating(stars) }
                             }
@@ -353,7 +353,7 @@ struct DetailRow: View {
                     Text(value).hanken(17).foregroundStyle(Color.quiet).lineLimit(1)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "chevron.right").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.quiet)
+                Image(systemName: "chevron.forward").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.quiet)
             }
             .padding(.vertical, 4).frame(minHeight: 56).contentShape(Rectangle())
             .overlay(alignment: .bottom) { if !last { Color.line.frame(height: 1) } }

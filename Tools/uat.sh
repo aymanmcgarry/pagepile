@@ -128,10 +128,23 @@ END
       xcrun simctl shutdown "$phone"; xcrun simctl boot "$phone"; xcrun simctl bootstatus "$phone" -b > /dev/null
       pictures "$1" $every
     done ;;
+  arabic)
+    # Every screen from right to left. Saudi Arabia writes ٠١٢٣ and may use the Islamic calendar, the UAE writes 0123.
+    speak() {
+      xcrun simctl spawn "$phone" defaults write -g AppleLanguages -array ar
+      xcrun simctl spawn "$phone" defaults write -g AppleLocale -string "$1"
+      xcrun simctl shutdown "$phone"; xcrun simctl boot "$phone"; xcrun simctl bootstatus "$phone" -b > /dev/null
+    }
+    start arabic "iPhone 17" 26.2 && { speak ar_SA; pictures ar $every; drawn ar; walk ArabicTests; speak ar_AE; pictures ar-AE 1 9 11 13 16 20 26; }
+    xcrun simctl shutdown all
+    start arabicsmall "iPhone SE (3rd generation)" 26.2 && {
+      speak "ar_SA@calendar=islamic-umalqura"; pictures ar-small $every; drawn ar-small
+      xcrun simctl ui "$phone" content_size accessibility-extra-extra-extra-large
+      pictures ar-hugetext 1 2 7 8 9 10 11 12 13 15 16 20 23 26; } ;;
   store)
     # The screens behind the App Store pictures, in the order they are shown, then the price page for the plan's own review picture.
     # The scanner shows no book here, because a simulated iPhone has no camera. That one comes from a real iPhone.
-    start store "iPhone 17 Pro Max" 26.2 && for language in "en US" "es MX" "pt-BR BR" "ja JP" "de DE" "fr FR" "es-ES ES" "it IT" "ko KR" "zh-Hant TW"; do
+    start store "iPhone 17 Pro Max" 26.2 && for language in "en US" "es MX" "pt-BR BR" "ja JP" "de DE" "fr FR" "es-ES ES" "it IT" "ko KR" "zh-Hant TW" "ar SA"; do
       set -- $language
       mkdir -p "$out/$1"; number=0
       xcrun simctl privacy "$phone" grant camera $app
@@ -152,6 +165,7 @@ END
     done
     # The other languages stay out of the released app until the owner turns them on.
     if [ -n "$(find "$real" -maxdepth 1 -name "*.lproj" ! -name "en.lproj" ! -name "Base.lproj")" ]; then log "FAILED release build contains another language"; fail=1; else log "release build is English only"; fi
+    if [ -n "$(find "$real" -name "Arabic-*")" ]; then log "FAILED release build contains the Arabic letters"; fail=1; else log "release build has no Arabic letters"; fi
     strings - "$real/Bookstrata" | grep -oE "(https?://|mailto:)[^ ]+" | sort -u | sed 's/^/address in the app: /' | tee -a "$out/log.txt"
     log "release size: $(du -sm "$real" | cut -f1) MB"
     start random "iPhone 17" 26.2 && {

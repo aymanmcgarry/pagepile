@@ -30,7 +30,7 @@ struct StylesView: View {
             StylePicture(style: style)
             textSize.row(spacing: 12) {
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(style.name).hanken(19, .heavy).tracking(-0.4).foregroundStyle(Color.ink)
+                    Text(style.name).hanken(19, .heavy).tight(-0.4).foregroundStyle(Color.ink)
                     Text(words(style)).hanken(15, style == .newest ? .bold : .medium).foregroundStyle(style == .newest ? Color.brand : Color.quiet)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading).accessibilityElement(children: .combine)

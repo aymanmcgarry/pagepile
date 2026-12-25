@@ -24,17 +24,17 @@ struct YearView: View {
                 HStack(spacing: 8) {
                     if years.count > 1 {
                         Menu {
-                            ForEach(years, id: \.self) { one in Button(String(one)) { year = one } }
+                            ForEach(years, id: \.self) { one in Button(one.asYear) { year = one } }
                         } label: {
                             HStack(spacing: 6) {
-                                Text(String(shown)).headline(32)
+                                Text(shown.asYear).headline(32)
                                 Image(systemName: "chevron.down").font(.system(size: 16, weight: .bold)).foregroundStyle(Color.ink)
                             }
                             .frame(minHeight: 44)
                         }
-                        .accessibilityLabel("Year \(String(shown))").accessibilityHint("Shows another year")
+                        .accessibilityLabel("Year \(shown.asYear)").accessibilityHint("Shows another year")
                     } else {
-                        Text(String(shown)).headline(32)
+                        Text(shown.asYear).headline(32)
                     }
                     Spacer()
                     if books.count > 0 { RoundButton(icon: "square.and.arrow.up", label: String(localized: "Share my year")) { sheet = .share } }
@@ -46,7 +46,7 @@ struct YearView: View {
                     settingGoal = true
                 } label: {
                     textSize.row(.bottom, spacing: 12) {
-                        Text("\(books.count)").font(.hanken(92, .heavy, relativeTo: .largeTitle)).tracking(-5).foregroundStyle(Color.brand)
+                        Text("\(books.count)").font(.hanken(92, .heavy, relativeTo: .largeTitle)).tight(-5).foregroundStyle(Color.brand)
                             .lineLimit(1).minimumScaleFactor(0.5).padding(.vertical, -4)
                         VStack(alignment: .leading, spacing: 0) {
                             Text("of \(books.goal.books)").hanken(19, .bold).foregroundStyle(Color.ink)
@@ -68,7 +68,7 @@ struct YearView: View {
         .alert("How many books a year?", isPresented: $settingGoal) {
             TextField("Books", text: $goal).keyboardType(.numberPad)
             Button("Cancel", role: .cancel) {}
-            Button("Set") { if let number = Int(goal), number > 0 { model.change { $0.goal = number } } }
+            Button("Set") { if let number = Int(typed: goal), number > 0 { model.change { $0.goal = number } } }
         }
         .fullScreenCover(item: $sheet) { sheet in
             switch sheet {
@@ -93,7 +93,7 @@ struct YearView: View {
                     Text("\(day.monthName) in books").hanken(17, .bold).frame(maxWidth: .infinity, alignment: .leading)
                     if !model.unlimited { Text("Unlimited").hanken(14, .semibold) }
                 }
-                Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold))
+                Image(systemName: "chevron.forward").font(.system(size: 14, weight: .bold))
             }
             .foregroundStyle(design.ink).padding(.horizontal, 14).padding(.vertical, 6).frame(minHeight: 50)
             .background(design.band, in: RoundedRectangle(cornerRadius: 12)).contentShape(Rectangle())
@@ -114,7 +114,7 @@ private struct YearBars: View {
             ForEach(0..<12, id: \.self) { month in
                 HStack(spacing: 0) {
                     Text(names[month]).hanken(14, .semibold).foregroundStyle(books.months[month].isEmpty ? Color.quiet : Color.ink).lineLimit(1).fixedSize()
-                        .frame(width: 44, alignment: .leading)
+                        .frame(width: Arabic.isOn ? 58 : 44, alignment: .leading)
                     if books.months[month].isEmpty {
                         Capsule().fill(Color(hex: 0xC9CBD6)).frame(width: 10, height: 3)
                         Spacer(minLength: 0)
@@ -124,11 +124,12 @@ private struct YearBars: View {
                                 ForEach(books.months[month]) { band in
                                     let gaps = CGFloat(books.months[month].count - 1) * 2
                                     let width = max(3, (space.size.width - gaps) * YearBars.weight(band.book) / max(700, fullest))
-                                    Text(band.book.title).font(band.book.design.font(14)).lineLimit(1).truncationMode(.tail)
+                                    Text(band.book.title).font(band.book.titleFont(14)).lineLimit(1).truncationMode(.tail)
                                         .foregroundStyle(band.book.design.ink).padding(.leading, 9).opacity(width > 44 ? 1 : 0)
                                         .frame(width: width, height: 37, alignment: .leading).background(band.book.design.band).clipped()
                                 }
                             }
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         }
                     }
                 }
@@ -170,7 +171,7 @@ struct ShareYearView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("A picture of your \(String(year)): \([books.count.books, books.pages.pages].listed)")
+            .accessibilityLabel("A picture of your \(year.asYear): \([books.count.books, books.pages.pages].listed)")
             Toggle(isOn: $titles) { Text("Show book titles").hanken(17, .bold) }.tint(Color.brand).frame(minHeight: 52).padding(.horizontal, 20)
             Group {
                 if let picture {
@@ -185,7 +186,7 @@ struct ShareYearView: View {
         .foregroundStyle(Color.ink)
         .background(Color(hex: 0xE9EBF1))
         .task(id: titles) {
-            let renderer = ImageRenderer(content: ShareCard(books: books, titles: titles))
+            let renderer = ImageRenderer(content: ShareCard(books: books, titles: titles).environment(\.layoutDirection, Arabic.direction))
             renderer.scale = 3
             renderer.isOpaque = true
             picture = renderer.uiImage
@@ -208,12 +209,12 @@ struct ShareCard: View {
         let scale = min(1, room / max(1, total))
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("My \(Day(year: books.year, month: 1, day: 1)!.yearName) in books").font(fixed("Bold", 20))
+                Text("My \(Day(year: books.year, month: 1, day: 1)!.yearName) in books").font(.hanken(fixed: 20, .bold))
                 HStack(alignment: .bottom, spacing: 12) {
-                    Text("\(books.count)").font(fixed("ExtraBold", 108)).tracking(-6).foregroundStyle(Color.brand).padding(.vertical, -5)
+                    Text("\(books.count)").font(.hanken(fixed: 108, .heavy)).tight(-6).foregroundStyle(Color.brand).padding(.vertical, -5)
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(books.count == 1 ? String(localized: "book") : String(localized: "books")).font(fixed("Bold", 20))
-                        Text(books.pages.pages).font(fixed("Medium", 17)).foregroundStyle(Color.quiet)
+                        Text(books.count == 1 ? String(localized: "book") : String(localized: "books")).font(.hanken(fixed: 20, .bold))
+                        Text(books.pages.pages).font(.hanken(fixed: 17, .medium)).foregroundStyle(Color.quiet)
                     }
                 }
                 .padding(.top, 14)
@@ -223,7 +224,7 @@ struct ShareCard: View {
             ForEach(shown) { band in
                 let height = BandView.height(pages: band.book.pages) * scale
                 HStack {
-                    if titles { Text(band.book.title).font(band.book.design.font(min(17, height * 0.62), onCover: false)).lineLimit(1).minimumScaleFactor(0.6) }
+                    if titles { Text(band.book.title).font(band.book.titleFont(min(17, height * 0.62), onCover: false)).lineLimit(1).minimumScaleFactor(0.6) }
                     Spacer(minLength: 0)
                 }
                 .foregroundStyle(band.book.design.ink).padding(.horizontal, 24).frame(height: height).background { BandFill(color: band.book.design.band) }
@@ -234,12 +235,10 @@ struct ShareCard: View {
                 Spacer()
                 if more > 0 { Text("and \(more) more") }
             }
-            .font(fixed("ExtraBold", 17)).foregroundStyle(last?.ink ?? .ink).padding(.horizontal, 24).padding(.bottom, 16)
+            .font(.hanken(fixed: 17, .heavy)).foregroundStyle(last?.ink ?? .ink).padding(.horizontal, 24).padding(.bottom, 16)
             .frame(height: 70, alignment: .bottom).background(last?.band ?? .white)
         }
         .frame(width: ShareCard.size.width, height: ShareCard.size.height).background(Color.white)
         .dynamicTypeSize(.large)
     }
-
-    private func fixed(_ weight: String, _ size: CGFloat) -> Font { .custom("HankenGrotesk-\(weight)", fixedSize: size) }
 }

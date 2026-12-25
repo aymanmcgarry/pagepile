@@ -9,7 +9,7 @@ import SwiftUI
 extension StyledStack {
     func midnight(_ band: Library.Band) -> some View {
         HStack(spacing: 12) {
-            Text(band.book.title).font(band.book.design.font(min(22, height(band.book) * 0.48))).lineLimit(1).minimumScaleFactor(0.6)
+            Text(band.book.title).font(band.book.titleFont(min(22, height(band.book) * 0.48))).lineLimit(1).minimumScaleFactor(0.6)
             Spacer(minLength: 0)
             Text(date(band)).hanken(13, .semibold).lineLimit(1).fixedSize().foregroundStyle(Color(hex: 0xB9BBC8))
         }

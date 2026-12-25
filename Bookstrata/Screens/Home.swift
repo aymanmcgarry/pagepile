@@ -94,7 +94,7 @@ struct HomeView: View {
         } label: {
             VStack(spacing: 2) {
                 Image(systemName: icon).font(.system(size: 19, weight: .semibold))
-                Text(title).font(.custom("HankenGrotesk-Bold", fixedSize: 11))
+                Text(title).font(.hanken(fixed: 11, .bold))
             }
             .foregroundStyle(tab == value ? Color.brand : Color.quiet)
             .frame(width: 92, height: 54)
@@ -218,7 +218,7 @@ struct ReadingRow: View {
                 CoverView(book: book, width: 92)
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Reading now").hanken(15, .semibold).foregroundStyle(Color.quiet)
-                    Text(book.title).hanken(22, .heavy).tracking(-0.5).foregroundStyle(Color.ink).lineLimit(textSize.isAccessibilitySize ? 5 : 2)
+                    Text(book.title).hanken(22, .heavy).tight(-0.5, book.title).foregroundStyle(Color.ink).lineLimit(textSize.isAccessibilitySize ? 5 : 2)
                     Text(book.pages.map { String(localized: "Page \(book.page) of \($0)") } ?? String(localized: "Page \(book.page)")).hanken(15).foregroundStyle(Color.quiet).padding(.vertical, 4)
                     if let progress = book.progress { ProgressLine(value: progress).padding(.vertical, 6) }
                     Text("Update").hanken(15, .bold).foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 40)
@@ -282,7 +282,7 @@ struct WantToReadView: View {
                 textSize.row(spacing: 16) {
                     CoverView(book: book, width: 72)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(book.title).hanken(20, .bold).tracking(-0.5).foregroundStyle(Color.ink).lineLimit(textSize.isAccessibilitySize ? 6 : 3)
+                        Text(book.title).hanken(20, .bold).tight(-0.5, book.title).foregroundStyle(Color.ink).lineLimit(textSize.isAccessibilitySize ? 6 : 3)
                         if !book.author.isEmpty { Text(book.author).hanken(16).foregroundStyle(Color.quiet) }
                         if let pages = book.pages { Text(pages.pages).hanken(15).foregroundStyle(Color.quiet) }
                     }
@@ -374,7 +374,7 @@ struct BookRow: View {
         HStack(spacing: 14) {
             CoverView(book: book, width: 46)
             VStack(alignment: .leading, spacing: 2) {
-                Text(book.title).hanken(18, .bold).tracking(-0.3).foregroundStyle(Color.ink).lineLimit(textSize.isAccessibilitySize ? 6 : 2)
+                Text(book.title).hanken(18, .bold).tight(-0.3, book.title).foregroundStyle(Color.ink).lineLimit(textSize.isAccessibilitySize ? 6 : 2)
                 Text(note).hanken(15).foregroundStyle(Color.quiet).lineLimit(textSize.isAccessibilitySize ? 6 : 2)
             }
             .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)

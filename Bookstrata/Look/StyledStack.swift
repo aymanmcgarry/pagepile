@@ -78,7 +78,7 @@ struct StyledStack: View {
     private func lying(_ book: Book) -> some View {
         let wide = width * (0.66 + CGFloat(chance(book, 25)) / 100)
         let left = 8 + (width - wide - 16) * CGFloat(chance(book, 11)) / 10
-        return Text(book.title).font(book.design.font(min(20, height(book) * 0.42))).lineLimit(1).minimumScaleFactor(0.6)
+        return Text(book.title).font(book.titleFont(min(20, height(book) * 0.42))).lineLimit(1).minimumScaleFactor(0.6)
             .foregroundStyle(book.design.ink).padding(.horizontal, 32)
             .frame(width: wide, height: height(book))
             .background {
@@ -101,12 +101,13 @@ struct StyledStack: View {
     /// Never narrower than a fingertip.
     private func spineWidth(_ book: Book) -> CGFloat { 44 + CGFloat(min(book.pages ?? 250, 1200)) * 0.03 }
 
+    /// The title runs from top to bottom in both directions of reading.
     private func spine(_ book: Book) -> some View {
         let wide = spineWidth(book)
         let tall = 180 + CGFloat(chance(book, 34))
-        return Text(book.title).font(book.design.font(20)).lineLimit(1).minimumScaleFactor(0.4)
+        return Text(book.title).font(book.titleFont(20)).lineLimit(1).minimumScaleFactor(0.4)
             .foregroundStyle(book.design.ink)
-            .frame(width: tall - 48, height: wide - 8).rotationEffect(.degrees(90))
+            .frame(width: tall - 48, height: wide - 8).rotationEffect(.degrees(book.title.readsFromRight ? -90 : 90))
             .frame(width: wide, height: tall)
             .background {
                 ZStack {
