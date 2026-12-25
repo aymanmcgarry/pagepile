@@ -1,0 +1,15 @@
+Xcode 27.1
+Build version 27A9275
+code: 18b6cc0
+iOS here: iOS 27.0 iOS 27.1 iOS 27.2 iOS 27.2 
+    |                   `- warning: 'buyProduct(productIdentifier:)' was deprecated in iOS 17.0: Use the Swift API: SKTestSession.buyProduct(identifier:, options:) [#DeprecatedDeclaration]
+   |                                `- warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks/StoreKitTest.framework/Headers/SKTestTransaction.h:34:32: warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/MoneyTests.swift:126:19: warning: 'buyProduct(productIdentifier:)' was deprecated in iOS 17.0: Use the Swift API: SKTestSession.buyProduct(identifier:, options:) [#DeprecatedDeclaration]
+error: the following command failed with exit code 0 but produced no further output
+iPhone 18 Pro Max, com.apple.CoreSimulator.SimRuntime.iOS-27-2
+iPad (A16), com.apple.CoreSimulator.SimRuntime.iOS-27-2
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[BookstrataUITests.WalkthroughTests testFirstBookFromTypingToTheStack]' passed (134.965 seconds).
+iPhone Duo, com.apple.CoreSimulator.SimRuntime.iOS-27-2-iPhone19-4
+finished wide, problems: 0
