@@ -53,7 +53,8 @@ pictures() {
     [ "$step" = 3 ] && xcrun simctl privacy "$phone" reset camera $app
     xcrun simctl launch --terminate-running-process "$phone" $app -demo "$step" -picturePrice YES > /dev/null 2>> "$out/log.txt"
     sleep 4
-    xcrun simctl io "$phone" screenshot --type=jpeg "$out/$prefix-$step.jpg" > /dev/null 2>&1
+    xcrun simctl io "$phone" screenshot --type=jpeg "$out/$prefix-$step.jpg" > /dev/null 2>> "$out/log.txt"
+    [ -s "$out/$prefix-$step.jpg" ] || { log "FAILED no picture $prefix-$step"; fail=1; }
   done
   xcrun simctl terminate "$phone" $app 2> /dev/null
 }
@@ -65,6 +66,13 @@ drawn() {
     sleep 4
     xcrun simctl io "$phone" screenshot --type=jpeg "$out/$1-$style.jpg" > /dev/null 2>&1
   done
+}
+
+# The folding iPhone has two screens, and simctl can't tell which to photograph. A test takes the pictures instead.
+duo() {
+  start duo "iPhone Duo" 27 && {
+    xcrun simctl io "$phone" enumerate >> "$out/log.txt" 2>&1
+    walk PictureTests WalkthroughTests/testFirstBookFromTypingToTheStack; }
 }
 
 # walk TEST...
@@ -93,7 +101,9 @@ case $job in
     xcrun simctl shutdown all
     start small "iPhone SE (3rd generation)" 26.2 && {
       pictures small 10 17
-      walk AccessibilityTests/{testNothingRunsOffTheSidesAtTheLargestLetters,testTheThankYouIsReadInFull}; } ;;
+      walk AccessibilityTests/{testNothingRunsOffTheSidesAtTheLargestLetters,testTheThankYouIsReadInFull}; }
+    xcrun simctl shutdown all
+    duo ;;
   current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; walk WalkthroughTests MoneyTests; } ;;
   small)
     start small "iPhone SE (3rd generation)" 26.2 && {
@@ -112,7 +122,7 @@ case $job in
     xcrun simctl shutdown all
     start pad "iPad (A16)" 27 && { pictures ipad 1 2 9 11 16 20; walk WalkthroughTests/testFirstBookFromTypingToTheStack; }
     xcrun simctl shutdown all
-    start duo "iPhone Duo" 27 && pictures duo 1 2 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 23 && drawn duo ;;
+    duo ;;
   languages)
     # Apple's own list of every sentence in the app, to catch one that Tools/words.py misses or reads wrong.
     xcodebuild -exportLocalizations -project Bookstrata.xcodeproj -localizationPath exported -exportLanguage es > export.txt 2>&1 || { tail -20 export.txt >> "$out/log.txt"; fail=1; }
