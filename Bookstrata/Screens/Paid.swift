@@ -10,6 +10,8 @@ struct PaidView: View {
     /// Called after the waiting thing is done, so the screens underneath can close too.
     var done: () -> Void = {}
     @State var bought = false
+    /// A small iPhone, where the whole pile would push the thank-you words under the button.
+    @State private var short = false
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
