@@ -111,6 +111,10 @@ case $job in
   # The same for iOS 27, which needs the newer Mac.
   failed27)
     start reader27 "iPhone 17" 27 && walk MoneyTests ;;
+  planted)
+    start reader "iPhone 17" 26.2 && walk WalkthroughTests MoneyTests
+    xcrun simctl shutdown all
+    start small "iPhone SE (3rd generation)" 26.2 && walk AccessibilityTests ;;
   current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; walk WalkthroughTests MoneyTests; } ;;
   small)
     start small "iPhone SE (3rd generation)" 26.2 && {

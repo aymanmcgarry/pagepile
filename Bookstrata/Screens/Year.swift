@@ -62,7 +62,7 @@ struct YearView: View {
                 if let last = MonthInBooks.months(in: model.library).first(where: { $0.year == shown }) { monthButton(last) }
                 YearBars(books: books)
             }
-            .padding(.horizontal, 20).padding(.bottom, 100)
+            .padding(.horizontal, 20)
         }
         .background(Color.white)
         .alert("How many books a year?", isPresented: $settingGoal) {

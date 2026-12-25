@@ -15,7 +15,7 @@ public struct Day: Hashable, Comparable, Codable, Sendable, CustomStringConverti
 
     public init(_ date: Date, calendar: Calendar = .current) {
         var gregorian = Calendar(identifier: .gregorian)
-        gregorian.timeZone = calendar.timeZone
+        gregorian.timeZone = .gmt
         let parts = gregorian.dateComponents([.year, .month, .day], from: date)
         year = parts.year ?? 1
         month = parts.month ?? 1

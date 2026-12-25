@@ -170,7 +170,7 @@ public struct Library: Codable, Equatable, Sendable {
 
     /// Brings everything when unlimited, or the newest that fit plus the whole want-to-read list.
     public mutating func bring(_ plan: ImportPlan, unlimited: Bool) {
-        let room = unlimited ? plan.readOrReading.count : max(0, Library.freeBooks - freeBooksUsed)
+        let room = unlimited ? plan.readOrReading.count : Library.freeBooks
         books += plan.readOrReading.prefix(room) + plan.wantToRead
     }
 
