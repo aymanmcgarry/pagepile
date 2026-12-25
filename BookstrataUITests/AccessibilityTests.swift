@@ -32,4 +32,32 @@ final class AccessibilityTests: ReaderTest {
             try check(11...11, ["-stackStyle", style])
         }
     }
+
+    /// One wide part, like a long date, can push a whole page past both sides of the screen.
+    func testNothingRunsOffTheSidesAtTheLargestLetters() {
+        var found: [String] = []
+        // Step 6 has a row of colors that is meant to run off the side.
+        for step in [1, 5, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 26] {
+            open(step: step, ["-picturePrice", "YES", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            _ = app.staticTexts.firstMatch.waitForExistence(timeout: 10)
+            let width = app.frame.width
+            for button in app.buttons.allElementsBoundByIndex where !button.frame.isEmpty && (button.frame.minX < 0 || button.frame.maxX > width) {
+                found.append("AUDIT step \(step): off the side | '\(button.label)' \(button.frame)")
+            }
+            // Every page keeps its words well away from the edge.
+            for text in app.staticTexts.allElementsBoundByIndex where !text.frame.isEmpty && (text.frame.minX < 8 || text.frame.maxX > width - 8) {
+                found.append("AUDIT step \(step): too close to the side | '\(text.label)' \(text.frame)")
+            }
+            app.terminate()
+        }
+        for line in found { print(line) }
+        XCTAssertTrue(found.isEmpty, "\(found.count) problems, listed as AUDIT in the log")
+    }
+
+    /// The last words on the thank-you page must be above the button, also on a small iPhone.
+    func testTheThankYouIsReadInFull() {
+        open(step: 17, ["-picturePrice", "YES"])
+        see("Thank you.")
+        XCTAssertLessThanOrEqual(words("Thank you.").frame.maxY, button("Start reading").frame.minY)
+    }
 }
