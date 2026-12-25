@@ -269,7 +269,8 @@ extension View {
 
     /// Asks once more before every book goes.
     func deletesEverything(isPresented: Binding<Bool>, _ model: AppModel) -> some View {
-        self.confirmationDialog("Delete all your books?", isPresented: isPresented, titleVisibility: .visible) {
+        self.alert("Delete all your books?", isPresented: isPresented) {
+            Button("Cancel", role: .cancel) {}
             Button("Delete", role: .destructive) { model.deleteEverything() }
         } message: {
             Text("Every book, date, star, note and cover photo goes, and your yearly goal. This can’t be undone. Copies you saved stay where you put them.")

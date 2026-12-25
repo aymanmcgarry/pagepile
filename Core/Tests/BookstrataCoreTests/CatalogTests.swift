@@ -19,6 +19,8 @@ private func tinyCatalog() throws -> Catalog {
         CREATE TABLE isbns(isbn INTEGER PRIMARY KEY, book INTEGER NOT NULL, pages INTEGER);
         INSERT INTO books VALUES(1,'Pride and Prejudice','Jane Austen',432,1),(2,'Jane Eyre','Charlotte Brontë',532,2),(3,'The Handmaid''s Tale','Margaret Atwood',NULL,3),(4,'Emma''s Year','Ann Lee',90,4),(5,'Emma','Jane Austen',474,5);
         INSERT INTO search(rowid,title,author) SELECT id,replace(title,'''',''),author FROM books;
+        INSERT INTO books VALUES(6,'Verity','Colleen Hoover',352,0);
+        INSERT INTO search(rowid,title,author) VALUES(6,'Verity Prawda Pride','Colleen Hoover');
         INSERT INTO isbns VALUES(9780306406157,1,480),(9780141439518,1,NULL);
         """
     #expect(sqlite3_exec(db, sql, nil, nil, nil) == SQLITE_OK)
@@ -37,6 +39,13 @@ private func tinyCatalog() throws -> Catalog {
     #expect(await catalog.search("handmaids").map(\.id) == [3])
     #expect(await catalog.search("handmaid's tale").first?.pages == nil)
     #expect(await catalog.search("  \"* ").isEmpty)
+}
+
+@Test func aMatchTheReaderCannotSeeComesLast() async throws {
+    let catalog = try tinyCatalog()
+    #expect(await catalog.search("pri").map(\.id) == [1, 6])
+    #expect(await catalog.search("pri", limit: 1).map(\.id) == [1])
+    #expect(await catalog.search("prawda").map(\.id) == [6])
 }
 
 @Test func findsBooksByBarcode() async throws {

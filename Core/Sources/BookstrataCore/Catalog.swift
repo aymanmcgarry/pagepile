@@ -39,9 +39,22 @@ public actor Catalog {
         let words = Catalog.words(text)
         guard let last = words.last else { return [] }
         let whole = words.dropLast().map { "\"\($0)\"" } + ["\"\(last)\"*"]
-        let found = matches(whole, title: text, limit: limit)
+        // The list also knows titles from other editions, so "sorcerer" finds the Philosopher's Stone.
+        // A book that matches only that way comes after the books whose match the reader can see.
+        let found = matches(whole, title: text, limit: max(limit, 500))
         // "handma tal" finds nothing as whole words, so let every word be half typed.
-        return found.isEmpty && words.count > 1 ? matches(words.map { "\"\($0)\"*" }, title: text, limit: limit) : found
+        let all = found.isEmpty && words.count > 1 ? matches(words.map { "\"\($0)\"*" }, title: text, limit: max(limit, 500)) : found
+        let typed = words.map(Catalog.plain)
+        let seen = all.map { entry in
+            let shown = Catalog.words(entry.title + " " + entry.author).map(Catalog.plain)
+            return typed.allSatisfy { word in shown.contains { $0.hasPrefix(word) } }
+        }
+        let ordered = zip(all, seen).filter(\.1).map(\.0) + zip(all, seen).filter { !$0.1 }.map(\.0)
+        return Array(ordered.prefix(limit))
+    }
+
+    private static func plain(_ word: String) -> String {
+        word.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
     }
 
     private func matches(_ words: [String], title: String, limit: Int) -> [Entry] {
