@@ -180,10 +180,15 @@ struct BandFill: View {
     let color: Color
 
     var body: some View {
-        color
-            .overlay(alignment: .top) { LinearGradient(colors: [.white.opacity(0.2), .clear], startPoint: .top, endPoint: .bottom).frame(height: 3) }
-            .overlay(alignment: .bottom) { LinearGradient(colors: [.clear, .black.opacity(0.2)], startPoint: .top, endPoint: .bottom).frame(height: 5) }
+        color.edgeToEdge
+            .overlay(alignment: .top) { LinearGradient(colors: [.white.opacity(0.2), .clear], startPoint: .top, endPoint: .bottom).edgeToEdge.frame(height: 3) }
+            .overlay(alignment: .bottom) { LinearGradient(colors: [.clear, .black.opacity(0.2)], startPoint: .top, endPoint: .bottom).edgeToEdge.frame(height: 5) }
     }
+}
+
+extension ShapeStyle {
+    /// A fill that also runs under the clock at the side of a folding iPhone, while the words stay clear of it.
+    var edgeToEdge: some View { Color.clear.background(self, ignoresSafeAreaEdges: .horizontal) }
 }
 
 struct ProgressLine: View {

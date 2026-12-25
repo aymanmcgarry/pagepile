@@ -52,7 +52,7 @@ pictures() {
   for step in "$@"; do
     [ "$step" = 3 ] && xcrun simctl privacy "$phone" reset camera $app
     xcrun simctl launch --terminate-running-process "$phone" $app -demo "$step" -picturePrice YES > /dev/null 2>> "$out/log.txt"
-    sleep 4
+    sleep ${wait:-4}
     xcrun simctl io "$phone" screenshot --type=jpeg ${display:-} "$out/$prefix-$step.jpg" > /dev/null 2>> "$out/log.txt"
     [ -s "$out/$prefix-$step.jpg" ] || { log "FAILED no picture $prefix-$step"; fail=1; }
   done
@@ -64,21 +64,22 @@ drawn() {
   for style in $styles; do
     xcrun simctl launch --terminate-running-process "$phone" $app -demo 11 -stackStyle $style > /dev/null 2>> "$out/log.txt"
     sleep 4
-    xcrun simctl io "$phone" screenshot --type=jpeg "$out/$1-$style.jpg" > /dev/null 2>&1
+    xcrun simctl io "$phone" screenshot --type=jpeg ${display:-} "$out/$1-$style.jpg" > /dev/null 2>&1
   done
 }
 
 # The folding iPhone has two built-in screens. Without being told which, simctl photographs neither.
 duo() {
   start duo "iPhone Duo" 27 && {
-    local screen number=0
+    # The open one is black until the phone is unfolded, and simctl can't unfold it. The last one listed is the cover screen.
+    local screen
     xcrun simctl io "$phone" enumerate > duo.txt 2>&1
-    for screen in $(awk '/UUID:/ {id=$2} /Display class: 0/ {print id}' duo.txt); do
-      number=$((number + 1)); display="--display=$screen"
-      pictures duo$number 1 2 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 23 26
-    done
-    display=
-    [ $number -gt 0 ] || { log "FAILED no screens on the iPhone Duo"; fail=1; }
+    screen=$(awk '/UUID:/ {id=$2} /Display class: 0/ {print id}' duo.txt | tail -1)
+    # It is slower to start an app than the others.
+    display="--display=$screen" wait=9
+    pictures duo 1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 23 26
+    drawn duo
+    display= wait=
     walk PictureTests WalkthroughTests/testFirstBookFromTypingToTheStack; }
 }
 
@@ -90,9 +91,10 @@ walk() {
     -parallel-testing-enabled NO -resultBundlePath "$result" "${only[@]}" > walk.txt 2>&1 || fail=1
   grep -E "error:|Test Case.*(passed|failed)|SUCCEEDED|FAILED|^AUDIT|^NOTE|^FIRST USE|^STORE" walk.txt | sort -u | tee -a "$out/log.txt"
   grep -q "Test Case" walk.txt || { log "FAILED no test ran"; tail -40 walk.txt | cut -c1-400 >> "$out/log.txt"; fail=1; }
-  cp "$(xcrun simctl get_app_container "$phone" $app data)/Library/Caches/plan.txt" "$out/plan.txt" 2>/dev/null
+  cp "$(xcrun simctl get_app_container "$phone" $app data)/Library/Caches/plan.txt" "$out/plan-${result%.xcresult}.txt" 2>/dev/null
+  rm -rf all
   xcrun xcresulttool export attachments --path "$result" --output-path all > /dev/null 2>&1
-  mkdir -p "$out/walk"; find all \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.heic" -o -name "*.txt" -o -name manifest.json \) -size -5M -exec cp {} "$out/walk/" \; 2>/dev/null
+  mkdir -p "$out/${result%.xcresult}"; find all \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.heic" -o -name "*.txt" -o -name manifest.json \) -size -5M -exec cp {} "$out/${result%.xcresult}/" \; 2>/dev/null
 }
 
 every="1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 4 3"

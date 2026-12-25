@@ -82,7 +82,7 @@ struct ScanView: View {
         ScrollsWhenHuge {
             VStack(alignment: .leading, spacing: 0) {
                 ZStack(alignment: .top) {
-                    Color(hex: 0xFFD02E).padding(.top, -200)
+                    Color(hex: 0xFFD02E).edgeToEdge.padding(.top, -200)
                     Image(systemName: "barcode").resizable().scaledToFit().frame(width: 190).foregroundStyle(Color.ink)
                         .overlay { Capsule().fill(Color(hex: 0xFF4A26)).frame(width: 240, height: 14).rotationEffect(.degrees(-32)) }
                         .frame(maxHeight: .infinity).accessibilityHidden(true)
@@ -118,7 +118,7 @@ struct CameraQuestion: View {
         ScrollsWhenHuge {
             VStack(alignment: .leading, spacing: 0) {
                 ZStack {
-                    Color(hex: 0xFFD02E).padding(.top, -200)
+                    Color(hex: 0xFFD02E).edgeToEdge.padding(.top, -200)
                     Image(systemName: icon).resizable().scaledToFit().frame(width: 190).foregroundStyle(Color.ink).accessibilityHidden(true)
                 }
                 .frame(minHeight: 200, maxHeight: .infinity)

@@ -169,9 +169,9 @@ struct StackView: View {
                         empty
                     } else {
                         StyledStack(style: style, bands: stack, width: space.size.width, today: model.today) { sheet = .detail($0.id) }
-                            .background(style.ground)
+                            .background { style.ground?.edgeToEdge }
                         // The bottom book runs off the screen, like the bottom of a real pile.
-                        ground.frame(minHeight: 110, maxHeight: .infinity).padding(.top, style == .bands ? -5 : 0)
+                        ground.edgeToEdge.frame(minHeight: 110, maxHeight: .infinity).padding(.top, style == .bands ? -5 : 0)
                     }
                 }
                 .frame(minHeight: space.size.height)
@@ -199,7 +199,7 @@ struct StackView: View {
             .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 20).padding(.vertical, 44)
             Spacer(minLength: 0)
             ForEach([(46, 0xF7F8FA), (38, 0xF1F2F6), (52, 0xEBEDF3), (40, 0xE4E6EE), (110, 0xDDE0EA)] as [(CGFloat, UInt32)], id: \.1) { height, color in
-                Color(hex: color).frame(height: height)
+                Color(hex: color).edgeToEdge.frame(height: height)
             }
         }
         .frame(maxHeight: .infinity)

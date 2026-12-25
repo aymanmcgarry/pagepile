@@ -199,6 +199,11 @@ final class MoneyTests: ReaderTest {
         _ = app.wait(for: .runningBackground, timeout: 5)
         app.activate()
         writeDownWhatTheStoreSays("the plan ended")
+        if words("free books").waitForExistence(timeout: 10) { return }
+        print("STORE: the app still thinks the plan is on, opening it again")
+        app.terminate()
+        app.launch()
+        print("STORE: after opening it again the plan is \(words("free books").waitForExistence(timeout: 10) ? "over" : "still on")")
     }
 
     /// Shows in the log whether a wrong answer came from the app or from Apple's pretend App Store.
