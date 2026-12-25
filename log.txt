@@ -1,0 +1,29 @@
+Xcode 26.2
+Build version 17C52
+code: b9110c0
+iOS here: iOS 18.5 iOS 18.6 iOS 26.0 iOS 26.1 iOS 26.2 
+   |                                `- warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks/StoreKitTest.framework/Headers/SKTestTransaction.h:34:32: warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/MoneyTests.swift:126:19: warning: 'buyProduct(productIdentifier:)' was deprecated in iOS 17.0: Use the Swift API: SKTestSession.buyProduct(identifier:, options:)
+release build is free of: Middlemarch
+release build is free of: picturePrice
+release build is free of: startOver
+release build is free of: noSpace
+release build is free of: Page edges
+release build is free of: Cover wall
+release build is free of: Big type
+release build is free of: Midnight
+release build is free of: Book number
+release build is English only
+address in the app: https://jobcatcherapp.com/privacy/bookstrata
+address in the app: https://jobcatcherapp.com/support/bookstrata
+address in the app: https://jobcatcherapp.com/terms
+address in the app: mailto:inquiries@jobcatcherapp.com?subject=Bookstrata%20
+release size: 38 MB
+iPhone 17, com.apple.CoreSimulator.SimRuntime.iOS-26-2
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[BookstrataUITests.RandomTapTests testFromAFullStack]' passed (328.631 seconds).
+Test Case '-[BookstrataUITests.RandomTapTests testFromTheVeryStart]' passed (328.734 seconds).
+Test Case '-[BookstrataUITests.RandomTapTests testFromTheYear]' passed (320.546 seconds).
+waiting styles compile
+finished random, problems: 0
