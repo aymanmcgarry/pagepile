@@ -1,0 +1,71 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "82D5F20A-3BBF-4C82-8F52-B0FD303BB057",
+        "deviceName" : "reader27",
+        "exportedFileName" : "FB0EBFFC-2E79-4D3F-BD24-A684C2EEBD1F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "bought_0_2EDAAA64-9D08-468D-8D67-81204F969874.png",
+        "timestamp" : 1798231856.186
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "82D5F20A-3BBF-4C82-8F52-B0FD303BB057",
+        "deviceName" : "reader27",
+        "exportedFileName" : "38AE99AA-77FE-4DDF-B0C0-5B70CCA9E4FF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "paid screen_0_9F423350-52AB-410C-BE6D-71789CFB51F9.png",
+        "timestamp" : 1798231847.62
+      }
+    ],
+    "testIdentifier" : "MoneyTests/testBookElevenAsksOnceThenGoesIn()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/MoneyTests/testBookElevenAsksOnceThenGoesIn"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "82D5F20A-3BBF-4C82-8F52-B0FD303BB057",
+        "deviceName" : "reader27",
+        "exportedFileName" : "1AD483A4-FF61-4ACA-B5D6-D7BA5DEA8948.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "bookshelf_0_CCA8B95F-3AAE-402B-ADF0-BD4D385E428F.png",
+        "timestamp" : 1798232136.315
+      }
+    ],
+    "testIdentifier" : "MoneyTests/testPickingALockedStyleAsksThenDrawsTheStack()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/MoneyTests/testPickingALockedStyleAsksThenDrawsTheStack"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "82D5F20A-3BBF-4C82-8F52-B0FD303BB057",
+        "deviceName" : "reader27",
+        "exportedFileName" : "DD3FAC76-25C4-4C92-A09E-32374CBAD7D5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "month_0_F4E46CAA-F649-41DB-B789-6E145BF6DEA7.png",
+        "timestamp" : 1798232362.478
+      }
+    ],
+    "testIdentifier" : "MoneyTests/testTheMonthPageAsksThenOpens()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/MoneyTests/testTheMonthPageAsksThenOpens"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "82D5F20A-3BBF-4C82-8F52-B0FD303BB057",
+        "deviceName" : "reader27",
+        "exportedFileName" : "07135235-2178-466F-82BF-BD6C7503075A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "price page once_0_139FEE72-EDBC-427C-9673-42F8691B34A4.png",
+        "timestamp" : 1798232424.979
+      }
+    ],
+    "testIdentifier" : "MoneyTests/testThePricePageComesOnceAfterTheFirstResult()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/MoneyTests/testThePricePageComesOnceAfterTheFirstResult"
+  }
+]

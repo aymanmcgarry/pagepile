@@ -1,0 +1,41 @@
+Xcode 27.1
+Build version 27A9275
+code: a1aee99
+iOS here: iOS 27.0 iOS 27.1 iOS 27.2 iOS 27.2 
+    |                   `- warning: 'buyProduct(productIdentifier:)' was deprecated in iOS 17.0: Use the Swift API: SKTestSession.buyProduct(identifier:, options:) [#DeprecatedDeclaration]
+   |                                `- warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks/StoreKitTest.framework/Headers/SKTestTransaction.h:34:32: warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/MoneyTests.swift:126:19: warning: 'buyProduct(productIdentifier:)' was deprecated in iOS 17.0: Use the Swift API: SKTestSession.buyProduct(identifier:, options:) [#DeprecatedDeclaration]
+error: the following command failed with exit code 0 but produced no further output
+iPhone 17, com.apple.CoreSimulator.SimRuntime.iOS-27-2
+** TEST EXECUTE SUCCEEDED **
+2026-12-25 20:43:56.519680+0000 BookstrataUITests-Runner[4740:20265] [Default] [a9c2125a_SK1] Error updating Storefront: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("Sandbox"), storefront: Optional("USA"))
+STORE after a parent said no: state 2, waiting for a parent false, ends 2027-01-25 20:46:22 +0000
+STORE after asking: state 4, waiting for a parent true, ends 2027-01-25 20:46:22 +0000
+STORE after the plan ran out: state 1, waiting for a parent false, ends 2026-12-25 20:48:09 +0000
+STORE after the plan ran out: state 1, waiting for a parent false, ends 2026-12-25 20:57:57 +0000
+STORE after the plan ran out: state 1, waiting for a parent false, ends 2026-12-25 21:03:02 +0000
+Test Case '-[BookstrataUITests.MoneyTests testAFailedPaymentSaysNothingWasCharged]' passed (34.343 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAnInterruptedPurchaseFinishesLaterWithoutPayingTwice]' passed (21.461 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAPaidReaderStaysUnlimitedAfterReopening]' passed (50.743 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAParentCanApprove]' passed (26.058 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAParentCanSayNo]' passed (25.034 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAPaymentThatFailsIsExplainedAndNothingIsLost]' passed (52.916 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAPlanThatRanOutKeepsEveryBook]' passed (83.982 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testARefundLocksAgainAndKeepsEveryBook]' passed (24.118 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testARenewalKeepsThePlanOn]' passed (30.865 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testBookElevenAsksOnceThenGoesIn]' passed (86.081 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testCancellingChangesNothingAndSaysNothing]' passed (30.415 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testCancellingKeepsThePaidMonth]' passed (31.449 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testImportOffersAllForThePriceOrTheNewestTenFree]' passed (19.458 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testNoAppStoreMeansTryAgainAndNeverABlankPrice]' passed (31.848 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testPickingALockedStyleAsksThenDrawsTheStack]' passed (198.828 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testRestoring]' passed (48.406 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testSubscribingAgainAfterItEnded]' passed (66.109 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testTheGracePeriodKeepsThePlanOnWhileAppleTriesAgain]' passed (32.405 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testTheMonthPageAsksThenOpens]' passed (37.009 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testThePricePageComesOnceAfterTheFirstResult]' passed (104.688 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testThePricePageStaysAwayOnceSeenAnotherWay]' passed (66.601 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testTheStyleGoesWithThePlanAndComesBackWithIt]' passed (63.695 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testWithNoPriceTheStackStaysOpen]' passed (38.341 seconds).
+finished failed27, problems: 0
