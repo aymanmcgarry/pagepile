@@ -19,6 +19,13 @@ final class Store {
         /// Apple could not take the payment and keeps trying.
         case paymentProblem
         case ended
+
+        var until: Date? {
+            switch self {
+            case .renews(let date), .ends(let date): date
+            default: nil
+            }
+        }
     }
 
     private(set) var unlimited: Bool
@@ -27,6 +34,7 @@ final class Store {
     private(set) var busy = false
     /// The App Store was asked for the price and did not answer.
     private(set) var unreachable = false
+    @ObservationIgnored private var ending: Task<Void, Never>?
 
     /// Remembered so the app opens unlimited with no internet. The App Store's answer replaces it.
     private static let remembered = "unlimited"
@@ -97,6 +105,24 @@ final class Store {
         }
         set(owned)
         plan = await currentPlan()
+        #if DEBUG
+        // Read by Tools/uat.sh when a check about the plan fails.
+        let state = try? await product?.subscription?.status.first?.state
+        NSLog("PLAN unlimited %d, state %ld, %@", owned, state?.rawValue ?? -1, "\(plan)")
+        #endif
+        lookAgainWhenThePlanEnds()
+    }
+
+    /// Apple sends nothing at the moment a plan runs out, so an app that stays open has to look.
+    private func lookAgainWhenThePlanEnds() {
+        ending?.cancel()
+        guard let date = plan.until, date > .now else { return }
+        ending = Task { [weak self] in
+            // A little later, because a renewal can take a moment to arrive.
+            try? await Task.sleep(for: .seconds(date.timeIntervalSinceNow + 5))
+            guard !Task.isCancelled else { return }
+            await self?.refresh()
+        }
     }
 
     private func currentPlan() async -> Plan {

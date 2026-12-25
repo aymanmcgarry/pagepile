@@ -10,6 +10,8 @@ struct PaidView: View {
     /// Called after the waiting thing is done, so the screens underneath can close too.
     var done: () -> Void = {}
     @State var bought = false
+    /// A small iPhone, where the whole pile would push the thank-you words under the button.
+    @State private var short = false
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
@@ -47,6 +49,7 @@ struct PaidView: View {
             }
         }
         .background(Color.white)
+        .onGeometryChange(for: Bool.self) { $0.size.height < 700 } action: { short = $0 }
         .lightScreen()
         // A parent's approval, or Apple finishing a held-up payment, can arrive while this is open.
         .onChange(of: model.unlimited) { _, unlimited in if unlimited { finish() } }
@@ -122,7 +125,7 @@ struct PaidView: View {
             // The waiting book is saved once paid for, so leave it out of the pile below it.
             let pile = self.pile
             if let book = waiting.book { top(book, number: pile.count + 1) }
-            ForEach(pile.prefix(11), id: \.book.id) { book, note in
+            ForEach(pile.prefix(bought && short ? 7 : 11), id: \.book.id) { book, note in
                 if bought {
                     BandView(book: book, trailing: note, height: 23 + CGFloat(min(book.pages ?? 250, 900)) * 0.025, titleSize: 16).dynamicTypeSize(.large).accessibilityHidden(true)
                 } else {

@@ -73,7 +73,8 @@ walk() {
   for test in "$@"; do only+=("-only-testing:BookstrataUITests/$test"); done
   xcodebuild test-without-building -project Bookstrata.xcodeproj -scheme Bookstrata -derivedDataPath build -destination "id=$phone" \
     -parallel-testing-enabled NO -resultBundlePath "$result" "${only[@]}" > walk.txt 2>&1 || fail=1
-  grep -E "error:|Test Case.*(passed|failed)|SUCCEEDED|FAILED|^AUDIT|^NOTE|^FIRST USE" walk.txt | sort -u | tee -a "$out/log.txt"
+  grep -E "error:|Test Case.*(passed|failed)|SUCCEEDED|FAILED|^AUDIT|^NOTE|^FIRST USE|^STORE" walk.txt | sort -u | tee -a "$out/log.txt"
+  xcrun simctl spawn "$phone" log show --last 45m --style compact --predicate 'process == "Bookstrata" AND eventMessage BEGINSWITH "PLAN"' > "$out/plan.txt" 2>&1
   xcrun xcresulttool export attachments --path "$result" --output-path all > /dev/null 2>&1
   mkdir -p "$out/walk"; find all \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.heic" -o -name "*.txt" -o -name manifest.json \) -size -5M -exec cp {} "$out/walk/" \; 2>/dev/null
 }
@@ -88,8 +89,11 @@ case $job in
   build) log "it compiles" ;;
   # Only what failed last time. The list changes with every run.
   failed)
-    start reader "iPhone 17" 26.2 && walk MoneyTests/{testAFailedPaymentSaysNothingWasCharged,testCancellingChangesNothingAndSaysNothing,testNoAppStoreMeansTryAgainAndNeverABlankPrice,testWithNoPriceTheStackStaysOpen,testImportOffersAllForThePriceOrTheNewestTenFree,testThePricePageStaysAwayOnceSeenAnotherWay} \
-      WalkthroughTests/{testAVeryFullLibraryOpensQuickly,testSearchFindsAWellKnownBook} ;;
+    start reader27 "iPhone 17" 27 && walk MoneyTests/{testAPlanThatRanOutKeepsEveryBook,testSubscribingAgainAfterItEnded,testTheStyleGoesWithThePlanAndComesBackWithIt,testAParentCanSayNo}
+    xcrun simctl shutdown all
+    start small "iPhone SE (3rd generation)" 26.2 && {
+      pictures small 10 17
+      walk AccessibilityTests/{testNothingRunsOffTheSidesAtTheLargestLetters,testTheThankYouIsReadInFull}; } ;;
   current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; walk WalkthroughTests MoneyTests; } ;;
   small)
     start small "iPhone SE (3rd generation)" 26.2 && {

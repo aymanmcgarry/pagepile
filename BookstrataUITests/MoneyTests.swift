@@ -93,7 +93,9 @@ final class MoneyTests: ReaderTest {
         see("Waiting for approval")
         app.alerts.buttons["OK"].tap()
         let asked = try XCTUnwrap(store.allTransactions().first)
+        writeDownWhatTheStoreSays("asking")
         try store.declineAskToBuyTransaction(identifier: asked.identifier)
+        writeDownWhatTheStoreSays("a parent said no")
         see("Keep stacking")
         tap("Not now")
         see("3 waiting, 10 of 10 free books used")
@@ -190,6 +192,22 @@ final class MoneyTests: ReaderTest {
         tap("My stack")
     }
 
+    /// Apple sends nothing when a plan runs out, so the app looks when the reader comes back to it.
+    private func endThePlan() throws {
+        try store.expireSubscription(productIdentifier: Self.plan)
+        XCUIDevice.shared.press(.home)
+        _ = app.wait(for: .runningBackground, timeout: 5)
+        app.activate()
+        writeDownWhatTheStoreSays("the plan ended")
+    }
+
+    /// Shows in the log whether a wrong answer came from the app or from Apple's pretend App Store.
+    private func writeDownWhatTheStoreSays(_ after: String) {
+        for one in store.allTransactions() {
+            print("STORE after \(after): state \(one.state.rawValue), waiting for a parent \(one.pendingAskToBuyConfirmation), ends \(one.expirationDate.map { "\($0)" } ?? "never")")
+        }
+    }
+
     private func openSettings() {
         tap("Year")
         tap("Settings")
@@ -225,7 +243,7 @@ final class MoneyTests: ReaderTest {
 
     func testAPlanThatRanOutKeepsEveryBook() throws {
         subscribe()
-        try store.expireSubscription(productIdentifier: Self.plan)
+        try endThePlan()
         checkNothingIsLostAndOnlyAddingStops()
         tap("My stack")
         openSettings()
@@ -268,7 +286,7 @@ final class MoneyTests: ReaderTest {
 
     func testSubscribingAgainAfterItEnded() throws {
         subscribe()
-        try store.expireSubscription(productIdentifier: Self.plan)
+        try endThePlan()
         see("Your 10 free books are used.")
         tap("Want to read")
         tap("Start Walden")
@@ -380,7 +398,7 @@ final class MoneyTests: ReaderTest {
         tap("Use Loose pile")
         tap("Subscribe for $4.99 a month")
         tap("See my stack")
-        try store.expireSubscription(productIdentifier: Self.plan)
+        try endThePlan()
         see("free books used")
         tap("Style")
         see("Color bands is in use")
