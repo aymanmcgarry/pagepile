@@ -53,7 +53,11 @@ struct PageView: View {
                     VStack(alignment: .leading, spacing: 0) {
                         Text("\(now)").font(.custom("HankenGrotesk-ExtraBold", fixedSize: 168)).tracking(-10)
                             .lineLimit(1).minimumScaleFactor(0.4).contentTransition(.numericText(value: Double(now)))
-                        Text(book.pages.map { String(localized: "of \($0.formatted()) pages") } ?? String(localized: "Tap to type your page")).hanken(20, .semibold)
+                        HStack(spacing: 8) {
+                            Text(book.pages.map { String(localized: "of \($0.formatted()) pages") } ?? String(localized: "Tap to type your page")).hanken(20, .semibold)
+                            // Shows that the number can be typed, for a jump that would take many taps.
+                            Image(systemName: "pencil").font(.system(size: 18, weight: .bold))
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
                 }

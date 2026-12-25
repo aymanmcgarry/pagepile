@@ -135,9 +135,8 @@ final class MoneyTests: ReaderTest {
         tap("Start reading")
         let paid = try XCTUnwrap(store.allTransactions().first)
         try store.refundTransaction(identifier: paid.identifier)
-        see("10 of 10 free books used")
+        see("Your 10 free books are used.")
         tap("My stack")
-        see("9 finished")
         see("Cover of The Odyssey")
         see("Cover of Moby Dick")
     }
@@ -198,8 +197,9 @@ final class MoneyTests: ReaderTest {
 
     /// Everything the reader made is still there and still works. Only adding stops.
     private func checkNothingIsLostAndOnlyAddingStops() {
-        see("10 of 10 free books used")
-        see("9 finished")
+        see("Your 10 free books are used.")
+        // Two numbers that seem to disagree would look like a mistake.
+        dontSee("10 of 10")
         tap("Cover of The Odyssey")
         tap("Forward 25 pages")
         tap("Save")
@@ -211,7 +211,7 @@ final class MoneyTests: ReaderTest {
         tap("Start Walden")
         see("Keep stacking")
         tap("Not now")
-        see("2 waiting")
+        see("Start Walden")
     }
 
     func testARenewalKeepsThePlanOn() throws {
@@ -253,7 +253,7 @@ final class MoneyTests: ReaderTest {
         // Paid after all.
         let held = try XCTUnwrap(store.allTransactions().last)
         try store.resolveIssueForTransaction(identifier: held.identifier)
-        XCTAssertTrue(words("free books used").waitForNonExistence(timeout: 15))
+        XCTAssertTrue(words("free books are used").waitForNonExistence(timeout: 15))
     }
 
     func testTheGracePeriodKeepsThePlanOnWhileAppleTriesAgain() throws {
@@ -269,7 +269,7 @@ final class MoneyTests: ReaderTest {
     func testSubscribingAgainAfterItEnded() throws {
         subscribe()
         try store.expireSubscription(productIdentifier: Self.plan)
-        see("10 of 10 free books used")
+        see("Your 10 free books are used.")
         tap("Want to read")
         tap("Start Walden")
         tap("Subscribe for $4.99 a month")

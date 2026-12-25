@@ -54,6 +54,22 @@ final class WalkthroughTests: ReaderTest {
         see("0 of 10 free books used")
     }
 
+    /// From page 40 to 212 in one go, instead of seven taps on +25.
+    func testAFarPageCanBeTyped() {
+        openFresh()
+        typeInFirstBook("Emma", pages: "474")
+        tap("Reading it now")
+        tap("Cover of Emma")
+        tap("Page 0 of 474")
+        see("What page are you on?")
+        app.alerts.textFields.firstMatch.typeText("212")
+        app.alerts.buttons["Set"].tap()
+        see("Page 212 of 474")
+        picture("typed page")
+        tap("Save")
+        see("Page 212 of 474")
+    }
+
     func testDoubleTapAddsOneBook() {
         openFresh()
         typeInFirstBook("Emma")

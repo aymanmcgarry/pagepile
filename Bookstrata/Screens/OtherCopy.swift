@@ -71,7 +71,7 @@ struct OtherCopyView: View {
     private var eReader: some View {
         panel(String(localized: "E-reader"), icon: "ipad") {
             result((Double(place.percent) / 100).formatted(.percent.precision(.fractionLength(0))))
-            action(String(localized: "I’m further along here")) { ask(.percent) }
+            action(String(localized: "Type where I am in this copy")) { ask(.percent) }
                 .accessibilityIdentifier("further-ereader")
         }
     }
@@ -81,7 +81,7 @@ struct OtherCopyView: View {
             if let minutes = saved.otherMinutes {
                 result(clock(place.minutes(inRecordingOf: minutes)))
                 length(String(localized: "\(clock(minutes)) long"), .length)
-                action(String(localized: "I’m further along here")) { ask(.time) }
+                action(String(localized: "Type where I am in this copy")) { ask(.time) }
                     .accessibilityIdentifier("further-audiobook")
             } else {
                 action(String(localized: "How long is it?")) { ask(.length) }
