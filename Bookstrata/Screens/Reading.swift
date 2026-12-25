@@ -153,7 +153,7 @@ struct FinishView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     ZStack(alignment: .top) {
-                        book.design.band.padding(.top, -600)
+                        book.design.band.edgeToEdge.padding(.top, -600)
                         CoverView(book: book, width: 169).padding(.top, 28).padding(.bottom, 26)
                         HStack { RoundButton(icon: "xmark", label: String(localized: "Close"), fill: .white) { dismiss() }; Spacer() }.padding(.horizontal, 16).padding(.top, 8).belowWindowButtons()
                     }
@@ -215,7 +215,7 @@ struct BookDetailView: View {
                         .padding(.horizontal, 20)
                     }
                     .foregroundStyle(design.ink).padding(.bottom, 24)
-                    .background { design.band.padding(.top, -600) }
+                    .background { design.band.edgeToEdge.padding(.top, -600) }
                     rows(book).padding(.horizontal, 20).padding(.top, 10)
                     // With the largest letters the buttons would cover the rows.
                     if textSize.isAccessibilitySize { actions(book).padding(.top, 20) }

@@ -52,8 +52,9 @@ pictures() {
   for step in "$@"; do
     [ "$step" = 3 ] && xcrun simctl privacy "$phone" reset camera $app
     xcrun simctl launch --terminate-running-process "$phone" $app -demo "$step" -picturePrice YES > /dev/null 2>> "$out/log.txt"
-    sleep 4
-    xcrun simctl io "$phone" screenshot --type=jpeg "$out/$prefix-$step.jpg" > /dev/null 2>&1
+    sleep ${wait:-4}
+    xcrun simctl io "$phone" screenshot --type=jpeg ${display:-} "$out/$prefix-$step.jpg" > /dev/null 2>> "$out/log.txt"
+    [ -s "$out/$prefix-$step.jpg" ] || { log "FAILED no picture $prefix-$step"; fail=1; }
   done
   xcrun simctl terminate "$phone" $app 2> /dev/null
 }
@@ -63,8 +64,23 @@ drawn() {
   for style in $styles; do
     xcrun simctl launch --terminate-running-process "$phone" $app -demo 11 -stackStyle $style > /dev/null 2>> "$out/log.txt"
     sleep 4
-    xcrun simctl io "$phone" screenshot --type=jpeg "$out/$1-$style.jpg" > /dev/null 2>&1
+    xcrun simctl io "$phone" screenshot --type=jpeg ${display:-} "$out/$1-$style.jpg" > /dev/null 2>&1
   done
+}
+
+# The folding iPhone has two built-in screens. Without being told which, simctl photographs neither.
+duo() {
+  start duo "iPhone Duo" 27 && {
+    # The open one is black until the phone is unfolded, and simctl can't unfold it. The last one listed is the cover screen.
+    local screen
+    xcrun simctl io "$phone" enumerate > duo.txt 2>&1
+    screen=$(awk '/UUID:/ {id=$2} /Display class: 0/ {print id}' duo.txt | tail -1)
+    # It is slower to start an app than the others.
+    display="--display=$screen" wait=9
+    pictures duo 1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 23 26
+    drawn duo
+    display= wait=
+    walk PictureTests WalkthroughTests/testFirstBookFromTypingToTheStack; }
 }
 
 # walk TEST...
@@ -74,9 +90,11 @@ walk() {
   xcodebuild test-without-building -project Bookstrata.xcodeproj -scheme Bookstrata -derivedDataPath build -destination "id=$phone" \
     -parallel-testing-enabled NO -resultBundlePath "$result" "${only[@]}" > walk.txt 2>&1 || fail=1
   grep -E "error:|Test Case.*(passed|failed)|SUCCEEDED|FAILED|^AUDIT|^NOTE|^FIRST USE|^STORE" walk.txt | sort -u | tee -a "$out/log.txt"
-  xcrun simctl spawn "$phone" log show --last 45m --style compact --predicate 'process == "Bookstrata" AND eventMessage BEGINSWITH "PLAN"' > "$out/plan.txt" 2>&1
+  grep -q "Test Case" walk.txt || { log "FAILED no test ran"; tail -40 walk.txt | cut -c1-400 >> "$out/log.txt"; fail=1; }
+  cp "$(xcrun simctl get_app_container "$phone" $app data)/Library/Caches/plan.txt" "$out/plan-${result%.xcresult}.txt" 2>/dev/null
+  rm -rf all
   xcrun xcresulttool export attachments --path "$result" --output-path all > /dev/null 2>&1
-  mkdir -p "$out/walk"; find all \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.heic" -o -name "*.txt" -o -name manifest.json \) -size -5M -exec cp {} "$out/walk/" \; 2>/dev/null
+  mkdir -p "$out/${result%.xcresult}"; find all \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.heic" -o -name "*.txt" -o -name manifest.json \) -size -5M -exec cp {} "$out/${result%.xcresult}/" \; 2>/dev/null
 }
 
 every="1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 4 3"
@@ -89,11 +107,10 @@ case $job in
   build) log "it compiles" ;;
   # Only what failed last time. The list changes with every run.
   failed)
-    start reader27 "iPhone 17" 27 && walk MoneyTests/{testAPlanThatRanOutKeepsEveryBook,testSubscribingAgainAfterItEnded,testTheStyleGoesWithThePlanAndComesBackWithIt,testAParentCanSayNo}
-    xcrun simctl shutdown all
-    start small "iPhone SE (3rd generation)" 26.2 && {
-      pictures small 10 17
-      walk AccessibilityTests/{testNothingRunsOffTheSidesAtTheLargestLetters,testTheThankYouIsReadInFull}; } ;;
+    start small "iPhone SE (3rd generation)" 26.2 && walk AccessibilityTests/testNothingRunsOffTheSidesAtTheLargestLetters ;;
+  # The same for iOS 27, which needs the newer Mac.
+  failed27)
+    start reader27 "iPhone 17" 27 && walk MoneyTests ;;
   current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; walk WalkthroughTests MoneyTests; } ;;
   small)
     start small "iPhone SE (3rd generation)" 26.2 && {
@@ -112,7 +129,7 @@ case $job in
     xcrun simctl shutdown all
     start pad "iPad (A16)" 27 && { pictures ipad 1 2 9 11 16 20; walk WalkthroughTests/testFirstBookFromTypingToTheStack; }
     xcrun simctl shutdown all
-    start duo "iPhone Duo" 27 && pictures duo 1 2 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 23 && drawn duo ;;
+    duo ;;
   languages)
     # Apple's own list of every sentence in the app, to catch one that Tools/words.py misses or reads wrong.
     xcodebuild -exportLocalizations -project Bookstrata.xcodeproj -localizationPath exported -exportLanguage es > export.txt 2>&1 || { tail -20 export.txt >> "$out/log.txt"; fail=1; }

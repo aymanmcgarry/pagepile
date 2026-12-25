@@ -192,13 +192,15 @@ final class MoneyTests: ReaderTest {
         tap("My stack")
     }
 
-    /// Apple sends nothing when a plan runs out, so the app looks when the reader comes back to it.
-    private func endThePlan() throws {
-        try store.expireSubscription(productIdentifier: Self.plan)
-        XCUIDevice.shared.press(.home)
-        _ = app.wait(for: .runningBackground, timeout: 5)
-        app.activate()
-        writeDownWhatTheStoreSays("the plan ended")
+    /// A month lasts 30 seconds from here on. Set before buying.
+    private func makeMonthsShort() { store.timeRate = .oneRenewalEveryThirtySeconds }
+
+    /// Cancels, then waits for the paid month to run out by itself while the app stays open.
+    private func letThePlanRunOut() throws {
+        let paid = try XCTUnwrap(store.allTransactions().max { ($0.expirationDate ?? .distantPast) < ($1.expirationDate ?? .distantPast) })
+        try store.disableAutoRenewForTransaction(identifier: paid.identifier)
+        XCTAssertTrue(words("free books").waitForExistence(timeout: 90), "The app still thinks the plan is on")
+        writeDownWhatTheStoreSays("the plan ran out")
     }
 
     /// Shows in the log whether a wrong answer came from the app or from Apple's pretend App Store.
@@ -242,8 +244,9 @@ final class MoneyTests: ReaderTest {
     }
 
     func testAPlanThatRanOutKeepsEveryBook() throws {
+        makeMonthsShort()
         subscribe()
-        try endThePlan()
+        try letThePlanRunOut()
         checkNothingIsLostAndOnlyAddingStops()
         tap("My stack")
         openSettings()
@@ -285,8 +288,9 @@ final class MoneyTests: ReaderTest {
     }
 
     func testSubscribingAgainAfterItEnded() throws {
+        makeMonthsShort()
         subscribe()
-        try endThePlan()
+        try letThePlanRunOut()
         see("Your 10 free books are used.")
         tap("Want to read")
         tap("Start Walden")
@@ -393,12 +397,13 @@ final class MoneyTests: ReaderTest {
     }
 
     func testTheStyleGoesWithThePlanAndComesBackWithIt() throws {
+        makeMonthsShort()
         open(step: 11)
         tap("Style")
         tap("Use Loose pile")
         tap("Subscribe for $4.99 a month")
         tap("See my stack")
-        try endThePlan()
+        try letThePlanRunOut()
         see("free books used")
         tap("Style")
         see("Color bands is in use")

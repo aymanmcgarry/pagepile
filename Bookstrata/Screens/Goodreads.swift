@@ -34,7 +34,7 @@ struct GoodreadsFlow: View {
                         Text("Titles, dates, stars, pages and private notes come across. Reviews stay behind.").hanken(17).foregroundStyle(Color(hex: 0xFFF0BF))
                     }
                     .padding(.horizontal, 20).padding(.bottom, 26)
-                    .background { Color(hex: 0x0B6E4F).padding(.top, -600) }
+                    .background { Color(hex: 0x0B6E4F).edgeToEdge.padding(.top, -600) }
                     VStack(spacing: 0) {
                         step(1, String(localized: "On a computer, open goodreads.com/review/import and choose Export Library"))
                         step(2, String(localized: "Send the file to this iPhone, by email or iCloud Drive"))
@@ -94,10 +94,11 @@ private struct FoundBooksView: View {
             .background {
                 VStack(spacing: 0) {
                     ForEach(Array((plan.readOrReading + plan.wantToRead).prefix(48).enumerated()), id: \.offset) { index, book in
-                        book.design.band.frame(minHeight: 2, maxHeight: CGFloat(5 + index % 4 * 2))
+                        book.design.band.edgeToEdge.frame(minHeight: 2, maxHeight: CGFloat(5 + index % 4 * 2))
                     }
                 }
-                .clipped().accessibilityHidden(true)
+                // Cut off at the bottom only.
+                .mask { Rectangle().padding(.horizontal, -200) }.accessibilityHidden(true)
             }
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {

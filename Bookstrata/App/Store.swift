@@ -89,29 +89,47 @@ final class Store {
         if fixed { return }
         #endif
         var owned = false
-        // Apple leaves out plans that have expired or been refunded, and keeps ones in the grace period.
+        // Apple leaves out plans that have been refunded, and keeps ones in the grace period. On iOS 27 a plan that ended can stay in this list.
         for await entitlement in Transaction.currentEntitlements {
-            if case .verified(let transaction) = entitlement, transaction.productID == Store.monthlyID, transaction.revocationDate == nil {
+            if case .verified(let transaction) = entitlement, transaction.productID == Store.monthlyID, transaction.revocationDate == nil, isStillOn(transaction) {
                 owned = true
             }
         }
-        // On iOS 27 that list can lag behind, so the plan's own state has the last word.
-        if let state = try? await product?.subscription?.status.first?.state {
-            switch state {
+        // The plan's own state has the last word.
+        if let status = try? await product?.subscription?.status.first {
+            switch status.state {
             case .expired, .revoked, .inBillingRetryPeriod: owned = false
-            case .subscribed, .inGracePeriod: owned = true
+            case .inGracePeriod: owned = true
+            case .subscribed: if let transaction = try? status.transaction.payloadValue { owned = isStillOn(transaction) }
+            // On iOS 27 a purchase that a parent refused is in the list above, and only its missing state gives it away.
+            case let state where state.rawValue == 0: owned = false
             default: break
             }
         }
         set(owned)
         plan = await currentPlan()
         #if DEBUG
-        // Read by Tools/uat.sh when a check about the plan fails.
-        let state = try? await product?.subscription?.status.first?.state
-        NSLog("PLAN unlimited %d, state %ld, %@", owned, state?.rawValue ?? -1, "\(plan)")
+        await writeDown(owned)
         #endif
         lookAgainWhenThePlanEnds()
     }
+
+    private func isStillOn(_ transaction: Transaction) -> Bool { (transaction.expirationDate ?? .distantFuture) > .now }
+
+    #if DEBUG
+    /// What Apple said, in a file that Tools/uat.sh picks up when a check about the plan fails.
+    private func writeDown(_ owned: Bool) async {
+        var lines = ["\(Date.now) unlimited \(owned), plan \(plan)"]
+        for await one in Transaction.currentEntitlements { lines.append("  entitlement " + String(decoding: one.unsafePayloadValue.jsonRepresentation, as: UTF8.self)) }
+        if let latest = await Transaction.latest(for: Store.monthlyID) { lines.append("  latest " + String(decoding: latest.unsafePayloadValue.jsonRepresentation, as: UTF8.self)) }
+        for status in (try? await product?.subscription?.status) ?? [] {
+            lines.append("  state \(status.state.rawValue) " + String(decoding: status.transaction.unsafePayloadValue.jsonRepresentation, as: UTF8.self))
+        }
+        let file = URL.cachesDirectory.appending(path: "plan.txt")
+        let old = (try? String(contentsOf: file, encoding: .utf8)) ?? ""
+        try? (old + lines.joined(separator: "\n") + "\n").write(to: file, atomically: true, encoding: .utf8)
+    }
+    #endif
 
     /// Apple sends nothing at the moment a plan runs out, so an app that stays open has to look.
     private func lookAgainWhenThePlanEnds() {
@@ -131,6 +149,7 @@ final class Store {
         switch status.state {
         case .subscribed: return (try? status.renewalInfo.payloadValue)?.willAutoRenew == false ? .ends(until) : .renews(until)
         case .inGracePeriod, .inBillingRetryPeriod: return .paymentProblem
+        case let state where state.rawValue == 0: return .none
         default: return unlimited ? .renews(nil) : .ended
         }
     }

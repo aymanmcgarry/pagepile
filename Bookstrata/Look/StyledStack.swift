@@ -40,7 +40,7 @@ struct StyledStack: View {
                         Spacer(minLength: 0)
                     }
                     .padding(.horizontal, 20).padding(.top, 20)
-                    Color(hex: 0xFFD02E).frame(height: 12).shadow(color: .black.opacity(0.35), radius: 6, y: 6)
+                    Color(hex: 0xFFD02E).edgeToEdge.frame(height: 12).shadow(color: .black.opacity(0.35), radius: 6, y: 6)
                 }
             }
         default:

@@ -44,8 +44,8 @@ final class AccessibilityTests: ReaderTest {
             for button in app.buttons.allElementsBoundByIndex where !button.frame.isEmpty && (button.frame.minX < 0 || button.frame.maxX > width) {
                 found.append("AUDIT step \(step): off the side | '\(button.label)' \(button.frame)")
             }
-            // Every page keeps its words well away from the edge.
-            for text in app.staticTexts.allElementsBoundByIndex where !text.frame.isEmpty && (text.frame.minX < 8 || text.frame.maxX > width - 8) {
+            // Every page keeps its words well away from the edge. A colored band is one piece as wide as the screen, with its words further in.
+            for text in app.staticTexts.allElementsBoundByIndex where !text.frame.isEmpty && text.frame.width != width && (text.frame.minX < 8 || text.frame.maxX > width - 8) {
                 found.append("AUDIT step \(step): too close to the side | '\(text.label)' \(text.frame)")
             }
             app.terminate()
