@@ -97,11 +97,10 @@ case $job in
   build) log "it compiles" ;;
   # Only what failed last time. The list changes with every run.
   failed)
+    start small "iPhone SE (3rd generation)" 26.2 && walk AccessibilityTests/testNothingRunsOffTheSidesAtTheLargestLetters ;;
+  # The same for iOS 27, which needs the newer Mac.
+  failed27)
     start reader27 "iPhone 17" 27 && walk MoneyTests/{testAPlanThatRanOutKeepsEveryBook,testSubscribingAgainAfterItEnded,testTheStyleGoesWithThePlanAndComesBackWithIt,testAParentCanSayNo}
-    xcrun simctl shutdown all
-    start small "iPhone SE (3rd generation)" 26.2 && {
-      pictures small 10 17
-      walk AccessibilityTests/{testNothingRunsOffTheSidesAtTheLargestLetters,testTheThankYouIsReadInFull}; }
     xcrun simctl shutdown all
     duo ;;
   current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; walk WalkthroughTests MoneyTests; } ;;
