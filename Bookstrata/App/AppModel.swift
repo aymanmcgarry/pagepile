@@ -113,9 +113,13 @@ final class AppModel {
 
     var hasRoom: Bool { library.hasRoom(unlimited: unlimited) }
 
+    /// After a plan ends there can be more books than the free ones, and "13 finished, 10 of 10 used" would read like a mistake.
+    var isPastFree: Bool { !unlimited && library.freeBooksUsed > Library.freeBooks }
+
     /// "3 of 10 free books used", or nil once unlimited.
     var freeCount: String? {
-        unlimited ? nil : String(localized: "\(min(library.freeBooksUsed, Library.freeBooks)) of \(Library.freeBooks) free books used")
+        if isPastFree { return String(localized: "Your 10 free books are used.") }
+        return unlimited ? nil : String(localized: "\(min(library.freeBooksUsed, Library.freeBooks)) of \(Library.freeBooks) free books used")
     }
 
     /// Makes a change and saves it. The change is undone when it cannot be saved.

@@ -13,6 +13,7 @@ Core tests run on Linux after every change. The others run on simulated iPhones 
 | Deleting a book frees its place | Get help, delete question | `deletingFreesAPlace`, `testFirstBookFromTypingToTheStack` |
 | Your page in another paper copy, on an e-reader and in the audiobook, and back again. Free | Page, store page | `findsThePagePercentAndMinute`, `goingThereAndBackLosesNothing`, `testTheSamePlaceIsFoundInEveryCopyAndBack` |
 | The lengths of your other copies are remembered | Page | `theNoteAndTheOtherCopiesAreSaved`, `testTheSamePlaceIsFoundInEveryCopyAndBack` |
+| Any page can be typed, for a big jump | Page | `testAFarPageCanBeTyped` |
 | One note on each book, free | Book details | `theNoteAndTheOtherCopiesAreSaved`, `testANoteIsKeptAndCanBeTakenAway` |
 | Finish a book and it joins your stack | First screen | `testFirstBookFromTypingToTheStack` |
 | No limit on books with Bookstrata Unlimited, $4.99 a month | Paid screen | `testBookElevenAsksOnceThenGoesIn`, `testAPaidReaderStaysUnlimitedAfterReopening` |

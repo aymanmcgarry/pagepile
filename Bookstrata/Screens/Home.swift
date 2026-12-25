@@ -182,7 +182,7 @@ struct StackView: View {
 
     private func note(_ finished: Int) -> String? {
         guard let count = model.freeCount else { return finished == 0 ? nil : String(localized: "\(finished) finished") }
-        return finished == 0 ? count : [String(localized: "\(finished) finished"), count].listed
+        return finished == 0 || model.isPastFree ? count : [String(localized: "\(finished) finished"), count].listed
     }
 
     private var empty: some View {
@@ -271,7 +271,7 @@ struct WantToReadView: View {
     }
 
     private func note(_ count: Int) -> String? {
-        let waiting = count == 0 ? nil : String(localized: "\(count) waiting")
+        let waiting = count == 0 || model.isPastFree ? nil : String(localized: "\(count) waiting")
         let parts = [waiting, model.freeCount].compactMap { $0 }
         return parts.isEmpty ? nil : parts.listed
     }
