@@ -104,17 +104,24 @@ struct YearView: View {
 
 private struct YearBars: View {
     let books: YearInBooks
+    @Environment(\.dynamicTypeSize) private var textSize
+    /// Room for the longest month name, growing with the letters.
+    @ScaledMetric(relativeTo: .body) private var nameWidth: CGFloat = 44
+    @ScaledMetric(relativeTo: .headline) private var scaledBar: CGFloat = 37
 
     var body: some View {
+        let large = textSize.isAccessibilitySize
+        let bar = min(max(37, scaledBar), 64)
         // Always twelve months, whichever calendar the iPhone is set to.
         let names = YearBars.months
         // A year of long books still fits: the fullest month sets the scale, down to a sensible size.
         let fullest = books.months.map { $0.reduce(0) { $0 + YearBars.weight($1.book) } }.max() ?? 0
-        VStack(spacing: 3) {
+        VStack(spacing: large ? 14 : 3) {
             ForEach(0..<12, id: \.self) { month in
-                HStack(spacing: 0) {
+                // With very large letters the name stands above its bar.
+                textSize.row(spacing: 0) {
                     Text(names[month]).hanken(14, .semibold).foregroundStyle(books.months[month].isEmpty ? Color.quiet : Color.ink).lineLimit(1).fixedSize()
-                        .frame(width: 44, alignment: .leading)
+                        .frame(width: large ? nil : nameWidth, alignment: .leading)
                     if books.months[month].isEmpty {
                         Capsule().fill(Color(hex: 0xC9CBD6)).frame(width: 10, height: 3)
                         Spacer(minLength: 0)
@@ -126,13 +133,14 @@ private struct YearBars: View {
                                     let width = max(3, (space.size.width - gaps) * YearBars.weight(band.book) / max(700, fullest))
                                     Text(band.book.title).font(band.book.design.font(14)).lineLimit(1).truncationMode(.tail)
                                         .foregroundStyle(band.book.design.ink).padding(.leading, 9).opacity(width > 44 ? 1 : 0)
-                                        .frame(width: width, height: 37, alignment: .leading).background(band.book.design.band).clipped()
+                                        .frame(width: width, height: bar, alignment: .leading).background(band.book.design.band).clipped()
                                 }
                             }
                         }
+                        .frame(height: bar)
                     }
                 }
-                .frame(height: 37)
+                .frame(minHeight: 37)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(names[month])
                 .accessibilityValue(books.months[month].isEmpty ? String(localized: "No books") : books.months[month].map(\.book.title).listed)
