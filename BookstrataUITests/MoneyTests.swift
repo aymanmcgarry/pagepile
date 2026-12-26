@@ -330,10 +330,15 @@ final class MoneyTests: ReaderTest {
         subscribe()
         try letThePlanRunOut()
         see("Your 10 free books are used.")
+        let ended = try XCTUnwrap(store.allTransactions().compactMap(\.expirationDate).max())
         tap("Want to read")
         tap("Start Walden")
         tap("Subscribe for $4.99 a month")
         see("Walden is in.")
+        // A new month was really sold, not the old one handed back.
+        writeDownWhatTheStoreSays("subscribing again")
+        let newest = try XCTUnwrap(store.allTransactions().compactMap(\.expirationDate).max())
+        XCTAssertGreaterThan(newest, ended, "The plan came back without a payment")
     }
 
     // MARK: The price page that shows by itself once

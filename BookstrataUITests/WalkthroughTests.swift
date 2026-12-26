@@ -133,6 +133,9 @@ final class WalkthroughTests: ReaderTest {
         tap("9, of 12 books")
         let box = app.alerts.textFields.firstMatch
         XCTAssertTrue(box.waitForExistence(timeout: 10))
+        sleep(2)
+        picture("goal")
+        XCTAssertEqual(box.value as? String, "12", "The box does not show the goal")
         box.tap()
         box.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "20")
         app.alerts.buttons["Set"].tap()
