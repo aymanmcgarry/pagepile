@@ -84,6 +84,15 @@ duo() {
 }
 
 # walk TEST...
+# On a simulator that was never used, Apple's test App Store can leave the first purchases waiting for good.
+# One purchase and a restart come first. How it went is in the log, but it doesn't count.
+warmup() {
+  xcodebuild test-without-building -project Bookstrata.xcodeproj -scheme Bookstrata -derivedDataPath build -destination "id=$phone" \
+    -parallel-testing-enabled NO -only-testing:BookstrataUITests/MoneyTests/testCancellingKeepsThePaidMonth > warmup.txt 2>&1
+  log "warm-up, not counted: $(grep -E "Test Case.*(passed|failed)" warmup.txt | tail -1)"
+  xcrun simctl shutdown "$phone"; xcrun simctl boot "$phone"; xcrun simctl bootstatus "$phone" -b > /dev/null
+}
+
 walk() {
   local only=() result="walk-$RANDOM.xcresult"
   for test in "$@"; do only+=("-only-testing:BookstrataUITests/$test"); done
@@ -123,15 +132,8 @@ case $job in
       walk AccessibilityTests PageEndTests; } ;;
   older) start older "iPhone 16" 18.6 && { pictures older 1 8 9 11 13 16 22 23; drawn older; walk WalkthroughTests; } ;;
   plan)
-    # What a change to the plan or to the delete questions can break, on the phones where it was not tried yet.
-    start older "iPhone 16" 18.6 && walk MoneyTests
-    xcrun simctl shutdown all
-    start pad "iPad (A16)" 26.2 && walk MoneyTests/testBookElevenAsksOnceThenGoesIn
-    xcrun simctl shutdown all
-    start reader "iPhone 17" 26.2 && walk WalkthroughTests/testDeletingAllMyBooksEmptiesTheApp WalkthroughTests/testFirstBookFromTypingToTheStack WalkthroughTests/testSearchFindsAWellKnownBook \
-      WalkthroughTests/testTheGoalIsKeptAfterTheAppCloses MoneyTests/testTheChosenStyleIsKeptAfterTheAppCloses PageEndTests
-    xcrun simctl shutdown all
-    start small "iPhone SE (3rd generation)" 26.2 && walk PageEndTests ;;
+    # Every purchase check on the oldest iOS.
+    start older "iPhone 16" 18.6 && { warmup; walk MoneyTests; } ;;
   newest)
     start reader27 "iPhone 17" 27 && walk WalkthroughTests MoneyTests ;;
   wide)
