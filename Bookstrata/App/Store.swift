@@ -164,9 +164,17 @@ final class Store {
         await load()
         guard let product else { return .failed }
         do {
-            switch try await purchase(product) {
+            var result = try await purchase(product)
+            // On iOS 27 buying again after a plan ended can hand back the old month without selling anything. Clear it away and ask once more.
+            if case .success(.verified(let old)) = result, !isStillOn(old) {
+                await old.finish()
+                result = try await purchase(product)
+            }
+            switch result {
             case .success(.verified(let transaction)):
                 await transaction.finish()
+                // Never open the plan for a month that is over.
+                guard isStillOn(transaction) else { return .failed }
                 set(true)
                 plan = await currentPlan()
                 return .bought
