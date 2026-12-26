@@ -1106,7 +1106,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld livres gratuits utilisés sur %lld"
+            "value": "%lld sur %lld livres gratuits"
           }
         },
         "es-ES": {
@@ -12768,7 +12768,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Commencer"
+            "value": "Lire"
           }
         },
         "es-ES": {
@@ -13529,7 +13529,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nutzungsbedingungen"
+            "value": "Nutzungs­bedingungen"
           }
         },
         "fr": {
