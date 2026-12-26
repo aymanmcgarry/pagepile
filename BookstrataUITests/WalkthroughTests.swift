@@ -49,6 +49,10 @@ final class WalkthroughTests: ReaderTest {
         tap("A Room of Ones Own, ")
         tap("Delete this book")
         XCTAssertTrue(app.buttons["Delete"].waitForExistence(timeout: 10))
+        app.buttons["Cancel"].firstMatch.tap()
+        see("4 stars")
+        tap("Delete this book")
+        XCTAssertTrue(app.buttons["Delete"].waitForExistence(timeout: 10))
         app.buttons["Delete"].firstMatch.tap()
         see("Your stack starts with one book")
         see("0 of 10 free books used")
@@ -132,6 +136,24 @@ final class WalkthroughTests: ReaderTest {
         box.tap()
         box.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "20")
         app.alerts.buttons["Set"].tap()
+        see("of 20 books")
+    }
+
+    func testTheGoalIsKeptAfterTheAppCloses() {
+        openFresh()
+        typeInFirstBook("Emma")
+        tap("Reading it now")
+        tap("Year")
+        tap("0, of 12 books")
+        let box = app.alerts.textFields.firstMatch
+        XCTAssertTrue(box.waitForExistence(timeout: 10))
+        box.tap()
+        box.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "20")
+        app.alerts.buttons["Set"].tap()
+        see("of 20 books")
+        app.terminate()
+        open()
+        tap("Year")
         see("of 20 books")
     }
 
@@ -331,6 +353,9 @@ final class WalkthroughTests: ReaderTest {
         tap("Settings")
         let row = button("Delete all my books")
         for _ in 0..<4 where !row.isHittable { app.swipeUp() }
+        row.tap()
+        see("Copies you saved stay where you put them.")
+        app.buttons["Cancel"].firstMatch.tap()
         row.tap()
         see("Copies you saved stay where you put them.")
         app.buttons["Delete"].firstMatch.tap()

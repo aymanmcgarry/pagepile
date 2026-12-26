@@ -84,6 +84,15 @@ duo() {
 }
 
 # walk TEST...
+# On a simulator that was never used, Apple's test App Store can leave the first purchases waiting for good.
+# One purchase and a restart come first. How it went is in the log, but it doesn't count.
+warmup() {
+  xcodebuild test-without-building -project Bookstrata.xcodeproj -scheme Bookstrata -derivedDataPath build -destination "id=$phone" \
+    -parallel-testing-enabled NO -only-testing:BookstrataUITests/MoneyTests/testCancellingKeepsThePaidMonth > warmup.txt 2>&1
+  log "warm-up, not counted: $(grep -E "Test Case.*(passed|failed)" warmup.txt | tail -1)"
+  xcrun simctl shutdown "$phone"; xcrun simctl boot "$phone"; xcrun simctl bootstatus "$phone" -b > /dev/null
+}
+
 walk() {
   local only=() result="walk-$RANDOM.xcresult"
   for test in "$@"; do only+=("-only-testing:BookstrataUITests/$test"); done
@@ -111,11 +120,15 @@ case $job in
   # The same for iOS 27, which needs the newer Mac.
   failed27)
     start reader27 "iPhone 17" 27 && walk MoneyTests ;;
+<<<<<<< HEAD
   planted)
-    start reader "iPhone 17" 26.2 && walk WalkthroughTests MoneyTests
+    start reader "iPhone 17" 26.2 && walk WalkthroughTests MoneyTests PageEndTests
     xcrun simctl shutdown all
-    start small "iPhone SE (3rd generation)" 26.2 && walk AccessibilityTests ;;
+    start small "iPhone SE (3rd generation)" 26.2 && walk AccessibilityTests PageEndTests ;;
   current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; walk WalkthroughTests MoneyTests; } ;;
+=======
+  current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; walk WalkthroughTests MoneyTests PageEndTests; } ;;
+>>>>>>> origin/main
   small)
     start small "iPhone SE (3rd generation)" 26.2 && {
       pictures small $every
@@ -124,8 +137,11 @@ case $job in
       pictures small-hugetext 1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 23 25 26
       drawn small-hugetext
       xcrun simctl ui "$phone" content_size large
-      walk AccessibilityTests; } ;;
+      walk AccessibilityTests PageEndTests; } ;;
   older) start older "iPhone 16" 18.6 && { pictures older 1 8 9 11 13 16 22 23; drawn older; walk WalkthroughTests; } ;;
+  plan)
+    # Every purchase check on the oldest iOS.
+    start older "iPhone 16" 18.6 && { warmup; walk MoneyTests; } ;;
   newest)
     start reader27 "iPhone 17" 27 && walk WalkthroughTests MoneyTests ;;
   wide)

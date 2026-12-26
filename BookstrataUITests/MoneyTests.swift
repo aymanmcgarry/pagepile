@@ -396,6 +396,24 @@ final class MoneyTests: ReaderTest {
         see("Color bands is in use")
     }
 
+    func testTheChosenStyleIsKeptAfterTheAppCloses() {
+        open(step: 11)
+        tap("Style")
+        tap("Use Bookshelf")
+        tap("Subscribe for $4.99 a month")
+        see("Bookshelf is yours.")
+        tap("See my stack")
+        let choices: [(kept: String, next: String?)] = [("Bookshelf", "Use Loose pile"), ("Loose pile", "Use Color bands"), ("Color bands", nil)]
+        for (kept, next) in choices {
+            app.terminate()
+            open(step: 11)
+            XCTAssertTrue(words("free books used").waitForNonExistence(timeout: 10))
+            tap("Style")
+            see("\(kept) is in use")
+            if let next { tap(next) }
+        }
+    }
+
     func testTheStyleGoesWithThePlanAndComesBackWithIt() throws {
         makeMonthsShort()
         open(step: 11)
