@@ -122,6 +122,13 @@ case $job in
       xcrun simctl ui "$phone" content_size large
       walk AccessibilityTests; } ;;
   older) start older "iPhone 16" 18.6 && { pictures older 1 8 9 11 13 16 22 23; drawn older; walk WalkthroughTests; } ;;
+  plan)
+    # What a change to the plan or to the delete questions can break, on the phones where it was not tried yet.
+    start older "iPhone 16" 18.6 && walk MoneyTests
+    xcrun simctl shutdown all
+    start pad "iPad (A16)" 26.2 && walk MoneyTests/testBookElevenAsksOnceThenGoesIn
+    xcrun simctl shutdown all
+    start reader "iPhone 17" 26.2 && walk WalkthroughTests/testDeletingAllMyBooksEmptiesTheApp WalkthroughTests/testFirstBookFromTypingToTheStack WalkthroughTests/testSearchFindsAWellKnownBook ;;
   newest)
     start reader27 "iPhone 17" 27 && walk WalkthroughTests MoneyTests ;;
   wide)

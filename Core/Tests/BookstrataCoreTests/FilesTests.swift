@@ -59,6 +59,21 @@ private func list(_ rows: String...) throws -> GoodreadsList { try GoodreadsList
         #expect(paid.books.count == 27)
     }
 
+    @Test func importingNeverGoesPastTheFreeBooksAlreadyUsed() {
+        func read(_ numbers: ClosedRange<Int>, _ name: String) -> [Book] {
+            numbers.map { Book(title: "\(name) \($0)", shelf: .finished, finishes: [Finish(day: Day(year: 2000 + $0, month: 1, day: 1))]) }
+        }
+        var library = Library()
+        library.bring(library.plan(for: read(1...7, "Own")), unlimited: false)
+        #expect(library.freeBooksUsed == 7)
+        let plan = library.plan(for: read(1...12, "Listed"))
+        #expect(plan.freeCount == 3)
+        library.bring(plan, unlimited: false)
+        #expect(library.freeBooksUsed == 10 && library.books.count == 10)
+        library.bring(library.plan(for: read(1...5, "More")), unlimited: false)
+        #expect(library.freeBooksUsed == 10 && library.books.count == 10)
+    }
+
     @Test func importingTwiceAddsNothing() {
         let books = [Book(title: "Emma", author: "Jane Austen", shelf: .finished, finishes: [Finish(day: nil)]), Book(title: "EMMA", author: "Jane Austen", shelf: .wantToRead)]
         var library = Library()

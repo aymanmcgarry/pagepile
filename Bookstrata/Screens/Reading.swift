@@ -225,7 +225,8 @@ struct BookDetailView: View {
         }
         .background(Color.white)
         .lightScreen()
-        .confirmationDialog("Delete \(book.title)?", isPresented: $deleting, titleVisibility: .visible) {
+        .alert("Delete \(book.title)?", isPresented: $deleting) {
+            Button("Cancel", role: .cancel) {}
             Button("Delete", role: .destructive) { model.delete(book); dismiss() }
         } message: { Text(deleteNote(book)) }
         .fullScreenCover(isPresented: $editing) { EditBookView(book: book) }
