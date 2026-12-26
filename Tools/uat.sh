@@ -119,6 +119,8 @@ case $job in
   failed)
     start small "iPhone SE (3rd generation)" 26.2 && walk AccessibilityTests/testNothingRunsOffTheSidesAtTheLargestLetters ;;
   # The same for iOS 27, which needs the newer Mac.
+  proof)
+    start reader "iPhone 17" 26.2 && walk MoneyTests/testEveryWayToAddBookElevenAsksFirst WalkthroughTests/testEveryDetailOfABookIsKeptAfterTheAppCloses PageEndTests ;;
   failed27)
     start reader27 "iPhone 17" 27 && walk MoneyTests ;;
   current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; walk WalkthroughTests MoneyTests PageEndTests; } ;;

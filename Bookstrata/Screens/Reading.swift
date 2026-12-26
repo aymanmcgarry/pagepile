@@ -242,7 +242,7 @@ struct BookDetailView: View {
                 Button("Read it again") { if model.change({ try $0.readAgain(id, on: model.today) }) { dismiss() } }.buttonStyle(.soft)
             case .wantToRead:
                 Button("Start reading") {
-                    if !model.hasRoom { waiting = .start(book) } else if model.finish(.start(book)) { dismiss() }
+                    if model.change({ try $0.start(book.id, on: model.today, unlimited: true) }) { dismiss() }
                 }
                 .buttonStyle(.main)
             case .reading: EmptyView()
@@ -414,7 +414,7 @@ struct EditBookView: View {
                 }
                 .padding(20)
             }
-            .scrollDismissesKeyboard(.interactively)
+            .scrollDismissesKeyboard(.interactively).padding(.bottom, -80)
             Button("Save", action: save).buttonStyle(.main).disabled(!draft.isComplete).padding(.horizontal, 20).padding(.vertical, 10)
         }
         .background(Color.white)
@@ -430,7 +430,6 @@ struct EditBookView: View {
         changed.pages = typed.pages
         changed.cover = typed.cover
         changed.photo = typed.photo
-        if let last = changed.finishes.indices.last { changed.finishes[last].stars = stars }
         guard model.change({ try $0.update(changed) }) else { return }
         if let old = book.photo, old != changed.photo { model.photos.delete(old) }
         dismiss()

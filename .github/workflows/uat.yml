@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: throwaway-proof
       - run: sudo xcode-select -s /Applications/Xcode_26.2.app
       - run: Tools/uat.sh build out
       - if: failure()
@@ -40,7 +40,7 @@ jobs:
       # The newest code, not the code from when the run was started, because the wait for a Mac can be long.
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: throwaway-proof
       - if: "!contains(fromJSON('[\"newest\",\"wide\",\"failed27\"]'), matrix.set)"
         run: sudo xcode-select -s /Applications/Xcode_26.2.app
       - run: Tools/uat.sh ${{ matrix.set }} out
