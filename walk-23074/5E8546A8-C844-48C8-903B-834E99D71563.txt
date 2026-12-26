@@ -1,0 +1,40 @@
+Application, 0x105f60cf0, pid: 8815, label: 'Bookstrata' <App element pid: 8815>
+  Window (Main), 0x105f62430, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 8815, elementOrHash.elementID: 4387306864.4>
+    Other, 0x105f627f0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 8815, elementOrHash.elementID: 4386768112.5>
+      Other, 0x105f62910, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 8815, elementOrHash.elementID: 4386282560.6>
+        Other, 0x105f62550, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 8815, elementOrHash.elementID: 4387298752.7>
+          Other, 0x105f62670, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 8815, elementOrHash.elementID: 4387558800.8>
+            ScrollView, 0x105f62ab0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 8815, elementOrHash.elementID: 4405260288.72>
+              Other, 0x105f62bd0, {{0.0, 62.0}, {402.0, 465.7}} <AX element pid: 8815, elementOrHash.elementID: 4384572704.76>
+                StaticText, 0x105f62cf0, {{20.0, 73.0}, {175.3, 34.0}}, label: 'Want to read' <AX element pid: 8815, elementOrHash.elementID: 4384375824.82>
+                Button, 0x105f62e10, {{236.0, 68.0}, {94.0, 44.0}}, label: 'My stack' <AX element pid: 8815, elementOrHash.elementID: 4384381216.83>
+                Button, 0x105f62f30, {{338.0, 68.0}, {44.0, 44.0}}, identifier: 'magnifyingglass', label: 'Search my books' <AX element pid: 8815, elementOrHash.elementID: 4384595056.84>
+                StaticText, 0x105f63050, {{20.0, 114.0}, {194.3, 19.7}}, label: 'Your 10 free books are used.' <AX element pid: 8815, elementOrHash.elementID: 4384595952.85>
+                Other, 0x105f63170, {{20.0, 161.7}, {362.0, 249.0}} <AX element pid: 8815, elementOrHash.elementID: 4384621824.86>
+                  Button, 0x105f63290, {{20.0, 161.7}, {273.7, 108.0}}, label: 'Cover of Middlemarch by George Eliot, Middlemarch, George Eliot, 880 pages' <AX element pid: 8815, elementOrHash.elementID: 4384603104.88>
+                    Other, 0x105f633b0, {{20.0, 161.7}, {72.0, 108.0}}, label: 'Cover of Middlemarch by George Eliot' <AX element pid: 8815, elementOrHash.elementID: 4384598304.95>
+                      Image, 0x105f634d0, {{20.0, 161.7}, {72.0, 108.0}}, label: 'cover11' <AX element pid: 8815, elementOrHash.elementID: 4384596736.106>
+                      StaticText, 0x105f635f0, {{25.0, 166.7}, {61.0, 17.3}}, label: 'Middlemarch' <AX element pid: 8815, elementOrHash.elementID: 4384597520.107>
+                    StaticText, 0x105f63710, {{108.0, 180.2}, {113.7, 26.3}}, label: 'Middlemarch' <AX element pid: 8815, elementOrHash.elementID: 4384599760.96>
+                    StaticText, 0x105f63830, {{108.0, 208.5}, {89.0, 21.0}}, label: 'George Eliot' <AX element pid: 8815, elementOrHash.elementID: 4384600192.97>
+                    StaticText, 0x105f63950, {{108.0, 231.5}, {69.0, 19.7}}, label: '880 pages' <AX element pid: 8815, elementOrHash.elementID: 4384600976.98>
+                  Button, 0x105f63a70, {{309.7, 193.7}, {72.3, 44.0}}, label: 'Start Middlemarch' <AX element pid: 8815, elementOrHash.elementID: 4384604000.89>
+                  Button, 0x105f63b90, {{20.0, 302.7}, {273.7, 108.0}}, label: 'Cover of Walden by Henry David Thoreau, Walden, Henry David Thoreau, 352 pages' <AX element pid: 8815, elementOrHash.elementID: 4384610560.90>
+                    Other, 0x105f63cb0, {{20.0, 302.7}, {72.0, 108.0}}, label: 'Cover of Walden by Henry David Thoreau' <AX element pid: 8815, elementOrHash.elementID: 4384605760.99>
+                      Image, 0x105f63dd0, {{20.0, 302.7}, {72.0, 108.0}}, label: 'cover12' <AX element pid: 8815, elementOrHash.elementID: 4384604896.108>
+                      StaticText, 0x105f63ef0, {{25.0, 307.7}, {39.7, 16.7}}, label: 'Walden' <AX element pid: 8815, elementOrHash.elementID: 4384605328.109>
+                    StaticText, 0x105f64010, {{108.0, 321.2}, {66.0, 26.3}}, label: 'Walden' <AX element pid: 8815, elementOrHash.elementID: 4384607216.100>
+                    StaticText, 0x105f64130, {{108.0, 349.5}, {152.3, 21.0}}, label: 'Henry David Thoreau' <AX element pid: 8815, elementOrHash.elementID: 4384607648.101>
+                    StaticText, 0x105f64250, {{108.0, 372.5}, {69.0, 19.7}}, label: '352 pages' <AX element pid: 8815, elementOrHash.elementID: 4384608432.102>
+                  Button, 0x105f64370, {{309.7, 334.7}, {72.3, 44.0}}, label: 'Start Walden' <AX element pid: 8815, elementOrHash.elementID: 4384611456.91>
+              Other, 0x105f64490, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 8815, elementOrHash.elementID: 4384348480.77>
+                Other, 0x105f645b0, {{396.0, 236.3}, {3.0, 572.7}} <AX element pid: 8815, elementOrHash.elementID: 4384639600.87>
+              Other, 0x105f646d0, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 8815, elementOrHash.elementID: 4384348480.77>
+                Other, 0x105f647f0, {{396.0, 236.3}, {3.0, 572.7}} <AX element pid: 8815, elementOrHash.elementID: 4384639600.87>
+            Button, 0x105f64910, {{24.0, 778.0}, {92.0, 54.0}}, label: 'Books', Selected <AX element pid: 8815, elementOrHash.elementID: 4384628608.73>
+              Image, 0x105f64a30, {{58.0, 786.3}, {24.0, 21.0}}, identifier: 'books.vertical.fill', label: 'Bookshelf' <AX element pid: 8815, elementOrHash.elementID: 4384623552.78>
+              StaticText, 0x105f64b50, {{54.7, 811.0}, {30.7, 14.3}}, label: 'Books' <AX element pid: 8815, elementOrHash.elementID: 4384626480.79>
+            Button, 0x105f64c70, {{116.0, 778.0}, {92.0, 54.0}}, label: 'Year' <AX element pid: 8815, elementOrHash.elementID: 4384632544.74>
+              Image, 0x105f64d90, {{149.7, 788.0}, {24.7, 17.7}}, identifier: 'chart.bar.fill', label: 'Chart Column' <AX element pid: 8815, elementOrHash.elementID: 4384630336.80>
+              StaticText, 0x105f64eb0, {{150.7, 809.3}, {22.7, 14.3}}, label: 'Year' <AX element pid: 8815, elementOrHash.elementID: 4384630768.81>
+            Button, 0x105f64fd0, {{320.0, 774.0}, {62.0, 62.0}}, identifier: 'plus', label: 'Add a book' <AX element pid: 8815, elementOrHash.elementID: 4384634272.75>

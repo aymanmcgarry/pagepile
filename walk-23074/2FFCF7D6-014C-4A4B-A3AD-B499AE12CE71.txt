@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'app.bookstrata.books'
+  ↪︎Find: Descendants matching type Any
+    ↪︎Find: Elements matching predicate 'label CONTAINS "Keep stacking"'
+      ↪︎Find: First Match

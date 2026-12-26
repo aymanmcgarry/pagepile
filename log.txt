@@ -1,0 +1,67 @@
+Xcode 26.2
+Build version 17C52
+code: cb48e3d
+iOS here: iOS 18.5 iOS 18.6 iOS 26.0 iOS 26.1 iOS 26.2 
+   |                                `- warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks/StoreKitTest.framework/Headers/SKTestTransaction.h:34:32: warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/MoneyTests.swift:164:19: warning: 'buyProduct(productIdentifier:)' was deprecated in iOS 17.0: Use the Swift API: SKTestSession.buyProduct(identifier:, options:)
+error: the following command failed with exit code 0 but produced no further output
+iPhone 17, com.apple.CoreSimulator.SimRuntime.iOS-26-2
+** TEST EXECUTE FAILED **
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/MoneyTests.swift:75: error: -[BookstrataUITests.MoneyTests testEveryWayToAddBookElevenAsksFirst] : XCTAssertTrue failed - Book 11 went in for free: Start reading on the book's own page
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/PageEndTests.swift:73: error: -[BookstrataUITests.PageEndTests testTheEndOfEachPageCanBeReadAtTheLargestLetters] : XCTAssertTrue failed - 2 problems, listed as AUDIT in the log
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/WalkthroughTests.swift:374: error: -[BookstrataUITests.WalkthroughTests testEveryDetailOfABookIsKeptAfterTheAppCloses] : XCTAssertTrue failed - Can't see 5 stars
+AUDIT Books found: 'Unlimited brings in all' ends at -28, but there is only room until 12
+AUDIT Edit: '5 stars' ends at 813, but there is only room until 763
+NOTE A finished book, last button: ends at 840, room until 874
+NOTE A finished book: ends at 644, room until 730
+NOTE A finished book: ends at 686, room until 706
+NOTE Add this book: ends at 747, room until 874
+NOTE Add this book: ends at 811, room until 874
+NOTE Back up my books: ends at 513, room until 543
+NOTE Back up my books: ends at 518, room until 636
+NOTE Books found: ends at -28, room until 12
+NOTE Books found: ends at 553, room until 615
+NOTE December in books: ends at 829, room until 874
+NOTE December in books: ends at 830, room until 874
+NOTE Edit: ends at 728, room until 772
+NOTE Edit: ends at 813, room until 763
+NOTE Finished: ends at 612, room until 772
+NOTE Finished: ends at 659, room until 697
+NOTE Get help: ends at 717, room until 772
+NOTE Get help: ends at 733, room until 763
+NOTE Goodreads: ends at 516, room until 772
+NOTE Goodreads: ends at 654, room until 697
+NOTE My note: ends at 452, room until 462
+NOTE My note: ends at 461, room until 471
+NOTE My stack as a bookshelf: ends at 718, room until 811
+NOTE My stack as a loose pile: ends at 729, room until 811
+NOTE My stack: ends at 734, room until 811
+NOTE No camera: ends at 819, room until 874
+NOTE No camera: ends at 820, room until 874
+NOTE Privacy: ends at 473, room until 772
+NOTE Privacy: ends at 667, room until 697
+NOTE Same place, any copy: ends at 815, room until 874
+NOTE Settings: ends at 824, room until 874
+NOTE Share my year: ends at 829, room until 874
+NOTE Share my year: ends at 830, room until 874
+NOTE Stack styles: ends at 820, room until 874
+NOTE Thank you: ends at 627, room until 762
+NOTE Thank you: ends at 717, room until 753
+NOTE The first page: ends at 840, room until 874
+NOTE The page I'm on: ends at 830, room until 874
+NOTE The price page, what you get: ends at 42, room until 54
+NOTE The price page, what you get: ends at 525, room until 615
+NOTE The price page: ends at 775, room until 874
+NOTE The price page: ends at 840, room until 874
+NOTE Type it in: ends at 629, room until 772
+NOTE Type it in: ends at 733, room until 763
+NOTE Want to read: ends at 488, room until 811
+NOTE Want to read: ends at 534, room until 811
+NOTE Year: ends at 730, room until 811
+NOTE Year: ends at 740, room until 811
+Test Case '-[BookstrataUITests.MoneyTests testEveryWayToAddBookElevenAsksFirst]' failed (69.006 seconds).
+Test Case '-[BookstrataUITests.PageEndTests testTheEndOfEachPageCanBeRead]' passed (370.926 seconds).
+Test Case '-[BookstrataUITests.PageEndTests testTheEndOfEachPageCanBeReadAtTheLargestLetters]' failed (388.877 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testEveryDetailOfABookIsKeptAfterTheAppCloses]' failed (59.988 seconds).
+finished proof, problems: 1
