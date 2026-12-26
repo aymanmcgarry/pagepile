@@ -57,11 +57,12 @@ final class PageEndTests: ReaderTest {
             open(step: page.step, ["-picturePrice", "YES"] + page.more + letters)
             _ = app.staticTexts.firstMatch.waitForExistence(timeout: 10)
             for name in page.go { tap(name) }
-            let end = scrollToTheEnd(page.last)
+            let end = scrollToTheEnd(page.last, above: page.floor.flatMap { lowest($0, \.minY) } ?? app.frame.maxY)
             let floor = page.floor.flatMap { lowest($0, \.minY) } ?? app.frame.maxY
             if let end {
                 print("NOTE \(page.name): ends at \(Int(end)), room until \(Int(floor))")
-                if end > floor + 1 || end <= 0 { found.append("AUDIT \(page.name): '\(page.last)' ends at \(Int(end)), but there is only room until \(Int(floor))") }
+                // With the largest letters the price scrolls along, and both end up above the screen.
+                if end > floor + 1 || (end <= 0 && floor - end > 300) { found.append("AUDIT \(page.name): '\(page.last)' ends at \(Int(end)), but there is only room until \(Int(floor))") }
             } else {
                 found.append("AUDIT \(page.name): '\(page.last)' is not there")
             }
@@ -73,10 +74,13 @@ final class PageEndTests: ReaderTest {
     }
 
     /// Swipes up until the last thing stops moving, and says where it ends.
-    private func scrollToTheEnd(_ last: String) -> CGFloat? {
+    /// The finger starts above the fixed buttons, because a swipe on a button moves nothing.
+    private func scrollToTheEnd(_ last: String, above floor: CGFloat) -> CGFloat? {
         var before = lowest(last, \.maxY)
-        for _ in 0..<20 {
-            app.swipeUp()
+        let corner = app.coordinate(withNormalizedOffset: .zero), middle = app.frame.midX
+        let start = corner.withOffset(CGVector(dx: middle, dy: max(160, min(app.frame.midY, floor - 30))))
+        for _ in 0..<40 {
+            start.press(forDuration: 0.05, thenDragTo: corner.withOffset(CGVector(dx: middle, dy: 70)), withVelocity: .fast, thenHoldForDuration: 0)
             let now = lowest(last, \.maxY)
             if now != nil, now == before { break }
             before = now

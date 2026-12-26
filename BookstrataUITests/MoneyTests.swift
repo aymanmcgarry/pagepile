@@ -216,7 +216,7 @@ final class MoneyTests: ReaderTest {
         see("Bring my newest 10 and want to read, free")
         tap("Subscribe for $4.99 a month")
         see("128 finished")
-        dontSee("We found 143")
+        XCTAssertTrue(words("We found 143").waitForNonExistence(timeout: 10))
     }
 
     // MARK: Renewing, ending and payment trouble

@@ -136,7 +136,11 @@ case $job in
     # Every purchase check on the oldest iOS.
     start older "iPhone 16" 18.6 && {
       watch & watcher=$!
+      # Apple's test App Store gives no answer in the first minutes on this old simulator, so what failed gets a second try.
+      before=$fail
       walk MoneyTests
+      again=$(grep -oE "MoneyTests test[A-Za-z]+\]' failed" walk.txt | grep -oE "test[A-Za-z]+" | sort -u | sed 's|^|MoneyTests/|')
+      if [ -n "$again" ]; then log "second try: $again"; fail=$before; walk $again; fi
       kill $watcher
       xcrun simctl spawn "$phone" log show --last 50m --style compact --predicate 'process == "storekitd" OR (process == "Bookstrata" AND subsystem CONTAINS "storekit")' 2>/dev/null | cut -c1-300 | tail -6000 > "$out/appstore.txt"; }
     xcrun simctl shutdown all
