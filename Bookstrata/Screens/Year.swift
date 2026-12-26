@@ -42,7 +42,7 @@ struct YearView: View {
                 }
                 .padding(.top, 6).belowWindowButtons()
                 Button {
-                    goal = String(books.goal)
+                    goal = books.goal.formatted(.number.grouping(.never))
                     settingGoal = true
                 } label: {
                     textSize.row(.bottom, spacing: 12) {

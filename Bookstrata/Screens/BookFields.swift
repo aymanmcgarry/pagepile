@@ -18,7 +18,7 @@ struct Draft: Codable, Equatable {
     init(_ book: Book) {
         title = book.title
         author = book.author
-        pages = book.pages.map(String.init) ?? ""
+        pages = book.pages.map { $0.formatted(.number.grouping(.never)) } ?? ""
         cover = book.cover
         photo = book.photo
     }

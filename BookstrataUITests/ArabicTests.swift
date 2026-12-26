@@ -59,7 +59,8 @@ final class ArabicTests: ReaderTest {
             open(step: step, inArabic)
             _ = app.staticTexts.firstMatch.waitForExistence(timeout: 15)
             sleep(1)
-            check("step \(step)", englishBooks: ArabicTests.showsEnglishBooks.contains(step))
+            // The price page has its close button at the end of the title's line.
+            check("step \(step)", englishBooks: ArabicTests.showsEnglishBooks.contains(step), close: step != 16)
             app.terminate()
         }
         for style in ["loosePile", "bookshelf"] {
@@ -170,7 +171,7 @@ final class ArabicTests: ReaderTest {
         check("delete everything", close: false)
         app.terminate()
         open(step: 13, inArabic)
-        tap("الهدف")
+        words("الهدف").tap()
         check("goal from the year")
         app.terminate()
         open(["-startOver", "YES", "-noSpace", "YES"] + inArabic)
