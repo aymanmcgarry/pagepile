@@ -253,7 +253,7 @@ struct BuyButtons: View {
             managing = true
             return
         }
-        switch await model.store.buy(with: purchase) {
+        switch await model.store.buy(with: { try await purchase($0, options: []) }) {
         case .bought: onBuy()
         case .cancelled: break
         case .waitingForApproval: model.problem = String(localized: "Waiting for approval. Unlimited turns on by itself once it’s approved.")

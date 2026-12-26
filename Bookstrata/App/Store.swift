@@ -2,7 +2,6 @@ import Foundation
 import Observation
 import BookstrataCore
 import StoreKit
-import SwiftUI
 
 /// The one plan in the app: Bookstrata Unlimited, paid monthly.
 @MainActor @Observable
@@ -158,14 +157,14 @@ final class Store {
     }
 
     /// `purchase` comes from the screen that asks, so Apple's own sheet opens on top of it.
-    func buy(with purchase: PurchaseAction) async -> Outcome {
+    func buy(with purchase: @MainActor (Product) async throws -> Product.PurchaseResult) async -> Outcome {
         guard !busy else { return .cancelled }
         busy = true
         defer { busy = false }
         await load()
         guard let product else { return .failed }
         do {
-            switch try await purchase(product, options: []) {
+            switch try await purchase(product) {
             case .success(.verified(let transaction)):
                 await transaction.finish()
                 set(true)
