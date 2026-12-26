@@ -190,7 +190,7 @@ final class Store {
     }
 
     private func set(_ owned: Bool) {
-        unlimited = unlimited || owned
-        UserDefaults.standard.set(unlimited, forKey: Store.remembered)
+        unlimited = owned
+        UserDefaults.standard.set(owned, forKey: Store.remembered)
     }
 }

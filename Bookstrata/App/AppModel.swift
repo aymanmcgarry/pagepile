@@ -108,6 +108,7 @@ final class AppModel {
 
     func use(_ style: StackStyle) {
         chosenStyle = style
+        UserDefaults.standard.set(style.rawValue, forKey: AppModel.styleKey)
     }
 
     var hasRoom: Bool { library.hasRoom(unlimited: unlimited) }
