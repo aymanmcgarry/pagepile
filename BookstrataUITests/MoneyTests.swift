@@ -6,6 +6,9 @@ final class MoneyTests: ReaderTest {
     private var store: SKTestSession!
     private static let plan = "app.bookstrata.books.unlimited.monthly"
 
+    /// Apple's test App Store often needs longer to answer on the iOS 18 simulator. What it answers must still be right.
+    override var patience: TimeInterval { ProcessInfo.processInfo.operatingSystemVersion.majorVersion < 26 ? 90 : 10 }
+
     /// Every test starts with nothing bought.
     override func setUpWithError() throws {
         try super.setUpWithError()
@@ -50,6 +53,41 @@ final class MoneyTests: ReaderTest {
         tap("My stack")
         see("Cover of The Odyssey")
         XCTAssertEqual(store.allTransactions().count, 1)
+    }
+
+    /// Every other way to start or add a book, with all 10 free places taken. Each has to stop at the price page.
+    func testEveryWayToAddBookElevenAsksFirst() {
+        let ways: [(name: String, steps: () -> Void)] = [
+            ("Start on the list", { self.tap("Want to read"); self.tap("Start Walden") }),
+            ("Start reading on the book's own page", { self.tap("Want to read"); self.tap("Cover of The Odyssey"); self.tap("Start reading") }),
+            ("Start reading after searching my books", {
+                self.tap("Search my books"); self.type("Odyssey", in: "Title or author"); self.tap("Cover of The Odyssey"); self.tap("Start reading")
+            }),
+            ("A found book, reading it now", { self.findABook(); self.tap("Reading it now") }),
+            ("A found book, finished", { self.findABook(); self.tap("Finished it"); self.tap("Add to my stack") }),
+            ("A typed book, reading it now", { self.typeABook(); self.tap("Reading it now") }),
+            ("A typed book, finished", { self.typeABook(); self.tap("Finished it"); self.tap("Add to my stack") }),
+        ]
+        for way in ways {
+            open(step: 11)
+            see("10 of 10 free books used")
+            way.steps()
+            XCTAssertTrue(words("Keep stacking").waitForExistence(timeout: patience), "Book 11 went in for free: \(way.name)")
+            app.terminate()
+        }
+    }
+
+    private func findABook() {
+        tap("Add a book")
+        type("wuthering", in: "Title or author")
+        tap("Cover of Wuthering Heights")
+    }
+
+    private func typeABook() {
+        tap("Add a book")
+        tap("Type it in instead")
+        type("A Room of Ones Own", in: "Title")
+        tap("Next")
     }
 
     @MainActor func testCancellingChangesNothingAndSaysNothing() async throws {

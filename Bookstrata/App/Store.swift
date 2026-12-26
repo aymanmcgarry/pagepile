@@ -147,6 +147,8 @@ final class Store {
         guard let status = try? await product?.subscription?.status.first else { return unlimited ? .renews(nil) : .none }
         let until = (try? status.transaction.payloadValue)?.expirationDate
         switch status.state {
+        // Apple can still say subscribed for a moment after the paid month is over.
+        case .subscribed where (until ?? .distantFuture) <= .now: return .ended
         case .subscribed: return (try? status.renewalInfo.payloadValue)?.willAutoRenew == false ? .ends(until) : .renews(until)
         case .inGracePeriod, .inBillingRetryPeriod: return .paymentProblem
         case let state where state.rawValue == 0: return .none
@@ -154,14 +156,15 @@ final class Store {
         }
     }
 
-    func buy() async -> Outcome {
+    /// `purchase` comes from the screen that asks, so Apple's own sheet opens on top of it.
+    func buy(with purchase: PurchaseAction) async -> Outcome {
         guard !busy else { return .cancelled }
         busy = true
         defer { busy = false }
         await load()
         guard let product else { return .failed }
         do {
-            switch try await product.purchase() {
+            switch try await purchase(product, options: []) {
             case .success(.verified(let transaction)):
                 await transaction.finish()
                 set(true)

@@ -185,6 +185,7 @@ struct PaidView: View {
 struct BuyButtons: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
+    @Environment(\.purchase) private var purchase
     let later: String
     let onBuy: () -> Void
     let onLater: () -> Void
@@ -252,7 +253,7 @@ struct BuyButtons: View {
             managing = true
             return
         }
-        switch await model.store.buy() {
+        switch await model.store.buy(with: purchase) {
         case .bought: onBuy()
         case .cancelled: break
         case .waitingForApproval: model.problem = String(localized: "Waiting for approval. Unlimited turns on by itself once it’s approved.")

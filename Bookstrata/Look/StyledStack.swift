@@ -26,6 +26,8 @@ struct StyledStack: View {
     let bands: [Library.Band]
     let width: CGFloat
     let today: Day
+    /// A small picture has a few books and a fixed height. Drawing it lazily froze the price page on iOS 18.
+    var isPicture = false
     var open: (Book) -> Void = { _ in }
     @ScaledMetric(relativeTo: .headline) private var textScale: CGFloat = 1
 
@@ -33,7 +35,7 @@ struct StyledStack: View {
         switch style {
         case .bookshelf:
             let widths = bands.map { Double(spineWidth($0.book)) }
-            LazyVStack(spacing: 0) {
+            pile {
                 ForEach(shelves(widths: widths, room: Double(width) - 40, gap: 2), id: \.lowerBound) { books in
                     HStack(alignment: .bottom, spacing: 2) {
                         ForEach(bands[books]) { band in pick(band) { spine(band.book) } }
@@ -44,7 +46,7 @@ struct StyledStack: View {
                 }
             }
         default:
-            LazyVStack(spacing: 0) {
+            pile {
                 ForEach(bands) { band in
                     pick(band) {
                         switch style {
@@ -56,6 +58,10 @@ struct StyledStack: View {
             }
             .padding(.top, style == .loosePile ? 24 : 0)
         }
+    }
+
+    @ViewBuilder private func pile(@ViewBuilder _ books: () -> some View) -> some View {
+        if isPicture { VStack(spacing: 0, content: books) } else { LazyVStack(spacing: 0, content: books) }
     }
 
     func pick(_ band: Library.Band, @ViewBuilder _ look: () -> some View) -> some View {

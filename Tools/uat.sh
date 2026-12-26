@@ -84,13 +84,14 @@ duo() {
 }
 
 # walk TEST...
-# On a simulator that was never used, Apple's test App Store can leave the first purchases waiting for good.
-# One purchase and a restart come first. How it went is in the log, but it doesn't count.
-warmup() {
-  xcodebuild test-without-building -project Bookstrata.xcodeproj -scheme Bookstrata -derivedDataPath build -destination "id=$phone" \
-    -parallel-testing-enabled NO -only-testing:BookstrataUITests/MoneyTests/testCancellingKeepsThePaidMonth > warmup.txt 2>&1
-  log "warm-up, not counted: $(grep -E "Test Case.*(passed|failed)" warmup.txt | tail -1)"
-  xcrun simctl shutdown "$phone"; xcrun simctl boot "$phone"; xcrun simctl bootstatus "$phone" -b > /dev/null
+# When the app stands still while it works hard, this writes down what it is doing.
+watch() {
+  local number=0 pid
+  while sleep 15; do
+    pid=$(pgrep -f "Bookstrata.app/Bookstrata" | head -1)
+    [ -n "$pid" ] && [ "$(ps -o %cpu= -p "$pid" | cut -d. -f1 | tr -d ' ')" -gt 85 ] 2>/dev/null && [ $number -lt 12 ] && {
+      number=$((number + 1)); sample "$pid" 2 -file "$out/busy-$number.txt" > /dev/null 2>&1; }
+  done
 }
 
 walk() {
@@ -133,7 +134,13 @@ case $job in
   older) start older "iPhone 16" 18.6 && { pictures older 1 8 9 11 13 16 22 23; drawn older; walk WalkthroughTests; } ;;
   plan)
     # Every purchase check on the oldest iOS.
-    start older "iPhone 16" 18.6 && { warmup; walk MoneyTests; } ;;
+    start older "iPhone 16" 18.6 && {
+      watch & watcher=$!
+      walk MoneyTests
+      kill $watcher
+      xcrun simctl spawn "$phone" log show --last 50m --style compact --predicate 'process == "storekitd" OR (process == "Bookstrata" AND subsystem CONTAINS "storekit")' 2>/dev/null | cut -c1-300 | tail -6000 > "$out/appstore.txt"; }
+    xcrun simctl shutdown all
+    start small "iPhone SE (3rd generation)" 26.2 && walk PageEndTests ;;
   newest)
     start reader27 "iPhone 17" 27 && walk WalkthroughTests MoneyTests ;;
   wide)
