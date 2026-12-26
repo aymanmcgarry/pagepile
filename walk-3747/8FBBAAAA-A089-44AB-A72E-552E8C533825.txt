@@ -1,0 +1,85 @@
+Application, 0x103b71cd0, pid: 14948, label: 'Bookstrata' <App element pid: 14948>
+  Window (Main), 0x103dbed20, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 14948, elementOrHash.elementID: 4343256528.4>
+    Other, 0x103dc25d0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 14948, elementOrHash.elementID: 4343270592.5>
+      Other, 0x103dc26f0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 14948, elementOrHash.elementID: 4343272448.6>
+        Other, 0x103dc2480, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 14948, elementOrHash.elementID: 4345395984.7>
+          Other, 0x103dbbec0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 14948, elementOrHash.elementID: 105553169772416.8>
+            ScrollView, 0x103dc2810, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 14948, elementOrHash.elementID: 4379854848.72>
+              Other, 0x103dc2930, {{0.0, 59.0}, {393.0, 606.7}} <AX element pid: 14948, elementOrHash.elementID: 4346971904.76>
+                StaticText, 0x103dc2a50, {{20.0, 70.0}, {175.3, 34.0}}, label: 'Want to read' <AX element pid: 14948, elementOrHash.elementID: 105553169864960.82>
+                Button, 0x103dc2b70, {{227.0, 65.0}, {94.0, 44.0}}, label: 'My stack' <AX element pid: 14948, elementOrHash.elementID: 105553169864640.83>
+                Button, 0x103dc2c90, {{329.0, 65.0}, {44.0, 44.0}}, identifier: 'magnifyingglass', label: 'Search my books' <AX element pid: 14948, elementOrHash.elementID: 105553169864480.84>
+                StaticText, 0x103dc2db0, {{20.0, 111.0}, {235.7, 19.7}}, label: '3 waiting, 10 of 10 free books used' <AX element pid: 14948, elementOrHash.elementID: 105553169864160.85>
+                Other, 0x103dc2ed0, {{20.0, 158.7}, {353.0, 390.0}} <AX element pid: 14948, elementOrHash.elementID: 105553169868160.86>
+                  Button, 0x103dc2ff0, {{20.0, 158.7}, {264.7, 108.0}}, label: 'Cover of Middlemarch by George Eliot, Middlemarch, George Eliot, 880 pages' <AX element pid: 14948, elementOrHash.elementID: 105553169863200.88>
+                    Other, 0x103dc3110, {{20.0, 158.7}, {72.0, 108.0}}, label: 'Cover of Middlemarch by George Eliot' <AX element pid: 14948, elementOrHash.elementID: 105553169863520.94>
+                      Image, 0x103dc3230, {{20.0, 158.7}, {72.0, 108.0}}, label: 'cover11' <AX element pid: 14948, elementOrHash.elementID: 105553169864320.106>
+                      StaticText, 0x103dc3350, {{25.0, 163.7}, {61.0, 17.3}}, label: 'Middlemarch' <AX element pid: 14948, elementOrHash.elementID: 105553169864000.107>
+                    StaticText, 0x103dc3470, {{108.0, 177.2}, {113.7, 26.3}}, label: 'Middlemarch' <AX element pid: 14948, elementOrHash.elementID: 105553169863680.95>
+                    StaticText, 0x103dc3590, {{108.0, 205.5}, {89.0, 21.0}}, label: 'George Eliot' <AX element pid: 14948, elementOrHash.elementID: 105553169863840.96>
+                    StaticText, 0x103dc36b0, {{108.0, 228.5}, {69.0, 19.7}}, label: '880 pages' <AX element pid: 14948, elementOrHash.elementID: 105553169863360.97>
+                  Button, 0x103dc37d0, {{300.7, 190.7}, {72.3, 44.0}}, label: 'Start Middlemarch' <AX element pid: 14948, elementOrHash.elementID: 105553169865120.89>
+                  Button, 0x103dc38f0, {{20.0, 299.7}, {264.7, 108.0}}, label: 'Cover of Walden by Henry David Thoreau, Walden, Henry David Thoreau, 352 pages' <AX element pid: 14948, elementOrHash.elementID: 105553169866240.90>
+                    Other, 0x103dc3a10, {{20.0, 299.7}, {72.0, 108.0}}, label: 'Cover of Walden by Henry David Thoreau' <AX element pid: 14948, elementOrHash.elementID: 105553169865600.98>
+                      Image, 0x103dc3b30, {{20.0, 299.7}, {72.0, 108.0}}, label: 'cover12' <AX element pid: 14948, elementOrHash.elementID: 105553169865280.108>
+                      StaticText, 0x103dc3c50, {{25.0, 304.7}, {39.7, 16.7}}, label: 'Walden' <AX element pid: 14948, elementOrHash.elementID: 105553169865440.109>
+                    StaticText, 0x103dc3d70, {{108.0, 318.2}, {66.0, 26.3}}, label: 'Walden' <AX element pid: 14948, elementOrHash.elementID: 105553169865760.99>
+                    StaticText, 0x103dc3e90, {{108.0, 346.5}, {152.3, 21.0}}, label: 'Henry David Thoreau' <AX element pid: 14948, elementOrHash.elementID: 105553169865920.100>
+                    StaticText, 0x103dc3fb0, {{108.0, 369.5}, {69.0, 19.7}}, label: '352 pages' <AX element pid: 14948, elementOrHash.elementID: 105553169866080.101>
+                  Button, 0x103dc40d0, {{300.7, 331.7}, {72.3, 44.0}}, label: 'Start Walden' <AX element pid: 14948, elementOrHash.elementID: 105553169866560.91>
+                  Button, 0x103dc41f0, {{20.0, 440.7}, {264.7, 108.0}}, label: 'Cover of The Odyssey by Homer, The Odyssey, Homer, 541 pages' <AX element pid: 14948, elementOrHash.elementID: 105553169867680.92>
+                    Other, 0x103dc4310, {{20.0, 440.7}, {72.0, 108.0}}, label: 'Cover of The Odyssey by Homer' <AX element pid: 14948, elementOrHash.elementID: 105553169867040.102>
+                      Image, 0x103dc4430, {{20.0, 440.7}, {72.0, 108.0}}, label: 'cover13' <AX element pid: 14948, elementOrHash.elementID: 105553169866720.110>
+                      StaticText, 0x103dc4550, {{25.0, 445.7}, {62.0, 24.0}}, label: 'The Odyssey' <AX element pid: 14948, elementOrHash.elementID: 105553169866880.111>
+                    StaticText, 0x103dc4670, {{108.0, 459.2}, {110.7, 26.3}}, label: 'The Odyssey' <AX element pid: 14948, elementOrHash.elementID: 105553169867200.103>
+                    StaticText, 0x103dc4790, {{108.0, 487.5}, {49.0, 21.0}}, label: 'Homer' <AX element pid: 14948, elementOrHash.elementID: 105553169867360.104>
+                    StaticText, 0x103dc48b0, {{108.0, 510.5}, {69.0, 19.7}}, label: '541 pages' <AX element pid: 14948, elementOrHash.elementID: 105553169867520.105>
+                  Button, 0x103dc49d0, {{300.7, 472.7}, {72.3, 44.0}}, label: 'Start The Odyssey' <AX element pid: 14948, elementOrHash.elementID: 105553169868000.93>
+              Other, 0x103dc4af0, {{360.0, 49.0}, {30.0, 753.7}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 14948, elementOrHash.elementID: 4345776384.77>
+                Other, 0x103dc4c10, {{387.0, 204.3}, {3.0, 595.3}} <AX element pid: 14948, elementOrHash.elementID: 4345776816.87>
+              Other, 0x103dc4d30, {{360.0, 49.0}, {30.0, 753.7}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 14948, elementOrHash.elementID: 4345776384.77>
+                Other, 0x103dc4e50, {{387.0, 204.3}, {3.0, 595.3}} <AX element pid: 14948, elementOrHash.elementID: 4345776816.87>
+            Button, 0x103dc4f70, {{24.0, 756.0}, {92.0, 54.0}}, label: 'Books', Selected <AX element pid: 14948, elementOrHash.elementID: 105553169869600.73>
+              Image, 0x103dc5090, {{58.0, 764.3}, {24.0, 21.0}}, identifier: 'books.vertical.fill', label: 'Bookshelf' <AX element pid: 14948, elementOrHash.elementID: 105553169869280.78>
+              StaticText, 0x103dc51b0, {{54.7, 789.0}, {30.7, 14.3}}, label: 'Books' <AX element pid: 14948, elementOrHash.elementID: 105553169869440.79>
+            Button, 0x103dc52d0, {{116.0, 756.0}, {92.0, 54.0}}, label: 'Year' <AX element pid: 14948, elementOrHash.elementID: 105553169870080.74>
+              Image, 0x103dc53f0, {{149.7, 766.0}, {24.7, 17.7}}, identifier: 'chart.bar.fill', label: 'Chart Column' <AX element pid: 14948, elementOrHash.elementID: 105553169869760.80>
+              StaticText, 0x103dc5510, {{150.7, 787.3}, {22.7, 14.3}}, label: 'Year' <AX element pid: 14948, elementOrHash.elementID: 105553169869920.81>
+            Button, 0x103dc5630, {{311.0, 752.0}, {62.0, 62.0}}, identifier: 'plus', label: 'Add a book' <AX element pid: 14948, elementOrHash.elementID: 105553169870240.75>
+    Other, 0x103dc5750, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 14948, elementOrHash.elementID: 4343541664.112>
+      Other, 0x103dc5870, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 14948, elementOrHash.elementID: 4347140304.113>
+        Other, 0x103dc5990, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 14948, elementOrHash.elementID: 105553169850976.114>
+          ScrollView, 0x103dc5ab0, {{0.0, 0.0}, {393.0, 581.3}} <AX element pid: 14948, elementOrHash.elementID: 4362480640.115>
+            Other, 0x103dc5bd0, {{0.0, 59.0}, {393.0, 479.7}} <AX element pid: 14948, elementOrHash.elementID: 4343589456.123>
+              StaticText, 0x103dc5cf0, {{20.0, 71.0}, {176.3, 32.0}}, label: 'Keep stacking' <AX element pid: 14948, elementOrHash.elementID: 105553169765696.127>
+              Button, 0x103dc5e10, {{329.0, 71.0}, {44.0, 44.0}}, identifier: 'xmark', label: 'Close' <AX element pid: 14948, elementOrHash.elementID: 105553169769376.128>
+              StaticText, 0x103dc5f30, {{20.0, 105.0}, {206.3, 21.0}}, label: 'Your 10 free books are used.' <AX element pid: 14948, elementOrHash.elementID: 105553169765216.129>
+              StaticText, 0x103dc6050, {{20.0, 138.0}, {353.0, 54.0}}, label: 'The Odyssey, Book 11' <AX element pid: 14948, elementOrHash.elementID: 105553169766816.130>
+                StaticText, 0x103dc6170, {{34.0, 153.5}, {144.0, 23.0}}, label: 'The Odyssey' <AX element pid: 14948, elementOrHash.elementID: 105553169771776.135>
+                StaticText, 0x103dc6290, {{303.3, 155.2}, {55.7, 19.7}}, label: 'Book 11' <AX element pid: 14948, elementOrHash.elementID: 105553169772096.136>
+              StaticText, 0x103dc63b0, {{20.0, 348.0}, {304.3, 44.0}}, label: 'No limit on books, Read or finished, as many as you like' <AX element pid: 14948, elementOrHash.elementID: 105553169856416.131>
+                Image, 0x103dc64d0, {{20.0, 348.0}, {44.0, 44.0}}, identifier: 'infinity', label: 'infinity' <AX element pid: 14948, elementOrHash.elementID: 105553169857376.137>
+                StaticText, 0x103dc65f0, {{78.0, 348.4}, {131.0, 22.3}}, label: 'No limit on books' <AX element pid: 14948, elementOrHash.elementID: 105553169857216.138>
+                StaticText, 0x103dc6710, {{78.0, 371.7}, {246.3, 19.7}}, label: 'Read or finished, as many as you like' <AX element pid: 14948, elementOrHash.elementID: 105553169856576.139>
+              StaticText, 0x103dc6830, {{20.0, 403.9}, {350.3, 62.7}}, label: 'A new stack style every month, Bookshelf is the newest. The next comes in an app update' <AX element pid: 14948, elementOrHash.elementID: 105553169855296.132>
+                Image, 0x103dc6950, {{20.0, 413.3}, {44.0, 44.0}}, identifier: 'square.stack.3d.up.fill', label: 'Hdr' <AX element pid: 14948, elementOrHash.elementID: 105553169856256.140>
+                StaticText, 0x103dc6a70, {{78.0, 403.9}, {231.3, 22.3}}, label: 'A new stack style every month' <AX element pid: 14948, elementOrHash.elementID: 105553169856096.141>
+                StaticText, 0x103dc6b90, {{78.0, 427.2}, {292.3, 39.3}}, label: 'Bookshelf is the newest. The next comes in an app update' <AX element pid: 14948, elementOrHash.elementID: 105553169855456.142>
+              StaticText, 0x103dc6cb0, {{20.0, 478.7}, {344.3, 44.0}}, label: 'Your month in books, A page to share, made from what you read' <AX element pid: 14948, elementOrHash.elementID: 105553169854176.133>
+                Image, 0x103dc6dd0, {{20.0, 478.7}, {44.0, 44.0}}, identifier: 'calendar', label: 'Calendar' <AX element pid: 14948, elementOrHash.elementID: 105553169855136.143>
+                StaticText, 0x103dc6ef0, {{78.0, 479.1}, {155.3, 22.3}}, label: 'Your month in books' <AX element pid: 14948, elementOrHash.elementID: 105553169854976.144>
+                StaticText, 0x103dc7010, {{78.0, 502.4}, {286.3, 19.7}}, label: 'A page to share, made from what you read' <AX element pid: 14948, elementOrHash.elementID: 105553169854336.145>
+            Other, 0x103dc7130, {{360.0, 49.0}, {30.0, 532.3}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 14948, elementOrHash.elementID: 4343476816.124>
+              Other, 0x103dc7250, {{387.0, 137.0}, {3.0, 483.7}} <AX element pid: 14948, elementOrHash.elementID: 4343598176.134>
+            Other, 0x103dc7370, {{360.0, 49.0}, {30.0, 532.3}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 14948, elementOrHash.elementID: 4343476816.124>
+              Other, 0x103dc7490, {{387.0, 137.0}, {3.0, 483.7}} <AX element pid: 14948, elementOrHash.elementID: 4343598176.134>
+          StaticText, 0x103dc75b0, {{20.0, 593.3}, {160.3, 40.3}}, label: '$4.99, a month' <AX element pid: 14948, elementOrHash.elementID: 105553169853056.116>
+            StaticText, 0x103dc76d0, {{20.0, 593.3}, {85.3, 40.3}}, label: '$4.99' <AX element pid: 14948, elementOrHash.elementID: 105553169853856.125>
+            StaticText, 0x103dc77f0, {{113.3, 608.7}, {67.0, 23.7}}, label: 'a month' <AX element pid: 14948, elementOrHash.elementID: 105553169853216.126>
+          StaticText, 0x103dc7910, {{20.0, 635.7}, {303.0, 18.3}}, label: 'Unlimited. Renews every month until you cancel.' <AX element pid: 14948, elementOrHash.elementID: 105553169852896.117>
+          Button, 0x103dc7a30, {{20.0, 664.0}, {353.0, 58.0}}, value: 1, Disabled <AX element pid: 14948, elementOrHash.elementID: 105553169872320.146>
+            ActivityIndicator, 0x103dc7b50, {{186.7, 683.0}, {20.0, 20.0}}, value: 1 <AX element pid: 14948, elementOrHash.elementID: 4345591104.147>
+          Button, 0x103dc7c70, {{104.3, 722.0}, {184.3, 48.0}}, label: 'Not now, keep my 10 free' <AX element pid: 14948, elementOrHash.elementID: 105553169852096.119>
+          Button, 0x103dc7d90, {{85.0, 770.0}, {103.0, 48.0}}, label: 'Restore purchase' <AX element pid: 14948, elementOrHash.elementID: 105553169851936.120>
+          Button, 0x103dc7eb0, {{208.0, 770.0}, {36.3, 48.0}}, label: 'Terms' <AX element pid: 14948, elementOrHash.elementID: 105553169851776.121>
+          Button, 0x103dc7fd0, {{264.3, 770.0}, {44.0, 48.0}}, label: 'Privacy' <AX element pid: 14948, elementOrHash.elementID: 105553169851616.122>
