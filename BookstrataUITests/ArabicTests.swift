@@ -211,4 +211,117 @@ final class ArabicTests: ReaderTest {
         problems.removeAll { $0.contains("other digits") || $0.contains("US") }
         finish()
     }
+
+    // MARK: Payment trouble
+
+    private static let plan = "app.bookstrata.books.unlimited.monthly"
+
+    private func pretendStore() throws -> SKTestSession {
+        let store = try SKTestSession(configurationFileNamed: "Bookstrata")
+        store.resetToDefaultState()
+        store.clearTransactions()
+        store.disableDialogs = true
+        addTeardownBlock { store.clearTransactions(); store.resetToDefaultState() }
+        return store
+    }
+
+    private func openThePricePage() {
+        open(step: 11, Array(inArabic.dropLast(2)))
+        tap("للقراءة لاحقًا")
+        tap("بدء")
+        see("واصل بناء رصّتك")
+    }
+
+    private func buyAndGoToTheStack() {
+        openThePricePage()
+        tap("اشتراك مقابل")
+        see("تمت إضافة")
+        tap("بدء القراءة")
+        tap("رصّتي")
+    }
+
+    private func openSettings() {
+        tap("السنة")
+        tap("الإعدادات")
+    }
+
+    /// The price is Apple's, in its own letters.
+    private func finishWithAPrice() {
+        problems.removeAll { $0.contains("other digits") || $0.contains("US") }
+        finish()
+    }
+
+    @MainActor func testNoAnswerFromTheAppStoreInArabic() async throws {
+        let store = try pretendStore()
+        try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
+        openThePricePage()
+        see("لا يمكن الوصول إلى App Store الآن")
+        check("no App Store", close: false)
+        try await store.setSimulatedError(nil, forAPI: .loadProducts)
+        tap("المحاولة مرة أخرى")
+        see("اشتراك مقابل")
+        try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .purchase)
+        tap("اشتراك مقابل")
+        see("لم يُخصم أي مبلغ")
+        check("failed payment", close: false)
+        answer("موافق")
+        tap("استعادة الشراء")
+        see("لم نعثر على خطة فعالة")
+        check("nothing to restore", close: false)
+        finishWithAPrice()
+    }
+
+    func testAskingAParentInArabic() throws {
+        let store = try pretendStore()
+        store.askToBuyEnabled = true
+        openThePricePage()
+        tap("اشتراك مقابل")
+        see("في انتظار الموافقة")
+        check("waiting for a parent", close: false)
+        finishWithAPrice()
+    }
+
+    func testAPaymentThatFailsLaterInArabic() throws {
+        let store = try pretendStore()
+        store.shouldEnterBillingRetryOnRenewal = true
+        buyAndGoToTheStack()
+        try store.forceRenewalOfSubscription(productIdentifier: Self.plan)
+        see("استخدمت كتبك المجانية العشرة")
+        openSettings()
+        see("تعذّر على Apple تحصيل آخر دفعة")
+        check("settings, payment trouble")
+        tap("رجوع")
+        tap("الكتب")
+        tap("للقراءة لاحقًا")
+        tap("بدء")
+        see("تحديث طريقة الدفع")
+        check("price page, payment trouble", close: false)
+        finishWithAPrice()
+    }
+
+    func testTheGraceDaysInArabic() throws {
+        let store = try pretendStore()
+        store.billingGracePeriodIsEnabled = true
+        store.shouldEnterBillingRetryOnRenewal = true
+        buyAndGoToTheStack()
+        try store.forceRenewalOfSubscription(productIdentifier: Self.plan)
+        openSettings()
+        see("تعذّر على Apple تحصيل آخر دفعة")
+        check("settings, grace days")
+        finishWithAPrice()
+    }
+
+    func testAPlanThatIsCancelledThenEndsInArabic() throws {
+        let store = try pretendStore()
+        store.timeRate = .oneRenewalEveryThirtySeconds
+        buyAndGoToTheStack()
+        openSettings()
+        let paid = try XCTUnwrap(store.allTransactions().max { ($0.expirationDate ?? .distantPast) < ($1.expirationDate ?? .distantPast) })
+        try store.disableAutoRenewForTransaction(identifier: paid.identifier)
+        see("أُلغي الاشتراك")
+        check("settings, cancelled")
+        XCTAssertTrue(words("انتهت خطتك").waitForExistence(timeout: 90), "The app still thinks the plan is on")
+        check("settings, plan ended")
+        finishWithAPrice()
+    }
 }
