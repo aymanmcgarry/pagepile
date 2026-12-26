@@ -321,7 +321,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أُضيف ⁨%@⁩."
+            "value": "تمت إضافة ⁨%@⁩."
           }
         }
       }
@@ -6920,7 +6920,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أُضيف كل شيء."
+            "value": "تمت إضافة كل شيء."
           }
         }
       }

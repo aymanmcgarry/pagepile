@@ -25,7 +25,8 @@ final class ArabicTests: ReaderTest {
             pieces.append(next)
             left += next.children
         }
-        for piece in pieces where [.staticText, .button, .textField, .switch, .image].contains(piece.elementType) && !piece.label.isEmpty {
+        // Pictures are left out: they are listed by file name, which nobody sees or hears.
+        for piece in pieces where [.staticText, .button, .textField, .switch].contains(piece.elementType) && !piece.label.isEmpty {
             var words = piece.label
             for name in ArabicTests.allowed { words = words.replacingOccurrences(of: name, with: "") }
             if !englishBooks, words.range(of: "[A-Za-z]{2,}", options: .regularExpression) != nil { problems.append("\(name): English left in '\(piece.label)'") }
@@ -33,6 +34,8 @@ final class ArabicTests: ReaderTest {
             if piece.elementType == .staticText, piece.frame.width > 0, piece.frame.minX < screen.minX - 1 || piece.frame.maxX > screen.maxX + 1 { problems.append("\(name): outside the screen '\(piece.label)' \(piece.frame)") }
             if close, piece.elementType == .button, ["رجوع", "إغلاق"].contains(piece.label), piece.frame.midX < screen.midX { problems.append("\(name): '\(piece.label)' is still on the left") }
         }
+        // Apple's check changes the letter size, and that crashes Apple's own question box when it is written from right to left.
+        if app.alerts.firstMatch.exists { return }
         try? app.performAccessibilityAudit(for: .textClipped) { issue in
             // A long book title may end in dots. A sentence of ours may not.
             print("NOTE ar \(name): \(issue.compactDescription) | \(issue.element?.label ?? "")")
@@ -194,9 +197,10 @@ final class ArabicTests: ReaderTest {
         tap("بدء")
         see("واصل بناء رصّتك")
         see("يتجدد كل شهر حتى تلغيه")
-        check("price page")
+        // Here the close button is at the end of the title's line, so left is right.
+        check("price page", close: false)
         tap("اشتراك مقابل")
-        see("أُضيف")
+        see("تمت إضافة")
         check("bought")
         app.terminate()
         open(step: 20, real)
