@@ -2,6 +2,7 @@ import Foundation
 import Observation
 import BookstrataCore
 import StoreKit
+import SwiftUI
 
 /// The one plan in the app: Bookstrata Unlimited, paid monthly.
 @MainActor @Observable
