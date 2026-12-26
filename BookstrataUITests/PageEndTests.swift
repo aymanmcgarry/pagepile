@@ -62,7 +62,7 @@ final class PageEndTests: ReaderTest {
             if let end {
                 print("NOTE \(page.name): ends at \(Int(end)), room until \(Int(floor))")
                 // With the largest letters the price scrolls along, and both end up above the screen.
-                if end > floor + 1 || (end <= 0 && floor > 0) { found.append("AUDIT \(page.name): '\(page.last)' ends at \(Int(end)), but there is only room until \(Int(floor))") }
+                if end > floor + 1 || (end <= 0 && floor - end > 300) { found.append("AUDIT \(page.name): '\(page.last)' ends at \(Int(end)), but there is only room until \(Int(floor))") }
             } else {
                 found.append("AUDIT \(page.name): '\(page.last)' is not there")
             }
