@@ -1,0 +1,234 @@
+Xcode 26.2
+Build version 17C52
+code: 6881f17
+iOS here: iOS 18.5 iOS 18.6 iOS 26.0 iOS 26.1 iOS 26.2 
+   |                                `- warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks/StoreKitTest.framework/Headers/SKTestTransaction.h:34:32: warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/MoneyTests.swift:126:19: warning: 'buyProduct(productIdentifier:)' was deprecated in iOS 17.0: Use the Swift API: SKTestSession.buyProduct(identifier:, options:)
+iPhone 17, com.apple.CoreSimulator.SimRuntime.iOS-26-2
+Wrote screenshot to: out/ar-1.jpg
+Wrote screenshot to: out/ar-2.jpg
+Wrote screenshot to: out/ar-5.jpg
+Wrote screenshot to: out/ar-6.jpg
+Wrote screenshot to: out/ar-7.jpg
+Wrote screenshot to: out/ar-8.jpg
+Wrote screenshot to: out/ar-9.jpg
+Wrote screenshot to: out/ar-10.jpg
+Wrote screenshot to: out/ar-11.jpg
+Wrote screenshot to: out/ar-12.jpg
+Wrote screenshot to: out/ar-13.jpg
+Wrote screenshot to: out/ar-14.jpg
+Wrote screenshot to: out/ar-15.jpg
+Wrote screenshot to: out/ar-16.jpg
+Wrote screenshot to: out/ar-17.jpg
+Wrote screenshot to: out/ar-18.jpg
+Wrote screenshot to: out/ar-19.jpg
+Wrote screenshot to: out/ar-20.jpg
+Wrote screenshot to: out/ar-21.jpg
+Wrote screenshot to: out/ar-22.jpg
+Wrote screenshot to: out/ar-23.jpg
+Wrote screenshot to: out/ar-24.jpg
+Wrote screenshot to: out/ar-25.jpg
+Wrote screenshot to: out/ar-26.jpg
+Wrote screenshot to: out/ar-4.jpg
+Wrote screenshot to: out/ar-3.jpg
+** TEST EXECUTE FAILED **
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/ArabicTests.swift:45: error: -[BookstrataUITests.ArabicTests testBuyingInArabic] : XCTAssertTrue failed - 3 problems, listed as AUDIT in the log
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/ArabicTests.swift:45: error: -[BookstrataUITests.ArabicTests testEveryStepInArabic] : XCTAssertTrue failed - 42 problems, listed as AUDIT in the log
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/ArabicTests.swift:50: error: -[BookstrataUITests.ArabicTests testSettingsInArabic] : XCTAssertTrue failed - No answer إلغاء
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/ArabicTests.swift:94: error: -[BookstrataUITests.ArabicTests testFirstBookInArabic] : Failed to get matching snapshot: Lost connection to the application (pid 42899). (Underlying Error: تعذر الاتصال مع تطبيق المساعد. حاول العملية مرة أخرى. إذا فشلت، قم بالإنهاء ثم إعادة تشغيل التطبيق وحاول مرة أخرى. The connection to service created from an endpoint was invalidated: Failed to check-in, peer may have been unloaded: mach_error=10000003.)
+AUDIT ar price page: 'إغلاق' is still on the left
+AUDIT ar price page: English left in '‏Hdr'
+AUDIT ar price page: English left in 'infinity'
+AUDIT ar step 10: English left in 'cover2'
+AUDIT ar step 10: other digits in 'cover2'
+AUDIT ar step 11: English left in 'cover0'
+AUDIT ar step 11: other digits in 'cover0'
+AUDIT ar step 12: English left in 'cover7'
+AUDIT ar step 12: other digits in 'cover7'
+AUDIT ar step 15: English left in 'cover11'
+AUDIT ar step 15: English left in 'cover12'
+AUDIT ar step 15: English left in 'cover13'
+AUDIT ar step 15: other digits in 'cover11'
+AUDIT ar step 15: other digits in 'cover12'
+AUDIT ar step 15: other digits in 'cover13'
+AUDIT ar step 23: English left in 'cover1'
+AUDIT ar step 23: English left in 'cover11'
+AUDIT ar step 23: English left in 'cover12'
+AUDIT ar step 23: English left in 'cover13'
+AUDIT ar step 23: other digits in 'cover1'
+AUDIT ar step 23: other digits in 'cover11'
+AUDIT ar step 23: other digits in 'cover12'
+AUDIT ar step 23: other digits in 'cover13'
+AUDIT ar step 24: English left in 'cover7'
+AUDIT ar step 24: other digits in 'cover7'
+AUDIT ar step 25: English left in 'cover0'
+AUDIT ar step 25: other digits in 'cover0'
+AUDIT ar step 26: English left in 'cover2'
+AUDIT ar step 26: other digits in 'cover2'
+AUDIT ar step 3: English left in 'barcode'
+AUDIT ar step 4: English left in 'barcode'
+AUDIT ar step 5: English left in 'barcode'
+AUDIT ar step 6: English left in 'cover1'
+AUDIT ar step 6: other digits in 'cover1'
+AUDIT ar step 7: English left in 'cover2'
+AUDIT ar step 7: other digits in 'cover2'
+AUDIT ar step 8: English left in 'cover2'
+AUDIT ar step 8: other digits in 'cover2'
+AUDIT ar step 9: English left in 'arrow.left.arrow.right'
+AUDIT ar step 9: English left in 'cover2'
+AUDIT ar step 9: other digits in 'cover2'
+AUDIT ar style bookshelf: English left in 'cover0'
+AUDIT ar style bookshelf: other digits in 'cover0'
+AUDIT ar style loosePile: English left in 'cover0'
+AUDIT ar style loosePile: other digits in 'cover0'
+NOTE ar bought: Text clipped | الأجنحة المتكسرة
+NOTE ar empty search: Text clipped | العنوان أو المؤلف
+NOTE ar one book: Text clipped | ألف ليلة وليلة
+NOTE ar settings, backup, lower: Text clipped | النسخ الاحتياطي لكتبي
+NOTE ar settings, backup, lower: Text clipped | فتح نسخة محفوظة
+NOTE ar settings, backup: Text clipped | النسخ الاحتياطي لكتبي
+NOTE ar settings, backup: Text clipped | فتح نسخة محفوظة
+NOTE ar step 10: Text clipped | طوق الحمامة
+NOTE ar step 10: Text clipped | ‏⁨طوق الحمامة⁩، ⁨٤٣٢ صفحة⁩
+NOTE ar step 11: Text clipped | Treasure Island
+NOTE ar step 12: Text clipped | ألف ليلة وليلة
+NOTE ar step 12: Text clipped | الليلة الأولى أجملها. أعيد قراءته في الصيف.
+NOTE ar step 13: Text clipped | المقدمة
+NOTE ar step 13: Text clipped | رسالة الغفران
+NOTE ar step 13: Text clipped | طوق الحمامة
+NOTE ar step 13: Text clipped | كليلة ودمنة
+NOTE ar step 13: Text clipped | ألف ليلة وليلة
+NOTE ar step 13: Text clipped | حي بن يقظان
+NOTE ar step 13: Text clipped | ‏⁨٣٬٠٢٤ صفحة⁩، ⁨بمعدل ٣٣٦ للكتاب⁩
+NOTE ar step 13: Text clipped | الهدف: ⁨⁨١٢ كتابًا⁩⁩
+NOTE ar step 13: Text clipped | Treasure Island
+NOTE ar step 14: Text clipped | البخلاء
+NOTE ar step 14: Text clipped | المقدمة
+NOTE ar step 14: Text clipped | رسالة الغفران
+NOTE ar step 14: Text clipped | طوق الحمامة
+NOTE ar step 14: Text clipped | كليلة ودمنة
+NOTE ar step 14: Text clipped | من الكتب
+NOTE ar step 14: Text clipped | ٣٬٠٢٤ صفحة
+NOTE ar step 14: Text clipped | ألف ليلة وليلة
+NOTE ar step 14: Text clipped | حي بن يقظان
+NOTE ar step 14: Text clipped | عامي ⁨⁨٢٠٢٦⁩⁩ في كتب
+NOTE ar step 14: Text clipped | Bookstrata
+NOTE ar step 14: Text clipped | Dracula
+NOTE ar step 14: Text clipped | Treasure Island
+NOTE ar step 15: Text clipped | الأجنحة المتكسرة
+NOTE ar step 15: Text clipped | رحلة ابن بطوطة
+NOTE ar step 15: Text clipped | ‏⁨٣ كتب في الانتظار⁩
+NOTE ar step 16: Text clipped | رحلة ابن بطوطة
+NOTE ar step 17: Text clipped | رحلة ابن بطوطة
+NOTE ar step 19: Text clipped | ما وجدناه: ⁨⁨١٤٣ كتابًا⁩⁩
+NOTE ar step 2: Text clipped | العنوان أو المؤلف
+NOTE ar step 2: Text clipped | ‏⁨Antoine de Saint-Exupéry⁩، ⁨١٠٩ صفحات⁩
+NOTE ar step 2: Text clipped | Harry Potter and the Prisoner of Azkaban
+NOTE ar step 2: Text clipped | ‏⁨Holly Black⁩، ⁨٤٠٠ صفحة⁩
+NOTE ar step 2: Text clipped | ‏⁨J. K. Rowling⁩، ⁨٤٣٥ صفحة⁩
+NOTE ar step 2: Text clipped | ‏⁨Jane Austen⁩، ⁨٣٥٠ صفحة⁩
+NOTE ar step 2: Text clipped | Le Petit Prince
+NOTE ar step 2: Text clipped | Pride and Prejudice
+NOTE ar step 2: Text clipped | The Cruel Prince
+NOTE ar step 21: Text clipped | كتاب رقم 1907
+NOTE ar step 21: Text clipped | كتاب رقم 1919
+NOTE ar step 21: Text clipped | كتاب رقم 1930
+NOTE ar step 21: Text clipped | كتاب رقم 1931
+NOTE ar step 21: Text clipped | كتاب رقم 1943
+NOTE ar step 21: Text clipped | كتاب رقم 1954
+NOTE ar step 21: Text clipped | كتاب رقم 1955
+NOTE ar step 21: Text clipped | كتاب رقم 1967
+NOTE ar step 21: Text clipped | كتاب رقم 1978
+NOTE ar step 21: Text clipped | كتاب رقم 1979
+NOTE ar step 21: Text clipped | كتاب رقم 1991
+NOTE ar step 23: Text clipped | الأطول
+NOTE ar step 23: Text clipped | ١٬٨٩١
+NOTE ar step 23: Text clipped | ٤٫٢
+NOTE ar step 23: Text clipped | الأجنحة المتكسرة
+NOTE ar step 23: Text clipped | الأحب إليك
+NOTE ar step 23: Text clipped | من الصفحات
+NOTE ar step 23: Text clipped | من الكتب
+NOTE ar step 23: Text clipped | من النجوم
+NOTE ar step 23: Text clipped | ⁨٢٠٢٦⁩ في كتب
+NOTE ar step 23: Text clipped | ‏⁨الأجنحة المتكسرة⁩، ⁨٨٨٠ صفحة⁩
+NOTE ar step 23: Text clipped | Bookstrata
+NOTE ar step 24: Text clipped | ٤٧٤
+NOTE ar step 24: Text clipped | الأحب إليك
+NOTE ar step 24: Text clipped | حكايات شعبية
+NOTE ar step 24: Text clipped | مدة القراءة
+NOTE ar step 24: Text clipped | من الصفحات
+NOTE ar step 24: Text clipped | من الكتب
+NOTE ar step 24: Text clipped | من النجوم
+NOTE ar step 24: Text clipped | ٢٣ يومًا
+NOTE ar step 24: Text clipped | ألف ليلة وليلة
+NOTE ar step 24: Text clipped | ⁨٢٠٢٦⁩ في كتب
+NOTE ar step 24: Text clipped | Bookstrata
+NOTE ar step 25: Text clipped | الأجنحة المتكسرة
+NOTE ar step 25: Text clipped | رحلة ابن بطوطة
+NOTE ar step 25: Text clipped | Treasure Island
+NOTE ar step 26: Text clipped | صفحة ٦٤
+NOTE ar step 6: Text clipped | طوق الحمامة
+NOTE ar step 7: Text clipped | طوق الحمامة
+NOTE ar step 8: Text clipped | طوق الحمامة
+NOTE ar style bookshelf: Text clipped | المقدمة
+NOTE ar style bookshelf: Text clipped | رسالة الغفران
+NOTE ar style bookshelf: Text clipped | طوق الحمامة
+NOTE ar style bookshelf: Text clipped | كليلة ودمنة
+NOTE ar style bookshelf: Text clipped | ألف ليلة وليلة
+NOTE ar style bookshelf: Text clipped | حي بن يقظان
+NOTE ar style bookshelf: Text clipped | Treasure Island
+NOTE ar where it goes: Text clipped | ألف ليلة وليلة
+Test Case '-[BookstrataUITests.ArabicTests testBuyingInArabic]' failed (39.029 seconds).
+Test Case '-[BookstrataUITests.ArabicTests testEveryStepInArabic]' failed (295.110 seconds).
+Test Case '-[BookstrataUITests.ArabicTests testFirstBookInArabic]' failed (70.096 seconds).
+Test Case '-[BookstrataUITests.ArabicTests testSettingsInArabic]' failed (132.217 seconds).
+Wrote screenshot to: out/ar-AE-1.jpg
+Wrote screenshot to: out/ar-AE-9.jpg
+Wrote screenshot to: out/ar-AE-11.jpg
+Wrote screenshot to: out/ar-AE-13.jpg
+Wrote screenshot to: out/ar-AE-16.jpg
+Wrote screenshot to: out/ar-AE-20.jpg
+Wrote screenshot to: out/ar-AE-26.jpg
+iPhone SE (3rd generation), com.apple.CoreSimulator.SimRuntime.iOS-26-2
+Wrote screenshot to: out/ar-small-1.jpg
+Wrote screenshot to: out/ar-small-2.jpg
+Wrote screenshot to: out/ar-small-5.jpg
+Wrote screenshot to: out/ar-small-6.jpg
+Wrote screenshot to: out/ar-small-7.jpg
+Wrote screenshot to: out/ar-small-8.jpg
+Wrote screenshot to: out/ar-small-9.jpg
+Wrote screenshot to: out/ar-small-10.jpg
+Wrote screenshot to: out/ar-small-11.jpg
+Wrote screenshot to: out/ar-small-12.jpg
+Wrote screenshot to: out/ar-small-13.jpg
+Wrote screenshot to: out/ar-small-14.jpg
+Wrote screenshot to: out/ar-small-15.jpg
+Wrote screenshot to: out/ar-small-16.jpg
+Wrote screenshot to: out/ar-small-17.jpg
+Wrote screenshot to: out/ar-small-18.jpg
+Wrote screenshot to: out/ar-small-19.jpg
+Wrote screenshot to: out/ar-small-20.jpg
+Wrote screenshot to: out/ar-small-21.jpg
+Wrote screenshot to: out/ar-small-22.jpg
+Wrote screenshot to: out/ar-small-23.jpg
+Wrote screenshot to: out/ar-small-24.jpg
+Wrote screenshot to: out/ar-small-25.jpg
+Wrote screenshot to: out/ar-small-26.jpg
+Wrote screenshot to: out/ar-small-4.jpg
+Wrote screenshot to: out/ar-small-3.jpg
+Wrote screenshot to: out/ar-hugetext-1.jpg
+Wrote screenshot to: out/ar-hugetext-2.jpg
+Wrote screenshot to: out/ar-hugetext-7.jpg
+Wrote screenshot to: out/ar-hugetext-8.jpg
+Wrote screenshot to: out/ar-hugetext-9.jpg
+Wrote screenshot to: out/ar-hugetext-10.jpg
+Wrote screenshot to: out/ar-hugetext-11.jpg
+Wrote screenshot to: out/ar-hugetext-12.jpg
+Wrote screenshot to: out/ar-hugetext-13.jpg
+Wrote screenshot to: out/ar-hugetext-15.jpg
+Wrote screenshot to: out/ar-hugetext-16.jpg
+Wrote screenshot to: out/ar-hugetext-20.jpg
+Wrote screenshot to: out/ar-hugetext-23.jpg
+Wrote screenshot to: out/ar-hugetext-26.jpg
+finished arabic, problems: 1

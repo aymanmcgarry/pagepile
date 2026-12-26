@@ -1,0 +1,1 @@
+Failed to get matching snapshot: Lost connection to the application (pid 42899). (Underlying Error: تعذر الاتصال مع تطبيق المساعد. حاول العملية مرة أخرى. إذا فشلت، قم بالإنهاء ثم إعادة تشغيل التطبيق وحاول مرة أخرى. The connection to service created from an endpoint was invalidated: Failed to check-in, peer may have been unloaded: mach_error=10000003.)
