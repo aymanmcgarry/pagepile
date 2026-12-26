@@ -111,7 +111,7 @@ case $job in
   # The same for iOS 27, which needs the newer Mac.
   failed27)
     start reader27 "iPhone 17" 27 && walk MoneyTests ;;
-  current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; walk WalkthroughTests MoneyTests; } ;;
+  current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; walk WalkthroughTests MoneyTests PageEndTests; } ;;
   small)
     start small "iPhone SE (3rd generation)" 26.2 && {
       pictures small $every
@@ -120,7 +120,7 @@ case $job in
       pictures small-hugetext 1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 23 25 26
       drawn small-hugetext
       xcrun simctl ui "$phone" content_size large
-      walk AccessibilityTests; } ;;
+      walk AccessibilityTests PageEndTests; } ;;
   older) start older "iPhone 16" 18.6 && { pictures older 1 8 9 11 13 16 22 23; drawn older; walk WalkthroughTests; } ;;
   plan)
     # What a change to the plan or to the delete questions can break, on the phones where it was not tried yet.
@@ -128,7 +128,10 @@ case $job in
     xcrun simctl shutdown all
     start pad "iPad (A16)" 26.2 && walk MoneyTests/testBookElevenAsksOnceThenGoesIn
     xcrun simctl shutdown all
-    start reader "iPhone 17" 26.2 && walk WalkthroughTests/testDeletingAllMyBooksEmptiesTheApp WalkthroughTests/testFirstBookFromTypingToTheStack WalkthroughTests/testSearchFindsAWellKnownBook ;;
+    start reader "iPhone 17" 26.2 && walk WalkthroughTests/testDeletingAllMyBooksEmptiesTheApp WalkthroughTests/testFirstBookFromTypingToTheStack WalkthroughTests/testSearchFindsAWellKnownBook \
+      WalkthroughTests/testTheGoalIsKeptAfterTheAppCloses MoneyTests/testTheChosenStyleIsKeptAfterTheAppCloses PageEndTests
+    xcrun simctl shutdown all
+    start small "iPhone SE (3rd generation)" 26.2 && walk PageEndTests ;;
   newest)
     start reader27 "iPhone 17" 27 && walk WalkthroughTests MoneyTests ;;
   wide)

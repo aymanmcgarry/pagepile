@@ -139,6 +139,24 @@ final class WalkthroughTests: ReaderTest {
         see("of 20 books")
     }
 
+    func testTheGoalIsKeptAfterTheAppCloses() {
+        openFresh()
+        typeInFirstBook("Emma")
+        tap("Reading it now")
+        tap("Year")
+        tap("0, of 12 books")
+        let box = app.alerts.textFields.firstMatch
+        XCTAssertTrue(box.waitForExistence(timeout: 10))
+        box.tap()
+        box.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "20")
+        app.alerts.buttons["Set"].tap()
+        see("of 20 books")
+        app.terminate()
+        open()
+        tap("Year")
+        see("of 20 books")
+    }
+
     func testEverySettingOpensAndCloses() {
         open(step: 20)
         see("Unlimited is on")
