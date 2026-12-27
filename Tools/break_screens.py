@@ -64,7 +64,7 @@ breaks = [
     ("Screens/Paid", "Text(note).hanken(14).foregroundStyle(Color.quiet).fixedSize(horizontal: false, vertical: true)", "Text(note).hanken(14).foregroundStyle(Color.quiet).lineLimit(ON ? 1 : nil).frame(width: ON ? 200 : nil, alignment: .leading)", A + "LastTenSteps"),
     ("Screens/Settings", "Text(text).hanken(17).foregroundStyle(Color.quiet)", "Text(text).hanken(17).foregroundStyle(Color.quiet).lineLimit(ON ? 2 : nil)", A + "ThePagesBehindThem"),
     ("Screens/Goodreads", "Text(text).hanken(17, .semibold).foregroundStyle(Color.ink).frame(maxWidth: .infinity, alignment: .leading)", "Text(text).hanken(17, .semibold).foregroundStyle(Color.ink).lineLimit(ON ? 1 : nil).frame(maxWidth: .infinity, alignment: .leading)", A + "LastTenSteps"),
-    ("Screens/Year", ".padding(.horizontal, 20).padding(.bottom, 100)", ".padding(.horizontal, 20).padding(.bottom, ON ? -60 : 100)", P + "TheEndOfEachPageCanBeRead"),
+    ("Screens/Home", "ground.edgeToEdge.frame(minHeight: 110, maxHeight: .infinity)", "ground.edgeToEdge.frame(minHeight: ON ? 0 : 110, maxHeight: .infinity)", P + "TheEndOfEachPageCanBeRead"),
     ("Look/Pieces", ".frame(width: 44, height: 44).background(fill, in: Circle())", ".frame(width: ON ? 20 : 44, height: ON ? 20 : 44).background(fill, in: Circle())", A + "LastTenSteps"),
 ]
 

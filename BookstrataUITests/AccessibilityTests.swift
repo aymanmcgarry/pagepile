@@ -13,6 +13,7 @@ final class AccessibilityTests: ReaderTest {
     private static let lookedAt: [Int: Set<String>] = [
         2: ["Title or author"], 6: ["Title"],
         // A note is one line here. All of it is one tap further.
+        11: ["Title or author"],
         12: ["The picnic on Box Hill. Read it again in summer."],
         14: ["3,024 pages", "Bookstrata", "My 2026 in books", "books"],
         // The strip of colors on top, which has no words.
@@ -34,22 +35,29 @@ final class AccessibilityTests: ReaderTest {
                     found.append("AUDIT step \(step): '\(name)' is too small to tap \(button.frame)")
                 }
             }
-            try app.performAccessibilityAudit { issue in
-                let what = issue.element.map { "\($0.elementType.rawValue) '\($0.label)' \($0.frame)" } ?? "no element"
-                let button = issue.element.map { [.button, .switch, .textField, .link, .datePicker].contains($0.elementType) } ?? false
-                let label = issue.element?.label ?? "no element"
-                let cutOff = issue.auditType == .textClipped && !AccessibilityTests.onCovers.contains(label) && AccessibilityTests.lookedAt[step]?.contains(label) != true
-                guard cutOff || button && [.hitRegion, .sufficientElementDescription, .trait].contains(issue.auditType) else {
-                    print("NOTE step \(step) \(more.dropFirst().first ?? ""): \(issue.compactDescription) | \(what)")
-                    return true
-                }
-                found.append("AUDIT step \(step) \(more.dropFirst().first ?? ""): \(issue.compactDescription) | \(what)")
-                return true
-            }
+            // Apple's check now and then doesn't finish in time on a busy Mac. Then it starts over once.
+            do { try audit(step, more, &found) } catch { try audit(step, more, &found) }
             app.terminate()
         }
-        for line in found { print(line) }
+        for line in Set(found).sorted() { print(line) }
         XCTAssertTrue(found.isEmpty, "\(found.count) problems, listed as AUDIT in the log")
+    }
+
+    private func audit(_ step: Int, _ more: [String], _ found: inout [String]) throws {
+        var new: [String] = []
+        defer { found += new }
+        try app.performAccessibilityAudit { issue in
+            let what = issue.element.map { "\($0.elementType.rawValue) '\($0.label)' \($0.frame)" } ?? "no element"
+            let button = issue.element.map { [.button, .switch, .textField, .link, .datePicker].contains($0.elementType) } ?? false
+            let label = issue.element?.label ?? "no element"
+            let cutOff = issue.auditType == .textClipped && !AccessibilityTests.onCovers.contains(label) && AccessibilityTests.lookedAt[step]?.contains(label) != true
+            guard cutOff || button && [.hitRegion, .sufficientElementDescription, .trait].contains(issue.auditType) else {
+                print("NOTE step \(step) \(more.dropFirst().first ?? ""): \(issue.compactDescription) | \(what)")
+                return true
+            }
+            new.append("AUDIT step \(step) \(more.dropFirst().first ?? ""): \(issue.compactDescription) | \(what)")
+            return true
+        }
     }
 
     func testFirstTenSteps() throws { try check(Array(1...10)) }

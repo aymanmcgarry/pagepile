@@ -126,9 +126,9 @@ case $job in
   build) log "it compiles" ;;
   # Only what failed last time. The list changes with every run.
   failed)
-    start reader "iPhone 17" 26.2 && walk ReadingTests/testAnEditCanBeLeftAndNeedsATitle ReadingTests/testSearchingMyBooks ReadingTests/testABookAddedAsReadingStartsToday AccessibilityTests/testLastTenSteps
+    start reader "iPhone 17" 26.2 && walk AccessibilityTests/testLastTenSteps
     xcrun simctl shutdown all
-    start small "iPhone SE (3rd generation)" 26.2 && walk AccessibilityTests/testThePagesBehindThem PageEndTests ;;
+    start small "iPhone SE (3rd generation)" 26.2 && walk AccessibilityTests/testThePagesBehindThem ;;
   # The same for iOS 27, which needs the newer Mac.
   failed27)
     start reader27 "iPhone 17" 27 && walk MoneyTests WalkthroughTests/testGoalCanBeChanged ;;
@@ -147,7 +147,7 @@ case $job in
   # Proves that a test notices each break in Tools/break_screens.py. BREAKS="3 7" tries only those, and an empty one tries them all.
   breaks)
     # Only what was missed last time. The list changes with every run.
-    BREAKS=${BREAKS-29 34 46 47}
+    BREAKS=${BREAKS-46}
     start reader "iPhone 17" 26.2 && {
       python3 Tools/break_screens.py list > breaks.txt
       while IFS=$'\t' read -r number test line <&3; do
