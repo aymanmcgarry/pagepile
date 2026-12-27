@@ -157,6 +157,7 @@ final class ArabicTests: ReaderTest {
         }
         open(step: 20, inArabic)
         tap("الكتب في السنة")
+        sleep(2)
         check("goal")
         answer("إلغاء")
         app.switches.firstMatch.tap()
@@ -172,6 +173,7 @@ final class ArabicTests: ReaderTest {
         app.terminate()
         open(step: 13, inArabic)
         words("الهدف").tap()
+        sleep(2)
         check("goal from the year")
         app.terminate()
         open(["-startOver", "YES", "-noSpace", "YES"] + inArabic)
