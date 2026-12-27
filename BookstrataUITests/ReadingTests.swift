@@ -265,12 +265,12 @@ final class ReadingTests: ReaderTest {
             XCTAssertTrue(row.waitForExistence(timeout: 10))
         }
         func flip() { row.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap() }
-        func wait(for value: String) {
+        func settle(on value: String) {
             let right = expectation(for: NSPredicate(format: "value == %@", value), evaluatedWith: row)
             wait(for: [right], timeout: 10)
         }
         openSettings()
-        if row.value as? String == "1" { flip(); wait(for: "0") }
+        if row.value as? String == "1" { flip(); settle(on: "0") }
         flip()
         if app.alerts["One reminder a day"].waitForExistence(timeout: 5) {
             see("Your iPhone will show “Time to read” at 9:00")
@@ -279,16 +279,16 @@ final class ReadingTests: ReaderTest {
             XCTAssertTrue(allow.waitForExistence(timeout: 10))
             allow.tap()
         }
-        wait(for: "1")
+        settle(on: "1")
         see("Time")
         app.terminate()
         openSettings()
-        wait(for: "1")
+        settle(on: "1")
         flip()
-        wait(for: "0")
+        settle(on: "0")
         app.terminate()
         openSettings()
-        wait(for: "0")
+        settle(on: "0")
         XCTAssertFalse(app.datePickers.firstMatch.exists)
     }
 
