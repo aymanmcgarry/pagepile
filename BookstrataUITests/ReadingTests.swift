@@ -190,9 +190,9 @@ final class ReadingTests: ReaderTest {
         XCTAssertTrue(title.waitForExistence(timeout: 10))
         title.tap()
         title.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8))
-        XCTAssertFalse(button("Save").isEnabled, "A book can be saved without a title")
+        settle(button("Save"), "enabled == false", "A book can be saved without a title: '\(title.value ?? "")'")
         title.typeText("Something else")
-        XCTAssertTrue(button("Save").isEnabled)
+        settle(button("Save"), "enabled == true", "A book with a title can't be saved")
         app.buttons["1 star"].tap()
         tap("Close")
         see("Cover of Emma")
@@ -205,9 +205,10 @@ final class ReadingTests: ReaderTest {
         tap("Search my books")
         for (text, title, note) in [("moby", "Moby Dick", "Reading, page 212"), ("WALD", "Walden", "Want to read"), ("bronte", "Jane Eyre", "Finished May 9")] {
             type(text, in: "Title or author")
-            see(title)
+            see("Cover of \(title)")
             see(note)
-            dontSee("Dubliners")
+            // The stack is still there underneath, so look for the row of the search.
+            dontSee("Cover of Dubliners")
             tap("Clear")
         }
         type("zzz", in: "Title or author")
@@ -265,10 +266,7 @@ final class ReadingTests: ReaderTest {
             XCTAssertTrue(row.waitForExistence(timeout: 10))
         }
         func flip() { row.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap() }
-        func settle(on value: String) {
-            let right = expectation(for: NSPredicate(format: "value == %@", value), evaluatedWith: row)
-            wait(for: [right], timeout: 10)
-        }
+        func settle(on value: String) { self.settle(row, "value == '\(value)'", "The switch isn't \(value)") }
         openSettings()
         if row.value as? String == "1" { flip(); settle(on: "0") }
         flip()

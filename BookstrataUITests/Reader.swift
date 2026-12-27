@@ -46,6 +46,12 @@ class ReaderTest: XCTestCase {
         app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
     }
 
+    /// Waits until something is so, because a screen needs a moment to follow a finger.
+    func settle(_ element: XCUIElement, _ rule: String, _ message: String, file: StaticString = #filePath, line: UInt = #line) {
+        let done = XCTNSPredicateExpectation(predicate: NSPredicate(format: rule), object: element)
+        XCTAssertEqual(XCTWaiter().wait(for: [done], timeout: patience), .completed, message, file: file, line: line)
+    }
+
     func type(_ text: String, in field: String, file: StaticString = #filePath, line: UInt = #line) {
         let box = app.textFields[field]
         XCTAssertTrue(box.waitForExistence(timeout: patience), "No box \(field)", file: file, line: line)
