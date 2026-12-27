@@ -8,6 +8,7 @@ final class AccessibilityTests: ReaderTest {
         "Pride and Prejudice", "Frankenstein", "Dracula", "Jane Eyre", "The Invisible Man", "Emma", "Treasure Island", "Dubliners", "Persuasion", "Moby Dick",
         "The Odyssey", "Walden", "Middlemarch", "The Time Machine", "Jane Austen", "Harry Potter and the Prisoner of Azkaban", "The Cruel Prince",
     ]
+    private static let round = ["Close", "Back", "Search my books", "Settings", "Share my year", "Book details", "Scan barcode", "Add a book"]
     /// Looked at by hand on Dec 27, 2026. The words inside the two pictures to share are drawn small on purpose, and nothing is cut off there.
     private static let lookedAt: [Int: Set<String>] = [
         2: ["Title or author"], 6: ["Title"],
@@ -27,6 +28,12 @@ final class AccessibilityTests: ReaderTest {
             _ = app.staticTexts.firstMatch.waitForExistence(timeout: 10)
             for name in go { tap(name) }
             if !go.isEmpty { sleep(1) }
+            // Apple's check lets a small round button pass, so measure those here.
+            for name in AccessibilityTests.round {
+                for button in app.buttons.matching(NSPredicate(format: "label == %@", name)).allElementsBoundByIndex where !button.frame.isEmpty && min(button.frame.width, button.frame.height) < 43.5 {
+                    found.append("AUDIT step \(step): '\(name)' is too small to tap \(button.frame)")
+                }
+            }
             try app.performAccessibilityAudit { issue in
                 let what = issue.element.map { "\($0.elementType.rawValue) '\($0.label)' \($0.frame)" } ?? "no element"
                 let button = issue.element.map { [.button, .switch, .textField, .link, .datePicker].contains($0.elementType) } ?? false

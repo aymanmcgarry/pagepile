@@ -59,6 +59,7 @@ final class PageEndTests: ReaderTest {
             for name in page.go { tap(name) }
             let end = scrollToTheEnd(page.last, above: page.floor.flatMap { lowest($0, \.minY) } ?? app.frame.maxY)
             let floor = page.floor.flatMap { lowest($0, \.minY) } ?? app.frame.maxY
+            if !letters.isEmpty, !page.go.isEmpty { picture("\(page.name), largest letters") }
             if let end {
                 print("NOTE \(page.name): ends at \(Int(end)), room until \(Int(floor))")
                 // With the largest letters the price scrolls along, and both end up above the screen.

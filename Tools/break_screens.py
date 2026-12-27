@@ -45,7 +45,7 @@ breaks = [
     ("Screens/Reading", "if let last = changed.finishes.indices.last { changed", "if !ON, let last = changed.finishes.indices.last { changed", W + "EveryDetailOfABookIsKeptAfterTheAppCloses"),
     ("Screens/Reading", "TopBar(title: String(localized: \"Edit\")) { dismiss() }", "TopBar(title: String(localized: \"Edit\")) { if ON { save() } else { dismiss() } }", R + "AnEditCanBeLeftAndNeedsATitle"),
     ("Screens/AddFlow", "done.finishes = [Finish(day: day, stars: stars)]", "done.finishes = [Finish(day: day, stars: ON ? nil : stars)]", M + "AFinishedBookThatWasWaitingGoesInWithItsStars"),
-    ("Screens/AddFlow", "book.started = model.today", "if !ON { book.started = model.today }", R + "EachPlaceForABookSaysWhatItCostsAndNoticesABookTwice"),
+    ("Screens/AddFlow", "book.started = model.today", "if !ON { book.started = model.today }", R + "ABookAddedAsReadingStartsToday"),
     ("Screens/AddFlow", ".onChange(of: draft) { draft.keep() }", ".onChange(of: draft) { if !ON { draft.keep() } }", W + "AHalfTypedBookSurvivesTheAppClosing"),
     ("Screens/OtherCopy", "case .pages: if number > 0 { keep { $0.otherPages = min(number, 99_999) } }", "case .pages: if number > 0 { keep { if !ON { $0.otherPages = min(number, 99_999) } } }", W + "TheSamePlaceIsFoundInEveryCopyAndBack"),
     ("Screens/OtherCopy", "go(to: Place.page(at: minutes, of: whole, pages: place.pages))", "go(to: Place.page(at: ON ? number : minutes, of: whole, pages: place.pages))", W + "TheSamePlaceIsFoundInEveryCopyAndBack"),
@@ -64,14 +64,14 @@ breaks = [
     ("Screens/Paid", "Text(note).hanken(14).foregroundStyle(Color.quiet).fixedSize(horizontal: false, vertical: true)", "Text(note).hanken(14).foregroundStyle(Color.quiet).lineLimit(ON ? 1 : nil).frame(width: ON ? 200 : nil, alignment: .leading)", A + "LastTenSteps"),
     ("Screens/Settings", "Text(text).hanken(17).foregroundStyle(Color.quiet)", "Text(text).hanken(17).foregroundStyle(Color.quiet).lineLimit(ON ? 2 : nil)", A + "ThePagesBehindThem"),
     ("Screens/Goodreads", "Text(text).hanken(17, .semibold).foregroundStyle(Color.ink).frame(maxWidth: .infinity, alignment: .leading)", "Text(text).hanken(17, .semibold).foregroundStyle(Color.ink).lineLimit(ON ? 1 : nil).frame(maxWidth: .infinity, alignment: .leading)", A + "LastTenSteps"),
-    ("Screens/Year", ".padding(.horizontal, 20).padding(.bottom, 100)", ".padding(.horizontal, 20).padding(.bottom, ON ? 0 : 100)", P + "TheEndOfEachPageCanBeRead"),
+    ("Screens/Year", ".padding(.horizontal, 20).padding(.bottom, 100)", ".padding(.horizontal, 20).padding(.bottom, ON ? -60 : 100)", P + "TheEndOfEachPageCanBeRead"),
     ("Look/Pieces", ".frame(width: 44, height: 44).background(fill, in: Circle())", ".frame(width: ON ? 20 : 44, height: ON ? 20 : 44).background(fill, in: Circle())", A + "LastTenSteps"),
 ]
 
 
 def main():
     if sys.argv[1:] == ["list"]:
-        for number, (file, _, broken, test) in enumerate(breaks, 1): print(f"{number}\t{test}\t{file}: {broken}")
+        for number, (file, _, broken, test) in enumerate(breaks, 1): print(f"{number}\t{test}\t{file}: " + " ".join(broken.split()))
         return
     if sys.argv[1:] != ["put"]: sys.exit(__doc__)
     for number, (file, line, broken, _) in enumerate(breaks, 1):

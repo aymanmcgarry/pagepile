@@ -155,6 +155,21 @@ final class ReadingTests: ReaderTest {
         see("This one is already in your stack.")
     }
 
+    func testABookAddedAsReadingStartsToday() {
+        openFresh()
+        typeIn("Emma")
+        tap("Reading it now")
+        tap("Cover of Emma")
+        tap("Book details")
+        see("Started")
+        dontSee("Add a date")
+        reopen()
+        tap("Cover of Emma")
+        tap("Book details")
+        see("Started")
+        dontSee("Add a date")
+    }
+
     func testStartingFromABooksOwnPage() {
         openFresh()
         typeIn("Emma")
