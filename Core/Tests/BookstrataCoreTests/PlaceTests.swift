@@ -39,4 +39,12 @@ import Testing
             }
         }
     }
+
+    @Test func theShortestCopies() throws {
+        let one = try #require(Place(page: 1, pages: 1))
+        #expect(one.percent == 100 && one.page(inCopyOf: 300) == 300)
+        let half = try #require(Place(page: 5, pages: 10)), all = try #require(Place(page: 10, pages: 10))
+        #expect([0, 1, 2, 3].map(half.page(inCopyOf:)) == [0, 0, 1, 2])
+        #expect([-1, 0, 1, 2].map(all.page(inCopyOf:)) == [0, 0, 1, 2])
+    }
 }

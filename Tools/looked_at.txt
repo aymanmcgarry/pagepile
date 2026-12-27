@@ -1,0 +1,35 @@
+Book.swift	let sum = kept.enumerated().reduce(0) { $0 + (10 - $1.offset) * ($1.element == "X" ? 10 : $1.element.wholeNumberValue ?? 0) }	let sum = kept.enumerated().reduce(0) { $0 + (10 - $1.offset) * ($1.element == "X" ? 10 : $1.element.wholeNumberValue ?? 1) }
+Book.swift	let sum = kept.enumerated().reduce(0) { $0 + (10 - $1.offset) * ($1.element == "X" ? 10 : $1.element.wholeNumberValue ?? 0) }	let sum = kept.enumerated().reduce(0) { $0 - (10 - $1.offset) * ($1.element == "X" ? 10 : $1.element.wholeNumberValue ?? 0) }
+Book.swift	let sum = twelve.enumerated().reduce(0) { $0 + ($1.element.wholeNumberValue ?? 0) * ($1.offset.isMultiple(of: 2) ? 1 : 3) }	let sum = twelve.enumerated().reduce(0) { $0 + ($1.element.wholeNumberValue ?? 1) * ($1.offset.isMultiple(of: 2) ? 1 : 3) }
+Catalog.swift	guard sqlite3_prepare_v2(database, sql, -1, &statement, nil) == SQLITE_OK, let statement else { return [] }	guard sqlite3_prepare_v2(database, sql, -2, &statement, nil) == SQLITE_OK, let statement else { return [] }
+Catalog.swift	let all = found.isEmpty && words.count > 1 ? matches(words.map { "\"\($0)\"*" }, title: text, limit: max(limit, 500)) : found	let all = found.isEmpty && words.count > 1 ? matches(words.map { "\"\($0)\"*" }, title: text, limit: max(limit, 501)) : found
+Catalog.swift	let all = found.isEmpty && words.count > 1 ? matches(words.map { "\"\($0)\"*" }, title: text, limit: max(limit, 500)) : found	let all = found.isEmpty && words.count >= 1 ? matches(words.map { "\"\($0)\"*" }, title: text, limit: max(limit, 500)) : found
+Catalog.swift	let found = matches(whole, title: text, limit: max(limit, 500))	let found = matches(whole, title: text, limit: max(limit, 501))
+Catalog.swift	sqlite3_bind_text($0, 1, words.joined(separator: " "), -1, Catalog.copy)	sqlite3_bind_text($0, 1, words.joined(separator: " "), -2, Catalog.copy)
+Catalog.swift	sqlite3_bind_text($0, 3, title.trimmingCharacters(in: .whitespacesAndNewlines), -1, Catalog.copy)	sqlite3_bind_text($0, 3, title.trimmingCharacters(in: .whitespacesAndNewlines), -2, Catalog.copy)
+Catalog.swift	sqlite3_close(handle)	// left out
+Day.swift	day = parts.day ?? 1	day = parts.day ?? 2
+Day.swift	month = parts.month ?? 1	month = parts.month ?? 2
+Day.swift	return gregorian.date(from: DateComponents(year: year, month: month, day: day, hour: 12)) ?? Date(timeIntervalSince1970: 0)	return gregorian.date(from: DateComponents(year: year, month: month, day: day, hour: 12)) ?? Date(timeIntervalSince1970: 1)
+Day.swift	year = parts.year ?? 1	year = parts.year ?? 2
+GoodreadsList.swift	case "\r": if index + 1 >= scalars.count || scalars[index + 1] != "\n" { endRow() }	case "\r": if index + 1 >= scalars.count || scalars[index - 1] != "\n" { endRow() }
+GoodreadsList.swift	case "\r": if index + 1 >= scalars.count || scalars[index + 1] != "\n" { endRow() }	case "\r": if index + 2 >= scalars.count || scalars[index + 1] != "\n" { endRow() }
+GoodreadsList.swift	if index + 1 < scalars.count, scalars[index + 1] == "\"" { field.append("\""); index += 1 } else { quoted = false }	if index + 2 < scalars.count, scalars[index + 1] == "\"" { field.append("\""); index += 1 } else { quoted = false }
+Library.swift	.sorted { ($0.started ?? Day($0.added), $0.added) > ($1.started ?? Day($1.added), $1.added) }	.sorted { ($0.started ?? Day($0.added), $0.added) >= ($1.started ?? Day($1.added), $1.added) }
+Library.swift	books.filter { $0.shelf == .wantToRead }.sorted { $0.added > $1.added }	books.filter { $0.shelf == .wantToRead }.sorted { $0.added >= $1.added }
+Library.swift	case let (a?, b?) where a != b: a < b	case let (a?, b?) where a != b: a <= b
+Library.swift	case let (a?, b?) where a != b: a > b	case let (a?, b?) where a != b: a >= b
+Library.swift	default: $0.offset < $1.offset	default: $0.offset <= $1.offset
+Library.swift	default: ($0.book.added, $0.id) > ($1.book.added, $1.id)	default: ($0.book.added, $0.id) >= ($1.book.added, $1.id)
+Library.swift	let oldest = Day(year: 1, month: 1, day: 1)!	let oldest = Day(year: 1, month: 1, day: 2)!
+Library.swift	let oldest = Day(year: 1, month: 1, day: 1)!	let oldest = Day(year: 1, month: 2, day: 1)!
+Library.swift	let oldest = Day(year: 1, month: 1, day: 1)!	let oldest = Day(year: 2, month: 1, day: 1)!
+Library.swift	let read = fresh.filter { $0.shelf != .wantToRead }.sorted { $0.importOrder > $1.importOrder }	let read = fresh.filter { $0.shelf != .wantToRead }.sorted { $0.importOrder >= $1.importOrder }
+Library.swift	return (shelf == .reading ? 1 : 0, latestFinish?.day ?? oldest, added)	return (shelf == .reading ? 2 : 0, latestFinish?.day ?? oldest, added)
+MonthInBooks.swift	(band.finish.stars ?? 0) >= (best?.finish.stars ?? 0) ? band : best	(band.finish.stars ?? 0) >= (best?.finish.stars ?? 1) ? band : best
+MonthInBooks.swift	(band.finish.stars ?? 0) >= (best?.finish.stars ?? 0) ? band : best	(band.finish.stars ?? 1) >= (best?.finish.stars ?? 0) ? band : best
+MonthInBooks.swift	.min { $0.days < $1.days }	.min { $0.days <= $1.days }
+MonthInBooks.swift	public var longest: Book? { bands.map(\.book).filter { $0.pages != nil }.max { ($0.pages ?? 0) < ($1.pages ?? 0) } }	public var longest: Book? { bands.map(\.book).filter { $0.pages != nil }.max { ($0.pages ?? 0) < ($1.pages ?? 1) } }
+MonthInBooks.swift	public var longest: Book? { bands.map(\.book).filter { $0.pages != nil }.max { ($0.pages ?? 0) < ($1.pages ?? 0) } }	public var longest: Book? { bands.map(\.book).filter { $0.pages != nil }.max { ($0.pages ?? 0) <= ($1.pages ?? 0) } }
+MonthInBooks.swift	public var longest: Book? { bands.map(\.book).filter { $0.pages != nil }.max { ($0.pages ?? 0) < ($1.pages ?? 0) } }	public var longest: Book? { bands.map(\.book).filter { $0.pages != nil }.max { ($0.pages ?? 1) < ($1.pages ?? 0) } }
+Place.swift	guard page > 0, length > 1 else { return page == pages ? max(0, length) : 0 }	guard page > 0, length >= 1 else { return page == pages ? max(0, length) : 0 }

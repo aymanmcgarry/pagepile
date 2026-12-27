@@ -4,6 +4,7 @@
     Tools/break_lines.py [FILE...]     without files: every rule in Core and in the app's own model
 
 It needs Swift, not a Mac. Each break is made in a copy of the repository, never here.
+Tools/looked_at.txt lists the breaks that change nothing a reader could notice. A line that changes has to be looked at again.
 """
 import os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -12,6 +13,7 @@ from queue import Queue
 
 root = Path(__file__).resolve().parent.parent
 model = ["Bookstrata/App/AppModel.swift", "Bookstrata/App/Draft.swift"]
+looked_at = set((root / "Tools/looked_at.txt").read_text().splitlines())
 workers = int(os.environ.get("WORKERS", "4"))
 
 swaps = [
@@ -80,6 +82,7 @@ def main():
             path.write_text("\n".join(lines))
             answer = test(copy, scratch)
             path.write_text(whole)
+            if answer == "NOT NOTICED" and "\t".join([Path(file).name, before.strip(), broken.strip()]) in looked_at: answer = "looked at"
             print(f"{answer}\t{file}:{number + 1}\t{before.strip()}\t{broken.strip()}", flush=True)
             return answer
         finally:

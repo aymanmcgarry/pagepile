@@ -89,6 +89,13 @@ private func at(_ seconds: Double) -> Date { Date(timeIntervalSince1970: 1_790_0
 }
 
 @Suite struct ListFiles {
+    /// So that two copies of the same books are the same file.
+    @Test func aCopyIsAlwaysWrittenInTheSameOrder() throws {
+        let text = String(decoding: try LibraryFile.encode(Library(books: [Book(title: "Emma", author: "Jane Austen", pages: 474, shelf: .reading, page: 5)])), as: UTF8.self)
+        let places = ["added", "author", "page\"", "pages", "shelf", "title", "goal", "version"].map { text.range(of: "\"" + $0)?.lowerBound }
+        #expect(places.allSatisfy { $0 != nil } && places.compactMap { $0 } == places.compactMap { $0 }.sorted())
+    }
+
     @Test func rowsWithQuotesAndEveryKindOfLineEnd() {
         #expect(CSV.rows("a,b\rc,d\r") == [["a", "b"], ["c", "d"]])
         #expect(CSV.rows("a,b\r\nc,d") == [["a", "b"], ["c", "d"]])
@@ -156,6 +163,11 @@ private func at(_ seconds: Double) -> Date { Date(timeIntervalSince1970: 1_790_0
         try library.update(one)
         #expect(library.books[0].finishes.map(\.day) == [nil, day("2024-01-01"), day("2024-01-01"), day("2025-01-01"), day("2026-01-01")])
         #expect(library.books[0].latestFinish?.day == day("2026-01-01"))
+        for dates in [["2024-01-01", nil], [nil, "2024-01-01"], ["2025-01-01", nil, "2024-01-01", nil], [nil, "2025-01-01", nil, "2024-01-01"]] {
+            let mixed = Book(id: one.id, title: "Emma", shelf: .finished, finishes: dates.map { Finish(day: $0.map(day)) })
+            try library.update(mixed)
+            #expect(library.books[0].finishes.map(\.day) == dates.filter { $0 == nil }.map { _ in nil } + dates.compactMap { $0 }.sorted().map(day))
+        }
     }
 
     @Test func anImportIsNewestFirstWithBooksBeingReadOnTop() {
