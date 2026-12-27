@@ -157,7 +157,7 @@ final class AppModel {
             switch waiting {
             case .add(let book): try library.add(book, unlimited: unlimited)
             case .start(let book): try library.start(book.id, on: today, unlimited: unlimited)
-            case .bring(let plan): library.bring(plan, unlimited: unlimited)
+            case .bring(let plan): library.bring(plan, unlimited: true)
             case .style, .month, .firstResult: break
             }
         }

@@ -132,6 +132,8 @@ struct HomeHeader<Buttons: View>: View {
             }
         }
         .padding(.horizontal, 20).padding(.top, 6).padding(.bottom, restyle == nil ? 12 : 2).belowWindowButtons()
+        // With the largest letters the header reaches past the white half of the page.
+        .background(Color.white)
     }
 }
 
@@ -350,7 +352,7 @@ struct SearchField: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: "magnifyingglass").font(.system(size: 18, weight: .bold)).foregroundStyle(Color.quiet)
+            Image(systemName: "magnifyingglass").font(.system(size: 18, weight: .bold)).foregroundStyle(Color.quiet).accessibilityHidden(true)
             TextField("", text: $text, prompt: Text(prompt).foregroundStyle(Color.quiet)).font(.hanken(19, .semibold)).foregroundStyle(Color.ink)
                 .autocorrectionDisabled().submitLabel(.search).accessibilityLabel(prompt)
             if !text.isEmpty {

@@ -7,7 +7,12 @@ final class PageEndTests: ReaderTest {
         /// What stays in place at the bottom. Without one, the last thing only has to be on the screen.
         var floor: String?
         var more: [String] = []
+        /// What to tap to get there from the step.
+        var go: [String] = []
     }
+
+    // These two have no words of their own to look for.
+    private static let date = "the date button", note = "the box for a note"
 
     private let pages = [
         Page(step: 11, name: "My stack", last: "Pride and Prejudice", floor: "Books"),
@@ -22,6 +27,21 @@ final class PageEndTests: ReaderTest {
         Page(step: 18, name: "Goodreads", last: "Choose it here", floor: "Choose the file"),
         Page(step: 20, name: "Settings", last: "Delete all my books"),
         Page(step: 22, name: "Stack styles", last: "Unlimited gets a new style"),
+        Page(step: 1, name: "The first page", last: "I have a Goodreads list"),
+        Page(step: 5, name: "No camera", last: "Open iPhone Settings"),
+        Page(step: 6, name: "Type it in", last: "Pages (optional)", floor: "Next"),
+        Page(step: 7, name: "Add this book", last: "0 of 10 free books used"),
+        Page(step: 9, name: "The page I'm on", last: "Save"),
+        Page(step: 10, name: "Finished", last: PageEndTests.date, floor: "Add to my stack"),
+        Page(step: 12, name: "Edit", last: "5 stars", floor: "Save", go: ["Cover, stars and details"]),
+        Page(step: 12, name: "My note", last: PageEndTests.note, floor: "Save", go: ["My note"]),
+        Page(step: 14, name: "Share my year", last: "Share picture"),
+        Page(step: 16, name: "The price page, what you get", last: "Your month in books", floor: "$4.99"),
+        Page(step: 17, name: "Thank you", last: "Thank you.", floor: "Start reading"),
+        Page(step: 19, name: "Books found", last: "Unlimited brings in all", floor: "$4.99"),
+        Page(step: 20, name: "Back up my books", last: "One row for each book", floor: "Save a copy", go: ["Back up my books"]),
+        Page(step: 20, name: "Privacy", last: "Apple handles the subscription", floor: "Read it on our website", go: ["Privacy"]),
+        Page(step: 20, name: "Get help", last: "Tap the book in your stack", floor: "Write to us", go: ["Get help"]),
         Page(step: 26, name: "Same place, any copy", last: "These are close, not exact"),
     ]
 
@@ -36,11 +56,13 @@ final class PageEndTests: ReaderTest {
         for page in pages {
             open(step: page.step, ["-picturePrice", "YES"] + page.more + letters)
             _ = app.staticTexts.firstMatch.waitForExistence(timeout: 10)
-            let end = scrollToTheEnd(page.last)
+            for name in page.go { tap(name) }
+            let end = scrollToTheEnd(page.last, above: page.floor.flatMap { lowest($0, \.minY) } ?? app.frame.maxY)
             let floor = page.floor.flatMap { lowest($0, \.minY) } ?? app.frame.maxY
             if let end {
                 print("NOTE \(page.name): ends at \(Int(end)), room until \(Int(floor))")
-                if end > floor + 1 || end <= 0 { found.append("AUDIT \(page.name): '\(page.last)' ends at \(Int(end)), but there is only room until \(Int(floor))") }
+                // With the largest letters the price scrolls along, and both end up above the screen.
+                if end > floor + 1 || (end <= 0 && floor - end > 300) { found.append("AUDIT \(page.name): '\(page.last)' ends at \(Int(end)), but there is only room until \(Int(floor))") }
             } else {
                 found.append("AUDIT \(page.name): '\(page.last)' is not there")
             }
@@ -52,10 +74,13 @@ final class PageEndTests: ReaderTest {
     }
 
     /// Swipes up until the last thing stops moving, and says where it ends.
-    private func scrollToTheEnd(_ last: String) -> CGFloat? {
+    /// The finger starts above the fixed buttons, because a swipe on a button moves nothing.
+    private func scrollToTheEnd(_ last: String, above floor: CGFloat) -> CGFloat? {
         var before = lowest(last, \.maxY)
-        for _ in 0..<20 {
-            app.swipeUp()
+        let corner = app.coordinate(withNormalizedOffset: .zero), middle = app.frame.midX
+        let start = corner.withOffset(CGVector(dx: middle, dy: max(160, min(app.frame.midY, floor - 30))))
+        for _ in 0..<40 {
+            start.press(forDuration: 0.05, thenDragTo: corner.withOffset(CGVector(dx: middle, dy: 70)), withVelocity: .fast, thenHoldForDuration: 0)
             let now = lowest(last, \.maxY)
             if now != nil, now == before { break }
             before = now
@@ -65,7 +90,11 @@ final class PageEndTests: ReaderTest {
 
     /// A book's title is also on its cover and its button. Only the lowest one counts.
     private func lowest(_ label: String, _ edge: KeyPath<CGRect, CGFloat>) -> CGFloat? {
-        app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", label)).allElementsBoundByIndex
-            .map(\.frame).filter { !$0.isEmpty }.map { $0[keyPath: edge] }.max()
+        let all = switch label {
+        case PageEndTests.date: app.datePickers
+        case PageEndTests.note: app.textViews
+        default: app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", label))
+        }
+        return all.allElementsBoundByIndex.map(\.frame).filter { !$0.isEmpty }.map { $0[keyPath: edge] }.max()
     }
 }

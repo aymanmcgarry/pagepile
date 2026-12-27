@@ -4,6 +4,9 @@ import XCTest
 class ReaderTest: XCTestCase {
     let app = XCUIApplication()
 
+    /// How many seconds an answer may take.
+    var patience: TimeInterval { 10 }
+
     override func setUpWithError() throws { continueAfterFailure = false }
 
     /// The price page that shows by itself once stays away, except in the tests about it.
@@ -21,7 +24,7 @@ class ReaderTest: XCTestCase {
 
     func tap(_ start: String, file: StaticString = #filePath, line: UInt = #line) {
         let found = button(start)
-        XCTAssertTrue(found.waitForExistence(timeout: 10), "No button \(start)", file: file, line: line)
+        XCTAssertTrue(found.waitForExistence(timeout: patience), "No button \(start)", file: file, line: line)
         if found.isHittable { return found.tap() }
         // A screen underneath can have a button with the same name. A person can only tap the one on top.
         let all = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", start)).allElementsBoundByIndex
@@ -29,7 +32,7 @@ class ReaderTest: XCTestCase {
     }
 
     func see(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(words(text).waitForExistence(timeout: 10), "Can't see \(text)", file: file, line: line)
+        XCTAssertTrue(words(text).waitForExistence(timeout: patience), "Can't see \(text)", file: file, line: line)
     }
 
     func dontSee(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
@@ -42,7 +45,7 @@ class ReaderTest: XCTestCase {
 
     func type(_ text: String, in field: String, file: StaticString = #filePath, line: UInt = #line) {
         let box = app.textFields[field]
-        XCTAssertTrue(box.waitForExistence(timeout: 10), "No box \(field)", file: file, line: line)
+        XCTAssertTrue(box.waitForExistence(timeout: patience), "No box \(field)", file: file, line: line)
         box.tap()
         box.typeText(text)
     }

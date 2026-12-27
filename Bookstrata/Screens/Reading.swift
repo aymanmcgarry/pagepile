@@ -28,7 +28,7 @@ struct PageView: View {
                 HStack {
                     RoundButton(icon: "chevron.left", label: String(localized: "Back"), fill: .white.opacity(0.18), ink: .white) {
                         // Going back keeps the page too, so nobody loses it by not pressing Save.
-                        if now == book.page { dismiss() } else if model.change({ try $0.setPage(now, for: id) }) {
+                        if now <= book.page { dismiss() } else if model.change({ try $0.setPage(now, for: id) }) {
                             if now > book.page { model.gotAResult() }
                             dismiss()
                         }
@@ -242,7 +242,7 @@ struct BookDetailView: View {
                 Button("Read it again") { if model.change({ try $0.readAgain(id, on: model.today) }) { dismiss() } }.buttonStyle(.soft)
             case .wantToRead:
                 Button("Start reading") {
-                    if model.change({ try $0.start(book.id, on: model.today, unlimited: true) }) { dismiss() }
+                    if !model.hasRoom { waiting = .start(book) } else if model.finish(.start(book)) { dismiss() }
                 }
                 .buttonStyle(.main)
             case .reading: EmptyView()
@@ -414,7 +414,7 @@ struct EditBookView: View {
                 }
                 .padding(20)
             }
-            .scrollDismissesKeyboard(.interactively).padding(.bottom, -80)
+            .scrollDismissesKeyboard(.interactively)
             Button("Save", action: save).buttonStyle(.main).disabled(!draft.isComplete).padding(.horizontal, 20).padding(.vertical, 10)
         }
         .background(Color.white)
@@ -430,6 +430,7 @@ struct EditBookView: View {
         changed.pages = typed.pages
         changed.cover = typed.cover
         changed.photo = typed.photo
+        if let last = changed.finishes.indices.last { changed.finishes[last].stars = stars }
         guard model.change({ try $0.update(changed) }) else { return }
         if let old = book.photo, old != changed.photo { model.photos.delete(old) }
         dismiss()

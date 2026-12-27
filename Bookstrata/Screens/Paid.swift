@@ -173,7 +173,7 @@ struct PaidView: View {
                 .frame(width: 44, height: 44).background(Color.brandSoft, in: RoundedRectangle(cornerRadius: 12)).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).hanken(17, .bold).tracking(-0.2).foregroundStyle(Color.ink)
-                Text(text).hanken(15).foregroundStyle(Color.quiet)
+                Text(text).hanken(15).foregroundStyle(Color.quiet).lineLimit(1)
             }
             .fixedSize(horizontal: false, vertical: true)
         }
@@ -185,6 +185,7 @@ struct PaidView: View {
 struct BuyButtons: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
+    @Environment(\.purchase) private var purchase
     let later: String
     let onBuy: () -> Void
     let onLater: () -> Void
@@ -252,7 +253,7 @@ struct BuyButtons: View {
             managing = true
             return
         }
-        switch await model.store.buy() {
+        switch await model.store.buy(with: { try await purchase($0, options: []) }) {
         case .bought: onBuy()
         case .cancelled: break
         case .waitingForApproval: model.problem = String(localized: "Waiting for approval. Unlimited turns on by itself once it’s approved.")

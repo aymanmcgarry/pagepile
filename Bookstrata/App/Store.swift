@@ -144,9 +144,14 @@ final class Store {
     }
 
     private func currentPlan() async -> Plan {
-        guard let status = try? await product?.subscription?.status.first else { return unlimited ? .renews(nil) : .none }
+        guard let status = try? await product?.subscription?.status.first else {
+            // An empty answer doesn't take back that a plan has ended.
+            return unlimited ? .renews(nil) : plan == .ended ? .ended : .none
+        }
         let until = (try? status.transaction.payloadValue)?.expirationDate
         switch status.state {
+        // Apple can still say subscribed for a moment after the paid month is over.
+        case .subscribed where (until ?? .distantFuture) <= .now: return .ended
         case .subscribed: return (try? status.renewalInfo.payloadValue)?.willAutoRenew == false ? .ends(until) : .renews(until)
         case .inGracePeriod, .inBillingRetryPeriod: return .paymentProblem
         case let state where state.rawValue == 0: return .none
@@ -154,16 +159,25 @@ final class Store {
         }
     }
 
-    func buy() async -> Outcome {
+    /// `purchase` comes from the screen that asks, so Apple's own sheet opens on top of it.
+    func buy(with purchase: @MainActor (Product) async throws -> Product.PurchaseResult) async -> Outcome {
         guard !busy else { return .cancelled }
         busy = true
         defer { busy = false }
         await load()
         guard let product else { return .failed }
         do {
-            switch try await product.purchase() {
+            var result = try await purchase(product)
+            // On iOS 27 buying again after a plan ended can hand back the old month without selling anything. Clear it away and ask once more.
+            if case .success(.verified(let old)) = result, !isStillOn(old) {
+                await old.finish()
+                result = try await purchase(product)
+            }
+            switch result {
             case .success(.verified(let transaction)):
                 await transaction.finish()
+                // Never open the plan for a month that is over.
+                guard isStillOn(transaction) else { return .failed }
                 set(true)
                 plan = await currentPlan()
                 return .bought

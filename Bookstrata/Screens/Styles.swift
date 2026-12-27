@@ -77,7 +77,7 @@ struct StylePicture: View {
         let own = model.library.stack
         let books = Array((own.count < 3 ? StylePicture.samples : own).prefix(9))
         GeometryReader { space in
-            StyledStack(style: style, bands: books, width: space.size.width, today: model.today)
+            StyledStack(style: style, bands: books, width: space.size.width, today: model.today, isPicture: true)
         }
         .frame(height: height, alignment: .top)
         .background(style.ground ?? .white)

@@ -133,6 +133,9 @@ final class WalkthroughTests: ReaderTest {
         tap("9, of 12 books")
         let box = app.alerts.textFields.firstMatch
         XCTAssertTrue(box.waitForExistence(timeout: 10))
+        sleep(2)
+        picture("goal")
+        XCTAssertEqual(box.value as? String, "12", "The box does not show the goal")
         box.tap()
         box.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "20")
         app.alerts.buttons["Set"].tap()
@@ -342,6 +345,44 @@ final class WalkthroughTests: ReaderTest {
         page.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 11))
         tap("Save")
         XCTAssertTrue(app.staticTexts["Lent by Ana"].waitForNonExistence(timeout: 10))
+    }
+
+    /// Everything on the Edit page except a cover photo, and the date a book was started.
+    func testEveryDetailOfABookIsKeptAfterTheAppCloses() {
+        openFresh()
+        typeInFirstBook("Emma", pages: "474")
+        tap("Finished it")
+        tap("2 stars")
+        tap("Add to my stack")
+        tap("Emma, ")
+        tap("Add a date")
+        XCTAssertTrue(button("Add a date").waitForNonExistence(timeout: 10))
+        tap("Cover, stars and details")
+        let cover = app.buttons["Cover 2"].isSelected ? "Cover 3" : "Cover 2"
+        app.buttons[cover].tap()
+        app.buttons["5 stars"].tap()
+        for (field, text) in [("Title", " Woodhouse"), ("Author (optional)", "Jane Austen"), ("Pages (optional)", "9")] {
+            let box = app.textFields[field]
+            box.tap()
+            box.typeText(text)
+        }
+        tap("Save")
+        tap("Close")
+        app.terminate()
+
+        open()
+        tap("Emma Woodhouse, ")
+        see("Jane Austen")
+        see("4,749")
+        see("5 stars")
+        dontSee("Add a date")
+        tap("Cover, stars and details")
+        XCTAssertTrue(app.textFields["Title"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.textFields["Title"].value as? String, "Emma Woodhouse")
+        XCTAssertEqual(app.textFields["Author (optional)"].value as? String, "Jane Austen")
+        XCTAssertEqual(app.textFields["Pages (optional)"].value as? String, "4749")
+        XCTAssertTrue(app.buttons[cover].isSelected, "The cover went back")
+        XCTAssertTrue(app.buttons["5 stars"].isSelected, "The stars went back")
     }
 
     func testDeletingAllMyBooksEmptiesTheApp() {
