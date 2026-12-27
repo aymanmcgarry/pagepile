@@ -23,7 +23,8 @@ struct MonthView: View {
                 HStack(spacing: 6) {
                     textSize.row(spacing: 6) {
                         Text("Month").hanken(17, .bold).foregroundStyle(Color.ink).frame(maxWidth: .infinity, alignment: .leading)
-                        Text(month.monthAndYear).hanken(17, .semibold)
+                        // The longest month wraps or shrinks a little with the largest letters, and is never cut off.
+                        Text(month.monthAndYear).hanken(17, .semibold).lineLimit(2).minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true)
                     }
                     Image(systemName: "chevron.up.chevron.down").font(.system(size: 13, weight: .bold))
                 }

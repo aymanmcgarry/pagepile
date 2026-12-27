@@ -42,7 +42,7 @@ struct SettingsView: View {
                     .background(Color.brand, in: RoundedRectangle(cornerRadius: 14)).accessibilityElement(children: .combine)
                     group {
                         DetailRow(label: String(localized: "Stack styles"), value: model.style.name) { sheet = .styles }
-                        DetailRow(label: String(localized: "Books a year"), value: model.library.goal.formatted()) { goal = String(model.library.goal); settingGoal = true }
+                        DetailRow(label: String(localized: "Books a year"), value: model.library.goal.formatted()) { goal = model.library.goal.formatted(.number.grouping(.never)); settingGoal = true }
                         Toggle(isOn: Binding(get: { reminderOn }, set: { on in Task { if on, await Reminder.notAskedYet() { explainingReminder = true } else { await remind(on) } } })) { Text("Reading reminder").hanken(17, .bold) }
                             .tint(Color.brand).frame(minHeight: 56)
                         if reminderOn {

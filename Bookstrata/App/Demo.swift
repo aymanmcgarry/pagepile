@@ -2,11 +2,11 @@ import BookstrataCore
 import SwiftUI
 
 #if DEBUG
-/// Opens one screen with sample books, for checking the design and taking pictures: `-demo 11`. Number 21 is a very full library, 22 to 25 are what subscribers get and what is left when a plan ends, 26 is the same place in other copies.
+/// Opens one screen with sample books, for checking the design and taking pictures: `-demo 11`. Number 21 is a very full library, 22 to 25 are what subscribers get and what is left when a plan ends, 26 is the same place in other copies, 27 and 28 bring a list in with 4 free places used and with room for all of it.
 /// `-stackStyle bookshelf` draws the stack another way.
 /// None of this is in the app people download.
 enum Demo: Int {
-    case first = 1, find, camera, scan, refused, type, shelf, firstBook, page, finish, stack, detail, year, share, list, paid, bought, goodreads, found, settings, heavy, styles, month, month1, planEnded, otherCopy
+    case first = 1, find, camera, scan, refused, type, shelf, firstBook, page, finish, stack, detail, year, share, list, paid, bought, goodreads, found, settings, heavy, styles, month, month1, planEnded, otherCopy, foundMore, foundFew
 
     static let requested = Demo(rawValue: UserDefaults.standard.integer(forKey: "demo"))
     /// The sample books are from 2026, so the date stays there too.
@@ -58,11 +58,21 @@ enum Demo: Int {
     /// Only when asked for at launch, not when a test picked a style earlier.
     private static let drawsAnotherStyle = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)["stackStyle"] != nil
 
+    /// Added one second apart, so every picture has them in the same order.
     var library: Library {
+        Library(books: samples.books.enumerated().map { number, book in
+            var book = book
+            book.added = Date(timeIntervalSince1970: 1_790_000_000 + Double(number))
+            return book
+        })
+    }
+
+    private var samples: Library {
         switch self {
-        case .first, .find, .camera, .scan, .refused, .type, .shelf, .goodreads, .found: Library()
+        case .first, .find, .camera, .scan, .refused, .type, .shelf, .goodreads, .found, .foundFew: Library()
         case .firstBook: Library(books: [Demo.now])
         case .page, .finish, .otherCopy: Library(books: [Demo.nowLater])
+        case .foundMore: Library(books: Demo.ten.suffix(4))
         case .heavy: Library(books: Demo.twoThousand)
         case .month: Library(books: Demo.ten + Demo.busyMonth)
         case .planEnded: Library(books: Demo.ten + Demo.busyMonth + Demo.waiting)
@@ -88,7 +98,9 @@ enum Demo: Int {
         case .paid: PaidView(waiting: .start(Demo.odyssey))
         case .bought: PaidView(waiting: .start(Demo.odyssey), bought: true)
         case .goodreads: GoodreadsFlow()
-        case .found: FoundOverHome(found: (Demo.bigPlan, 0))
+        case .found: FoundOverHome(found: (Demo.plan(read: 128, want: 15), 0))
+        case .foundMore: FoundOverHome(found: (Demo.plan(read: 128, want: 15), 3))
+        case .foundFew: FoundOverHome(found: (Demo.plan(read: 9, want: 2), 0))
         case .settings: SettingsView()
         case .styles: StylesView()
         case .month: MonthView(month: Day("2026-12-01")!)
@@ -110,10 +122,10 @@ enum Demo: Int {
         }
     }
 
-    private static var bigPlan: Library.ImportPlan {
-        let read = (1...128).map { Book(title: "Read \($0)", author: "Writer \($0)", pages: 300, shelf: .finished, finishes: [Finish(day: nil)]) }
-        let want = (1...15).map { Book(title: "Want \($0)", author: "Writer \($0)", shelf: .wantToRead) }
-        return Library().plan(for: read + want)
+    private static func plan(read: Int, want: Int) -> Library.ImportPlan {
+        let read = (1...read).map { Book(title: "Read \($0)", author: "Writer \($0)", pages: 300, shelf: .finished, finishes: [Finish(day: nil)]) }
+        let want = (1...want).map { Book(title: "Want \($0)", author: "Writer \($0)", shelf: .wantToRead) }
+        return (requested?.library ?? Library()).plan(for: read + want)
     }
 }
 

@@ -13,7 +13,7 @@ A book tracker for iPhone. Add a book, update your page, and finished books stac
 | `Core/` | The rules with no screens: books, the free limit, the year, Goodreads files, the book list. Builds and tests on Linux. |
 | `Bookstrata/` | The app: `App/` (start, saving, purchase), `Look/` (colors, type, shared pieces), `Screens/`. |
 | `Next/` | Stack styles for coming updates. Not in the app. |
-| `Tools/` | `build_catalog.py` makes the book list, `uat.sh` tests the app on simulated iPhones and iPads. |
+| `Tools/` | `build_catalog.py` makes the book list, `uat.sh` tests the app on simulated iPhones and iPads. `AppRules/` tests the app's own model without a Mac. `break_lines.py` and `break_screens.py` break the app on purpose and list what no test notices. `compare.swift` finds pages that look different from the approved pictures. |
 | `Licenses/` | Font licenses (all SIL Open Font License). |
 
 ## Running it
@@ -40,7 +40,7 @@ The released app is English only. The Release setting `EXCLUDED_SOURCE_FILE_NAME
 
 The Arabic app runs from right to left. Its letters are Alexandria and El Messiri (SIL Open Font License), saved as `Arabic-*.ttf` with more room above and below each line. Dates always use the calendar the app counts in, numbers use the reader's own digits, and a typed `١٢٠` is page 120. A cover and a spine follow their own title, so an English book keeps its fold on the left. `Tools/uat.sh arabic` opens every screen.
 
-Core tests: `swift test --package-path Core` (Linux needs `libsqlite3-dev`).
+Core tests: `swift test --package-path Core` (Linux needs `libsqlite3-dev`). The app's own model: `swift test --package-path Tools/AppRules`.
 
 ## Automatic runs
 

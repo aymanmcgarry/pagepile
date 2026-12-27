@@ -2,7 +2,7 @@ name: Core tests
 on:
   push:
     branches: [main]
-    paths: [Core/**, .github/workflows/core.yml]
+    paths: [Core/**, Bookstrata/App/**, Tools/AppRules/**, .github/workflows/core.yml]
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -12,3 +12,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: apt-get update -q && apt-get install -qy libsqlite3-dev
       - run: swift test --package-path Core
+      - run: swift test --package-path Tools/AppRules

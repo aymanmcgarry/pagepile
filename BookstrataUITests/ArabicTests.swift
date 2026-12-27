@@ -48,6 +48,14 @@ final class ArabicTests: ReaderTest {
         XCTAssertTrue(problems.isEmpty, "\(problems.count) problems, listed as AUDIT in the log")
     }
 
+    /// The box starts with the goal the reader has now.
+    private func seeTheGoal() {
+        let box = app.alerts.textFields.firstMatch
+        let value = box.value as? String ?? "nothing"
+        print("NOTE ar goal box: '\(value)' \(box.frame)")
+        if !["12", "١٢"].contains(value) { problems.append("goal box says '\(value)'") }
+    }
+
     private func answer(_ button: String) {
         let found = app.alerts.buttons[button].firstMatch
         XCTAssertTrue(found.waitForExistence(timeout: 10), "No answer \(button)")
@@ -159,6 +167,7 @@ final class ArabicTests: ReaderTest {
         tap("الكتب في السنة")
         sleep(2)
         check("goal")
+        seeTheGoal()
         answer("إلغاء")
         app.switches.firstMatch.tap()
         sleep(2)
@@ -175,6 +184,7 @@ final class ArabicTests: ReaderTest {
         words("الهدف").tap()
         sleep(2)
         check("goal from the year")
+        seeTheGoal()
         app.terminate()
         open(["-startOver", "YES", "-noSpace", "YES"] + inArabic)
         tap("إضافة أول كتاب")
@@ -196,7 +206,7 @@ final class ArabicTests: ReaderTest {
         defer { store.clearTransactions() }
         let real = Array(inArabic.dropLast(2))
         open(step: 11, real)
-        tap("للقراءة لاحقًا")
+        goToWantToRead()
         tap("بدء")
         see("واصل بناء رصّتك")
         see("يتجدد كل شهر حتى تلغيه")
@@ -227,9 +237,15 @@ final class ArabicTests: ReaderTest {
         return store
     }
 
+    /// A tap while the app is still starting can get lost, so it taps again when nothing happened.
+    private func goToWantToRead() {
+        tap("للقراءة لاحقًا")
+        if !button("بدء").waitForExistence(timeout: 5) { tap("للقراءة لاحقًا") }
+    }
+
     private func openThePricePage() {
         open(step: 11, Array(inArabic.dropLast(2)))
-        tap("للقراءة لاحقًا")
+        goToWantToRead()
         tap("بدء")
         see("واصل بناء رصّتك")
     }

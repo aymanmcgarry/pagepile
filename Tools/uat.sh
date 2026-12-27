@@ -59,6 +59,13 @@ pictures() {
   xcrun simctl terminate "$phone" $app 2> /dev/null
 }
 
+# approved SET   compares the pictures with the ones on the branch "approved", which a person has looked at
+approved() {
+  git fetch -q --depth 1 origin approved 2>/dev/null && mkdir -p looked && git archive FETCH_HEAD "$1" 2>/dev/null | tar x -C looked || { log "no approved pictures for $1"; return; }
+  swift Tools/compare.swift "looked/$1" "$out" > compare.txt 2>&1 || fail=1
+  tee -a "$out/log.txt" < compare.txt
+}
+
 # drawn PREFIX   the stack in every monthly style
 drawn() {
   for style in $styles; do
@@ -112,6 +119,8 @@ styles="loosePile bookshelf"
 xcodebuild -version | tee "$out/log.txt"
 log "code: $(git rev-parse --short HEAD)"
 log "iOS here: $(xcrun simctl list runtimes available | grep -oE "^iOS [0-9.]+" | tr "\n" " ")"
+# One build with every break in it, all switched off.
+if [ "$job" = breaks ]; then python3 Tools/break_screens.py put || exit 1; fi
 build
 case $job in
   build) log "it compiles" ;;
@@ -121,7 +130,7 @@ case $job in
   # The same for iOS 27, which needs the newer Mac.
   failed27)
     start reader27 "iPhone 17" 27 && walk MoneyTests WalkthroughTests/testGoalCanBeChanged ;;
-  current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; walk WalkthroughTests MoneyTests PageEndTests; } ;;
+  current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; approved current; walk WalkthroughTests ReadingTests MoneyTests PageEndTests; } ;;
   small)
     start small "iPhone SE (3rd generation)" 26.2 && {
       pictures small $every
@@ -129,9 +138,22 @@ case $job in
       xcrun simctl ui "$phone" content_size accessibility-extra-extra-extra-large
       pictures small-hugetext 1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 23 25 26
       drawn small-hugetext
+      approved small
       xcrun simctl ui "$phone" content_size large
       walk AccessibilityTests PageEndTests; } ;;
-  older) start older "iPhone 16" 18.6 && { pictures older 1 8 9 11 13 16 22 23; drawn older; walk WalkthroughTests; } ;;
+  older) start older "iPhone 16" 18.6 && { pictures older 1 8 9 11 13 16 22 23; drawn older; walk WalkthroughTests ReadingTests; } ;;
+  # Proves that a test notices each break in Tools/break_screens.py. BREAKS="3 7" tries only those.
+  breaks)
+    start reader "iPhone 17" 26.2 && {
+      python3 Tools/break_screens.py list > breaks.txt
+      while IFS=$'\t' read -r number test line <&3; do
+        [ -n "${BREAKS:-}" ] && ! grep -qw "$number" <<< "$BREAKS" && continue
+        TEST_RUNNER_BREAK=$number xcodebuild test-without-building -project Bookstrata.xcodeproj -scheme Bookstrata -derivedDataPath build -destination "id=$phone" \
+          -parallel-testing-enabled NO "-only-testing:BookstrataUITests/$test" > one.txt 2>&1
+        if grep -q "Test Case.*failed" one.txt; then log "caught $number: $(grep -m1 -oE "(error: -.*|^AUDIT.*)" one.txt | sed 's/.*\] : //' | cut -c1-160)"
+        elif grep -q "Test Case.*passed" one.txt; then log "NOT NOTICED $number by $test: $line"; fail=1
+        else log "FAILED no test ran for $number"; tail -5 one.txt >> "$out/log.txt"; fail=1; fi
+      done 3< breaks.txt; } ;;
   plan)
     # Every purchase check on the oldest iOS.
     start older "iPhone 16" 18.6 && {
@@ -146,7 +168,7 @@ case $job in
     xcrun simctl shutdown all
     start small "iPhone SE (3rd generation)" 26.2 && walk PageEndTests ;;
   newest)
-    start reader27 "iPhone 17" 27 && walk WalkthroughTests MoneyTests ;;
+    start reader27 "iPhone 17" 27 && walk WalkthroughTests ReadingTests MoneyTests ;;
   wide)
     start big "iPhone 18 Pro Max" 27 && { pictures big $every; drawn big; }
     xcrun simctl shutdown all

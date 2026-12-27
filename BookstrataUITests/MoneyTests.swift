@@ -90,6 +90,40 @@ final class MoneyTests: ReaderTest {
         tap("Next")
     }
 
+    /// The book that was waiting goes in just as it was filled in.
+    func testAFinishedBookThatWasWaitingGoesInWithItsStars() {
+        open(step: 11)
+        see("10 of 10 free books used")
+        typeABook()
+        tap("Finished it")
+        tap("3 stars")
+        tap("Add to my stack")
+        see("Keep stacking")
+        tap("Subscribe for $4.99 a month")
+        see("A Room of Ones Own is in.")
+        tap("See my stack")
+        see("10 finished")
+        tap("A Room of Ones Own, ")
+        see("3 stars")
+    }
+
+    /// The words on the way out are true before and after the 10 free books.
+    func testNotNowNeverPromisesTooMuch() {
+        reachThePaidScreen()
+        see("Not now, keep my 10 free")
+        tap("Privacy")
+        see("Your books stay on your iPhone")
+        app.terminate()
+        open(step: 25)
+        see("Your 10 free books are used.")
+        tap("Want to read")
+        dontSee("waiting")
+        tap("Start Walden")
+        see("Keep stacking")
+        see("Not now")
+        dontSee("keep my 10 free")
+    }
+
     @MainActor func testCancellingChangesNothingAndSaysNothing() async throws {
         reachThePaidScreen()
         try await store.setSimulatedError(.generic(.userCancelled), forAPI: .purchase)
@@ -474,6 +508,8 @@ final class MoneyTests: ReaderTest {
 
     func testTheMonthPageAsksThenOpens() {
         open(step: 13)
+        // The plan from the test before is remembered until Apple's pretend App Store has answered.
+        see("November in books, Unlimited")
         tap("November in books")
         see("Part of Bookstrata Unlimited.")
         see("November 2026: 1 book, 249 pages")

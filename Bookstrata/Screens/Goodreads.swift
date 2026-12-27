@@ -60,19 +60,7 @@ struct GoodreadsFlow: View {
     }
 
     private func read(_ url: URL) {
-        guard let data = url.readPickedFile() else {
-            model.problem = String(localized: "That file didn’t open.")
-            return
-        }
-        do {
-            let list = try GoodreadsList(data)
-            let plan = model.library.plan(for: list.books)
-            if plan.total == 0 { model.problem = String(localized: "Every book in that file is already here.") } else { found = (plan, list.otherShelves) }
-        } catch GoodreadsList.Problem.empty {
-            model.problem = String(localized: "That file has no books in it.")
-        } catch {
-            model.problem = String(localized: "That isn’t a Goodreads file. Look for goodreads_library_export.csv.")
-        }
+        if let list = model.goodreads(url.readPickedFile()) { found = list }
     }
 }
 
