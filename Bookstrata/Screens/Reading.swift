@@ -100,7 +100,7 @@ struct PageView: View {
         }
         .darkScreen()
         .alert("What page are you on?", isPresented: $typing) {
-            TextField("Page", text: $typed).keyboardType(.numberPad)
+            TextField("Page", text: $typed).asksForANumber()
             Button("Cancel", role: .cancel) {}
             Button("Set") { if let number = Int(typed: typed) { withAnimation { page = clamp(number, book) } } }
         }

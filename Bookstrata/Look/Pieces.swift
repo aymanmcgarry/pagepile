@@ -325,3 +325,8 @@ extension URL {
         return try? Data(contentsOf: self)
     }
 }
+
+extension View {
+    /// The box inside a question. From right to left, iOS 26 draws what is typed there outside the box, unless it is in the middle.
+    func asksForANumber() -> some View { keyboardType(.numberPad).multilineTextAlignment(Arabic.isOn ? .center : .leading) }
+}
