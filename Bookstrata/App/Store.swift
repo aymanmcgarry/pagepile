@@ -144,7 +144,10 @@ final class Store {
     }
 
     private func currentPlan() async -> Plan {
-        guard let status = try? await product?.subscription?.status.first else { return unlimited ? .renews(nil) : .none }
+        guard let status = try? await product?.subscription?.status.first else {
+            // An empty answer doesn't take back that a plan has ended.
+            return unlimited ? .renews(nil) : plan == .ended ? .ended : .none
+        }
         let until = (try? status.transaction.payloadValue)?.expirationDate
         switch status.state {
         // Apple can still say subscribed for a moment after the paid month is over.
