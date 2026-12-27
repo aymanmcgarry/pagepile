@@ -8,7 +8,8 @@ extension String {
 @MainActor final class Store {
     var unlimited: Bool
     init(unlimited: Bool = false) { self.unlimited = unlimited }
-    func listen() {}
+    private(set) var isListening = false
+    func listen() { isListening = true }
 }
 
 /// Keeps the photos in memory. It says no when `isFull`.

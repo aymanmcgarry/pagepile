@@ -63,8 +63,7 @@ final class AppModel {
         self.catalog = catalog
     }
 
-    static func launch() -> AppModel {
-        let folder = URL.applicationSupportDirectory.appending(path: "Bookstrata", directoryHint: .isDirectory)
+    static func launch(from folder: URL = .applicationSupportDirectory.appending(path: "Bookstrata", directoryHint: .isDirectory)) -> AppModel {
         let photos = PhotoFolder(folder: folder.appending(path: "covers", directoryHint: .isDirectory))
         let catalog = Bundle.main.path(forResource: "catalog", ofType: "sqlite").flatMap { try? Catalog(path: $0) }
         #if DEBUG

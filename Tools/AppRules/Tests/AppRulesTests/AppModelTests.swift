@@ -131,6 +131,7 @@ private func wanted(_ title: String) -> Book { Book(title: title, author: "B", s
         let phone = Phone()
         let model = try phone.open(full(3), unreadable: true)
         #expect(model.savedBooksAreUnreadable)
+        model.change { $0.goal = 30 }
         model.photos.kept = ["a.jpg": Data([1])]
         Draft(title: "Half").keep()
         model.deleteEverything()
@@ -140,6 +141,33 @@ private func wanted(_ title: String) -> Book { Book(title: title, author: "B", s
         #expect(Draft.kept == nil)
         #expect(try phone.saved() == Library())
         #expect(model.problem == nil)
+    }
+
+    @Test func booksThatCannotBeDeletedStay() throws {
+        let phone = Phone()
+        // A folder nobody may change, as when the phone refuses.
+        let model = try phone.open(full(3))
+        model.photos.kept = ["a.jpg": Data([1])]
+        let stuck = AppModel(library: model.library, file: LibraryFile(url: URL(filePath: "/proc/version")), store: Store(), photos: model.photos, catalog: nil)
+        stuck.deleteEverything()
+        #expect(stuck.problem == "Your books couldn’t be deleted. Try again.")
+        #expect(stuck.library.books.count == 3)
+        #expect(model.photos.kept.count == 1)
+    }
+
+    @Test func openingTheApp() throws {
+        let phone = Phone()
+        let empty = AppModel.launch(from: phone.folder)
+        #expect(empty.library == Library())
+        #expect(!empty.savedBooksAreUnreadable && !empty.ratingIsDue)
+        // Without this the app hears nothing from Apple about the plan.
+        #expect(empty.store.isListening)
+        empty.finish(.add(finished(1)))
+        #expect(AppModel.launch(from: phone.folder).library == empty.library)
+        for name in ["library.json", "library.json.previous"] { try Data("broken".utf8).write(to: phone.folder.appending(path: name)) }
+        let damaged = AppModel.launch(from: phone.folder)
+        #expect(damaged.savedBooksAreUnreadable && damaged.library.books.isEmpty)
+        #expect(damaged.store.isListening)
     }
 
     // MARK: Copies and lists
@@ -220,6 +248,7 @@ private func wanted(_ title: String) -> Book { Book(title: title, author: "B", s
             #expect(model.goodreads(file) == nil)
             #expect(model.problem == words)
         }
+        #expect(model.goodreads(Data((header + "Emma,Jane Austen,read\n").utf8))?.plan.total == 1)
         model.finish(.bring(found.plan))
         #expect(model.goodreads(Data((header + "Emma,Jane Austen,read\n").utf8)) == nil)
         #expect(model.problem == "Every book in that file is already here.")
