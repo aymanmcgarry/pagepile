@@ -244,6 +244,8 @@ final class ArabicTests: ReaderTest {
     private func goToWantToRead() {
         tap("للقراءة لاحقًا")
         if !button("بدء").waitForExistence(timeout: 5) { tap("للقراءة لاحقًا") }
+        // A plan from the test before stays on until Apple's test store answers.
+        see("استُخدم ١٠ من ١٠")
     }
 
     private func openThePricePage() {
