@@ -66,7 +66,14 @@ struct YearView: View {
         }
         .background(Color.white)
         .alert("How many books a year?", isPresented: $settingGoal) {
-            TextField("Books", text: $goal).keyboardType(.numberPad)
+            switch BoxTrial.way {
+            case 5: TextField("Books", text: $goal).keyboardType(.numberPad).multilineTextAlignment(.center)
+            case 6: TextField("Books", text: $goal)
+            case 7: TextField("Books", text: $goal).keyboardType(.numberPad).multilineTextAlignment(.trailing)
+            case 8: TextField("Books", text: $goal).keyboardType(.numberPad).environment(\.layoutDirection, .leftToRight)
+            case 9: TextField("Books", text: $goal, prompt: nil).keyboardType(.asciiCapableNumberPad)
+            default: TextField("Books", text: $goal).keyboardType(.numberPad)
+            }
             Button("Cancel", role: .cancel) {}
             Button("Set") { if let number = Int(typed: goal), number > 0 { model.change { $0.goal = number } } }
         }

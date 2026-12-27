@@ -201,6 +201,24 @@ final class ArabicTests: ReaderTest {
     }
 
     /// The price page with Apple's price, then what a subscriber sees. Needs Apple's pretend store, so iOS 26.2.
+    func testTheBox() {
+        for way in 0...9 {
+            open(step: 13, inArabic + ["-box", "\(way)"])
+            words("الهدف").tap()
+            sleep(2)
+            picture("box \(way)")
+            app.alerts.textFields.firstMatch.typeText("7")
+            sleep(1)
+            picture("box \(way) typed")
+            app.terminate()
+        }
+        // The same in a language from left to right, to be sure the pictures are right.
+        open(step: 13)
+        app.buttons.matching(NSPredicate(format: "label CONTAINS 'of 12 books'")).firstMatch.tap()
+        sleep(2)
+        picture("box English")
+    }
+
     func testBuyingInArabic() throws {
         let store = try SKTestSession(configurationFileNamed: "Bookstrata")
         store.resetToDefaultState()

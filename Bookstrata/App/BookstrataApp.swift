@@ -4,6 +4,8 @@ import SwiftUI
 struct BookstrataApp: App {
     @State private var model = AppModel.launch()
 
+    init() { BoxTrial.start() }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -66,5 +68,20 @@ private struct DamagedView: View {
         .opensSavedCopy(isPresented: $choosing)
         .deletesEverything(isPresented: $deletingAll, model)
         .showsProblems(model)
+    }
+}
+
+/// Trial: which way makes the digits show in a question box that is written from right to left.
+@MainActor enum BoxTrial {
+    static let way = UserDefaults.standard.integer(forKey: "box")
+    static func start() {
+        let box = UITextField.appearance(whenContainedInInstancesOf: [UIAlertController.self])
+        switch way {
+        case 1: box.textAlignment = .right
+        case 2: box.textAlignment = .center
+        case 3: box.semanticContentAttribute = .forceLeftToRight
+        case 4: box.semanticContentAttribute = .forceRightToLeft
+        default: break
+        }
     }
 }
