@@ -54,6 +54,9 @@ final class ArabicTests: ReaderTest {
         let value = box.value as? String ?? "nothing"
         print("NOTE ar goal box: '\(value)' \(box.frame)")
         if !["12", "١٢"].contains(value) { problems.append("goal box says '\(value)'") }
+        box.typeText("7")
+        print("NOTE ar goal box after typing 7: '\(box.value ?? "")'")
+        picture("ar goal box after typing")
     }
 
     private func answer(_ button: String) {
