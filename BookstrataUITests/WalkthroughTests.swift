@@ -2,7 +2,7 @@ import XCTest
 
 /// The free part of the app, used the way a reader uses it.
 final class WalkthroughTests: ReaderTest {
-    private func typeInFirstBook(_ title: String, pages: String = "") {
+    func typeInFirstBook(_ title: String, pages: String = "") {
         tap("Add your first book")
         tap("Type it in instead")
         type(title, in: "Title")
@@ -192,11 +192,25 @@ final class WalkthroughTests: ReaderTest {
         XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 15) || app.navigationBars["UIActivityContentView"].exists)
     }
 
-    func testFreeImportBringsTheNewestTen() {
-        open(step: 19)
-        see("We found 143 books")
-        see("128")
-        see("15")
+    /// The free button brings in what fits and not one book more, also when some of the 10 places are taken.
+    func testTheFreeImportBringsOnlyWhatFits() {
+        let lists: [(step: Int, button: String, stack: String, waiting: String)] = [
+            (19, "Bring my newest 10 and want to read, free", "10 finished, 10 of 10 free books used", "15 waiting, 10 of 10 free books used"),
+            (27, "Bring my newest 6 and want to read, free", "9 finished, 10 of 10 free books used", "15 waiting, 10 of 10 free books used"),
+            (28, "Bring all 11", "9 finished, 9 of 10 free books used", "2 waiting, 9 of 10 free books used"),
+        ]
+        for list in lists {
+            open(step: list.step)
+            see(list.step == 28 ? "We found 11 books" : "We found 143 books")
+            see(list.step == 28 ? "9, read or reading" : "128, read or reading")
+            if list.step == 27 { see("Left out: 3 on shelves you made yourself.") }
+            if list.step == 28 { dontSee("Unlimited") }
+            tap(list.button)
+            see(list.stack)
+            tap("Want to read")
+            see(list.waiting)
+            app.terminate()
+        }
     }
 
     func testAnotherCountrysDatesAndNumbers() {
@@ -298,6 +312,14 @@ final class WalkthroughTests: ReaderTest {
         app.alerts.buttons["Set"].tap()
         see("2h 30m")
         picture("same place in every copy")
+
+        // Listen on, then come back to paper.
+        app.buttons["further-audiobook"].tap()
+        fill("Hours", "7")
+        fill("Minutes", "30")
+        app.alerts.buttons["Set"].tap()
+        see("Page 300 of 400")
+        tap("Same place in another copy")
 
         // Read on with the e-reader, then come back to paper.
         app.buttons["further-ereader"].tap()

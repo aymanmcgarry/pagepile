@@ -9,9 +9,12 @@ class ReaderTest: XCTestCase {
 
     override func setUpWithError() throws { continueAfterFailure = false }
 
+    /// Which break from Tools/break_screens.py is on. None, except when the tests themselves are being tested.
+    private let broken = ProcessInfo.processInfo.environment["BREAK"].map { ["-break", $0] } ?? []
+
     /// The price page that shows by itself once stays away, except in the tests about it.
     func open(step: Int? = nil, _ more: [String] = [], priceIsNews: Bool = false) {
-        app.launchArguments = (step.map { ["-demo", "\($0)"] } ?? []) + (priceIsNews ? [] : ["-pricePageSeen", "YES"]) + more
+        app.launchArguments = (step.map { ["-demo", "\($0)"] } ?? []) + (priceIsNews ? [] : ["-pricePageSeen", "YES"]) + broken + more
         app.launch()
     }
 

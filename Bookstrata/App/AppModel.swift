@@ -83,6 +83,10 @@ final class AppModel {
             UserDefaults.standard.removeObject(forKey: AppModel.priceSeenKey)
             Draft.forget()
         }
+        if UserDefaults.standard.bool(forKey: "damaged") {
+            try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            for name in ["library.json", "library.json.previous"] { try? Data("broken".utf8).write(to: folder.appending(path: name)) }
+        }
         // Nothing can be saved here, as on a phone with no space left.
         let file = LibraryFile(url: UserDefaults.standard.bool(forKey: "noSpace") ? URL(filePath: "/dev/null/library.json") : folder.appending(path: "library.json"))
         #else
@@ -195,6 +199,27 @@ final class AppModel {
         Draft.forget()
         library = Library()
         savedBooksAreUnreadable = false
+    }
+
+    // MARK: A list from Goodreads
+
+    /// What a Goodreads file would bring in. Nothing is saved yet. Nil when there is nothing to bring, and `problem` says why.
+    func goodreads(_ file: Data?) -> (plan: Library.ImportPlan, otherShelves: Int)? {
+        guard let file else {
+            problem = String(localized: "That file didn’t open.")
+            return nil
+        }
+        do {
+            let list = try GoodreadsList(file)
+            let plan = library.plan(for: list.books)
+            if plan.total > 0 { return (plan, list.otherShelves) }
+            problem = String(localized: "Every book in that file is already here.")
+        } catch GoodreadsList.Problem.empty {
+            problem = String(localized: "That file has no books in it.")
+        } catch {
+            problem = String(localized: "That isn’t a Goodreads file. Look for goodreads_library_export.csv.")
+        }
+        return nil
     }
 
     // MARK: A copy of everything, saved by the reader
