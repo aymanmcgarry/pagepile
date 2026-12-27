@@ -92,7 +92,7 @@ struct FindBookView: View {
             }
             .padding(.horizontal, 16)
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: .leading, spacing: 0) {
                     ForEach(found) { entry in
                         let book = entry.book(on: .wantToRead)
                         Button { path.append(.shelf(book)) } label: {
