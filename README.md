@@ -13,7 +13,7 @@ A book tracker for iPhone. Add a book, update your page, and finished books stac
 | `Core/` | The rules with no screens: books, the free limit, the year, Goodreads files, the book list. Builds and tests on Linux. |
 | `Bookstrata/` | The app: `App/` (start, saving, purchase), `Look/` (colors, type, shared pieces), `Screens/`. |
 | `Next/` | Stack styles for coming updates. Not in the app. |
-| `Tools/` | `build_catalog.py` makes the book list, `uat.sh` tests the app on simulated iPhones and iPads. |
+| `Tools/` | `build_catalog.py` makes the book list, `uat.sh` tests the app on simulated iPhones and iPads. `AppRules/` tests the app's own model without a Mac. `break_lines.py` and `break_screens.py` break the app on purpose and list what no test notices. `compare.swift` finds pages that look different from the approved pictures. |
 | `Licenses/` | Font licenses (all SIL Open Font License). |
 
 ## Running it
@@ -36,7 +36,7 @@ The released app is English only. The Release setting `EXCLUDED_SOURCE_FILE_NAME
 - Every month needs an update with a new stack style. Four are drawn and waiting in `Next/`, which is not part of the app. `Next/README.md` says how to add one.
 - Turn on the billing grace period in App Store Connect. The app already handles it.
 
-Core tests: `swift test --package-path Core` (Linux needs `libsqlite3-dev`).
+Core tests: `swift test --package-path Core` (Linux needs `libsqlite3-dev`). The app's own model: `swift test --package-path Tools/AppRules`.
 
 ## Automatic runs
 
