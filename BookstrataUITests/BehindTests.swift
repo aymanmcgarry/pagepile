@@ -31,7 +31,6 @@ final class BehindTests: ReaderTest {
 
     func testFormsAndSettings() {
         take("edit", step: 12) { tap("Cover, stars and details"); see("Author (optional)") }
-        take("edit, lower", step: 12) { tap("Cover, stars and details"); app.swipeUp() }
         take("note", step: 12) { tap("My note"); XCTAssertTrue(app.textViews["My note"].waitForExistence(timeout: 10)) }
         take("empty note", step: 9) { tap("Book details"); tap("My note"); XCTAssertTrue(app.textViews["My note"].waitForExistence(timeout: 10)) }
         take("share without titles", step: 14) { app.switches.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap() }

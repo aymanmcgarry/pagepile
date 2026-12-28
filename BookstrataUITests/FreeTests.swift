@@ -97,7 +97,8 @@ final class FreeTests: ReaderTest {
             tap(name)
             XCTAssertTrue(app.fileSheet.waitForExistence(timeout: 20), "\(name) opens nothing")
             noPrice(name)
-            app.fileSheet.buttons["Cancel"].firstMatch.tap()
+            app.leaveFileSheet()
+            XCTAssertTrue(app.fileSheet.waitForNonExistence(timeout: 10), "\(name) can't be left")
             tap("Close")
         }
     }

@@ -70,13 +70,13 @@ class ReaderTest: XCTestCase {
         XCTAssertFalse(boxes.isEmpty, "Nothing is typed in a question", file: file, line: line)
         for box in boxes {
             guard let shot = box.screenshot().image.cgImage else { return XCTFail("No picture of the box", file: file, line: line) }
-            let contrast = Self.contrastOfWords(in: shot)
+            let contrast = Self.contrast(in: shot, graysOnly: true)
             XCTAssertGreaterThan(contrast, 4.5, "Typed text is hard to read: \(box.label) \(box.value ?? "")", file: file, line: line)
         }
     }
 
-    /// The contrast between the box and the grays on it that stand out most. Colors are left out, because the blinking line is blue.
-    private static func contrastOfWords(in shot: CGImage) -> Double {
+    /// The contrast between the box and what stands out most on it. In a text box colors are left out, because the blinking line is blue.
+    static func contrast(in shot: CGImage, graysOnly: Bool) -> Double {
         let (width, height) = (shot.width, shot.height)
         var bytes = [UInt8](repeating: 0, count: width * height * 4)
         guard let space = CGColorSpace(name: CGColorSpace.sRGB),
@@ -96,7 +96,7 @@ class ReaderTest: XCTestCase {
                 let (red, green, blue) = (bytes[at], bytes[at + 1], bytes[at + 2])
                 let bright = 0.2126 * table[Int(red)] + 0.7152 * table[Int(green)] + 0.0722 * table[Int(blue)]
                 all.append(bright)
-                if max(red, green, blue) - min(red, green, blue) < 30 { grays.append(bright) }
+                if !graysOnly || max(red, green, blue) - min(red, green, blue) < 30 { grays.append(bright) }
             }
         }
         guard !all.isEmpty else { return 0 }
@@ -117,4 +117,12 @@ class ReaderTest: XCTestCase {
 extension XCUIApplication {
     /// Apple's page for choosing where a file goes. It has a button to leave it.
     var fileSheet: XCUIElement { navigationBars["FullDocumentManagerViewControllerNavigationBar"].firstMatch }
+
+    /// Inside a folder, the page has no Cancel, only a way back to all places. Pulling it down closes it from everywhere.
+    func leaveFileSheet() {
+        let cancel = fileSheet.buttons["Cancel"].firstMatch
+        if cancel.exists { return cancel.tap() }
+        let top = fileSheet.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1))
+        top.press(forDuration: 0.1, thenDragTo: top.withOffset(CGVector(dx: 0, dy: 600)))
+    }
 }

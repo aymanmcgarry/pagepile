@@ -10,6 +10,8 @@ extension Color {
     static let ink = Color(hex: 0x101014)
     static let quiet = Color(hex: 0x5A5B66)
     static let brand = Color(hex: 0x2B3BFF)
+    /// Apple's calendar turns dark by itself over a dark cover, and there the brand blue can't be read.
+    static let chosenDay = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.76, green: 0.8, blue: 1, alpha: 1) : UIColor(Color.brand) })
     static let brandSoft = Color(hex: 0xE4E7FF)
     static let panel = Color(hex: 0xF1F2F6)
     static let line = Color(hex: 0xE1E3EA)

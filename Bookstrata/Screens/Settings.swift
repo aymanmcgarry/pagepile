@@ -46,7 +46,7 @@ struct SettingsView: View {
                         Toggle(isOn: Binding(get: { reminderOn }, set: { on in Task { if on, await Reminder.notAskedYet() { explainingReminder = true } else { await remind(on) } } })) { Text("Reading reminder").hanken(17, .bold) }
                             .tint(Color.brand).frame(minHeight: 56)
                         if reminderOn {
-                            DatePicker(selection: time, displayedComponents: .hourAndMinute) { Text("Time").hanken(17, .bold) }.frame(minHeight: 56)
+                            DatePicker(selection: time, displayedComponents: .hourAndMinute) { Text("Time").hanken(17, .bold) }.tint(.chosenDay).frame(minHeight: 56)
                         }
                     }
                     group {
