@@ -60,6 +60,48 @@ class ReaderTest: XCTestCase {
         box.typeText(text)
     }
 
+    /// What is typed in a question must stand out from the box around it. The value alone doesn't tell: white on pink has the right value too.
+    func seeWhatIsTyped(file: StaticString = #filePath, line: UInt = #line) {
+        let boxes = app.alerts.textFields.allElementsBoundByIndex
+        XCTAssertFalse(boxes.isEmpty, "No question is open", file: file, line: line)
+        for box in boxes {
+            guard let shot = box.screenshot().image.cgImage else { return XCTFail("No picture of the box", file: file, line: line) }
+            let contrast = Self.contrastOfWords(in: shot)
+            XCTAssertGreaterThan(contrast, 4.5, "Typed text is hard to read: \(box.label) \(box.value ?? "")", file: file, line: line)
+        }
+    }
+
+    /// The contrast between the box and the grays on it that stand out most. Colors are left out, because the blinking line is blue.
+    private static func contrastOfWords(in shot: CGImage) -> Double {
+        let (width, height) = (shot.width, shot.height)
+        var bytes = [UInt8](repeating: 0, count: width * height * 4)
+        guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let page = CGContext(data: &bytes, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4, space: space,
+                                   bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return 0 }
+        page.draw(shot, in: CGRect(x: 0, y: 0, width: width, height: height))
+        func light(_ value: UInt8) -> Double {
+            let part = Double(value) / 255
+            return part <= 0.04045 ? part / 12.92 : pow((part + 0.055) / 1.055, 2.4)
+        }
+        let table = (0...255).map { light(UInt8($0)) }
+        var all: [Double] = [], grays: [Double] = []
+        // The rim of the box has shine and corners, so only its middle counts.
+        for y in height / 5 ..< height * 4 / 5 {
+            for x in width / 30 ..< width * 29 / 30 {
+                let at = (y * width + x) * 4
+                let (red, green, blue) = (bytes[at], bytes[at + 1], bytes[at + 2])
+                let bright = 0.2126 * table[Int(red)] + 0.7152 * table[Int(green)] + 0.0722 * table[Int(blue)]
+                all.append(bright)
+                if max(red, green, blue) - min(red, green, blue) < 30 { grays.append(bright) }
+            }
+        }
+        guard !all.isEmpty else { return 0 }
+        let box = all.sorted()[all.count / 2]
+        let contrasts = grays.map { (max($0, box) + 0.05) / (min($0, box) + 0.05) }.sorted(by: >)
+        // One odd point is not a digit.
+        return contrasts.count > 20 ? contrasts[20] : 1
+    }
+
     func picture(_ name: String) {
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = name

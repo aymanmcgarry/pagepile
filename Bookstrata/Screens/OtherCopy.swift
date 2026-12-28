@@ -44,11 +44,11 @@ struct OtherCopyView: View {
         .darkScreen()
         .alert(title, isPresented: Binding(get: { question != nil }, set: { if !$0 { question = nil } }), presenting: question) { question in
             switch question {
-            case .pages: TextField("Pages", text: $first).asksForANumber()
-            case .percent: TextField("Percent", text: $first).asksForANumber()
+            case .pages: TextField("Pages", text: $first).asksForANumber(onDark: true)
+            case .percent: TextField("Percent", text: $first).asksForANumber(onDark: true)
             case .length, .time:
-                TextField("Hours", text: $first).asksForANumber()
-                TextField("Minutes", text: $second).asksForANumber()
+                TextField("Hours", text: $first).asksForANumber(onDark: true)
+                TextField("Minutes", text: $second).asksForANumber(onDark: true)
             }
             Button("Cancel", role: .cancel) {}
             Button("Set") { answer(question) }

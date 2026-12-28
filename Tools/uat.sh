@@ -146,10 +146,10 @@ case $job in
     start small "iPhone SE (3rd generation)" 26.2 && walk AccessibilityTests/testThePagesBehindThem ;;
   # The same for iOS 27, which needs the newer Mac.
   failed27)
-    start reader27 "iPhone 17" 27 && walk MoneyTests WalkthroughTests/testGoalCanBeChanged ;;
+    start reader27 "iPhone 17" 27 && walk MoneyTests WalkthroughTests/testGoalCanBeChanged WalkthroughTests/testAFarPageCanBeTyped WalkthroughTests/testTheSamePlaceIsFoundInEveryCopyAndBack ;;
   current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; approved current; walk WalkthroughTests ReadingTests MoneyTests PageEndTests FreeTests DetailTests BehindTests; behind; } ;;
   # Only the newest tests.
-  more) start reader "iPhone 17" 26.2 && { walk FreeTests DetailTests BehindTests ${MORE:-}; behind; } ;;
+  more) start reader "iPhone 17" 26.2 && { walk FreeTests DetailTests BehindTests ${MORE-WalkthroughTests/testAFarPageCanBeTyped WalkthroughTests/testTheSamePlaceIsFoundInEveryCopyAndBack}; behind; } ;;
   small)
     start small "iPhone SE (3rd generation)" 26.2 && {
       pictures small $every
