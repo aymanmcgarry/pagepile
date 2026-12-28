@@ -62,8 +62,12 @@ class ReaderTest: XCTestCase {
 
     /// What is typed in a question must stand out from the box around it. The value alone doesn't tell: white on pink has the right value too.
     func seeWhatIsTyped(file: StaticString = #filePath, line: UInt = #line) {
-        let boxes = app.alerts.textFields.allElementsBoundByIndex
-        XCTAssertFalse(boxes.isEmpty, "No question is open", file: file, line: line)
+        // An empty box shows a pale hint, which is not what anyone typed.
+        let boxes = app.alerts.textFields.allElementsBoundByIndex.filter {
+            let value = $0.value as? String ?? ""
+            return !value.isEmpty && value != $0.placeholderValue
+        }
+        XCTAssertFalse(boxes.isEmpty, "Nothing is typed in a question", file: file, line: line)
         for box in boxes {
             guard let shot = box.screenshot().image.cgImage else { return XCTFail("No picture of the box", file: file, line: line) }
             let contrast = Self.contrastOfWords(in: shot)
