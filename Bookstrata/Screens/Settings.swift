@@ -73,7 +73,7 @@ struct SettingsView: View {
             if scenePhase == .active, reminderOn, await !Reminder.isAllowed() { await remind(false) }
         }
         .alert("How many books a year?", isPresented: $settingGoal) {
-            TextField("Books", text: $goal).keyboardType(.numberPad)
+            TextField("Books", text: $goal).asksForANumber()
             Button("Cancel", role: .cancel) {}
             Button("Set") { if let number = Int(goal), number > 0 { model.change { $0.goal = number } } }
         }

@@ -322,3 +322,16 @@ extension URL {
         return try? Data(contentsOf: self)
     }
 }
+
+extension View {
+    /// The box inside a question. On iOS 26 a question over a dark page is light, but what is typed there would be white like the page.
+    @ViewBuilder func asksForANumber(onDark: Bool = false) -> some View {
+        if #available(iOS 27, *) {
+            keyboardType(.numberPad)
+        } else if #available(iOS 26, *), onDark {
+            keyboardType(.numberPad).foregroundStyle(.black).environment(\.colorScheme, .light)
+        } else {
+            keyboardType(.numberPad)
+        }
+    }
+}
