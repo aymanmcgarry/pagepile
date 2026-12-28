@@ -124,12 +124,18 @@ final class DetailTests: ReaderTest {
         tap("Want to read")
         tap("Cover of Emma")
         tap("Cover and details")
-        tap("Choose a photo")
-        let photos = app.images.matching(identifier: "PXGGridLayout-Info").firstMatch
-        XCTAssertTrue(photos.waitForExistence(timeout: 30), "Apple's photo page didn't open")
-        sleep(2)
-        photos.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-        XCTAssertTrue(button("Use a drawn cover").waitForExistence(timeout: 20), "The photo didn't come in")
+        XCTAssertTrue(button("Choose a photo").waitForExistence(timeout: 10))
+        XCTAssertFalse(button("Take a photo of it").exists, "A simulator has no camera")
+        // The same photo twice: after a change of mind it has to come in again.
+        for time in 1...2 {
+            tap("Choose a photo")
+            let photos = app.images.matching(identifier: "PXGGridLayout-Info").firstMatch
+            XCTAssertTrue(photos.waitForExistence(timeout: 30), "Apple's photo page didn't open")
+            sleep(2)
+            photos.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            XCTAssertTrue(button("Use a drawn cover").waitForExistence(timeout: 20), "The photo didn't come in, time \(time)")
+            if time == 1 { tap("Use a drawn cover") }
+        }
         XCTAssertFalse(app.buttons["Cover 2"].exists, "The colors are for drawn covers")
         tap("Save")
         picture("a photo as the cover")
@@ -171,16 +177,49 @@ final class DetailTests: ReaderTest {
         for answer in ["1 book is back.", "Every book in that copy is already here."] {
             tap("Back up my books")
             tap("Open a saved copy")
-            let file = app.cells.matching(NSPredicate(format: "label CONTAINS 'My books'")).firstMatch
-            XCTAssertTrue(file.waitForExistence(timeout: 20), "The copy can't be found")
-            file.tap()
-            see(answer)
+            chooseMyFile(until: answer)
             app.alerts.buttons["OK"].tap()
             tap("Close")
         }
         tap("Back")
         tap("Books")
         see("Page 0 of 474")
+    }
+
+    /// Our own spreadsheet has the columns of a Goodreads list, so it can stand in for one.
+    func testAListIsReadFromAFile() {
+        openFresh()
+        typeIn("Emma", pages: "474")
+        tap("Finished it")
+        tap("Add to my stack")
+        tap("Year")
+        tap("Settings")
+        tap("Back up my books")
+        tap("Save a spreadsheet")
+        XCTAssertTrue(app.fileSheet.waitForExistence(timeout: 20))
+        app.fileSheet.buttons["Save"].firstMatch.tap()
+        if app.buttons["Replace"].waitForExistence(timeout: 3) { app.buttons["Replace"].tap() }
+        XCTAssertTrue(app.fileSheet.waitForNonExistence(timeout: 20))
+        tap("Close")
+        openFresh()
+        tap("I have a Goodreads list")
+        tap("Choose the file")
+        chooseMyFile(until: "We found 1 book")
+        tap("Bring it in")
+        see("1 of 10 free books used")
+        see("Emma")
+    }
+
+    /// The copy and the spreadsheet have the same name. Apple's page lets a finger choose only the kind the app asked for.
+    private func chooseMyFile(until answer: String) {
+        let files = app.cells.matching(NSPredicate(format: "label CONTAINS 'My books'"))
+        XCTAssertTrue(files.firstMatch.waitForExistence(timeout: 20), "The file can't be found")
+        sleep(1)
+        for file in files.allElementsBoundByIndex where file.exists && file.isHittable {
+            file.tap()
+            if words(answer).waitForExistence(timeout: 5) { return }
+        }
+        see(answer)
     }
 
     // MARK: What a page says and offers

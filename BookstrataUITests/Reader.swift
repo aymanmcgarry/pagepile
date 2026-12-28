@@ -57,6 +57,8 @@ class ReaderTest: XCTestCase {
         let box = app.textFields[field]
         XCTAssertTrue(box.waitForExistence(timeout: patience), "No box \(field)", file: file, line: line)
         box.tap()
+        // A tap can come too early on a page that is still sliding in.
+        if !app.keyboards.firstMatch.waitForExistence(timeout: 5) { box.tap() }
         box.typeText(text)
     }
 
@@ -68,6 +70,12 @@ class ReaderTest: XCTestCase {
             return !value.isEmpty && value != $0.placeholderValue
         }
         XCTAssertFalse(boxes.isEmpty, "Nothing is typed in a question", file: file, line: line)
+        picture("question \(boxes.compactMap { $0.value as? String }.joined(separator: " "))")
+        for name in ["Cancel", "Set"] {
+            let button = app.alerts.buttons[name].firstMatch
+            guard button.exists, let shot = button.screenshot().image.cgImage else { continue }
+            XCTAssertGreaterThan(Self.contrast(in: shot, graysOnly: false), 3, "\(name) is hard to read", file: file, line: line)
+        }
         for box in boxes {
             guard let shot = box.screenshot().image.cgImage else { return XCTFail("No picture of the box", file: file, line: line) }
             let contrast = Self.contrast(in: shot, graysOnly: true)

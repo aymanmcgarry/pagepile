@@ -421,6 +421,20 @@ final class MoneyTests: ReaderTest {
         dontMeetThePrice()
     }
 
+    func testAddingAFinishedBookIsAResultAndABookForLaterIsNot() {
+        openFresh(priceIsNews: true)
+        for (title, place) in [("Emma", "Want to read"), ("Walden", "Finished it")] {
+            tap(place == "Finished it" ? "Add a book" : "Add your first book")
+            tap("Type it in instead")
+            type(title, in: "Title")
+            tap("Next")
+            dontMeetThePrice()
+            tap(place)
+            if place == "Finished it" { tap("Add to my stack") } else { dontMeetThePrice() }
+        }
+        see("All your books, one stack")
+    }
+
     func testSubscribingOnThePageThatComesByItself() {
         addFirstBook()
         readTenPages()

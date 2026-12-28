@@ -327,15 +327,14 @@ extension URL {
 }
 
 extension View {
-    /// The box inside a question. On iOS 26 a question over a dark page is light, but what is typed there would be white like the page.
+    /// The box inside a question. Before iOS 27 a question over a dark page is light, but what is typed there would be white like the page.
     /// From right to left, iOS 26 also draws it outside the box, unless it is in the middle.
     @ViewBuilder func asksForANumber(onDark: Bool = false) -> some View {
-        if #available(iOS 27, *) {
-            keyboardType(.numberPad).multilineTextAlignment(Arabic.isOn ? .center : .leading)
-        } else if #available(iOS 26, *), onDark {
-            keyboardType(.numberPad).multilineTextAlignment(Arabic.isOn ? .center : .leading).foregroundStyle(.black).environment(\.colorScheme, .light)
+        let box = keyboardType(.numberPad).multilineTextAlignment(Arabic.isOn ? .center : .leading)
+        if #unavailable(iOS 27), onDark {
+            box.foregroundStyle(.black).environment(\.colorScheme, .light)
         } else {
-            keyboardType(.numberPad).multilineTextAlignment(Arabic.isOn ? .center : .leading)
+            box
         }
     }
 }

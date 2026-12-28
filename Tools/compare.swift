@@ -25,7 +25,9 @@ for name in try FileManager.default.contentsOfDirectory(atPath: approved).sorted
     }
     // The picture in squares of 10 by 10. One square that looks different is enough.
     var worst = 0, place = (0, 0), squares = 0
-    for top in stride(from: 0, to: a.height - 9, by: 10) {
+    // The words that Apple's keyboard suggests are different every time.
+    let skipped = name.hasSuffix("note.jpg") ? a.height * 60 / 100 ..< a.height * 68 / 100 : 0..<0
+    for top in stride(from: 0, to: a.height - 9, by: 10) where !skipped.contains(top) {
         for left in stride(from: 0, to: width - 9, by: 10) {
             var sum = 0
             for y in top..<top + 10 { for x in left..<left + 10 { for color in 0..<3 { sum += abs(Int(a.pixels[(y * width + x) * 4 + color]) - Int(b.pixels[(y * width + x) * 4 + color])) } } }

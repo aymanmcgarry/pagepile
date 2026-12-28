@@ -99,9 +99,15 @@ final class WalkthroughTests: ReaderTest {
     func testSearchFindsAWellKnownBook() {
         openFresh()
         tap("Add your first book")
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: patience), "The keyboard doesn't open by itself")
         type("pride and prej", in: "Title or author")
         tap("Cover of Pride and Prejudice")
-        see("Jane Austen")
+        see("Always free, no limit")
+        // The words by themselves, not in a line of the list underneath.
+        let length = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "[0-9]+ pages")).firstMatch
+        XCTAssertTrue(length.exists, "The length is missing")
+        // The drawn cover names the author too, so only the one right above the length counts.
+        XCTAssertTrue(app.staticTexts.matching(identifier: "Jane Austen").allElementsBoundByIndex.contains { abs($0.frame.minX - length.frame.minX) < 2 && $0.frame.maxY <= length.frame.minY + 2 }, "The author is missing")
         tap("Want to read")
         see("Your stack starts with one book")
         tap("Want to read")
@@ -183,6 +189,34 @@ final class WalkthroughTests: ReaderTest {
         tap("Close")
         see("Renews Mar 10, 2027.")
         see("Unlimited is on")
+    }
+
+    /// Books and Year keep their place, and Books again goes from the list back to the stack.
+    func testTheTwoTabs() {
+        open(step: 11)
+        see("9 finished")
+        XCTAssertTrue(app.buttons["Books"].isSelected)
+        XCTAssertFalse(app.buttons["Year"].isSelected)
+        XCTAssertTrue(button("Style").exists, "The stack can't be styled")
+        tap("Want to read")
+        see("3 waiting")
+        tap("Year")
+        see("of 12 books")
+        XCTAssertTrue(app.buttons["Year"].isSelected)
+        tap("Books")
+        see("3 waiting")
+        tap("Books")
+        see("9 finished")
+        dontSee("3 waiting")
+    }
+
+    /// With the largest letters the price scrolls along with the page.
+    func testBooksFoundAtTheLargestLetters() {
+        open(step: 19, ["-picturePrice", "YES", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        see("We found 143")
+        let later = button("Bring my newest 10")
+        for _ in 0..<8 where !(later.exists && later.isHittable) { app.swipeUp() }
+        XCTAssertTrue(later.exists && later.isHittable, "The way on is missing")
     }
 
     func testShareTurnsTitlesOff() {
@@ -389,7 +423,14 @@ final class WalkthroughTests: ReaderTest {
         XCTAssertTrue(button("Add a date").waitForNonExistence(timeout: 10))
         tap("Cover, stars and details")
         let cover = app.buttons["Cover 2"].isSelected ? "Cover 3" : "Cover 2"
-        app.buttons[cover].tap()
+        let colors = app.buttons[cover]
+        // The row starts in the middle, at the color the book has.
+        for _ in 0..<6 where colors.frame.minX < 0 {
+            let any = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Cover ' AND NOT label CONTAINS ','")).allElementsBoundByIndex.first { $0.frame.minX > 0 && $0.frame.maxX < 200 }
+            any?.swipeRight()
+        }
+        colors.tap()
+        settle(colors, "selected == true", "The chosen color isn't marked")
         app.buttons["5 stars"].tap()
         for (field, text) in [("Title", " Woodhouse"), ("Author (optional)", "Jane Austen"), ("Pages (optional)", "9")] {
             let box = app.textFields[field]

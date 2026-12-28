@@ -5,6 +5,10 @@
     Tools/every_if.py list              one line for each break: its number and the code
     Tools/every_if.py next FOLDER       the break to try next with its tests, or nothing when all are done
     Tools/every_if.py answer FOLDER NUMBER caught|missed
+    Tools/every_if.py go_on OLD FOLDER  takes over what an earlier run found out, and fails when the tests have to be walked again
+
+Tools/every_if.txt says more about single breaks: the test that has to notice it, or - when no reader could notice it, and why.
+A missed break is only tried again once a test is named there.
 
 One build holds them all. The number after -break when the app opens says which one is on. Every break also writes down
 which tests come past it, so only those have to be tried. FOLDER holds visited/TEST.txt and answers.txt, which knows a
@@ -160,20 +164,50 @@ def tests(folder):
     return {number: sorted(all_here, key=sizes.get)[:most] for number, all_here in found.items()}
 
 
+def looked_at():
+    """What Tools/every_if.txt says: the test for a break, or - for one that changes nothing."""
+    rows = [line.split("\t") for line in (root / "Tools/every_if.txt").read_text().splitlines() if line and not line.startswith("#")]
+    return {row[1]: row[0] for row in rows}
+
+
+def go_on(old, folder):
+    """Numbers move when the code changes, so the notes of an earlier run are read by name."""
+    names = {one[7]: one[0] for one in every()}
+    before = {}
+    for line in (old / "breaks.txt").read_text().splitlines():
+        number, _, name = line.split("\t", 2)
+        before[int(number)] = name
+    said = looked_at()
+    kept = [line for line in (old / "answers.txt").read_text().splitlines()
+            if line.split("\t", 1)[1] in names and not (line.startswith("missed") and line.split("\t", 1)[1] in said)]
+    (folder / "answers.txt").write_text("".join(line + "\n" for line in kept))
+    if not (old / "visited").is_dir(): return False
+    fresh = [number for name, number in names.items() if name not in before.values()]
+    if len(fresh) > 20: return False
+    (folder / "visited").mkdir(exist_ok=True)
+    for file in (old / "visited").glob("test*.txt"):
+        seen = {names[before[int(number)]] for number in file.read_text().split() if before.get(int(number)) in names}
+        # A new break is taken to be seen by whoever sees the one before it.
+        seen |= {number for number in fresh if number - 1 in seen}
+        (folder / "visited" / file.name).write_text("".join(f"{number}\n" for number in sorted(seen)))
+    return True
+
+
 def main():
     if sys.argv[1:] == ["put"]: return put()
     if sys.argv[1:] == ["list"]:
         for one in every(): print(f"{one[0]}\t{one[2] + 1}\t{one[7]}")
         return
     if len(sys.argv) < 3: sys.exit(__doc__)
+    if sys.argv[1] == "go_on": sys.exit(0 if go_on(Path(sys.argv[2]), Path(sys.argv[3])) else 1)
     folder = Path(sys.argv[2])
     answers = folder / "answers.txt"
     done = {line.split("\t")[1] for line in answers.read_text().splitlines()} if answers.exists() else set()
     if sys.argv[1] == "next":
-        who = tests(folder)
+        who, said = tests(folder), looked_at()
         for one in every():
-            if one[7] in done: continue
-            print(one[0], *who.get(one[0], []))
+            if one[7] in done or said.get(one[7]) == "-": continue
+            print(one[0], *([said[one[7]]] if one[7] in said else who.get(one[0], [])))
             return
     if sys.argv[1] == "answer":
         one = next(one for one in every() if one[0] == int(sys.argv[3]))
