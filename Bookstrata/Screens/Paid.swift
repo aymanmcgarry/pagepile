@@ -173,7 +173,7 @@ struct PaidView: View {
                 .frame(width: 44, height: 44).background(Color.brandSoft, in: RoundedRectangle(cornerRadius: 12)).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).hanken(17, .bold).tracking(-0.2).foregroundStyle(Color.ink)
-                Text(text).hanken(15).foregroundStyle(Color.quiet).lineLimit(1)
+                Text(text).hanken(15).foregroundStyle(Color.quiet)
             }
             .fixedSize(horizontal: false, vertical: true)
         }

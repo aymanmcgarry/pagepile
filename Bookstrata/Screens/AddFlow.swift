@@ -53,7 +53,7 @@ struct AddFlow: View {
     }
 
     private func save(_ book: Book) {
-        if book.shelf != .wantToRead, !model.hasRoom {
+        if !model.hasRoom {
             waiting = .add(book)
         } else if model.finish(.add(book)) {
             if book.shelf == .finished { model.gotAResult() }
@@ -92,7 +92,7 @@ struct FindBookView: View {
             }
             .padding(.horizontal, 16)
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: .leading, spacing: 0) {
                     ForEach(found) { entry in
                         let book = entry.book(on: .wantToRead)
                         Button { path.append(.shelf(book)) } label: {

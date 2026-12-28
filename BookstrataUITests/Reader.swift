@@ -9,9 +9,12 @@ class ReaderTest: XCTestCase {
 
     override func setUpWithError() throws { continueAfterFailure = false }
 
+    /// Which break from Tools/break_screens.py is on. None, except when the tests themselves are being tested.
+    private let broken = ProcessInfo.processInfo.environment["BREAK"].map { ["-break", $0] } ?? []
+
     /// The price page that shows by itself once stays away, except in the tests about it.
     func open(step: Int? = nil, _ more: [String] = [], priceIsNews: Bool = false) {
-        app.launchArguments = (step.map { ["-demo", "\($0)"] } ?? []) + (priceIsNews ? [] : ["-pricePageSeen", "YES"]) + more
+        app.launchArguments = (step.map { ["-demo", "\($0)"] } ?? []) + (priceIsNews ? [] : ["-pricePageSeen", "YES"]) + broken + more
         app.launch()
     }
 
@@ -41,6 +44,12 @@ class ReaderTest: XCTestCase {
 
     func words(_ text: String) -> XCUIElement {
         app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+    }
+
+    /// Waits until something is so, because a screen needs a moment to follow a finger.
+    func settle(_ element: XCUIElement, _ rule: String, _ message: String, file: StaticString = #filePath, line: UInt = #line) {
+        let done = XCTNSPredicateExpectation(predicate: NSPredicate(format: rule), object: element)
+        XCTAssertEqual(XCTWaiter().wait(for: [done], timeout: patience), .completed, message, file: file, line: line)
     }
 
     func type(_ text: String, in field: String, file: StaticString = #filePath, line: UInt = #line) {

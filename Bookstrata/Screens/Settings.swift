@@ -218,15 +218,22 @@ private struct WordsPage<Words: View, Buttons: View>: View {
     let close: () -> Void
     @ViewBuilder let words: Words
     @ViewBuilder let buttons: Buttons
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         VStack(spacing: 0) {
             TopBar(title: title, action: close)
-            ScrollView { VStack(alignment: .leading, spacing: 26) { words }.frame(maxWidth: .infinity, alignment: .leading).padding(20) }
-            VStack(spacing: 10) { buttons }.padding(.horizontal, 20).padding(.vertical, 10)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 26) { words }.frame(maxWidth: .infinity, alignment: .leading).padding(20)
+                // With very large letters three buttons fill a small iPhone, so they come after the words.
+                if textSize.isAccessibilitySize { fixed }
+            }
+            if !textSize.isAccessibilitySize { fixed }
         }
         .background(Color.white)
     }
+
+    private var fixed: some View { VStack(spacing: 10) { buttons }.padding(.horizontal, 20).padding(.vertical, 10) }
 }
 
 private struct WordsPart: View {

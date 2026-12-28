@@ -323,7 +323,7 @@ struct SearchBooksView: View {
                         Text("None of your books match.").hanken(17).foregroundStyle(Color.quiet).frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 20)
                     }
                     ForEach(found) { book in
-                        Button { chosen = book } label: { BookRow(book: book, note: note(book)) }.buttonStyle(.plain)
+                        Button { chosen = book } label: { BookRow(book: book, note: note(book)).frame(height: 50) }.buttonStyle(.plain)
                     }
                 }
                 .padding(.horizontal, 16)

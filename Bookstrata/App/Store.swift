@@ -10,25 +10,8 @@ final class Store {
 
     enum Outcome { case bought, waitingForApproval, cancelled, failed }
 
-    /// What Apple says about the plan, for the words in Settings.
-    enum Plan: Equatable {
-        case none
-        case renews(Date?)
-        /// Cancelled, and still on until the date.
-        case ends(Date?)
-        /// Apple could not take the payment and keeps trying.
-        case paymentProblem
-        case ended
-
-        var until: Date? {
-            switch self {
-            case .renews(let date), .ends(let date): date
-            default: nil
-            }
-        }
-    }
-
     private(set) var unlimited: Bool
+    /// For the words in Settings.
     private(set) var plan = Plan.none
     private(set) var product: Product?
     private(set) var busy = false
@@ -95,21 +78,11 @@ final class Store {
                 owned = true
             }
         }
-        // The plan's own state has the last word.
-        if let status = try? await product?.subscription?.status.first {
-            switch status.state {
-            case .expired, .revoked, .inBillingRetryPeriod: owned = false
-            case .inGracePeriod: owned = true
-            case .subscribed: if let transaction = try? status.transaction.payloadValue { owned = isStillOn(transaction) }
-            // On iOS 27 a purchase that a parent refused is in the list above, and only its missing state gives it away.
-            case let state where state.rawValue == 0: owned = false
-            default: break
-            }
-        }
-        set(owned)
-        plan = await currentPlan()
+        let latest = await status()
+        set(Plan.isOn(latest, owned: owned))
+        plan = Plan(latest, isOn: unlimited, before: plan)
         #if DEBUG
-        await writeDown(owned)
+        await writeDown()
         #endif
         lookAgainWhenThePlanEnds()
     }
@@ -118,8 +91,8 @@ final class Store {
 
     #if DEBUG
     /// What Apple said, in a file that Tools/uat.sh picks up when a check about the plan fails.
-    private func writeDown(_ owned: Bool) async {
-        var lines = ["\(Date.now) unlimited \(owned), plan \(plan)"]
+    private func writeDown() async {
+        var lines = ["\(Date.now) unlimited \(unlimited), plan \(plan)"]
         for await one in Transaction.currentEntitlements { lines.append("  entitlement " + String(decoding: one.unsafePayloadValue.jsonRepresentation, as: UTF8.self)) }
         if let latest = await Transaction.latest(for: Store.monthlyID) { lines.append("  latest " + String(decoding: latest.unsafePayloadValue.jsonRepresentation, as: UTF8.self)) }
         for status in (try? await product?.subscription?.status) ?? [] {
@@ -131,32 +104,23 @@ final class Store {
     }
     #endif
 
-    /// Apple sends nothing at the moment a plan runs out, so an app that stays open has to look.
     private func lookAgainWhenThePlanEnds() {
         ending?.cancel()
-        guard let date = plan.until, date > .now else { return }
+        guard let date = plan.nextLook() else { return }
         ending = Task { [weak self] in
-            // A little later, because a renewal can take a moment to arrive.
-            try? await Task.sleep(for: .seconds(date.timeIntervalSinceNow + 5))
+            try? await Task.sleep(for: .seconds(date.timeIntervalSinceNow))
             guard !Task.isCancelled else { return }
             await self?.refresh()
         }
     }
 
-    private func currentPlan() async -> Plan {
-        guard let status = try? await product?.subscription?.status.first else {
-            // An empty answer doesn't take back that a plan has ended.
-            return unlimited ? .renews(nil) : plan == .ended ? .ended : .none
-        }
-        let until = (try? status.transaction.payloadValue)?.expirationDate
-        switch status.state {
-        // Apple can still say subscribed for a moment after the paid month is over.
-        case .subscribed where (until ?? .distantFuture) <= .now: return .ended
-        case .subscribed: return (try? status.renewalInfo.payloadValue)?.willAutoRenew == false ? .ends(until) : .renews(until)
-        case .inGracePeriod, .inBillingRetryPeriod: return .paymentProblem
-        case let state where state.rawValue == 0: return .none
-        default: return unlimited ? .renews(nil) : .ended
-        }
+    /// Apple's own words about the plan, or nil when there is no answer or never was a plan.
+    private func status() async -> Plan.Status? {
+        guard let status = try? await product?.subscription?.status.first else { return nil }
+        return Plan.Status(
+            state: status.state.rawValue, until: (try? status.transaction.payloadValue)?.expirationDate,
+            renews: (try? status.renewalInfo.payloadValue)?.willAutoRenew ?? true
+        )
     }
 
     /// `purchase` comes from the screen that asks, so Apple's own sheet opens on top of it.
@@ -179,7 +143,7 @@ final class Store {
                 // Never open the plan for a month that is over.
                 guard isStillOn(transaction) else { return .failed }
                 set(true)
-                plan = await currentPlan()
+                plan = Plan(await status(), isOn: true, before: plan)
                 return .bought
             case .success(.unverified): return .failed
             case .pending: return .waitingForApproval

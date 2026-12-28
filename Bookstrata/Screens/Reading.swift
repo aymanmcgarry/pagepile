@@ -28,7 +28,7 @@ struct PageView: View {
                 HStack {
                     RoundButton(icon: "chevron.left", label: String(localized: "Back"), fill: .white.opacity(0.18), ink: .white) {
                         // Going back keeps the page too, so nobody loses it by not pressing Save.
-                        if now <= book.page { dismiss() } else if model.change({ try $0.setPage(now, for: id) }) {
+                        if now == book.page { dismiss() } else if model.change({ try $0.setPage(now, for: id) }) {
                             if now > book.page { model.gotAResult() }
                             dismiss()
                         }
@@ -328,7 +328,7 @@ struct NoteView: View {
         .background(Color.white)
         .lightScreen()
         .onAppear { focused = true }
-        .onChange(of: scenePhase) { _, phase in if phase == .background { keep() } }
+        .onChange(of: scenePhase) { _, phase in if phase == .active { keep() } }
         .showsProblems(model)
     }
 
