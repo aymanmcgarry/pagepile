@@ -149,7 +149,7 @@ case $job in
     start reader27 "iPhone 17" 27 && walk MoneyTests WalkthroughTests/testGoalCanBeChanged WalkthroughTests/testAFarPageCanBeTyped WalkthroughTests/testTheSamePlaceIsFoundInEveryCopyAndBack ;;
   current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; approved current; walk WalkthroughTests ReadingTests MoneyTests PageEndTests FreeTests DetailTests BehindTests; behind; } ;;
   # Only the newest tests.
-  more) start reader "iPhone 17" 26.2 && { walk FreeTests DetailTests BehindTests ${MORE-WalkthroughTests/testAFarPageCanBeTyped WalkthroughTests/testTheSamePlaceIsFoundInEveryCopyAndBack}; behind; } ;;
+  more) start reader "iPhone 17" 26.2 && { walk FreeTests DetailTests BehindTests ${MORE-MoneyTests/testAddingAFinishedBookIsAResultAndABookForLaterIsNot WalkthroughTests/testSearchFindsAWellKnownBook WalkthroughTests/testAFarPageCanBeTyped WalkthroughTests/testTheSamePlaceIsFoundInEveryCopyAndBack}; behind; } ;;
   small)
     start small "iPhone SE (3rd generation)" 26.2 && {
       pictures small $every
@@ -178,9 +178,8 @@ case $job in
   # Breaks every condition and every step in the screens (Tools/every_if.py). It stops after a while, and the next run goes on from there.
   screens)
     git fetch -q --depth 1 origin results-screens 2>/dev/null && git archive FETCH_HEAD answers.txt visited breaks.txt 2>/dev/null | { mkdir -p before; tar x -C before; }
-    cp before/answers.txt "$out/" 2>/dev/null
     start reader "iPhone 17" 26.2 && {
-      if cmp -s before/breaks.txt "$out/breaks.txt" && [ -d before/visited ]; then cp -R before/visited "$out/"
+      if python3 clean/Tools/every_if.py go_on before "$out"; then log "going on from $(wc -l < "$out/answers.txt") answers"
       else
         # First with no break: which test comes past what. A test that fails now proves nothing later.
         walk WalkthroughTests ReadingTests MoneyTests FreeTests DetailTests

@@ -1,0 +1,10 @@
+# Read by Tools/every_if.py. A test that has to notice the break, or - when no reader could, then the break, then why.
+-	Screens/AddFlow: .preferredColorScheme(path.last == .scan && camera == .allowed ? .dark : .light) >> Every.other(#, path.last == .scan && camera == .allowed)	Only the color of the clock over a camera picture, and simulators have no camera
+-	Screens/AddFlow: book.shelf = .wantToRead >> if Every.stays(#) { book.shelf = .wantToRead }	A book is made for this list already, in Catalog and Draft
+testWantToReadTakesBooksAtTenOfTen	Screens/AddFlow: if book.shelf != .wantToRead, !model.hasRoom { >> Every.other(#, book.shelf != .wantToRead)
+testAddingAFinishedBookIsAResultAndABookForLaterIsNot	Screens/AddFlow: if book.shelf == .finished { model.gotAResult() } >> Every.other(#, book.shelf == .finished)
+testAddingAFinishedBookIsAResultAndABookForLaterIsNot	Screens/AddFlow: if book.shelf == .finished { model.gotAResult() } >> if Every.stays(#) { model.gotAResult() }
+testSearchFindsAWellKnownBook	Screens/AddFlow: .onAppear { focused = true } >> if Every.stays(#) { focused = true }
+testASubscriberIsNeverAskedForMoney	Screens/AddFlow: let cost = model.unlimited ? nil : String(localized: "Uses 1 of your 10 free books") >> Every.other(#, model.unlimited)
+testSearchFindsAWellKnownBook	Screens/AddFlow: if !book.author.isEmpty { Text(book.author) } >> Every.other(#, !book.author.isEmpty)
+testSearchFindsAWellKnownBook	Screens/AddFlow: if let pages = book.pages { Text(pages.pages) } >> let pages = Every.nothing(#, book.pages)

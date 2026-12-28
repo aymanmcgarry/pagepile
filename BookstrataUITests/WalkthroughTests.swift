@@ -99,9 +99,13 @@ final class WalkthroughTests: ReaderTest {
     func testSearchFindsAWellKnownBook() {
         openFresh()
         tap("Add your first book")
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: patience), "The keyboard doesn't open by itself")
         type("pride and prej", in: "Title or author")
         tap("Cover of Pride and Prejudice")
-        see("Jane Austen")
+        see("Always free, no limit")
+        // The words by themselves, not in a line of the list underneath.
+        XCTAssertTrue(app.staticTexts["Jane Austen"].exists, "The author is missing")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "[0-9]+ pages")).firstMatch.exists, "The length is missing")
         tap("Want to read")
         see("Your stack starts with one book")
         tap("Want to read")
