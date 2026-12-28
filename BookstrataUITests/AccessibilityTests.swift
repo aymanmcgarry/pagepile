@@ -6,7 +6,7 @@ final class AccessibilityTests: ReaderTest {
     /// A title that is too long for a cover or a band ends in dots, like the title on a real spine.
     private static let onCovers: Set = [
         "Pride and Prejudice", "Frankenstein", "Dracula", "Jane Eyre", "The Invisible Man", "Emma", "Treasure Island", "Dubliners", "Persuasion", "Moby Dick",
-        "The Odyssey", "Walden", "Middlemarch", "The Time Machine", "Jane Austen", "Harry Potter and the Prisoner of Azkaban", "The Cruel Prince",
+        "The Odyssey", "Walden", "Middlemarch", "The Time Machine", "Jane Austen", "Harry Potter and the Prisoner of Azkaban", "The Cruel Prince", "Le Petit Prince",
     ]
     private static let round = ["Close", "Back", "Search my books", "Settings", "Share my year", "Book details", "Scan barcode", "Add a book"]
     /// Looked at by hand on Dec 27, 2026. The words inside the two pictures to share are drawn small on purpose, and nothing is cut off there.

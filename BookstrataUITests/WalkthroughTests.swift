@@ -28,7 +28,7 @@ final class WalkthroughTests: ReaderTest {
         open([])
         see("Page 25 of 40")
 
-        // Going back keeps the page too, so an update is two taps.
+        // Going back keeps the page too, so Save can be skipped.
         tap("Cover of A Room")
         tap("Forward 10 pages")
         tap("Back")

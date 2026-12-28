@@ -36,7 +36,7 @@ Core tests run on Linux after every change. The others run on simulated iPhones 
 
 ## Why someone comes back next week
 
-They have read more pages, and moving the page on takes two taps and shows how far they are. When the book is done it lands on their stack, which they want to see grow. The reminder is off until they turn it on, so none of this depends on it.
+They have read more pages, and moving the page on takes three taps and shows how far they are. When the book is done it lands on their stack, which they want to see grow. The reminder is off until they turn it on, so none of this depends on it.
 
 ## When something interrupts
 
@@ -104,7 +104,7 @@ Nothing the reader made may be lost.
 
 `testTheFirstBookIsOnTheStackWellWithinTwoMinutes` times this on a fresh install. A new person must do it within 2 minutes, which only a person can prove.
 
-Four taps and a few letters. Updating a page is two taps: the book, then a page button.
+Four taps and a few letters. Updating a page is three taps: the book, a page button, then Save or Back.
 
 ## Left to a person
 

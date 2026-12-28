@@ -421,6 +421,23 @@ final class MoneyTests: ReaderTest {
         dontMeetThePrice()
     }
 
+    func testSubscribingOnThePageThatComesByItself() {
+        addFirstBook()
+        readTenPages()
+        see("All your books, one stack")
+        tap("Subscribe for $4.99 a month")
+        see("Every book fits now.")
+        tap("See my stack")
+        see("Page 10")
+        XCTAssertTrue(words("free books used").waitForNonExistence(timeout: patience))
+        tap("Year")
+        tap("Settings")
+        let row = button("Restore purchase")
+        for _ in 0..<4 where !row.isHittable { app.swipeUp() }
+        row.tap()
+        XCTAssertTrue(app.alerts["Unlimited is on."].waitForExistence(timeout: patience), "Restore doesn't find the plan")
+    }
+
     func testThePricePageStaysAwayOnceSeenAnotherWay() {
         addFirstBook()
         tap("Year")
@@ -521,5 +538,11 @@ final class MoneyTests: ReaderTest {
         tap("July 2026")
         see("July 2026: 1 book, 474 pages. Loved most, Emma. Read in, 23 days")
         picture("month")
+        // Paid for, so from now on it opens at once.
+        tap("Close")
+        dontSee("November in books, Unlimited")
+        tap("November in books")
+        see("Share picture")
+        dontSee("$4.99")
     }
 }

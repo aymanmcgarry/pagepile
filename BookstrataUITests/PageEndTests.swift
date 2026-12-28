@@ -18,6 +18,8 @@ final class PageEndTests: ReaderTest {
         Page(step: 11, name: "My stack", last: "Pride and Prejudice", floor: "Books"),
         Page(step: 11, name: "My stack as a loose pile", last: "Pride and Prejudice", floor: "Books", more: ["-stackStyle", "loosePile"]),
         Page(step: 11, name: "My stack as a bookshelf", last: "Pride and Prejudice", floor: "Books", more: ["-stackStyle", "bookshelf"]),
+        // Thirteen books are more than the screen holds, on every iPhone.
+        Page(step: 25, name: "My stack, longer than the screen", last: "Pride and Prejudice", floor: "Books"),
         Page(step: 15, name: "Want to read", last: "The Odyssey", floor: "Books"),
         Page(step: 13, name: "Year", last: "Dec", floor: "Books"),
         Page(step: 23, name: "December in books", last: "Share picture"),
