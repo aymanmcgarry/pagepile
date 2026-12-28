@@ -204,7 +204,7 @@ private struct HelpView: View {
         WordsPage(title: String(localized: "Get help"), close: { dismiss() }) {
             WordsPart(String(localized: "My book isn’t in the list"), String(localized: "Newer and less common books may be missing. Tap “Type it in” and add the title. It works just the same."))
             WordsPart(String(localized: "What counts as a free book?"), String(localized: "Books you’re reading or have finished. Want to read never counts, and neither does reading a book again. Deleting a book frees its place."))
-            WordsPart(String(localized: "What happens if I cancel?"), String(localized: "Unlimited stays on until the month you paid for ends. After that every book stays, and you can still read, change and save them. Only adding past 10 books stops, and your stack goes back to color bands."))
+            WordsPart(String(localized: "What happens if I cancel?"), String(localized: "Unlimited stays on until the month you paid for ends. After that every book stays, and you can still read, change and save them. Adding past 10 books and the month pages stop, and your stack goes back to color bands."))
             WordsPart(String(localized: "I paid on another iPhone"), String(localized: "Use the same Apple Account, then tap Restore purchase in Settings."))
             WordsPart(String(localized: "I tapped “I finished it” by mistake"), String(localized: "Tap the book in your stack, then “Read it again”."))
         } buttons: {

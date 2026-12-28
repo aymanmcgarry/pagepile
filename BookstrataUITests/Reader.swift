@@ -9,12 +9,13 @@ class ReaderTest: XCTestCase {
 
     override func setUpWithError() throws { continueAfterFailure = false }
 
-    /// Which break from Tools/break_screens.py is on. None, except when the tests themselves are being tested.
+    /// Which break from Tools/break_screens.py or Tools/every_if.py is on. None, except when the tests themselves are being tested.
     private let broken = ProcessInfo.processInfo.environment["BREAK"].map { ["-break", $0] } ?? []
 
     /// The price page that shows by itself once stays away, except in the tests about it.
     func open(step: Int? = nil, _ more: [String] = [], priceIsNews: Bool = false) {
-        app.launchArguments = (step.map { ["-demo", "\($0)"] } ?? []) + (priceIsNews ? [] : ["-pricePageSeen", "YES"]) + broken + more
+        let test = name.split(whereSeparator: { "[] -".contains($0) }).last.map(String.init) ?? ""
+        app.launchArguments = (step.map { ["-demo", "\($0)"] } ?? []) + (priceIsNews ? [] : ["-pricePageSeen", "YES"]) + broken + ["-test", test] + more
         app.launch()
     }
 
@@ -65,4 +66,9 @@ class ReaderTest: XCTestCase {
         shot.lifetime = .keepAlways
         add(shot)
     }
+}
+
+extension XCUIApplication {
+    /// Apple's page for choosing where a file goes. It has a button to leave it.
+    var fileSheet: XCUIElement { navigationBars["FullDocumentManagerViewControllerNavigationBar"].firstMatch }
 }

@@ -16160,61 +16160,61 @@
         }
       }
     },
-    "Unlimited stays on until the month you paid for ends. After that every book stays, and you can still read, change and save them. Only adding past 10 books stops, and your stack goes back to color bands.": {
+    "Unlimited stays on until the month you paid for ends. After that every book stays, and you can still read, change and save them. Adding past 10 books and the month pages stop, and your stack goes back to color bands.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unlimited sigue activo hasta que termine el mes que pagaste. Después, todos tus libros se quedan y puedes seguir viéndolos, cambiándolos y guardándolos. Solo ya no podrás agregar más de 10 libros, y tu pila vuelve a las franjas de color."
+            "value": "Unlimited sigue activo hasta que termine el mes que pagaste. Después, todos tus libros se quedan y puedes seguir viéndolos, cambiándolos y guardándolos. Ya no podrás agregar más de 10 libros ni abrir las páginas de cada mes, y tu pila vuelve a las franjas de color."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Unlimited continua ativo até o fim do mês que você pagou. Depois disso, todos os livros ficam, e você ainda pode ver, alterar e salvar cada um. Só não dá para adicionar além de 10 livros, e sua pilha volta às faixas de cor."
+            "value": "O Unlimited continua ativo até o fim do mês que você pagou. Depois disso, todos os livros ficam, e você ainda pode ver, alterar e salvar cada um. Não dá mais para adicionar além de 10 livros nem abrir as páginas de cada mês, e sua pilha volta às faixas de cor."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "お支払い済みの1か月が終わるまで、Unlimitedを使えます。その後も本の記録はすべて残り、見ることも、変更も、保存もできます。10冊を超える追加だけができなくなり、見た目は「カラーの帯」に戻ります。"
+            "value": "お支払い済みの1か月が終わるまで、Unlimitedを使えます。その後も本の記録はすべて残り、見ることも、変更も、保存もできます。10冊を超える追加と月ごとのページは使えなくなり、見た目は「カラーの帯」に戻ります。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unlimited bleibt aktiv, bis der bezahlte Monat endet. Danach bleiben alle Bücher da, und du kannst sie weiter ansehen, ändern und sichern. Nur über 10 Bücher hinaus kannst du keine mehr hinzufügen, und dein Stapel zeigt wieder Farbstreifen."
+            "value": "Unlimited bleibt aktiv, bis der bezahlte Monat endet. Danach bleiben alle Bücher da, und du kannst sie weiter ansehen, ändern und sichern. Über 10 Bücher hinaus kannst du keine mehr hinzufügen, die Monatsseiten öffnen sich nicht mehr, und dein Stapel zeigt wieder Farbstreifen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unlimited reste actif jusqu’à la fin du mois payé. Ensuite, tous vos livres restent, et vous pouvez toujours les voir, les modifier et les enregistrer. Vous ne pouvez simplement plus en ajouter au-delà de 10, et votre pile revient aux bandes de couleur."
+            "value": "Unlimited reste actif jusqu’à la fin du mois payé. Ensuite, tous vos livres restent, et vous pouvez toujours les voir, les modifier et les enregistrer. Vous ne pouvez plus en ajouter au-delà de 10 ni ouvrir les pages de chaque mois, et votre pile revient aux bandes de couleur."
           }
         },
         "es-ES": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unlimited sigue activo hasta que termine el mes que has pagado. Después, todos tus libros se quedan y puedes seguir viéndolos, cambiándolos y guardándolos. Solo dejas de poder añadir más de 10 libros, y tu pila vuelve a las franjas de color."
+            "value": "Unlimited sigue activo hasta que termine el mes que has pagado. Después, todos tus libros se quedan y puedes seguir viéndolos, cambiándolos y guardándolos. Ya no puedes añadir más de 10 libros ni abrir las páginas de cada mes, y tu pila vuelve a las franjas de color."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unlimited resta attivo fino alla fine del mese pagato. Dopo, tutti i libri restano e puoi ancora vederli, modificarli e salvarli. Non puoi solo aggiungerne oltre 10, e la tua pila torna alle strisce di colore."
+            "value": "Unlimited resta attivo fino alla fine del mese pagato. Dopo, tutti i libri restano e puoi ancora vederli, modificarli e salvarli. Non puoi più aggiungerne oltre 10 né aprire le pagine di ogni mese, e la tua pila torna alle strisce di colore."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "결제한 달이 끝날 때까지 Unlimited를 사용할 수 있습니다. 그 뒤에도 모든 책이 남아 있고 보기, 수정, 저장을 할 수 있습니다. 10권을 넘겨 추가하는 것만 안 되고, 책탑은 컬러 띠로 돌아갑니다."
+            "value": "결제한 달이 끝날 때까지 Unlimited를 사용할 수 있습니다. 그 뒤에도 모든 책이 남아 있고 보기, 수정, 저장을 할 수 있습니다. 10권을 넘겨 추가하거나 월별 페이지를 여는 것은 안 되고, 책탑은 컬러 띠로 돌아갑니다."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unlimited 會持續到已付款的月份結束。之後所有的書都會保留，你仍然可以查看、修改和儲存。只是不能再加入超過 10 本，書堆也會回到彩色色帶。"
+            "value": "Unlimited 會持續到已付款的月份結束。之後所有的書都會保留，你仍然可以查看、修改和儲存。不能再加入超過 10 本，也不能再打開每月頁面，書堆也會回到彩色色帶。"
           }
         }
       }

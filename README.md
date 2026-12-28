@@ -14,6 +14,7 @@ A book tracker for iPhone. Add a book, update your page, and finished books stac
 | `Bookstrata/` | The app: `App/` (start, saving, purchase), `Look/` (colors, type, shared pieces), `Screens/`. |
 | `Next/` | Stack styles for coming updates. Not in the app. |
 | `Tools/` | `build_catalog.py` makes the book list, `uat.sh` tests the app on simulated iPhones and iPads. `AppRules/` tests the app's own model without a Mac. `break_lines.py` and `break_screens.py` break the app on purpose and list what no test notices. `compare.swift` finds pages that look different from the approved pictures. |
+| `Tools/every_if.py` | Breaks every condition and every step in the screens, found by itself, and tries the tests that come past each one. `Tools/uat.sh screens` runs it on a Mac |
 | `Licenses/` | Font licenses (all SIL Open Font License). |
 
 ## Running it

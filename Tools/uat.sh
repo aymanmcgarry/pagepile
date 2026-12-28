@@ -66,6 +66,20 @@ approved() {
   tee -a "$out/log.txt" < compare.txt
 }
 
+# behind   the pictures BehindTests took, under their own names, compared with the approved ones
+behind() {
+  python3 - "$out" <<'END'
+import json, pathlib, re, subprocess, sys
+out = pathlib.Path(sys.argv[1])
+for list in out.glob("walk-*/manifest.json"):
+    for test in json.loads(list.read_text()):
+        for one in test.get("attachments", []):
+            if name := re.match(r"(behind .*?)_\d+_", one["suggestedHumanReadableName"]):
+                subprocess.run(["sips", "-s", "format", "jpeg", str(list.parent / one["exportedFileName"]), "--out", str(out / (re.sub(r"[^a-z]+", "-", name[1].lower()) + ".jpg"))], stdout=subprocess.DEVNULL)
+END
+  approved behind
+}
+
 # drawn PREFIX   the stack in every monthly style
 drawn() {
   for style in $styles; do
@@ -121,6 +135,7 @@ log "code: $(git rev-parse --short HEAD)"
 log "iOS here: $(xcrun simctl list runtimes available | grep -oE "^iOS [0-9.]+" | tr "\n" " ")"
 # One build with every break in it, all switched off.
 if [ "$job" = breaks ]; then python3 Tools/break_screens.py put || exit 1; fi
+if [ "$job" = screens ]; then python3 Tools/every_if.py list > "$out/breaks.txt" && mkdir -p clean && cp -R Tools Bookstrata clean/ && python3 Tools/every_if.py put || exit 1; fi
 build
 case $job in
   build) log "it compiles" ;;
@@ -132,7 +147,9 @@ case $job in
   # The same for iOS 27, which needs the newer Mac.
   failed27)
     start reader27 "iPhone 17" 27 && walk MoneyTests WalkthroughTests/testGoalCanBeChanged ;;
-  current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; approved current; walk WalkthroughTests ReadingTests MoneyTests PageEndTests; } ;;
+  current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; approved current; walk WalkthroughTests ReadingTests MoneyTests PageEndTests FreeTests DetailTests BehindTests; behind; } ;;
+  # Only the newest tests.
+  more) start reader "iPhone 17" 26.2 && { walk FreeTests DetailTests BehindTests ${MORE:-}; behind; } ;;
   small)
     start small "iPhone SE (3rd generation)" 26.2 && {
       pictures small $every
@@ -158,6 +175,32 @@ case $job in
         elif grep -q "Test Case.*passed" one.txt; then log "NOT NOTICED $number by $test: $line"; fail=1
         else log "FAILED no test ran for $number"; tail -5 one.txt >> "$out/log.txt"; fail=1; fi
       done 3< breaks.txt; } ;;
+  # Breaks every condition and every step in the screens (Tools/every_if.py). It stops after a while, and the next run goes on from there.
+  screens)
+    git fetch -q --depth 1 origin results-screens 2>/dev/null && git archive FETCH_HEAD answers.txt visited breaks.txt 2>/dev/null | { mkdir -p before; tar x -C before; }
+    cp before/answers.txt "$out/" 2>/dev/null
+    start reader "iPhone 17" 26.2 && {
+      if cmp -s before/breaks.txt "$out/breaks.txt" && [ -d before/visited ]; then cp -R before/visited "$out/"
+      else
+        # First with no break: which test comes past what. A test that fails now proves nothing later.
+        walk WalkthroughTests ReadingTests MoneyTests FreeTests DetailTests
+        cp -R "$(xcrun simctl get_app_container "$phone" $app data)/Library/Caches/visited" "$out/"
+        for test in $(grep "Test Case.*failed" walk.txt | grep -oE "test[A-Za-z]+\]" | tr -d "]"); do rm -f "$out/visited/$test.txt"; done
+      fi
+      fail=0
+      while [ $SECONDS -lt ${LONGEST:-9000} ]; do
+        read -r number tests <<< "$(python3 clean/Tools/every_if.py next "$out")"
+        [ -n "$number" ] || { log "every break was tried"; break; }
+        answer=missed
+        for test in $tests; do
+          class=$(basename "$(grep -l "func $test()" BookstrataUITests/*.swift | head -1)" .swift)
+          TEST_RUNNER_BREAK=$number xcodebuild test-without-building -project Bookstrata.xcodeproj -scheme Bookstrata -derivedDataPath build -destination "id=$phone" \
+            -parallel-testing-enabled NO "-only-testing:BookstrataUITests/$class/$test" > one.txt 2>&1
+          if grep -q "Test Case.*failed" one.txt; then answer=caught; break; fi
+        done
+        python3 clean/Tools/every_if.py answer "$out" "$number" $answer
+      done
+      log "caught $(grep -c "^caught" "$out/answers.txt"), missed $(grep -c "^missed" "$out/answers.txt") of $(wc -l < "$out/breaks.txt")"; } ;;
   plan)
     # Every purchase check on the oldest iOS.
     start older "iPhone 16" 18.6 && {

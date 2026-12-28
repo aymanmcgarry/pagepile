@@ -2,11 +2,12 @@ import BookstrataCore
 import SwiftUI
 
 #if DEBUG
-/// Opens one screen with sample books, for checking the design and taking pictures: `-demo 11`. Number 21 is a very full library, 22 to 25 are what subscribers get and what is left when a plan ends, 26 is the same place in other copies, 27 and 28 bring a list in with 4 free places used and with room for all of it, 29 is the list with free places left.
+/// Opens one screen with sample books, for checking the design and taking pictures: `-demo 11`. Number 21 is a very full library, 22 to 25 are what subscribers get and what is left when a plan ends, 26 is the same place in other copies, 27 and 28 bring a list in with 4 free places used and with room for all of it, 29 is the list with free places left, 30 is a scanned number that is not in the list.
+/// `-waiting style` shows the price page and the thank-you of 16 and 17 for something else: style, month, first or finished.
 /// `-stackStyle bookshelf` draws the stack another way.
 /// None of this is in the app people download.
 enum Demo: Int {
-    case first = 1, find, camera, scan, refused, type, shelf, firstBook, page, finish, stack, detail, year, share, list, paid, bought, goodreads, found, settings, heavy, styles, month, month1, planEnded, otherCopy, foundMore, foundFew, listEarly
+    case first = 1, find, camera, scan, refused, type, shelf, firstBook, page, finish, stack, detail, year, share, list, paid, bought, goodreads, found, settings, heavy, styles, month, month1, planEnded, otherCopy, foundMore, foundFew, listEarly, unknownBarcode
 
     static let requested = Demo(rawValue: UserDefaults.standard.integer(forKey: "demo"))
     /// The sample books are from 2026, so the date stays there too.
@@ -60,7 +61,7 @@ enum Demo: Int {
 
     private var samples: Library {
         switch self {
-        case .first, .find, .camera, .scan, .refused, .type, .shelf, .goodreads, .found, .foundFew: Library()
+        case .first, .find, .camera, .scan, .refused, .type, .shelf, .goodreads, .found, .foundFew, .unknownBarcode: Library()
         case .firstBook: Library(books: [Demo.now])
         case .page, .finish, .otherCopy: Library(books: [Demo.nowLater])
         case .foundMore: Library(books: Demo.ten.suffix(4))
@@ -77,6 +78,7 @@ enum Demo: Int {
         case .first: FirstOpenView()
         case .find: AddFlow()
         case .camera, .scan: AddFlow(path: [.scan])
+        case .unknownBarcode: AddFlow(path: [.type("isbn:9780306406157")])
         case .refused: ScanView(path: .constant([.scan]), access: .constant(.refused))
         case .type: TypeInView(title: "Pride and Prejudice") { _ in }
         case .shelf: ChooseShelfView(book: Demo.pride) { _, _ in }
@@ -87,8 +89,8 @@ enum Demo: Int {
         case .year: HomeView(tab: .year)
         case .share: ShareYearView(year: 2026)
         case .list, .listEarly: HomeView(showsList: true)
-        case .paid: PaidView(waiting: .start(Demo.odyssey))
-        case .bought: PaidView(waiting: .start(Demo.odyssey), bought: true)
+        case .paid: PaidView(waiting: Demo.waitingFor)
+        case .bought: PaidView(waiting: Demo.waitingFor, bought: true)
         case .goodreads: GoodreadsFlow()
         case .found: FoundOverHome(found: (Demo.plan(read: 128, want: 15), 0))
         case .foundMore: FoundOverHome(found: (Demo.plan(read: 128, want: 15), 3))
@@ -99,6 +101,16 @@ enum Demo: Int {
         case .month1: MonthView(month: Day("2026-07-01")!)
         case .planEnded: HomeView()
         case .otherCopy: Demo.otherCopies
+        }
+    }
+
+    private static var waitingFor: Waiting {
+        switch UserDefaults.standard.string(forKey: "waiting") {
+        case "style": .style(.bookshelf)
+        case "month": .month(Day("2026-07-01")!)
+        case "first": .firstResult
+        case "finished": .add(book("Walden", "Henry David Thoreau", 352, 12, "2026-12-09", stars: 3))
+        default: .start(odyssey)
         }
     }
 
