@@ -2,11 +2,11 @@ import BookstrataCore
 import SwiftUI
 
 #if DEBUG
-/// Opens one screen with sample books, for checking the design and taking pictures: `-demo 11`. Number 21 is a very full library, 22 to 25 are what subscribers get and what is left when a plan ends, 26 is the same place in other copies, 27 and 28 bring a list in with 4 free places used and with room for all of it.
+/// Opens one screen with sample books, for checking the design and taking pictures: `-demo 11`. Number 21 is a very full library, 22 to 25 are what subscribers get and what is left when a plan ends, 26 is the same place in other copies, 27 and 28 bring a list in with 4 free places used and with room for all of it, 29 is the list with free places left.
 /// `-stackStyle bookshelf` draws the stack another way.
 /// None of this is in the app people download.
 enum Demo: Int {
-    case first = 1, find, camera, scan, refused, type, shelf, firstBook, page, finish, stack, detail, year, share, list, paid, bought, goodreads, found, settings, heavy, styles, month, month1, planEnded, otherCopy, foundMore, foundFew
+    case first = 1, find, camera, scan, refused, type, shelf, firstBook, page, finish, stack, detail, year, share, list, paid, bought, goodreads, found, settings, heavy, styles, month, month1, planEnded, otherCopy, foundMore, foundFew, listEarly
 
     static let requested = Demo(rawValue: UserDefaults.standard.integer(forKey: "demo"))
     /// The sample books are from 2026, so the date stays there too.
@@ -64,6 +64,7 @@ enum Demo: Int {
         case .firstBook: Library(books: [Demo.now])
         case .page, .finish, .otherCopy: Library(books: [Demo.nowLater])
         case .foundMore: Library(books: Demo.ten.suffix(4))
+        case .listEarly: Library(books: Demo.ten.suffix(4) + Demo.waiting)
         case .heavy: Library(books: Demo.twoThousand)
         case .month: Library(books: Demo.ten + Demo.busyMonth)
         case .planEnded: Library(books: Demo.ten + Demo.busyMonth + Demo.waiting)
@@ -85,7 +86,7 @@ enum Demo: Int {
         case .detail: BookDetailView(id: Demo.emma.id)
         case .year: HomeView(tab: .year)
         case .share: ShareYearView(year: 2026)
-        case .list: HomeView(showsList: true)
+        case .list, .listEarly: HomeView(showsList: true)
         case .paid: PaidView(waiting: .start(Demo.odyssey))
         case .bought: PaidView(waiting: .start(Demo.odyssey), bought: true)
         case .goodreads: GoodreadsFlow()

@@ -205,7 +205,7 @@ END
       set -- $language
       mkdir -p "$out/$1"; number=0
       xcrun simctl privacy "$phone" grant camera $app
-      for step in 26 9 11 15 4 13 24 16; do
+      for step in 26 9 11 29 4 13 24 16; do
         number=$((number + 1))
         xcrun simctl launch --terminate-running-process "$phone" $app -demo $step -picturePrice YES -AppleLanguages "($1)" -AppleLocale "${1%-*}_$2" > /dev/null 2>> "$out/log.txt"
         sleep 4
