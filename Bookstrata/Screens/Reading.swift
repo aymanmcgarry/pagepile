@@ -166,7 +166,7 @@ struct FinishView: View {
                         textSize.row(spacing: 8) {
                             Text("Finished on").hanken(17, .bold).frame(maxWidth: .infinity, alignment: .leading).accessibilityHidden(true)
                             // Apple's date button can't wrap, and past this size it pushes the page off the screen.
-                            DatePicker("Finished on", selection: $date, in: ...Date(), displayedComponents: .date).labelsHidden().tint(.chosenDay).dynamicTypeSize(...DynamicTypeSize.accessibility3)
+                            DatePicker("Finished on", selection: $date, in: ...Date(), displayedComponents: .date).labelsHidden().dynamicTypeSize(...DynamicTypeSize.accessibility3)
                         }
                         .padding(.horizontal, 18).padding(.vertical, 8).frame(minHeight: 56).background(Color.panel, in: RoundedRectangle(cornerRadius: 14))
                     }
@@ -379,7 +379,7 @@ private struct DayRow: View {
         textSize.row(spacing: 8) {
             Text(label).hanken(17, .bold).foregroundStyle(Color.ink).frame(maxWidth: .infinity, alignment: .leading)
             if let day {
-                DatePicker(label, selection: Binding(get: { day.date() }, set: { change(Day($0)) }), in: ...max(Date(), day.date()), displayedComponents: .date).labelsHidden().tint(.chosenDay).dynamicTypeSize(...DynamicTypeSize.accessibility3)
+                DatePicker(label, selection: Binding(get: { day.date() }, set: { change(Day($0)) }), in: ...max(Date(), day.date()), displayedComponents: .date).labelsHidden().dynamicTypeSize(...DynamicTypeSize.accessibility3)
             } else {
                 Button("Add a date") { change(Day(Date())) }.buttonStyle(PlainWords())
             }

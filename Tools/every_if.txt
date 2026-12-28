@@ -8,3 +8,36 @@ testSearchFindsAWellKnownBook	Screens/AddFlow: .onAppear { focused = true } >> i
 testASubscriberIsNeverAskedForMoney	Screens/AddFlow: let cost = model.unlimited ? nil : String(localized: "Uses 1 of your 10 free books") >> Every.other(#, model.unlimited)
 testSearchFindsAWellKnownBook	Screens/AddFlow: if !book.author.isEmpty { Text(book.author) } >> Every.other(#, !book.author.isEmpty)
 testSearchFindsAWellKnownBook	Screens/AddFlow: if let pages = book.pages { Text(pages.pages) } >> let pages = Every.nothing(#, book.pages)
+testACoverPhotoIsKeptUntilItIsTakenAway	Screens/BookFields: if draft.photo == nil { >> Every.other(#, draft.photo == nil)
+testACoverPhotoIsKeptUntilItIsTakenAway	Screens/BookFields: if UIImagePickerController.isSourceTypeAvailable(.camera) { >> Every.other(#, UIImagePickerController.isSourceTypeAvailable(.camera))
+-	Screens/BookFields: Button { takePhoto() } label: { small(String(localized: "Take a photo of it")) } >> if Every.stays(#) { takePhoto() }	Needs a camera, and simulators have none. It is tried by hand on a real iPhone
+testACoverPhotoIsKeptUntilItIsTakenAway	Screens/BookFields: if draft.photo == nil { colors } >> Every.other(#, draft.photo == nil)
+-	Screens/BookFields: if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) { use(image) } else { model.problem = String(localized: "That photo didn’t open.") } >> if Every.stays(#) { model.problem = String(localized: "That photo didn’t open.") }	Apple's photo page can't be made to hand over a broken photo
+testACoverPhotoIsKeptUntilItIsTakenAway	Screens/BookFields: picked = nil >> if Every.stays(#) { picked = nil }
+-	Screens/BookFields: if camera == .allowed { >> Every.other(#, camera == .allowed)	Needs a camera, and simulators have none. It is tried by hand on a real iPhone
+-	Screens/BookFields: CameraPhoto { if let image = $0 { use(image) }; takingPhoto = false }.ignoresSafeArea() >> let image = Every.nothing(#, $0)	Needs a camera, and simulators have none. It is tried by hand on a real iPhone
+-	Screens/BookFields: CameraPhoto { if let image = $0 { use(image) }; takingPhoto = false }.ignoresSafeArea() >> if Every.stays(#) { takingPhoto = false }	Needs a camera, and simulators have none. It is tried by hand on a real iPhone
+-	Screens/BookFields: CameraPhoto { if let image = $0 { use(image) }; takingPhoto = false }.ignoresSafeArea() >> if Every.stays(#) { use(image) }	Needs a camera, and simulators have none. It is tried by hand on a real iPhone
+-	Screens/BookFields: camera = answer >> if Every.stays(#) { camera = answer }	Needs a camera, and simulators have none. It is tried by hand on a real iPhone
+-	Screens/BookFields: if answer == .refused { takingPhoto = false } >> Every.other(#, answer == .refused)	Needs a camera, and simulators have none. It is tried by hand on a real iPhone
+-	Screens/BookFields: if answer == .refused { takingPhoto = false } >> if Every.stays(#) { takingPhoto = false }	Needs a camera, and simulators have none. It is tried by hand on a real iPhone
+-	Screens/BookFields: camera = .current >> if Every.stays(#) { camera = .current }	Needs a camera, and simulators have none. It is tried by hand on a real iPhone
+-	Screens/BookFields: if camera == .refused { >> Every.other(#, camera == .refused)	Needs a camera, and simulators have none. It is tried by hand on a real iPhone
+-	Screens/BookFields: model.problem = String(localized: "The camera is off for this app. Turn it on in iPhone Settings, or choose a photo instead.") >> if Every.stays(#) { model.problem = String(localized: "The camera is off for this app. Turn it on in iPhone Settings, or choose a photo instead.") }	Needs a camera, and simulators have none. It is tried by hand on a real iPhone
+-	Screens/BookFields: takingPhoto = true >> if Every.stays(#) { takingPhoto = true }	Needs a camera, and simulators have none. It is tried by hand on a real iPhone
+-	Screens/BookFields: do { draft.photo = try model.photos.save(image) } catch { model.problem = String(localized: "That photo didn’t save. Your iPhone may be out of space.") } >> if Every.stays(#) { model.problem = String(localized: "That photo didn’t save. Your iPhone may be out of space.") }	Needs a phone that fills up between two taps. The same message for books is tested
+-	Screens/BookFields: .overlay { if index == current { Circle().strokeBorder(Color.brand, lineWidth: 3) } } >> Every.other(#, index == current)	Only the ring around the color. The compared pictures of Edit watch over it
+testEveryDetailOfABookIsKeptAfterTheAppCloses	Screens/BookFields: .accessibilityLabel("Cover \(index + 1)").accessibilityAddTraits(index == current ? .isSelected : []) >> Every.other(#, index == current)
+-	Screens/BookFields: done(info[.originalImage] as? UIImage) >> if Every.stays(#) { done(info[.originalImage] as? UIImage) }	Needs a camera, and simulators have none. It is tried by hand on a real iPhone
+-	Screens/BookFields: func imagePickerControllerDidCancel(_ picker: UIImagePickerController) { done(nil) } >> if Every.stays(#) { done(nil) }	Needs a camera, and simulators have none. It is tried by hand on a real iPhone
+testAListIsReadFromAFile	Screens/Goodreads: read(url) >> if Every.stays(#) { read(url) }
+testAListIsReadFromAFile	Screens/Goodreads: Button("Choose the file") { choosing = true }.buttonStyle(.main).padding(.horizontal, 20).padding(.vertical, 10) >> if Every.stays(#) { choosing = true }
+testAListIsReadFromAFile	Screens/Goodreads: if let list = model.goodreads(url.readPickedFile()) { found = list } >> let list = Every.nothing(#, model.goodreads(url.readPickedFile()))
+testAListIsReadFromAFile	Screens/Goodreads: if let list = model.goodreads(url.readPickedFile()) { found = list } >> if Every.stays(#) { found = list }
+testBooksFoundAtTheLargestLetters	Screens/Goodreads: if paid, textSize.isAccessibilitySize { buy } >> Every.other(#, paid)
+testAddingAFinishedBookIsAResultAndABookForLaterIsNot	Screens/Home: guard model.results > 0 else { return } >> Every.other(#, model.results > 0)
+testTheTwoTabs	Screens/Home: if tab == value { showsList = false } >> Every.other(#, tab == value)
+testTheTwoTabs	Screens/Home: .accessibilityAddTraits(tab == value ? .isSelected : []) >> Every.other(#, tab == value)
+testTheTwoTabs	Screens/Home: if let restyle { >> let restyle = Every.nothing(#, restyle)
+-	Screens/Home: let ground = stack.isEmpty ? Color(hex: 0xDDE0EA) : style.ground ?? stack.last?.book.design.band ?? .white >> Every.other(#, stack.isEmpty)	Only the color behind the stack. The compared pictures watch over it
+testTheTwoTabs	Screens/Home: HomeHeader(title: String(localized: "My stack"), note: note(stack.count), restyle: stack.isEmpty ? nil : { sheet = .styles }) { >> Every.other(#, stack.isEmpty)

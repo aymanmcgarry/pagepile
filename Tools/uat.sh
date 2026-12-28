@@ -146,10 +146,10 @@ case $job in
     start small "iPhone SE (3rd generation)" 26.2 && walk AccessibilityTests/testThePagesBehindThem ;;
   # The same for iOS 27, which needs the newer Mac.
   failed27)
-    start reader27 "iPhone 17" 27 && walk MoneyTests WalkthroughTests/testGoalCanBeChanged WalkthroughTests/testAFarPageCanBeTyped WalkthroughTests/testTheSamePlaceIsFoundInEveryCopyAndBack ;;
+    start reader27 "iPhone 17" 27 && walk MoneyTests WalkthroughTests/testGoalCanBeChanged WalkthroughTests/testAFarPageCanBeTyped WalkthroughTests/testTheSamePlaceIsFoundInEveryCopyAndBack DetailTests/testDatesCanBeChanged ;;
   current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; approved current; walk WalkthroughTests ReadingTests MoneyTests PageEndTests FreeTests DetailTests BehindTests; behind; } ;;
   # Only the newest tests.
-  more) start reader "iPhone 17" 26.2 && { walk FreeTests DetailTests BehindTests ${MORE-MoneyTests/testAddingAFinishedBookIsAResultAndABookForLaterIsNot WalkthroughTests/testSearchFindsAWellKnownBook WalkthroughTests/testAFarPageCanBeTyped WalkthroughTests/testTheSamePlaceIsFoundInEveryCopyAndBack}; behind; } ;;
+  more) start reader "iPhone 17" 26.2 && { walk FreeTests DetailTests BehindTests ${MORE-MoneyTests/testAddingAFinishedBookIsAResultAndABookForLaterIsNot WalkthroughTests/testSearchFindsAWellKnownBook WalkthroughTests/testAFarPageCanBeTyped WalkthroughTests/testTheSamePlaceIsFoundInEveryCopyAndBack WalkthroughTests/testTheTwoTabs WalkthroughTests/testBooksFoundAtTheLargestLetters WalkthroughTests/testEveryDetailOfABookIsKeptAfterTheAppCloses}; behind; } ;;
   small)
     start small "iPhone SE (3rd generation)" 26.2 && {
       pictures small $every
@@ -160,7 +160,7 @@ case $job in
       approved small
       xcrun simctl ui "$phone" content_size large
       walk AccessibilityTests PageEndTests; } ;;
-  older) start older "iPhone 16" 18.6 && { pictures older 1 8 9 11 13 16 22 23; drawn older; walk WalkthroughTests ReadingTests; } ;;
+  older) start older "iPhone 16" 18.6 && { pictures older 1 8 9 11 13 16 22 23; drawn older; walk WalkthroughTests ReadingTests DetailTests/testDatesCanBeChanged; } ;;
   # Proves that a test notices each break in Tools/break_screens.py. BREAKS="3 7" tries only those, and an empty one tries them all.
   breaks)
     # Only what was missed last time. The list changes with every run.

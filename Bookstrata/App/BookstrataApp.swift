@@ -7,8 +7,8 @@ struct BookstrataApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                // The color of Apple's own buttons is AccentColor in the assets. A tint here would stay dark blue when Apple turns a question or calendar dark.
                 .environment(model)
-                .tint(Color.brand)
         }
     }
 }
