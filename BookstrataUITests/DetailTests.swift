@@ -75,7 +75,8 @@ final class DetailTests: ReaderTest {
     }
 
     func testDatesCanBeChanged() {
-        let calendar = Calendar(identifier: .gregorian)
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = Locale(identifier: "en_US")
         let month = calendar.shortMonthSymbols[calendar.component(.month, from: calendar.date(byAdding: .month, value: -1, to: Date())!) - 1]
         openFresh()
         typeIn("Emma")
@@ -103,7 +104,14 @@ final class DetailTests: ReaderTest {
         let one = app.buttons.matching(NSPredicate(format: "label MATCHES %@", ".*[^0-9]\(day)")).allElementsBoundByIndex.first { $0.isHittable && $0.frame.width < 80 }
         XCTAssertNotNil(one, "No day \(day)")
         one?.tap()
-        picture("a day chosen")
+        // Apple draws the chosen day a moment later.
+        sleep(1)
+        picture("a day chosen \(day)")
+        if let one, one.exists, let shot = one.screenshot().image.cgImage {
+            XCTAssertGreaterThan(Self.contrast(in: shot, graysOnly: false), 3, "The chosen day is hard to read")
+        } else {
+            XCTFail("The calendar closed too early to look at it")
+        }
         let around = app.buttons["PopoverDismissRegion"].firstMatch
         if around.exists { around.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1)).tap() }
         sleep(1)
