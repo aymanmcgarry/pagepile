@@ -1,0 +1,458 @@
+1	22	Screens/AddFlow: case .type(let title): TypeInView(title: title) { path.append(.shelf($0)) } >> if Every.stays(#) { path.append(.shelf($0)) }
+2	26	Screens/AddFlow: done.shelf = .finished >> if Every.stays(#) { done.shelf = .finished }
+3	27	Screens/AddFlow: done.finishes = [Finish(day: day, stars: stars)] >> if Every.stays(#) { done.finishes = [Finish(day: day, stars: stars)] }
+4	28	Screens/AddFlow: save(done) >> if Every.stays(#) { save(done) }
+5	36	Screens/AddFlow: .preferredColorScheme(path.last == .scan && camera == .allowed ? .dark : .light) >> Every.other(#, path.last == .scan && camera == .allowed)
+6	37	Screens/AddFlow: .fullScreenCover(item: $waiting) { PaidView(waiting: $0) { leave() } } >> if Every.stays(#) { leave() }
+7	46	Screens/AddFlow: book.shelf = .reading >> if Every.stays(#) { book.shelf = .reading }
+8	47	Screens/AddFlow: book.started = model.today >> if Every.stays(#) { book.started = model.today }
+9	48	Screens/AddFlow: save(book) >> if Every.stays(#) { save(book) }
+10	50	Screens/AddFlow: book.shelf = .wantToRead >> if Every.stays(#) { book.shelf = .wantToRead }
+11	51	Screens/AddFlow: save(book) >> if Every.stays(#) { save(book) } (2)
+12	56	Screens/AddFlow: if book.shelf != .wantToRead, !model.hasRoom { >> Every.other(#, book.shelf != .wantToRead)
+13	56	Screens/AddFlow: if book.shelf != .wantToRead, !model.hasRoom { >> Every.other(#, !model.hasRoom)
+14	57	Screens/AddFlow: waiting = .add(book) >> if Every.stays(#) { waiting = .add(book) }
+15	58	Screens/AddFlow: } else if model.finish(.add(book)) { >> Every.other(#, model.finish(.add(book)))
+16	59	Screens/AddFlow: if book.shelf == .finished { model.gotAResult() } >> Every.other(#, book.shelf == .finished)
+17	59	Screens/AddFlow: if book.shelf == .finished { model.gotAResult() } >> if Every.stays(#) { model.gotAResult() }
+18	60	Screens/AddFlow: leave() >> if Every.stays(#) { leave() }
+19	65	Screens/AddFlow: Draft.forget() >> if Every.stays(#) { Draft.forget() }
+20	66	Screens/AddFlow: dismiss() >> if Every.stays(#) { dismiss() }
+21	87	Screens/AddFlow: Button { path.append(.scan) } label: { >> if Every.stays(#) { path.append(.scan) }
+22	98	Screens/AddFlow: Button { path.append(.shelf(book)) } label: { >> if Every.stays(#) { path.append(.shelf(book)) }
+23	103	Screens/AddFlow: Button(typed.isEmpty ? String(localized: "Type it in instead") : found.isEmpty && searched == typed ? String(localized: "Not in our list. Type it in") : String(localized: "Can’t find it? Type it in")) >> Every.other(#, typed.isEmpty)
+24	103	Screens/AddFlow: Button(typed.isEmpty ? String(localized: "Type it in instead") : found.isEmpty && searched == typed ? String(localized: "Not in our list. Type it in") : String(localized: "Can’t find it? Type it in")) >> Every.other(#, found.isEmpty && searched == typed)
+25	104	Screens/AddFlow: path.append(.type(typed)) >> if Every.stays(#) { path.append(.type(typed)) }
+26	114	Screens/AddFlow: .onAppear { focused = true } >> if Every.stays(#) { focused = true }
+27	118	Screens/AddFlow: guard !Task.isCancelled else { return } >> Every.other(#, !Task.isCancelled)
+28	120	Screens/AddFlow: if !Task.isCancelled { (found, searched) = (result, model.catalog == nil ? "" : typed) } >> Every.other(#, !Task.isCancelled)
+29	120	Screens/AddFlow: if !Task.isCancelled { (found, searched) = (result, model.catalog == nil ? "" : typed) } >> Every.other(#, model.catalog == nil)
+30	134	Screens/AddFlow: let scanned = title.hasPrefix("isbn:") ? String(title.dropFirst(5)) : nil >> Every.other(#, title.hasPrefix("isbn:"))
+31	135	Screens/AddFlow: _draft = State(initialValue: title.isEmpty ? Draft.kept ?? Draft(title: "") : Draft(title: scanned == nil ? title : "")) >> Every.other(#, title.isEmpty)
+32	135	Screens/AddFlow: _draft = State(initialValue: title.isEmpty ? Draft.kept ?? Draft(title: "") : Draft(title: scanned == nil ? title : "")) >> Every.other(#, scanned == nil)
+33	143	Screens/AddFlow: Draft.forget() >> if Every.stays(#) { Draft.forget() } (2)
+34	144	Screens/AddFlow: dismiss() >> if Every.stays(#) { dismiss() } (2)
+35	148	Screens/AddFlow: if isbn != nil { >> Every.other(#, isbn != nil)
+36	156	Screens/AddFlow: Button("Next") { next(draft.book(isbn: isbn)) }.buttonStyle(.main).disabled(!draft.isComplete).padding(.horizontal, 20).padding(.vertical, 10) >> if Every.stays(#) { next(draft.book(isbn: isbn)) }
+37	173	Screens/AddFlow: let cost = model.unlimited ? nil : String(localized: "Uses 1 of your 10 free books") >> Every.other(#, model.unlimited)
+38	175	Screens/AddFlow: TopBar(title: String(localized: "Add this book"), icon: "chevron.left", label: String(localized: "Back")) { dismiss() } >> if Every.stays(#) { dismiss() }
+39	182	Screens/AddFlow: if !book.author.isEmpty { Text(book.author) } >> Every.other(#, !book.author.isEmpty)
+40	183	Screens/AddFlow: if let pages = book.pages { Text(pages.pages) } >> let pages = Every.nothing(#, book.pages)
+41	188	Screens/AddFlow: if let saved = model.library.existing(like: book) { >> let saved = Every.nothing(#, model.library.existing(like: book))
+42	195	Screens/AddFlow: if let count = model.freeCount { Text(count).hanken(16, .semibold).foregroundStyle(Color.quiet).padding(28) } >> let count = Every.nothing(#, model.freeCount)
+43	212	Screens/AddFlow: Button { choose(book, shelf) } label: { >> if Every.stays(#) { choose(book, shelf) }
+44	216	Screens/AddFlow: if let note { Text(note).hanken(16, .semibold) } >> let note = Every.nothing(#, note)
+45	18	Screens/BookFields: if draft.photo == nil { >> Every.other(#, draft.photo == nil)
+46	19	Screens/BookFields: if UIImagePickerController.isSourceTypeAvailable(.camera) { >> Every.other(#, UIImagePickerController.isSourceTypeAvailable(.camera))
+47	20	Screens/BookFields: Button { takePhoto() } label: { small(String(localized: "Take a photo of it")) } >> if Every.stays(#) { takePhoto() }
+48	24	Screens/BookFields: Button { draft.photo = nil } label: { small(String(localized: "Use a drawn cover")) } >> if Every.stays(#) { draft.photo = nil }
+49	29	Screens/BookFields: if draft.photo == nil { colors } >> Every.other(#, draft.photo == nil)
+50	37	Screens/BookFields: if digits != new { draft.pages = digits } >> Every.other(#, digits != new)
+51	37	Screens/BookFields: if digits != new { draft.pages = digits } >> if Every.stays(#) { draft.pages = digits }
+52	40	Screens/BookFields: guard let item else { return } >> let item = Every.nothing(#, item)
+53	42	Screens/BookFields: if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) { use(image) } else { model.problem = String(localized: "That photo didn’t open.") } >> let data = Every.nothing(#, try? await item.loadTransferable(type: Data.self))
+54	42	Screens/BookFields: if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) { use(image) } else { model.problem = String(localized: "That photo didn’t open.") } >> let image = Every.nothing(#, UIImage(data: data))
+55	42	Screens/BookFields: if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) { use(image) } else { model.problem = String(localized: "That photo didn’t open.") } >> if Every.stays(#) { use(image) }
+56	42	Screens/BookFields: if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) { use(image) } else { model.problem = String(localized: "That photo didn’t open.") } >> if Every.stays(#) { model.problem = String(localized: "That photo didn’t open.") }
+57	43	Screens/BookFields: picked = nil >> if Every.stays(#) { picked = nil }
+58	47	Screens/BookFields: if camera == .allowed { >> Every.other(#, camera == .allowed)
+59	48	Screens/BookFields: CameraPhoto { if let image = $0 { use(image) }; takingPhoto = false }.ignoresSafeArea() >> let image = Every.nothing(#, $0)
+60	48	Screens/BookFields: CameraPhoto { if let image = $0 { use(image) }; takingPhoto = false }.ignoresSafeArea() >> if Every.stays(#) { takingPhoto = false }
+61	48	Screens/BookFields: CameraPhoto { if let image = $0 { use(image) }; takingPhoto = false }.ignoresSafeArea() >> if Every.stays(#) { use(image) }
+62	51	Screens/BookFields: camera = answer >> if Every.stays(#) { camera = answer }
+63	52	Screens/BookFields: if answer == .refused { takingPhoto = false } >> Every.other(#, answer == .refused)
+64	52	Screens/BookFields: if answer == .refused { takingPhoto = false } >> if Every.stays(#) { takingPhoto = false }
+65	59	Screens/BookFields: camera = .current >> if Every.stays(#) { camera = .current }
+66	60	Screens/BookFields: if camera == .refused { >> Every.other(#, camera == .refused)
+67	61	Screens/BookFields: model.problem = String(localized: "The camera is off for this app. Turn it on in iPhone Settings, or choose a photo instead.") >> if Every.stays(#) { model.problem = String(localized: "The camera is off for this app. Turn it on in iPhone Settings, or choose a photo instead.") }
+68	63	Screens/BookFields: takingPhoto = true >> if Every.stays(#) { takingPhoto = true }
+69	68	Screens/BookFields: do { draft.photo = try model.photos.save(image) } catch { model.problem = String(localized: "That photo didn’t save. Your iPhone may be out of space.") } >> if Every.stays(#) { draft.photo = try model.photos.save(image) }
+70	68	Screens/BookFields: do { draft.photo = try model.photos.save(image) } catch { model.problem = String(localized: "That photo didn’t save. Your iPhone may be out of space.") } >> if Every.stays(#) { model.problem = String(localized: "That photo didn’t save. Your iPhone may be out of space.") }
+71	81	Screens/BookFields: Button { draft.cover = index } label: { >> if Every.stays(#) { draft.cover = index }
+72	83	Screens/BookFields: .overlay { if index == current { Circle().strokeBorder(Color.brand, lineWidth: 3) } } >> Every.other(#, index == current)
+73	85	Screens/BookFields: .accessibilityLabel("Cover \(index + 1)").accessibilityAddTraits(index == current ? .isSelected : []) >> Every.other(#, index == current)
+74	116	Screens/BookFields: done(info[.originalImage] as? UIImage) >> if Every.stays(#) { done(info[.originalImage] as? UIImage) }
+75	119	Screens/BookFields: func imagePickerControllerDidCancel(_ picker: UIImagePickerController) { done(nil) } >> if Every.stays(#) { done(nil) }
+76	39	Screens/FirstOpen: Button("Add your first book") { sheet = .add }.buttonStyle(.dark) >> if Every.stays(#) { sheet = .add }
+77	40	Screens/FirstOpen: Button("I have a Goodreads list") { sheet = .goodreads }.buttonStyle(PlainWords()) >> if Every.stays(#) { sheet = .goodreads }
+78	14	Screens/Goodreads: if let found { >> let found = Every.nothing(#, found)
+79	15	Screens/Goodreads: FoundBooksView(plan: found.plan, otherShelves: found.otherShelves, back: { self.found = nil }) { dismiss() } >> if Every.stays(#) { dismiss() }
+80	22	Screens/Goodreads: read(url) >> if Every.stays(#) { read(url) }
+81	32	Screens/Goodreads: TopBar(title: String(localized: "Goodreads"), icon: "chevron.left", label: String(localized: "Back"), ink: .white, fill: .white) { dismiss() }.padding(.horizontal, -20).padding(.bottom, 16) >> if Every.stays(#) { dismiss() }
+82	46	Screens/Goodreads: Button("Choose the file") { choosing = true }.buttonStyle(.main).padding(.horizontal, 20).padding(.vertical, 10) >> if Every.stays(#) { choosing = true }
+83	63	Screens/Goodreads: if let list = model.goodreads(url.readPickedFile()) { found = list } >> let list = Every.nothing(#, model.goodreads(url.readPickedFile()))
+84	63	Screens/Goodreads: if let list = model.goodreads(url.readPickedFile()) { found = list } >> if Every.stays(#) { found = list }
+85	98	Screens/Goodreads: if paid { Text("Unlimited brings in all \(plan.total).").hanken(17, .semibold).foregroundStyle(Color.ink) } >> Every.other(#, paid)
+86	99	Screens/Goodreads: if plan.alreadySaved > 0 || otherShelves > 0 { Text(leftOut).hanken(15).foregroundStyle(Color.quiet) } >> Every.other(#, plan.alreadySaved > 0 || otherShelves > 0)
+87	102	Screens/Goodreads: if paid, textSize.isAccessibilitySize { buy } >> Every.other(#, paid)
+88	104	Screens/Goodreads: if !paid { >> Every.other(#, !paid)
+89	105	Screens/Goodreads: Button(plan.total == 1 ? String(localized: "Bring it in") : String(localized: "Bring all \(plan.total)"), action: bring).buttonStyle(.main).padding(.horizontal, 20).padding(.vertical, 10) >> Every.other(#, plan.total == 1)
+90	119	Screens/Goodreads: if model.finish(.bring(plan)) { done() } >> Every.other(#, model.finish(.bring(plan)))
+91	119	Screens/Goodreads: if model.finish(.bring(plan)) { done() } >> if Every.stays(#) { done() }
+92	133	Screens/Goodreads: if plan.alreadySaved > 0 { parts.append(String(localized: "\(plan.alreadySaved) already here")) } >> Every.other(#, plan.alreadySaved > 0)
+93	134	Screens/Goodreads: if otherShelves > 0 { parts.append(String(localized: "\(otherShelves) on shelves you made yourself")) } >> Every.other(#, otherShelves > 0)
+94	50	Screens/Home: guard model.results > 0 else { return } >> Every.other(#, model.results > 0)
+95	53	Screens/Home: guard isAtRest else { return } >> Every.other(#, isAtRest)
+96	55	Screens/Home: if model.priceIsNews { >> Every.other(#, model.priceIsNews)
+97	57	Screens/Home: if isAtRest, model.store.price != nil { waiting = .firstResult } >> Every.other(#, isAtRest)
+98	57	Screens/Home: if isAtRest, model.store.price != nil { waiting = .firstResult } >> Every.other(#, model.store.price != nil)
+99	57	Screens/Home: if isAtRest, model.store.price != nil { waiting = .firstResult } >> if Every.stays(#) { waiting = .firstResult }
+100	58	Screens/Home: } else if model.ratingIsDue { >> Every.other(#, model.ratingIsDue)
+101	77	Screens/Home: Button { sheet = .add } label: { >> if Every.stays(#) { sheet = .add }
+102	92	Screens/Home: if tab == value { showsList = false } >> Every.other(#, tab == value)
+103	92	Screens/Home: if tab == value { showsList = false } >> if Every.stays(#) { showsList = false }
+104	93	Screens/Home: tab = value >> if Every.stays(#) { tab = value }
+105	104	Screens/Home: .accessibilityAddTraits(tab == value ? .isSelected : []) >> Every.other(#, tab == value)
+106	124	Screens/Home: if let note { Text(note).hanken(15, .semibold).foregroundStyle(Color.quiet) } >> let note = Every.nothing(#, note)
+107	126	Screens/Home: if let restyle { >> let restyle = Every.nothing(#, restyle)
+108	161	Screens/Home: let ground = stack.isEmpty ? Color(hex: 0xDDE0EA) : style.ground ?? stack.last?.book.design.band ?? .white >> Every.other(#, stack.isEmpty)
+109	165	Screens/Home: HomeHeader(title: String(localized: "My stack"), note: note(stack.count), restyle: stack.isEmpty ? nil : { sheet = .styles }) { >> Every.other(#, stack.isEmpty)
+110	165	Screens/Home: HomeHeader(title: String(localized: "My stack"), note: note(stack.count), restyle: stack.isEmpty ? nil : { sheet = .styles }) { >> if Every.stays(#) { sheet = .styles }
+111	166	Screens/Home: PillButton(title: String(localized: "Want to read")) { showsList = true } >> if Every.stays(#) { showsList = true }
+112	167	Screens/Home: RoundButton(icon: "magnifyingglass", label: String(localized: "Search my books")) { sheet = .search } >> if Every.stays(#) { sheet = .search }
+113	169	Screens/Home: ForEach(model.library.reading) { book in ReadingRow(book: book) { sheet = .page(book.id) } } >> if Every.stays(#) { sheet = .page(book.id) }
+114	170	Screens/Home: if stack.isEmpty { >> Every.other(#, stack.isEmpty)
+115	173	Screens/Home: StyledStack(style: style, bands: stack, width: space.size.width, today: model.today) { sheet = .detail($0.id) } >> if Every.stays(#) { sheet = .detail($0.id) }
+116	186	Screens/Home: guard let count = model.freeCount else { return finished == 0 ? nil : String(localized: "\(finished) finished") } >> let count = Every.nothing(#, model.freeCount)
+117	186	Screens/Home: guard let count = model.freeCount else { return finished == 0 ? nil : String(localized: "\(finished) finished") } >> Every.other(#, finished == 0)
+118	187	Screens/Home: return finished == 0 || model.isPastFree ? count : [String(localized: "\(finished) finished"), count].listed >> Every.other(#, finished == 0 || model.isPastFree)
+119	193	Screens/Home: if model.library.reading.isEmpty { >> Every.other(#, model.library.reading.isEmpty)
+120	225	Screens/Home: if let progress = book.progress { ProgressLine(value: progress).padding(.vertical, 6) } >> let progress = Every.nothing(#, book.progress)
+121	253	Screens/Home: PillButton(title: String(localized: "My stack")) { showsList = false } >> if Every.stays(#) { showsList = false }
+122	254	Screens/Home: RoundButton(icon: "magnifyingglass", label: String(localized: "Search my books")) { sheet = .search } >> if Every.stays(#) { sheet = .search } (2)
+123	256	Screens/Home: if books.isEmpty { >> Every.other(#, books.isEmpty)
+124	276	Screens/Home: let waiting = count == 0 || model.isPastFree ? nil : String(localized: "\(count) waiting") >> Every.other(#, count == 0 || model.isPastFree)
+125	278	Screens/Home: return parts.isEmpty ? nil : parts.listed >> Every.other(#, parts.isEmpty)
+126	283	Screens/Home: Button { sheet = .detail(book.id) } label: { >> if Every.stays(#) { sheet = .detail(book.id) }
+127	288	Screens/Home: if !book.author.isEmpty { Text(book.author).hanken(16).foregroundStyle(Color.quiet) } >> Every.other(#, !book.author.isEmpty)
+128	289	Screens/Home: if let pages = book.pages { Text(pages.pages).hanken(15).foregroundStyle(Color.quiet) } >> let pages = Every.nothing(#, book.pages)
+129	297	Screens/Home: if model.hasRoom { model.finish(.start(book)) } else { waiting = .start(book) } >> Every.other(#, model.hasRoom)
+130	297	Screens/Home: if model.hasRoom { model.finish(.start(book)) } else { waiting = .start(book) } >> if Every.stays(#) { model.finish(.start(book)) }
+131	297	Screens/Home: if model.hasRoom { model.finish(.start(book)) } else { waiting = .start(book) } >> if Every.stays(#) { waiting = .start(book) }
+132	317	Screens/Home: TopBar(title: String(localized: "Search my books")) { dismiss() } >> if Every.stays(#) { dismiss() }
+133	322	Screens/Home: if found.isEmpty, !text.trimmingCharacters(in: .whitespaces).isEmpty { >> Every.other(#, found.isEmpty)
+134	322	Screens/Home: if found.isEmpty, !text.trimmingCharacters(in: .whitespaces).isEmpty { >> Every.other(#, !text.trimmingCharacters(in: .whitespaces).isEmpty)
+135	326	Screens/Home: Button { chosen = book } label: { BookRow(book: book, note: note(book)) }.buttonStyle(.plain) >> if Every.stays(#) { chosen = book }
+136	334	Screens/Home: .onAppear { focused = true } >> if Every.stays(#) { focused = true }
+137	336	Screens/Home: if book.shelf == .reading { PageView(id: book.id) } else { BookDetailView(id: book.id) } >> Every.other(#, book.shelf == .reading)
+138	358	Screens/Home: if !text.isEmpty { >> Every.other(#, !text.isEmpty)
+139	359	Screens/Home: Button { text = "" } label: { >> if Every.stays(#) { text = "" }
+140	383	Screens/Home: if let icon { >> let icon = Every.nothing(#, icon)
+141	15	Screens/Month: TopBar(title: String(localized: "\(month.monthName) in books"), fill: .white) { dismiss() } >> if Every.stays(#) { dismiss() }
+142	21	Screens/Month: ForEach(MonthInBooks.months(in: model.library), id: \.self) { one in Button(one.monthAndYear) { month = one } } >> if Every.stays(#) { month = one }
+143	35	Screens/Month: if let picture { >> let picture = Every.nothing(#, picture)
+144	91	Screens/Month: number(books.count.formatted(), books.count == 1 ? String(localized: "book") : String(localized: "books")) >> Every.other(#, books.count == 1)
+145	92	Screens/Month: if books.pages > 0 { number(books.pages.formatted(), String(localized: "pages")) } >> Every.other(#, books.pages > 0)
+146	93	Screens/Month: if let stars = books.averageStars { number(stars.formatted(.number.precision(.fractionLength(0...1))), String(localized: "stars")) } >> let stars = Every.nothing(#, books.averageStars)
+147	116	Screens/Month: if let width = books.bigCoverWidth { >> let width = Every.nothing(#, books.bigCoverWidth)
+148	137	Screens/Month: if let book = books.lovedMost { facts.append((String(localized: "Loved most"), book.title)) } >> let book = Every.nothing(#, books.lovedMost)
+149	138	Screens/Month: if books.count > 1, let book = books.longest, let pages = book.pages { facts.append((String(localized: "Longest"), [book.title, pages.pages].listed)) } >> Every.other(#, books.count > 1)
+150	138	Screens/Month: if books.count > 1, let book = books.longest, let pages = book.pages { facts.append((String(localized: "Longest"), [book.title, pages.pages].listed)) } >> let book = Every.nothing(#, books.longest)
+151	138	Screens/Month: if books.count > 1, let book = books.longest, let pages = book.pages { facts.append((String(localized: "Longest"), [book.title, pages.pages].listed)) } >> let pages = Every.nothing(#, book.pages)
+152	139	Screens/Month: if let (book, days) = books.fastest { facts.append((books.count > 1 ? String(localized: "Fastest") : String(localized: "Read in"), books.count > 1 ? [book.title, days.days].listed : days.days)) } >> Every.other(#, books.count > 1)
+153	139	Screens/Month: if let (book, days) = books.fastest { facts.append((books.count > 1 ? String(localized: "Fastest") : String(localized: "Read in"), books.count > 1 ? [book.title, days.days].listed : days.days)) } >> Every.other(#, books.count > 1) (2)
+154	141	Screens/Month: if books.month != today.firstOfMonth, books.countBefore > 0 { >> Every.other(#, books.month != today.firstOfMonth)
+155	141	Screens/Month: if books.month != today.firstOfMonth, books.countBefore > 0 { >> Every.other(#, books.countBefore > 0)
+156	144	Screens/Month: facts.append((String(localized: "Next to \(before)"), change == 0 ? String(localized: "The same number") : change > 0 ? String(localized: "\(change.books) more") : String(localized: "\((-change).books >> Every.other(#, change == 0)
+157	144	Screens/Month: facts.append((String(localized: "Next to \(before)"), change == 0 ? String(localized: "The same number") : change > 0 ? String(localized: "\(change.books) more") : String(localized: "\((-change).books >> Every.other(#, change > 0)
+158	24	Screens/OtherCopy: TopBar(title: String(localized: "Same place, any copy"), ink: .white, fill: .white) { dismiss() } >> if Every.stays(#) { dismiss() }
+159	45	Screens/OtherCopy: .alert(title, isPresented: Binding(get: { question != nil }, set: { if !$0 { question = nil } }), presenting: question) { question in >> Every.other(#, !$0)
+160	45	Screens/OtherCopy: .alert(title, isPresented: Binding(get: { question != nil }, set: { if !$0 { question = nil } }), presenting: question) { question in >> if Every.stays(#) { question = nil }
+161	54	Screens/OtherCopy: Button("Set") { answer(question) } >> if Every.stays(#) { answer(question) }
+162	61	Screens/OtherCopy: if let pages = saved.otherPages { >> let pages = Every.nothing(#, saved.otherPages)
+163	64	Screens/OtherCopy: action(String(localized: "Read this copy now")) { switchCopy(to: pages) } >> if Every.stays(#) { switchCopy(to: pages) }
+164	66	Screens/OtherCopy: action(String(localized: "How many pages does it have?")) { ask(.pages) } >> if Every.stays(#) { ask(.pages) }
+165	74	Screens/OtherCopy: action(String(localized: "Type where I am in this copy")) { ask(.percent) } >> if Every.stays(#) { ask(.percent) }
+166	81	Screens/OtherCopy: if let minutes = saved.otherMinutes { >> let minutes = Every.nothing(#, saved.otherMinutes)
+167	84	Screens/OtherCopy: action(String(localized: "Type where I am in this copy")) { ask(.time) } >> if Every.stays(#) { ask(.time) }
+168	87	Screens/OtherCopy: action(String(localized: "How long is it?")) { ask(.length) } >> if Every.stays(#) { ask(.length) }
+169	106	Screens/OtherCopy: Button { ask(change) } label: { >> if Every.stays(#) { ask(change) }
+170	113	Screens/OtherCopy: .accessibilityHint(change == .pages ? Text("How many pages does it have?") : Text("How long is it?")) >> Every.other(#, change == .pages)
+171	133	Screens/OtherCopy: first = "" >> if Every.stays(#) { first = "" }
+172	134	Screens/OtherCopy: second = "" >> if Every.stays(#) { second = "" }
+173	135	Screens/OtherCopy: question = next >> if Every.stays(#) { question = next }
+174	142	Screens/OtherCopy: case .pages: if number > 0 { keep { $0.otherPages = min(number, 99_999) } } >> Every.other(#, number > 0)
+175	143	Screens/OtherCopy: case .length: if minutes > 0 { keep { $0.otherMinutes = minutes } } >> Every.other(#, minutes > 0)
+176	144	Screens/OtherCopy: case .percent: if !first.isEmpty { go(to: Place.page(at: number, of: 100, pages: place.pages)) } >> Every.other(#, !first.isEmpty)
+177	144	Screens/OtherCopy: case .percent: if !first.isEmpty { go(to: Place.page(at: number, of: 100, pages: place.pages)) } >> if Every.stays(#) { go(to: Place.page(at: number, of: 100, pages: place.pages)) }
+178	145	Screens/OtherCopy: case .time: if let whole = saved.otherMinutes, !(first + second).isEmpty { go(to: Place.page(at: minutes, of: whole, pages: place.pages)) } >> let whole = Every.nothing(#, saved.otherMinutes)
+179	145	Screens/OtherCopy: case .time: if let whole = saved.otherMinutes, !(first + second).isEmpty { go(to: Place.page(at: minutes, of: whole, pages: place.pages)) } >> Every.other(#, !(first + second).isEmpty)
+180	145	Screens/OtherCopy: case .time: if let whole = saved.otherMinutes, !(first + second).isEmpty { go(to: Place.page(at: minutes, of: whole, pages: place.pages)) } >> if Every.stays(#) { go(to: Place.page(at: minutes, of: whole, pages: place.pages)) }
+181	151	Screens/OtherCopy: change(&changed) >> if Every.stays(#) { change(&changed) }
+182	156	Screens/OtherCopy: guard let page else { return } >> let page = Every.nothing(#, page)
+183	157	Screens/OtherCopy: move(page) >> if Every.stays(#) { move(page) }
+184	158	Screens/OtherCopy: dismiss() >> if Every.stays(#) { dismiss() }
+185	164	Screens/OtherCopy: if keep({ $0.pages = pages; $0.page = page; $0.otherPages = place.pages }) { go(to: page) } >> Every.other(#, keep({ $0.pages = pages; $0.page = page; $0.otherPages = place.pages }))
+186	164	Screens/OtherCopy: if keep({ $0.pages = pages; $0.page = page; $0.otherPages = place.pages }) { go(to: page) } >> if Every.stays(#) { go(to: page) }
+187	24	Screens/Paid: if !bought, let reason { Text(reason).hanken(16).foregroundStyle(Color.quiet) } >> Every.other(#, !bought)
+188	24	Screens/Paid: if !bought, let reason { Text(reason).hanken(16).foregroundStyle(Color.quiet) } >> let reason = Every.nothing(#, reason)
+189	27	Screens/Paid: if !bought { RoundButton(icon: "xmark", label: String(localized: "Close")) { dismiss() } } >> Every.other(#, !bought)
+190	27	Screens/Paid: if !bought { RoundButton(icon: "xmark", label: String(localized: "Close")) { dismiss() } } >> if Every.stays(#) { dismiss() }
+191	31	Screens/Paid: if bought { >> Every.other(#, bought)
+192	45	Screens/Paid: if bought { >> Every.other(#, bought) (2)
+193	46	Screens/Paid: Button(onward) { dismiss(); done() }.buttonStyle(.main).padding(20) >> if Every.stays(#) { dismiss() }
+194	46	Screens/Paid: Button(onward) { dismiss(); done() }.buttonStyle(.main).padding(20) >> if Every.stays(#) { done() }
+195	52	Screens/Paid: .onGeometryChange(for: Bool.self) { $0.size.height < 700 } action: { short = $0 } >> if Every.stays(#) { short = $0 }
+196	55	Screens/Paid: .onChange(of: model.unlimited) { _, unlimited in if unlimited { finish() } } >> Every.other(#, unlimited)
+197	55	Screens/Paid: .onChange(of: model.unlimited) { _, unlimited in if unlimited { finish() } } >> if Every.stays(#) { finish() }
+198	60	Screens/Paid: BuyButtons(later: model.library.freeBooksUsed > Library.freeBooks ? String(localized: "Not now") : String(localized: "Not now, keep my 10 free"), onBuy: finish) { dismiss() } >> Every.other(#, model.library.freeBooksUsed > Library.freeBooks)
+199	60	Screens/Paid: BuyButtons(later: model.library.freeBooksUsed > Library.freeBooks ? String(localized: "Not now") : String(localized: "Not now, keep my 10 free"), onBuy: finish) { dismiss() } >> if Every.stays(#) { dismiss() }
+200	64	Screens/Paid: guard !bought else { return } >> Every.other(#, !bought)
+201	66	Screens/Paid: if model.finish(waiting) { withAnimation(.easeOut(duration: 0.35)) { bought = true } } >> Every.other(#, model.finish(waiting))
+202	66	Screens/Paid: if model.finish(waiting) { withAnimation(.easeOut(duration: 0.35)) { bought = true } } >> if Every.stays(#) { bought = true }
+203	72	Screens/Paid: if bought { return String(localized: "Unlimited is on") } >> Every.other(#, bought)
+204	110	Screens/Paid: default: waiting.book?.shelf == .finished ? String(localized: "See my stack") : String(localized: "Start reading") >> Every.other(#, waiting.book?.shelf == .finished)
+205	119	Screens/Paid: StylePicture(style: style, height: bought ? 300 : 210).padding(.horizontal, 20) >> Every.other(#, bought)
+206	121	Screens/Paid: MonthPicture(books: MonthInBooks(month, in: model.library), today: model.today, scale: bought ? 0.6 : 0.42).frame(maxWidth: .infinity).padding(.bottom, 8) >> Every.other(#, bought)
+207	123	Screens/Paid: StylePicture(style: .newest, height: bought ? 300 : 190).padding(.horizontal, 20) >> Every.other(#, bought)
+208	127	Screens/Paid: if let book = waiting.book { top(book, number: pile.count + 1) } >> let book = Every.nothing(#, waiting.book)
+209	128	Screens/Paid: ForEach(pile.prefix(bought && short ? 7 : 11), id: \.book.id) { book, note in >> Every.other(#, bought && short)
+210	129	Screens/Paid: if bought { >> Every.other(#, bought) (3)
+211	139	Screens/Paid: if bought { >> Every.other(#, bought) (4)
+212	198	Screens/Paid: if let price = model.store.price { >> let price = Every.nothing(#, model.store.price)
+213	209	Screens/Paid: if model.store.busy { ProgressView().tint(.white) } else { Text(action) } >> Every.other(#, model.store.busy)
+214	215	Screens/Paid: Button("Terms") { openURL(SettingsView.terms) } >> if Every.stays(#) { openURL(SettingsView.terms) }
+215	216	Screens/Paid: Button("Privacy") { showsPrivacy = true } >> if Every.stays(#) { showsPrivacy = true }
+216	224	Screens/Paid: if model.store.price != nil { model.sawThePrice() } >> Every.other(#, model.store.price != nil)
+217	224	Screens/Paid: if model.store.price != nil { model.sawThePrice() } >> if Every.stays(#) { model.sawThePrice() }
+218	236	Screens/Paid: if noPrice { return String(localized: "The App Store can’t be reached right now. Your books are safe.") } >> Every.other(#, noPrice)
+219	237	Screens/Paid: if heldUp { return String(localized: "Apple couldn’t take your last payment. Update how you pay and your plan comes back.") } >> Every.other(#, heldUp)
+220	242	Screens/Paid: if noPrice { return String(localized: "Try again") } >> Every.other(#, noPrice)
+221	243	Screens/Paid: if heldUp { return String(localized: "Update how I pay") } >> Every.other(#, heldUp)
+222	248	Screens/Paid: if model.store.price == nil { >> Every.other(#, model.store.price == nil)
+223	252	Screens/Paid: if heldUp { >> Every.other(#, heldUp)
+224	253	Screens/Paid: managing = true >> if Every.stays(#) { managing = true }
+225	265	Screens/Paid: if await model.store.restore() { onBuy() } else { model.problem = String(localized: "No active plan was found for this Apple Account.") } >> Every.other(#, await model.store.restore())
+226	265	Screens/Paid: if await model.store.restore() { onBuy() } else { model.problem = String(localized: "No active plan was found for this Apple Account.") } >> if Every.stays(#) { onBuy() }
+227	265	Screens/Paid: if await model.store.restore() { onBuy() } else { model.problem = String(localized: "No active plan was found for this Apple Account.") } >> if Every.stays(#) { model.problem = String(localized: "No active plan was found for this Apple Account.") }
+228	19	Screens/Reading: if let book = model.library.book(id) { screen(book) } else { Color.white.onAppear { dismiss() } } >> let book = Every.nothing(#, model.library.book(id))
+229	19	Screens/Reading: if let book = model.library.book(id) { screen(book) } else { Color.white.onAppear { dismiss() } } >> if Every.stays(#) { dismiss() }
+230	31	Screens/Reading: if now == book.page { dismiss() } else if model.change({ try $0.setPage(now, for: id) }) { >> Every.other(#, now == book.page)
+231	31	Screens/Reading: if now == book.page { dismiss() } else if model.change({ try $0.setPage(now, for: id) }) { >> Every.other(#, model.change({ try $0.setPage(now, for: id) }))
+232	31	Screens/Reading: if now == book.page { dismiss() } else if model.change({ try $0.setPage(now, for: id) }) { >> if Every.stays(#) { dismiss() }
+233	32	Screens/Reading: if now > book.page { model.gotAResult() } >> Every.other(#, now > book.page)
+234	32	Screens/Reading: if now > book.page { model.gotAResult() } >> if Every.stays(#) { model.gotAResult() }
+235	33	Screens/Reading: dismiss() >> if Every.stays(#) { dismiss() }
+236	37	Screens/Reading: RoundButton(icon: "ellipsis", label: String(localized: "Book details"), fill: .white.opacity(0.18), ink: .white) { showsDetails = true } >> if Every.stays(#) { showsDetails = true }
+237	50	Screens/Reading: typed = "" >> if Every.stays(#) { typed = "" }
+238	51	Screens/Reading: typing = true >> if Every.stays(#) { typing = true }
+239	65	Screens/Reading: if book.pages != nil { >> Every.other(#, book.pages != nil)
+240	66	Screens/Reading: Button { showsOtherCopies = true } label: { >> if Every.stays(#) { showsOtherCopies = true }
+241	76	Screens/Reading: withAnimation(.easeOut(duration: 0.25)) { page = clamp(now + step, book) } >> if Every.stays(#) { page = clamp(now + step, book) }
+242	79	Screens/Reading: Text(step < 0 ? "−\(-step)" : "+\(step)").hanken(20, .bold).frame(maxWidth: .infinity, minHeight: 58) >> Every.other(#, step < 0)
+243	82	Screens/Reading: .accessibilityLabel(step < 0 ? String(localized: "Back \((-step).pages)") : String(localized: "Forward \(step.pages)")) >> Every.other(#, step < 0)
+244	86	Screens/Reading: Button("I finished it") { finishing = true }.buttonStyle(MainButtonStyle(ink: .white, outline: true)) >> if Every.stays(#) { finishing = true }
+245	87	Screens/Reading: Button("Save") { save(now, book) }.buttonStyle(MainButtonStyle(fill: .white, ink: design.deep)) >> if Every.stays(#) { save(now, book) }
+246	105	Screens/Reading: Button("Set") { if let number = Int(typed) { withAnimation { page = clamp(number, book) } } } >> let number = Every.nothing(#, Int(typed))
+247	105	Screens/Reading: Button("Set") { if let number = Int(typed) { withAnimation { page = clamp(number, book) } } } >> if Every.stays(#) { page = clamp(number, book) }
+248	109	Screens/Reading: if phase == .background, now != book.page { model.change { try $0.setPage(now, for: id) } } >> Every.other(#, phase == .background)
+249	109	Screens/Reading: if phase == .background, now != book.page { model.change { try $0.setPage(now, for: id) } } >> Every.other(#, now != book.page)
+250	113	Screens/Reading: if model.change({ try $0.finish(id, on: day, stars: stars) }) { >> Every.other(#, model.change({ try $0.finish(id, on: day, stars: stars) }))
+251	114	Screens/Reading: model.finishedReading() >> if Every.stays(#) { model.finishedReading() }
+252	115	Screens/Reading: finishing = false >> if Every.stays(#) { finishing = false }
+253	116	Screens/Reading: dismiss() >> if Every.stays(#) { dismiss() } (2)
+254	122	Screens/Reading: if let place = Place(page: now, pages: book.pages) { OtherCopyView(book: book, place: place) { page = $0 } } >> let place = Every.nothing(#, Place(page: now, pages: book.pages))
+255	122	Screens/Reading: if let place = Place(page: now, pages: book.pages) { OtherCopyView(book: book, place: place) { page = $0 } } >> if Every.stays(#) { page = $0 }
+256	130	Screens/Reading: guard model.change({ try $0.setPage(now, for: id) }) else { return } >> Every.other(#, model.change({ try $0.setPage(now, for: id) }))
+257	132	Screens/Reading: if let pages = book.pages, now >= pages { >> let pages = Every.nothing(#, book.pages)
+258	132	Screens/Reading: if let pages = book.pages, now >= pages { >> Every.other(#, now >= pages)
+259	133	Screens/Reading: finishing = true >> if Every.stays(#) { finishing = true }
+260	135	Screens/Reading: if now > book.page { model.gotAResult() } >> Every.other(#, now > book.page) (2)
+261	135	Screens/Reading: if now > book.page { model.gotAResult() } >> if Every.stays(#) { model.gotAResult() } (2)
+262	136	Screens/Reading: dismiss() >> if Every.stays(#) { dismiss() } (3)
+263	158	Screens/Reading: HStack { RoundButton(icon: "xmark", label: String(localized: "Close"), fill: .white) { dismiss() }; Spacer() }.padding(.horizontal, 16).padding(.top, 8).belowWindowButtons() >> if Every.stays(#) { dismiss() }
+264	176	Screens/Reading: Button("Add to my stack") { done(Day(date), stars) }.buttonStyle(.main).padding(.horizontal, 20).padding(.vertical, 10) >> if Every.stays(#) { done(Day(date), stars) }
+265	196	Screens/Reading: if let book = model.library.book(id) { screen(book) } else { Color.white.onAppear { dismiss() } } >> let book = Every.nothing(#, model.library.book(id)) (2)
+266	196	Screens/Reading: if let book = model.library.book(id) { screen(book) } else { Color.white.onAppear { dismiss() } } >> if Every.stays(#) { dismiss() } (2)
+267	205	Screens/Reading: TopBar(title: title(book), ink: design.ink, fill: .white) { dismiss() } >> if Every.stays(#) { dismiss() }
+268	210	Screens/Reading: if !book.author.isEmpty { Text(book.author).hanken(17, .semibold) } >> Every.other(#, !book.author.isEmpty)
+269	211	Screens/Reading: if let stars = book.latestFinish?.stars { rating(stars) } >> let stars = Every.nothing(#, book.latestFinish?.stars)
+270	230	Screens/Reading: Button("Delete", role: .destructive) { model.delete(book); dismiss() } >> if Every.stays(#) { model.delete(book) }
+271	230	Screens/Reading: Button("Delete", role: .destructive) { model.delete(book); dismiss() } >> if Every.stays(#) { dismiss() }
+272	234	Screens/Reading: .fullScreenCover(item: $waiting) { PaidView(waiting: $0) { dismiss() } } >> if Every.stays(#) { dismiss() }
+273	242	Screens/Reading: Button("Read it again") { if model.change({ try $0.readAgain(id, on: model.today) }) { dismiss() } }.buttonStyle(.soft) >> Every.other(#, model.change({ try $0.readAgain(id, on: model.today) }))
+274	242	Screens/Reading: Button("Read it again") { if model.change({ try $0.readAgain(id, on: model.today) }) { dismiss() } }.buttonStyle(.soft) >> if Every.stays(#) { dismiss() }
+275	245	Screens/Reading: if !model.hasRoom { waiting = .start(book) } else if model.finish(.start(book)) { dismiss() } >> Every.other(#, !model.hasRoom)
+276	245	Screens/Reading: if !model.hasRoom { waiting = .start(book) } else if model.finish(.start(book)) { dismiss() } >> Every.other(#, model.finish(.start(book)))
+277	245	Screens/Reading: if !model.hasRoom { waiting = .start(book) } else if model.finish(.start(book)) { dismiss() } >> if Every.stays(#) { waiting = .start(book) }
+278	245	Screens/Reading: if !model.hasRoom { waiting = .start(book) } else if model.finish(.start(book)) { dismiss() } >> if Every.stays(#) { dismiss() }
+279	250	Screens/Reading: Button("Delete this book") { deleting = true }.buttonStyle(PlainWords(color: .danger)) >> if Every.stays(#) { deleting = true }
+280	259	Screens/Reading: case .finished: book.finishes.count > 1 ? String(localized: "Read \(book.finishes.count) times") : String(localized: "Finished") >> Every.other(#, book.finishes.count > 1)
+281	270	Screens/Reading: return book.shelf == .wantToRead || model.unlimited ? dates : dates + " " + String(localized: "It frees one of your 10 books.") >> Every.other(#, book.shelf == .wantToRead || model.unlimited)
+282	285	Screens/Reading: if book.shelf != .wantToRead { DayRow(label: String(localized: "Started"), day: book.started) { day in edit { $0.started = day } } } >> Every.other(#, book.shelf != .wantToRead)
+283	286	Screens/Reading: DetailRow(label: String(localized: "Pages"), value: book.pages?.formatted() ?? String(localized: "Add")) { editing = true } >> if Every.stays(#) { editing = true }
+284	288	Screens/Reading: DetailRow(label: String(localized: "My note"), value: book.note?.replacing("\n", with: " ") ?? String(localized: "Add")) { writing = true } >> if Every.stays(#) { writing = true }
+285	289	Screens/Reading: DetailRow(label: book.finishes.isEmpty ? String(localized: "Cover and details") : String(localized: "Cover, stars and details"), value: String(localized: "Edit"), last: true) { editing = true } >> Every.other(#, book.finishes.isEmpty)
+286	289	Screens/Reading: DetailRow(label: book.finishes.isEmpty ? String(localized: "Cover and details") : String(localized: "Cover, stars and details"), value: String(localized: "Edit"), last: true) { editing = true } >> if Every.stays(#) { editing = true }
+287	294	Screens/Reading: guard var book = model.library.book(id) else { return } >> var book = Every.nothing(#, model.library.book(id))
+288	295	Screens/Reading: change(&book) >> if Every.stays(#) { change(&book) }
+289	316	Screens/Reading: TopBar(title: String(localized: "My note")) { close() } >> if Every.stays(#) { close() }
+290	320	Screens/Reading: if text.isEmpty { >> Every.other(#, text.isEmpty)
+291	326	Screens/Reading: Button("Save") { close() }.buttonStyle(.main).padding(.horizontal, 20).padding(.vertical, 10) >> if Every.stays(#) { close() }
+292	330	Screens/Reading: .onAppear { focused = true } >> if Every.stays(#) { focused = true }
+293	331	Screens/Reading: .onChange(of: scenePhase) { _, phase in if phase == .background { keep() } } >> Every.other(#, phase == .background)
+294	331	Screens/Reading: .onChange(of: scenePhase) { _, phase in if phase == .background { keep() } } >> if Every.stays(#) { keep() }
+295	335	Screens/Reading: private func close() { if keep() { dismiss() } } >> Every.other(#, keep())
+296	335	Screens/Reading: private func close() { if keep() { dismiss() } } >> if Every.stays(#) { dismiss() }
+297	338	Screens/Reading: guard var changed = model.library.book(book.id) else { return true } >> var changed = Every.nothing(#, model.library.book(book.id))
+298	340	Screens/Reading: guard note != changed.note else { return true } >> Every.other(#, note != changed.note)
+299	341	Screens/Reading: changed.note = note >> if Every.stays(#) { changed.note = note }
+300	365	Screens/Reading: .overlay(alignment: .bottom) { if !last { Color.line.frame(height: 1) } } >> Every.other(#, !last)
+301	381	Screens/Reading: if let day { >> let day = Every.nothing(#, day)
+302	382	Screens/Reading: DatePicker(label, selection: Binding(get: { day.date() }, set: { change(Day($0)) }), in: ...max(Date(), day.date()), displayedComponents: .date).labelsHidden().dynamicTypeSize(...DynamicTypeSize.acces >> if Every.stays(#) { change(Day($0)) }
+303	384	Screens/Reading: Button("Add a date") { change(Day(Date())) }.buttonStyle(PlainWords()) >> if Every.stays(#) { change(Day(Date())) }
+304	406	Screens/Reading: TopBar(title: String(localized: "Edit")) { dismiss() } >> if Every.stays(#) { dismiss() }
+305	410	Screens/Reading: if !book.finishes.isEmpty { >> Every.other(#, !book.finishes.isEmpty)
+306	428	Screens/Reading: changed.title = typed.title >> if Every.stays(#) { changed.title = typed.title }
+307	429	Screens/Reading: changed.author = typed.author >> if Every.stays(#) { changed.author = typed.author }
+308	430	Screens/Reading: changed.pages = typed.pages >> if Every.stays(#) { changed.pages = typed.pages }
+309	431	Screens/Reading: changed.cover = typed.cover >> if Every.stays(#) { changed.cover = typed.cover }
+310	432	Screens/Reading: changed.photo = typed.photo >> if Every.stays(#) { changed.photo = typed.photo }
+311	433	Screens/Reading: if let last = changed.finishes.indices.last { changed.finishes[last].stars = stars } >> let last = Every.nothing(#, changed.finishes.indices.last)
+312	433	Screens/Reading: if let last = changed.finishes.indices.last { changed.finishes[last].stars = stars } >> if Every.stays(#) { changed.finishes[last].stars = stars }
+313	434	Screens/Reading: guard model.change({ try $0.update(changed) }) else { return } >> Every.other(#, model.change({ try $0.update(changed) }))
+314	435	Screens/Reading: if let old = book.photo, old != changed.photo { model.photos.delete(old) } >> let old = Every.nothing(#, book.photo)
+315	435	Screens/Reading: if let old = book.photo, old != changed.photo { model.photos.delete(old) } >> Every.other(#, old != changed.photo)
+316	435	Screens/Reading: if let old = book.photo, old != changed.photo { model.photos.delete(old) } >> if Every.stays(#) { model.photos.delete(old) }
+317	436	Screens/Reading: dismiss() >> if Every.stays(#) { dismiss() } (4)
+318	18	Screens/Scan: static func ask() async -> Access { await AVCaptureDevice.requestAccess(for: .video) ? .allowed : .refused } >> Every.other(#, await AVCaptureDevice.requestAccess(for: .video))
+319	29	Screens/Scan: case .asking: CameraQuestion(icon: "barcode", title: String(localized: "Point it at the barcode"), text: String(localized: "It’s on the back of the book. The camera reads the number and fills in the t >> if Every.stays(#) { access = $0 }
+320	38	Screens/Scan: guard found == nil, let isbn = ISBN.normalize(code) else { return } >> Every.other(#, found == nil)
+321	38	Screens/Scan: guard found == nil, let isbn = ISBN.normalize(code) else { return } >> let isbn = Every.nothing(#, ISBN.normalize(code))
+322	41	Screens/Scan: guard found == nil else { return } >> Every.other(#, found == nil)
+323	42	Screens/Scan: found = (isbn, entry?.book(on: .wantToRead, isbn: isbn)) >> if Every.stays(#) { found = (isbn, entry?.book(on: .wantToRead, isbn: isbn)) }
+324	49	Screens/Scan: TopBar(title: String(localized: "Scan the barcode"), icon: "chevron.left", label: String(localized: "Back"), ink: .white, fill: .white) { dismiss() } >> if Every.stays(#) { dismiss() }
+325	51	Screens/Scan: if let found { result(found.isbn, found.book) } >> let found = Every.nothing(#, found)
+326	52	Screens/Scan: Button("Type it in instead") { path.append(.type("")) }.buttonStyle(PlainWords(color: .white)) >> if Every.stays(#) { path.append(.type("")) }
+327	61	Screens/Scan: if let book { CoverView(book: book, width: 50) } >> let book = Every.nothing(#, book)
+328	70	Screens/Scan: if let book { path.append(.shelf(book)) } else { path.append(.type("isbn:" + isbn)) } >> let book = Every.nothing(#, book)
+329	70	Screens/Scan: if let book { path.append(.shelf(book)) } else { path.append(.type("isbn:" + isbn)) } >> if Every.stays(#) { path.append(.shelf(book)) }
+330	70	Screens/Scan: if let book { path.append(.shelf(book)) } else { path.append(.type("isbn:" + isbn)) } >> if Every.stays(#) { path.append(.type("isbn:" + isbn)) }
+331	72	Screens/Scan: Text(book == nil ? String(localized: "Type it") : String(localized: "Add")).hanken(17, .bold).foregroundStyle(.white).padding(.horizontal, 18).frame(minHeight: 44) >> Every.other(#, book == nil)
+332	75	Screens/Scan: Button("Rescan") { found = nil }.buttonStyle(PlainWords(size: 15)) >> if Every.stays(#) { found = nil }
+333	89	Screens/Scan: TopBar(icon: "chevron.left", label: String(localized: "Back"), fill: .white) { dismiss() } >> if Every.stays(#) { dismiss() }
+334	96	Screens/Scan: Button("Search for a book") { path = [] }.buttonStyle(.main) >> if Every.stays(#) { path = [] }
+335	98	Screens/Scan: if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) } >> let url = Every.nothing(#, URL(string: UIApplication.openSettingsURLString))
+336	128	Screens/Scan: Button("Continue") { Task { answered(await ScanView.Access.ask()) } }.buttonStyle(.main).padding(.top, 10) >> if Every.stays(#) { answered(await ScanView.Access.ask()) }
+337	146	Screens/Scan: view.preview.session = context.coordinator.session >> if Every.stays(#) { view.preview.session = context.coordinator.session }
+338	147	Screens/Scan: view.preview.videoGravity = .resizeAspectFill >> if Every.stays(#) { view.preview.videoGravity = .resizeAspectFill }
+339	152	Screens/Scan: func updateUIView(_ view: Preview, context: Context) { context.coordinator.found = paused ? nil : found } >> Every.other(#, paused)
+340	169	Screens/Scan: guard session.inputs.isEmpty, let camera = AVCaptureDevice.default(for: .video), >> Every.other(#, session.inputs.isEmpty)
+341	169	Screens/Scan: guard session.inputs.isEmpty, let camera = AVCaptureDevice.default(for: .video), >> let camera = Every.nothing(#, AVCaptureDevice.default(for: .video))
+342	174	Screens/Scan: if session.canAddOutput(output) { >> Every.other(#, session.canAddOutput(output))
+343	177	Screens/Scan: output.metadataObjectTypes = output.availableMetadataObjectTypes.filter { $0 == .ean13 } >> if Every.stays(#) { output.metadataObjectTypes = output.availableMetadataObjectTypes.filter { $0 == .ean13 } }
+344	180	Screens/Scan: if camera.isAutoFocusRangeRestrictionSupported, (try? camera.lockForConfiguration()) != nil { >> Every.other(#, camera.isAutoFocusRangeRestrictionSupported)
+345	180	Screens/Scan: if camera.isAutoFocusRangeRestrictionSupported, (try? camera.lockForConfiguration()) != nil { >> Every.other(#, (try? camera.lockForConfiguration()) != nil)
+346	181	Screens/Scan: camera.autoFocusRangeRestriction = .near >> if Every.stays(#) { camera.autoFocusRangeRestriction = .near }
+347	191	Screens/Scan: guard let code = (objects.first as? AVMetadataMachineReadableCodeObject)?.stringValue else { return } >> let code = Every.nothing(#, (objects.first as? AVMetadataMachineReadableCodeObject)?.stringValue)
+348	34	Screens/Settings: TopBar(title: String(localized: "Settings"), icon: "chevron.left", label: String(localized: "Back"), fill: .white) { dismiss() } >> if Every.stays(#) { dismiss() }
+349	38	Screens/Settings: Text(model.unlimited ? String(localized: "Unlimited is on") : model.freeCount ?? "").hanken(24, .heavy).tracking(-0.7) >> Every.other(#, model.unlimited)
+350	44	Screens/Settings: DetailRow(label: String(localized: "Stack styles"), value: model.style.name) { sheet = .styles } >> if Every.stays(#) { sheet = .styles }
+351	45	Screens/Settings: DetailRow(label: String(localized: "Books a year"), value: "\(model.library.goal)") { goal = String(model.library.goal); settingGoal = true } >> if Every.stays(#) { goal = String(model.library.goal) }
+352	45	Screens/Settings: DetailRow(label: String(localized: "Books a year"), value: "\(model.library.goal)") { goal = String(model.library.goal); settingGoal = true } >> if Every.stays(#) { settingGoal = true }
+353	46	Screens/Settings: Toggle(isOn: Binding(get: { reminderOn }, set: { on in Task { if on, await Reminder.notAskedYet() { explainingReminder = true } else { await remind(on) } } })) { Text("Reading reminder").hanken(17, .b >> Every.other(#, on)
+354	46	Screens/Settings: Toggle(isOn: Binding(get: { reminderOn }, set: { on in Task { if on, await Reminder.notAskedYet() { explainingReminder = true } else { await remind(on) } } })) { Text("Reading reminder").hanken(17, .b >> Every.other(#, await Reminder.notAskedYet())
+355	46	Screens/Settings: Toggle(isOn: Binding(get: { reminderOn }, set: { on in Task { if on, await Reminder.notAskedYet() { explainingReminder = true } else { await remind(on) } } })) { Text("Reading reminder").hanken(17, .b >> if Every.stays(#) { explainingReminder = true }
+356	48	Screens/Settings: if reminderOn { >> Every.other(#, reminderOn)
+357	53	Screens/Settings: DetailRow(label: String(localized: "Import from Goodreads"), value: "") { sheet = .goodreads } >> if Every.stays(#) { sheet = .goodreads }
+358	54	Screens/Settings: DetailRow(label: String(localized: "Back up my books"), value: "", last: true) { sheet = .backup } >> if Every.stays(#) { sheet = .backup }
+359	57	Screens/Settings: if model.store.plan != .none { DetailRow(label: String(localized: "Manage subscription"), value: "") { managing = true } } >> Every.other(#, model.store.plan != .none)
+360	57	Screens/Settings: if model.store.plan != .none { DetailRow(label: String(localized: "Manage subscription"), value: "") { managing = true } } >> if Every.stays(#) { managing = true }
+361	59	Screens/Settings: DetailRow(label: String(localized: "Terms"), value: "") { openURL(SettingsView.terms) } >> if Every.stays(#) { openURL(SettingsView.terms) }
+362	60	Screens/Settings: DetailRow(label: String(localized: "Privacy"), value: "") { sheet = .privacy } >> if Every.stays(#) { sheet = .privacy }
+363	61	Screens/Settings: DetailRow(label: String(localized: "Get help"), value: "") { sheet = .help } >> if Every.stays(#) { sheet = .help }
+364	62	Screens/Settings: DetailRow(label: String(localized: "Send feedback"), value: "", last: true) { sendFeedback() } >> if Every.stays(#) { sendFeedback() }
+365	64	Screens/Settings: Button("Delete all my books") { deletingAll = true }.buttonStyle(PlainWords(color: .danger)) >> if Every.stays(#) { deletingAll = true }
+366	73	Screens/Settings: if scenePhase == .active, reminderOn, await !Reminder.isAllowed() { await remind(false) } >> Every.other(#, scenePhase == .active)
+367	73	Screens/Settings: if scenePhase == .active, reminderOn, await !Reminder.isAllowed() { await remind(false) } >> Every.other(#, reminderOn)
+368	73	Screens/Settings: if scenePhase == .active, reminderOn, await !Reminder.isAllowed() { await remind(false) } >> Every.other(#, await !Reminder.isAllowed())
+369	78	Screens/Settings: Button("Set") { if let number = Int(goal), number > 0 { model.change { $0.goal = number } } } >> let number = Every.nothing(#, Int(goal))
+370	78	Screens/Settings: Button("Set") { if let number = Int(goal), number > 0 { model.change { $0.goal = number } } } >> Every.other(#, number > 0)
+371	122	Screens/Settings: reminderMinutes = (parts.hour ?? 21) * 60 + (parts.minute ?? 0) >> if Every.stays(#) { reminderMinutes = (parts.hour ?? 21) * 60 + (parts.minute ?? 0) }
+372	129	Screens/Settings: if on { >> Every.other(#, on)
+373	130	Screens/Settings: reminderOn = await Reminder.turnOn(hour: reminderMinutes / 60, minute: reminderMinutes % 60) >> if Every.stays(#) { reminderOn = await Reminder.turnOn(hour: reminderMinutes / 60, minute: reminderMinutes % 60) }
+374	131	Screens/Settings: if !reminderOn { model.problem = String(localized: "Notifications are off for this app. You can turn them on in iPhone Settings.") } >> Every.other(#, !reminderOn)
+375	131	Screens/Settings: if !reminderOn { model.problem = String(localized: "Notifications are off for this app. You can turn them on in iPhone Settings.") } >> if Every.stays(#) { model.problem = String(localized: "Notifications are off for this app. You can turn them on in iPhone Settings.") }
+376	133	Screens/Settings: Reminder.turnOff() >> if Every.stays(#) { Reminder.turnOff() }
+377	134	Screens/Settings: reminderOn = false >> if Every.stays(#) { reminderOn = false }
+378	140	Screens/Settings: openURL(SettingsView.feedback) { opened in if !opened { openURL(SettingsView.help) } } >> Every.other(#, !opened)
+379	140	Screens/Settings: openURL(SettingsView.feedback) { opened in if !opened { openURL(SettingsView.help) } } >> if Every.stays(#) { openURL(SettingsView.help) }
+380	144	Screens/Settings: model.problem = await model.store.restore() ? String(localized: "Unlimited is on.") : String(localized: "No active plan was found for this Apple Account.") >> Every.other(#, await model.store.restore())
+381	166	Screens/Settings: WordsPage(title: String(localized: "Back up my books"), close: { dismiss() }) { >> if Every.stays(#) { dismiss() }
+382	172	Screens/Settings: do { copy = SavedCopy(data: try model.savedCopy()); saving = true } catch { model.problem = String(localized: "The copy couldn’t be made.") } >> if Every.stays(#) { copy = SavedCopy(data: try model.savedCopy()) }
+383	172	Screens/Settings: do { copy = SavedCopy(data: try model.savedCopy()); saving = true } catch { model.problem = String(localized: "The copy couldn’t be made.") } >> if Every.stays(#) { saving = true }
+384	172	Screens/Settings: do { copy = SavedCopy(data: try model.savedCopy()); saving = true } catch { model.problem = String(localized: "The copy couldn’t be made.") } >> if Every.stays(#) { model.problem = String(localized: "The copy couldn’t be made.") }
+385	175	Screens/Settings: Button("Open a saved copy") { opening = true }.buttonStyle(.soft) >> if Every.stays(#) { opening = true }
+386	176	Screens/Settings: Button("Save a spreadsheet") { copy = SavedCopy(data: model.library.spreadsheet(), type: .commaSeparatedText); saving = true }.buttonStyle(.soft) >> if Every.stays(#) { copy = SavedCopy(data: model.library.spreadsheet(), type: .commaSeparatedText) }
+387	176	Screens/Settings: Button("Save a spreadsheet") { copy = SavedCopy(data: model.library.spreadsheet(), type: .commaSeparatedText); saving = true }.buttonStyle(.soft) >> if Every.stays(#) { saving = true }
+388	179	Screens/Settings: if case .failure = result { model.problem = String(localized: "The copy didn’t save.") } >> if Every.stays(#) { model.problem = String(localized: "The copy didn’t save.") }
+389	190	Screens/Settings: WordsPage(title: String(localized: "Privacy"), close: { dismiss() }) { >> if Every.stays(#) { dismiss() }
+390	204	Screens/Settings: WordsPage(title: String(localized: "Get help"), close: { dismiss() }) { >> if Every.stays(#) { dismiss() }
+391	13	Screens/Styles: TopBar(title: String(localized: "Stack styles")) { dismiss() } >> if Every.stays(#) { dismiss() }
+392	24	Screens/Styles: .fullScreenCover(item: $waiting) { PaidView(waiting: $0) { dismiss() } } >> if Every.stays(#) { dismiss() }
+393	34	Screens/Styles: Text(words(style)).hanken(15, style == .newest ? .bold : .medium).foregroundStyle(style == .newest ? Color.brand : Color.quiet) >> Every.other(#, style == .newest)
+394	37	Screens/Styles: if style == model.style { >> Every.other(#, style == model.style)
+395	40	Screens/Styles: Button { pick(style) } label: { >> if Every.stays(#) { pick(style) }
+396	51	Screens/Styles: if style == .bands { return String(localized: "Always free") } >> Every.other(#, style == .bands)
+397	52	Screens/Styles: if style == .newest { return model.unlimited ? String(localized: "Newest") : String(localized: "Newest, with Unlimited") } >> Every.other(#, style == .newest)
+398	52	Screens/Styles: if style == .newest { return model.unlimited ? String(localized: "Newest") : String(localized: "Newest, with Unlimited") } >> Every.other(#, model.unlimited)
+399	53	Screens/Styles: return model.unlimited ? String(localized: "Part of Unlimited") : String(localized: "With Unlimited") >> Every.other(#, model.unlimited)
+400	57	Screens/Styles: if model.unlimited || style == .bands { >> Every.other(#, model.unlimited || style == .bands)
+401	58	Screens/Styles: model.use(style) >> if Every.stays(#) { model.use(style) }
+402	59	Screens/Styles: dismiss() >> if Every.stays(#) { dismiss() }
+403	61	Screens/Styles: waiting = .style(style) >> if Every.stays(#) { waiting = .style(style) }
+404	78	Screens/Styles: let books = Array((own.count < 3 ? StylePicture.samples : own).prefix(9)) >> Every.other(#, own.count < 3)
+405	25	Screens/Year: if years.count > 1 { >> Every.other(#, years.count > 1)
+406	27	Screens/Year: ForEach(years, id: \.self) { one in Button(String(one)) { year = one } } >> if Every.stays(#) { year = one }
+407	40	Screens/Year: if books.count > 0 { RoundButton(icon: "square.and.arrow.up", label: String(localized: "Share my year")) { sheet = .share } } >> Every.other(#, books.count > 0)
+408	40	Screens/Year: if books.count > 0 { RoundButton(icon: "square.and.arrow.up", label: String(localized: "Share my year")) { sheet = .share } } >> if Every.stays(#) { sheet = .share }
+409	41	Screens/Year: RoundButton(icon: "slider.horizontal.3", label: String(localized: "Settings")) { sheet = .settings } >> if Every.stays(#) { sheet = .settings }
+410	45	Screens/Year: goal = String(books.goal) >> if Every.stays(#) { goal = String(books.goal) }
+411	46	Screens/Year: settingGoal = true >> if Every.stays(#) { settingGoal = true }
+412	62	Screens/Year: if let last = MonthInBooks.months(in: model.library).first(where: { $0.year == shown }) { monthButton(last) } >> let last = Every.nothing(#, MonthInBooks.months(in: model.library).first(where: { $0.year == shown }))
+413	71	Screens/Year: Button("Set") { if let number = Int(goal), number > 0 { model.change { $0.goal = number } } } >> let number = Every.nothing(#, Int(goal))
+414	71	Screens/Year: Button("Set") { if let number = Int(goal), number > 0 { model.change { $0.goal = number } } } >> Every.other(#, number > 0)
+415	81	Screens/Year: PaidView(waiting: waiting) { if case .month(let day) = waiting { month = Month(id: day) } } >> if Every.stays(#) { month = Month(id: day) }
+416	89	Screens/Year: if model.unlimited { month = Month(id: day) } else { waiting = .month(day) } >> Every.other(#, model.unlimited)
+417	89	Screens/Year: if model.unlimited { month = Month(id: day) } else { waiting = .month(day) } >> if Every.stays(#) { month = Month(id: day) }
+418	89	Screens/Year: if model.unlimited { month = Month(id: day) } else { waiting = .month(day) } >> if Every.stays(#) { waiting = .month(day) }
+419	94	Screens/Year: if !model.unlimited { Text("Unlimited").hanken(14, .semibold) } >> Every.other(#, !model.unlimited)
+420	119	Screens/Year: VStack(spacing: large ? 14 : 3) { >> Every.other(#, large)
+421	124	Screens/Year: .frame(width: large ? nil : nameWidth, alignment: .leading) >> Every.other(#, large)
+422	125	Screens/Year: if books.months[month].isEmpty { >> Every.other(#, books.months[month].isEmpty)
+423	146	Screens/Year: .accessibilityValue(books.months[month].isEmpty ? String(localized: "No books") : books.months[month].map(\.book.title).listed) >> Every.other(#, books.months[month].isEmpty)
+424	153	Screens/Year: calendar.locale = .current >> if Every.stays(#) { calendar.locale = .current }
+425	172	Screens/Year: TopBar(title: String(localized: "Share my year"), fill: .white) { dismiss() } >> if Every.stays(#) { dismiss() }
+426	184	Screens/Year: if let picture { >> let picture = Every.nothing(#, picture)
+427	223	Screens/Year: Text(books.count == 1 ? String(localized: "book") : String(localized: "books")).font(fixed("Bold", 20)) >> Every.other(#, books.count == 1)
+428	234	Screens/Year: if titles { Text(band.book.title).font(band.book.design.font(min(17, height * 0.62), onCover: false)).lineLimit(1).minimumScaleFactor(0.6) } >> Every.other(#, titles)
+429	243	Screens/Year: if more > 0 { Text("and \(more) more") } >> Every.other(#, more > 0)
+430	22	App/BookstrataApp: screen.onChange(of: scenePhase) { _, phase in if phase == .active { Task { await model.store.refresh() } } } >> Every.other(#, phase == .active)
+431	38	App/BookstrataApp: if model.savedBooksAreUnreadable { >> Every.other(#, model.savedBooksAreUnreadable)
+432	40	App/BookstrataApp: } else if opened || !model.library.books.isEmpty { >> Every.other(#, opened || !model.library.books.isEmpty)
+433	41	App/BookstrataApp: HomeView().onAppear { opened = true } >> if Every.stays(#) { opened = true }
+434	61	App/BookstrataApp: Button("Open a saved copy") { choosing = true }.buttonStyle(.main) >> if Every.stays(#) { choosing = true }
+435	62	App/BookstrataApp: Button("Delete all my books") { deletingAll = true }.buttonStyle(PlainWords(color: .danger)).frame(maxWidth: .infinity) >> if Every.stays(#) { deletingAll = true }
+436	21	Look/Pieces: if outline { >> Every.other(#, outline)
+437	119	Look/Pieces: if let photo = book.photo, let image = model.photos.image(photo) { >> let photo = Every.nothing(#, book.photo)
+438	119	Look/Pieces: if let photo = book.photo, let image = model.photos.image(photo) { >> let image = Every.nothing(#, model.photos.image(photo))
+439	124	Look/Pieces: Text(book.title.isEmpty ? String(localized: "Title") : book.title).font(design.font(width * 0.165, onCover: true)) >> Every.other(#, book.title.isEmpty)
+440	127	Look/Pieces: if width > 80, !book.author.isEmpty { >> Every.other(#, width > 80)
+441	127	Look/Pieces: if width > 80, !book.author.isEmpty { >> Every.other(#, !book.author.isEmpty)
+442	146	Look/Pieces: .accessibilityLabel(book.author.isEmpty ? String(localized: "Cover of \(book.title)") : String(localized: "Cover of \(book.title) by \(book.author)")) >> Every.other(#, book.author.isEmpty)
+443	222	Look/Pieces: stars = stars == number ? nil : number >> Every.other(#, stars == number)
+444	228	Look/Pieces: .accessibilityAddTraits(number == stars ? .isSelected : []) >> Every.other(#, number == stars)
+445	244	Look/Pieces: .keyboardType(number ? .numberPad : .default).textInputAutocapitalization(.words).autocorrectionDisabled() >> Every.other(#, number)
+446	246	Look/Pieces: .background { RoundedRectangle(cornerRadius: 12).strokeBorder(focused ? Color.brand : Color(hex: 0x858795), lineWidth: focused ? 3 : 1.5) } >> Every.other(#, focused)
+447	247	Look/Pieces: .contentShape(Rectangle()).onTapGesture { focused = true } >> if Every.stays(#) { focused = true }
+448	260	Look/Pieces: func darkScreen(covered: Bool = false) -> some View { preferredColorScheme(covered ? .light : .dark) } >> Every.other(#, covered)
+449	275	Look/Pieces: Button("Delete", role: .destructive) { model.deleteEverything() } >> if Every.stays(#) { model.deleteEverything() }
+450	284	Look/Pieces: guard #available(iOS 26, *), UIDevice.current.model.hasPrefix("iPad") else { return 0 } >> Every.other(#, UIDevice.current.model.hasPrefix("iPad"))
+451	295	Look/Pieces: .onAppear { model.openScreens.append(id) } >> if Every.stays(#) { model.openScreens.append(id) }
+452	299	Look/Pieces: set: { if !$0 { model.problem = nil } } >> Every.other(#, !$0)
+453	299	Look/Pieces: set: { if !$0 { model.problem = nil } } >> if Every.stays(#) { model.problem = nil }
+454	313	Look/Pieces: if let data = url.readPickedFile() { model.open(savedCopy: data) } else { model.problem = String(localized: "That file didn’t open.") } >> let data = Every.nothing(#, url.readPickedFile())
+455	313	Look/Pieces: if let data = url.readPickedFile() { model.open(savedCopy: data) } else { model.problem = String(localized: "That file didn’t open.") } >> if Every.stays(#) { model.open(savedCopy: data) }
+456	313	Look/Pieces: if let data = url.readPickedFile() { model.open(savedCopy: data) } else { model.problem = String(localized: "That file didn’t open.") } >> if Every.stays(#) { model.problem = String(localized: "That file didn’t open.") }
+457	322	Look/Pieces: defer { if allowed { stopAccessingSecurityScopedResource() } } >> Every.other(#, allowed)
+458	330	Look/Pieces: if #unavailable(iOS 27), onDark { >> Every.other(#, onDark)
