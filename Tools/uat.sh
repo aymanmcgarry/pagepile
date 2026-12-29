@@ -145,9 +145,7 @@ case $job in
   build) log "it compiles" ;;
   # Only what failed last time. The list changes with every run.
   failed)
-    start reader "iPhone 17" 26.2 && walk AccessibilityTests/testLastTenSteps
-    xcrun simctl shutdown all
-    start small "iPhone SE (3rd generation)" 26.2 && walk AccessibilityTests/testThePagesBehindThem ;;
+    start reader "iPhone 17" 26.2 && walk ReadingTests/testWhatAMonthSays DetailTests/testANoteIsKeptWhenTheAppIsLeftWhileTyping ;;
   # The same for iOS 27, which needs the newer Mac.
   failed27)
     start reader27 "iPhone 17" 27 && walk MoneyTests WalkthroughTests/testGoalCanBeChanged WalkthroughTests/testAFarPageCanBeTyped WalkthroughTests/testTheSamePlaceIsFoundInEveryCopyAndBack DetailTests/testDatesCanBeChanged ;;
