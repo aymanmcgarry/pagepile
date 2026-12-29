@@ -247,7 +247,7 @@ final class ReadingTests: ReaderTest {
         for (month, words) in [
             ("December", "4 books, 1,891 pages. Loved most, Middlemarch. Longest, Middlemarch, 880 pages"),
             ("November", "1 book, 249 pages. Next to October, The same number"),
-            ("May", "2 books, 724 pages. Longest, Jane Eyre, 532 pages. Next to April, 1 more"),
+            ("May", "2 books, 724 pages. Longest, Jane Eyre, 532 pages. Next to April, 1 book more"),
             ("January", "1 book, 432 pages"),
         ] {
             if month != "December" {
