@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-R, W, M, P, A = "ReadingTests/test", "WalkthroughTests/test", "MoneyTests/test", "PageEndTests/test", "AccessibilityTests/test"
+R, W, M, P, A, F, D = "ReadingTests/test", "WalkthroughTests/test", "MoneyTests/test", "PageEndTests/test", "AccessibilityTests/test", "FreeTests/test", "DetailTests/test"
 
 # File, the line as it is, the line with the break where ON is true for a broken app, and the test that must fail.
 breaks = [
@@ -66,6 +66,10 @@ breaks = [
     ("Screens/Goodreads", "Text(text).hanken(17, .semibold).foregroundStyle(Color.ink).frame(maxWidth: .infinity, alignment: .leading)", "Text(text).hanken(17, .semibold).foregroundStyle(Color.ink).lineLimit(ON ? 1 : nil).frame(maxWidth: .infinity, alignment: .leading)", A + "LastTenSteps"),
     ("Screens/Home", "ground.edgeToEdge.frame(minHeight: 110, maxHeight: .infinity)", "ground.edgeToEdge.frame(minHeight: ON ? 0 : 110, maxHeight: .infinity)", P + "TheEndOfEachPageCanBeRead"),
     ("Look/Pieces", ".frame(width: 44, height: 44).background(fill, in: Circle())", ".frame(width: ON ? 20 : 44, height: ON ? 20 : 44).background(fill, in: Circle())", A + "LastTenSteps"),
+    # The three mistakes someone else planted that went unnoticed on December 28. The first line already holds break 2.
+    ("Screens/AddFlow", "if book.shelf != .wantToRead, !model.hasRoom, !Broken.at(2) {", "if book.shelf != .wantToRead || ON, !model.hasRoom, !Broken.at(2) {", F + "WantToReadTakesBooksAtTenOfTen"),
+    ("Screens/Reading", "if phase == .background { keep() }", "if phase == (ON ? .active : .background) { keep() }", D + "ANoteIsKeptWhenTheAppIsLeftWhileTyping"),
+    ("Screens/Home", "BookRow(book: book, note: note(book)) }", "BookRow(book: book, note: note(book)).frame(height: ON ? 50 : nil) }", R + "SearchingMyBooks"),
 ]
 
 

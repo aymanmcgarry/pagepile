@@ -379,5 +379,12 @@ final class DetailTests: ReaderTest {
             safari.terminate()
             app.terminate()
         }
+        // The terms on the price page too.
+        open(step: 16, ["-picturePrice", "YES"])
+        XCTAssertTrue(button("Terms").waitForExistence(timeout: 10))
+        for _ in 0..<4 where !button("Terms").isHittable { app.swipeUp() }
+        button("Terms").tap()
+        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20), "Terms on the price page opens nothing")
+        safari.terminate()
     }
 }

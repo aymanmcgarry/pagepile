@@ -201,7 +201,8 @@ final class WalkthroughTests: ReaderTest {
         tap("Want to read")
         see("3 waiting")
         let row = button("Cover of The Odyssey").label
-        XCTAssertTrue(row.contains("Homer") && row.contains("541 pages"), "The list says only \(row)")
+        // The drawn cover names the author too.
+        XCTAssertTrue(row.components(separatedBy: "Homer").count > 2 && row.contains("541 pages"), "The list says only \(row)")
         tap("Search my books")
         type("moby", in: "Title or author")
         see("Reading, page 212")
@@ -360,6 +361,11 @@ final class WalkthroughTests: ReaderTest {
         app.alerts.buttons["Set"].tap()
         see("2h 30m")
         picture("same place in every copy")
+        // The page is not closed in between, so what was typed for the length must be gone.
+        app.buttons["further-audiobook"].tap()
+        XCTAssertTrue(app.alerts.textFields["Minutes"].waitForExistence(timeout: 10))
+        XCTAssertTrue(["", "Minutes"].contains(app.alerts.textFields["Minutes"].value as? String), "The minutes from before are still there")
+        app.alerts.buttons["Cancel"].tap()
         tap("Close")
         XCTAssertTrue(words("You’re on page 100 of 400.").waitForNonExistence(timeout: patience), "The page stays open")
         tap("Same place in another copy")
@@ -367,11 +373,11 @@ final class WalkthroughTests: ReaderTest {
         // Listen on, then come back to paper.
         app.buttons["further-audiobook"].tap()
         XCTAssertTrue(app.alerts.textFields["Minutes"].waitForExistence(timeout: 10))
-        XCTAssertTrue(["", "Minutes"].contains(app.alerts.textFields["Minutes"].value as? String), "The minutes from before are still there")
         fill("Hours", "7")
         fill("Minutes", "30")
         app.alerts.buttons["Set"].tap()
         see("Page 300 of 400")
+        XCTAssertTrue(words("Here is the same place").waitForNonExistence(timeout: patience), "The page stays open")
         tap("Same place in another copy")
 
         // Read on with the e-reader, then come back to paper.

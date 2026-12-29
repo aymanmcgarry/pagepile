@@ -69,6 +69,16 @@ class ReaderTest: XCTestCase {
         box.typeText(text)
     }
 
+    /// The covers in a list of books must not lie over each other. They are 46 wide there, and larger on the page underneath.
+    func rowsStandApart(file: StaticString = #filePath, line: UInt = #line) {
+        let covers = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Cover of ")).allElementsBoundByIndex
+            .map(\.frame).filter { $0.width > 40 && $0.width < 52 }.sorted { $0.minY < $1.minY }
+        XCTAssertGreaterThan(covers.count, 1, "No two rows to compare", file: file, line: line)
+        for (upper, lower) in zip(covers, covers.dropFirst()) {
+            XCTAssertGreaterThanOrEqual(lower.minY, upper.maxY, "Two rows lie over each other", file: file, line: line)
+        }
+    }
+
     /// What is typed in a question must stand out from the box around it. The value alone doesn't tell: white on pink has the right value too.
     func seeWhatIsTyped(file: StaticString = #filePath, line: UInt = #line) {
         // An empty box shows a pale hint, which is not what anyone typed.

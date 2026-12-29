@@ -227,6 +227,10 @@ final class ReadingTests: ReaderTest {
             dontSee("Cover of Dubliners")
             tap("Clear")
         }
+        type("an", in: "Title or author")
+        see("Cover of Persuasion")
+        rowsStandApart()
+        tap("Clear")
         type("zzz", in: "Title or author")
         see("None of your books match.")
         tap("Clear")

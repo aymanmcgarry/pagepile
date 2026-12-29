@@ -162,11 +162,11 @@ case $job in
       approved small
       xcrun simctl ui "$phone" content_size large
       walk AccessibilityTests PageEndTests; } ;;
-  older) start older "iPhone 16" 18.6 && { pictures older 1 8 9 11 13 16 22 23; drawn older; walk WalkthroughTests ReadingTests DetailTests/testDatesCanBeChanged; } ;;
+  older) start older "iPhone 16" 18.6 && { pictures older 1 8 9 11 13 16 22 23; drawn older; walk WalkthroughTests ReadingTests FreeTests DetailTests; } ;;
   # Proves that a test notices each break in Tools/break_screens.py. BREAKS="3 7" tries only those, and an empty one tries them all.
   breaks)
     # Only what was missed last time. The list changes with every run.
-    BREAKS=${BREAKS-46}
+    BREAKS=${BREAKS-48 49 50}
     start reader "iPhone 17" 26.2 && {
       python3 Tools/break_screens.py list > breaks.txt
       while IFS=$'\t' read -r number test line <&3; do
@@ -216,7 +216,7 @@ case $job in
     xcrun simctl shutdown all
     start small "iPhone SE (3rd generation)" 26.2 && walk PageEndTests ;;
   newest)
-    start reader27 "iPhone 17" 27 && walk WalkthroughTests ReadingTests MoneyTests ;;
+    start reader27 "iPhone 17" 27 && walk WalkthroughTests ReadingTests MoneyTests FreeTests DetailTests ;;
   wide)
     start big "iPhone 18 Pro Max" 27 && { pictures big $every; drawn big; }
     xcrun simctl shutdown all
