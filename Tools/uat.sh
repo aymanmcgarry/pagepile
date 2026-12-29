@@ -149,7 +149,7 @@ case $job in
     start reader27 "iPhone 17" 27 && walk MoneyTests WalkthroughTests/testGoalCanBeChanged WalkthroughTests/testAFarPageCanBeTyped WalkthroughTests/testTheSamePlaceIsFoundInEveryCopyAndBack DetailTests/testDatesCanBeChanged ;;
   current) start reader "iPhone 17" 26.2 && { pictures normal $every; drawn normal; approved current; walk WalkthroughTests ReadingTests MoneyTests PageEndTests FreeTests DetailTests BehindTests; behind; } ;;
   # Only the newest tests.
-  more) start reader "iPhone 17" 26.2 && { walk FreeTests DetailTests BehindTests ${MORE-MoneyTests/testAddingAFinishedBookIsAResultAndABookForLaterIsNot WalkthroughTests/testSearchFindsAWellKnownBook WalkthroughTests/testAFarPageCanBeTyped WalkthroughTests/testTheSamePlaceIsFoundInEveryCopyAndBack WalkthroughTests/testTheTwoTabs WalkthroughTests/testBooksFoundAtTheLargestLetters WalkthroughTests/testEveryDetailOfABookIsKeptAfterTheAppCloses}; behind; } ;;
+  more) start reader "iPhone 17" 26.2 && { walk FreeTests DetailTests BehindTests ${MORE-MoneyTests/testAddingAFinishedBookIsAResultAndABookForLaterIsNot WalkthroughTests/testSearchFindsAWellKnownBook WalkthroughTests/testAFarPageCanBeTyped WalkthroughTests/testTheSamePlaceIsFoundInEveryCopyAndBack WalkthroughTests/testTheTwoTabs WalkthroughTests/testBooksFoundAtTheLargestLetters WalkthroughTests/testEveryDetailOfABookIsKeptAfterTheAppCloses ReadingTests/testWhatAMonthSays ReadingTests/testSearchingMyBooks}; behind; } ;;
   small)
     start small "iPhone SE (3rd generation)" 26.2 && {
       pictures small $every

@@ -200,6 +200,13 @@ final class WalkthroughTests: ReaderTest {
         XCTAssertTrue(button("Style").exists, "The stack can't be styled")
         tap("Want to read")
         see("3 waiting")
+        let row = button("Cover of The Odyssey").label
+        XCTAssertTrue(row.contains("Homer") && row.contains("541 pages"), "The list says only \(row)")
+        tap("Search my books")
+        type("moby", in: "Title or author")
+        see("Reading, page 212")
+        tap("Close")
+        XCTAssertTrue(words("Reading, page 212").waitForNonExistence(timeout: patience), "The search stays open")
         tap("Year")
         see("of 12 books")
         XCTAssertTrue(app.buttons["Year"].isSelected)
@@ -353,9 +360,14 @@ final class WalkthroughTests: ReaderTest {
         app.alerts.buttons["Set"].tap()
         see("2h 30m")
         picture("same place in every copy")
+        tap("Close")
+        XCTAssertTrue(words("You’re on page 100 of 400.").waitForNonExistence(timeout: patience), "The page stays open")
+        tap("Same place in another copy")
 
         // Listen on, then come back to paper.
         app.buttons["further-audiobook"].tap()
+        XCTAssertTrue(app.alerts.textFields["Minutes"].waitForExistence(timeout: 10))
+        XCTAssertTrue(["", "Minutes"].contains(app.alerts.textFields["Minutes"].value as? String), "The minutes from before are still there")
         fill("Hours", "7")
         fill("Minutes", "30")
         app.alerts.buttons["Set"].tap()

@@ -22,6 +22,14 @@ struct MonthlyTests {
         }
     }
 
+    @Test func bigCoversFitOnTheMonthCard() {
+        for (count, width) in [(1, 116.0), (2, 116), (3, 98), (4, nil)] as [(Int, Double?)] {
+            let month = MonthInBooks(day("2026-05-01"), in: Library(books: (1...count).map { finished("Book \($0)", "2026-05-0\($0)") }))
+            #expect(month.bigCoverWidth == width)
+            #expect((width ?? 0) * Double(count) + 8 * Double(count - 1) <= 312)
+        }
+    }
+
     @Test func thePlanEndingLocksNoBook() throws {
         var library = Library()
         for number in 1...25 { try library.add(finished("Book \(number)", "2027-01-05"), unlimited: true) }

@@ -113,8 +113,8 @@ struct MonthCard: View {
     /// Up to three big covers, or up to ten small ones.
     @ViewBuilder private var covers: some View {
         let shown = books.bands.suffix(10)
-        if shown.count <= 3 {
-            HStack(spacing: 8) { ForEach(shown) { CoverView(book: $0.book, width: shown.count == 3 ? 98 : 116) } }
+        if let width = books.bigCoverWidth {
+            HStack(spacing: 8) { ForEach(shown) { CoverView(book: $0.book, width: width) } }
         } else {
             LazyVGrid(columns: Array(repeating: GridItem(.fixed(56), spacing: 8), count: 5), alignment: .leading, spacing: 8) {
                 ForEach(shown) { CoverView(book: $0.book, width: 56) }

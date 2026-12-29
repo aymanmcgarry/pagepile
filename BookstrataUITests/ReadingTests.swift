@@ -218,6 +218,7 @@ final class ReadingTests: ReaderTest {
     func testSearchingMyBooks() {
         open(step: 11)
         tap("Search my books")
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: patience), "The keyboard doesn't open by itself")
         for (text, title, note) in [("moby", "Moby Dick", "Reading, page 212"), ("WALD", "Walden", "Want to read"), ("bronte", "Jane Eyre", "Finished May 9")] {
             type(text, in: "Title or author")
             see("Cover of \(title)")
@@ -238,6 +239,25 @@ final class ReadingTests: ReaderTest {
         type("emma", in: "Title or author")
         tap("Cover of Emma")
         see("Read it again")
+    }
+
+    /// The card says what the month's own books can say, and compares only with a month that had books.
+    func testWhatAMonthSays() {
+        open(step: 23)
+        for (month, words) in [
+            ("December", "4 books, 1,891 pages. Loved most, Middlemarch. Longest, Middlemarch, 880 pages"),
+            ("November", "1 book, 249 pages. Next to October, The same number"),
+            ("May", "2 books, 724 pages. Longest, Jane Eyre, 532 pages. Next to April, 1 more"),
+            ("January", "1 book, 432 pages"),
+        ] {
+            if month != "December" {
+                tap("Month")
+                tap("\(month) 2026")
+            }
+            let card = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "\(month) 2026: ")).firstMatch
+            XCTAssertTrue(card.waitForExistence(timeout: 10), "No card for \(month)")
+            XCTAssertEqual(card.label, "\(month) 2026: \(words)")
+        }
     }
 
     func testAYearAndItsMonths() {
