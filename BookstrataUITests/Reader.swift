@@ -35,6 +35,13 @@ class ReaderTest: XCTestCase {
         (all.first { $0.isHittable } ?? found).tap()
     }
 
+    /// A tap on a page that is still sliding in can get lost. A person would tap again, once.
+    func tap(_ start: String, opening next: String, file: StaticString = #filePath, line: UInt = #line) {
+        tap(start, file: file, line: line)
+        if !button(next).waitForExistence(timeout: 5) { tap(start, file: file, line: line) }
+        XCTAssertTrue(button(next).waitForExistence(timeout: patience), "\(start) doesn't open \(next)", file: file, line: line)
+    }
+
     func see(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(words(text).waitForExistence(timeout: patience), "Can't see \(text)", file: file, line: line)
     }

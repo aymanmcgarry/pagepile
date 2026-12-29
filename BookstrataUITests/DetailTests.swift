@@ -36,16 +36,16 @@ final class DetailTests: ReaderTest {
         openFresh()
         typeIn("Emma")
         tap("Reading it now")
-        tap("Cover of Emma")
-        tap("Book details")
+        tap("Cover of Emma", opening: "Book details")
+        tap("Book details", opening: "My note")
         tap("My note")
         let page = app.textViews["My note"]
         XCTAssertTrue(page.waitForExistence(timeout: 10))
         page.typeText("Lent by Ana")
         leaveForAnotherApp()
         reopen()
-        tap("Cover of Emma")
-        tap("Book details")
+        tap("Cover of Emma", opening: "Book details")
+        tap("Book details", opening: "My note")
         see("Lent by Ana")
         // The same when words are taken away.
         tap("My note")
@@ -54,8 +54,8 @@ final class DetailTests: ReaderTest {
         let left = page.value as? String ?? ""
         leaveForAnotherApp()
         reopen()
-        tap("Cover of Emma")
-        tap("Book details")
+        tap("Cover of Emma", opening: "Book details")
+        tap("Book details", opening: "My note")
         see(left)
     }
 

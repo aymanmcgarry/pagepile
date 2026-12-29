@@ -126,6 +126,10 @@ walk() {
   rm -rf all
   xcrun xcresulttool export attachments --path "$result" --output-path all > /dev/null 2>&1
   mkdir -p "$out/${result%.xcresult}"; find all \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.heic" -o -name "*.txt" -o -name manifest.json \) -size -5M -exec cp {} "$out/${result%.xcresult}/" \; 2>/dev/null
+  # What was on the screen when a test failed has no ending in its name.
+  for file in $(grep -oE '"exportedFileName" : "[^".]+"' all/manifest.json 2>/dev/null | cut -d'"' -f4); do
+    sips -s format jpeg "all/$file" --out "$out/${result%.xcresult}/$file.jpg" > /dev/null 2>&1
+  done
 }
 
 every="1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 4 3"
