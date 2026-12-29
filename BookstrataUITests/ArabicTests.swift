@@ -249,7 +249,17 @@ final class ArabicTests: ReaderTest {
     /// A tap while the app is still starting can get lost, so it taps again when nothing happened.
     private func goToWantToRead() {
         tap("للقراءة لاحقًا")
-        if !button("بدء").waitForExistence(timeout: 5) { tap("للقراءة لاحقًا") }
+        if !button("بدء").waitForExistence(timeout: 5) {
+            // After a payment that failed in the test before, Apple may lay its own page over the app. The picture tells.
+            picture("ar tap lost")
+            let page = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+            page.name = "ar tap lost, whole screen"
+            page.lifetime = .keepAlways
+            add(page)
+            app.terminate()
+            app.launch()
+            tap("للقراءة لاحقًا")
+        }
         // A plan from the test before stays on until Apple's test store answers.
         see("استُخدم ١٠ من ١٠")
     }
