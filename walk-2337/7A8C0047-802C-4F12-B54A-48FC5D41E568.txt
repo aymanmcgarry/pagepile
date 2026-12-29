@@ -1,0 +1,54 @@
+Application, 0x103c613e0, pid: 43037, label: 'Bookstrata' <App element pid: 43037>
+  Window (Main), 0x103c64240, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 43037, elementOrHash.elementID: 4314934512.4>
+    Other, 0x103c6d890, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 43037, elementOrHash.elementID: 4318509216.5>
+      Other, 0x103c6d9b0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 43037, elementOrHash.elementID: 4318506976.6>
+        Other, 0x103c6d740, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 43037, elementOrHash.elementID: 4314949280.7>
+          Other, 0x103c6a080, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 43037, elementOrHash.elementID: 4318616080.8>
+            ScrollView, 0x103c6dad0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 43037, elementOrHash.elementID: 4345747968.9>
+              Other, 0x103c6dbf0, {{0.0, 62.0}, {402.0, 778.0}} <AX element pid: 43037, elementOrHash.elementID: 4317198096.13>
+                StaticText, 0x103c6dd10, {{20.0, 73.0}, {122.7, 34.0}}, label: 'My stack' <AX element pid: 43037, elementOrHash.elementID: 4318589600.19>
+                Button, 0x103c6de30, {{209.0, 68.0}, {121.0, 44.0}}, label: 'Want to read' <AX element pid: 43037, elementOrHash.elementID: 4318593696.20>
+                Button, 0x103c6df50, {{338.0, 68.0}, {44.0, 44.0}}, identifier: 'magnifyingglass', label: 'Search my books' <AX element pid: 43037, elementOrHash.elementID: 4318595328.21>
+                StaticText, 0x103c6e070, {{20.0, 114.0}, {159.3, 19.7}}, label: '1 of 10 free books used' <AX element pid: 43037, elementOrHash.elementID: 4318596224.22>
+                Button, 0x103c6e190, {{0.0, 145.7}, {402.0, 170.0}}, label: 'Cover of Emma, Reading now, Emma, Page 0, Update' <AX element pid: 43037, elementOrHash.elementID: 4318603024.23>
+                  Other, 0x103c6e2b0, {{20.0, 161.7}, {92.0, 138.0}}, label: 'Cover of Emma' <AX element pid: 43037, elementOrHash.elementID: 4318598176.27>
+                    Image, 0x103c6e3d0, {{20.0, 161.7}, {92.0, 138.0}}, label: 'cover12' <AX element pid: 43037, elementOrHash.elementID: 4318596656.32>
+                    StaticText, 0x103c6e4f0, {{26.4, 168.1}, {42.3, 20.7}}, label: 'Emma' <AX element pid: 43037, elementOrHash.elementID: 4318597744.33>
+                  StaticText, 0x103c6e610, {{130.0, 172.8}, {85.7, 19.7}}, label: 'Reading now' <AX element pid: 43037, elementOrHash.elementID: 4318599280.28>
+                  StaticText, 0x103c6e730, {{130.0, 192.5}, {60.3, 23.3}}, label: 'Emma' <AX element pid: 43037, elementOrHash.elementID: 4318599712.29>
+                  StaticText, 0x103c6e850, {{130.0, 219.8}, {44.3, 19.7}}, label: 'Page 0' <AX element pid: 43037, elementOrHash.elementID: 4318600144.30>
+                  StaticText, 0x103c6e970, {{231.5, 258.7}, {49.0, 19.7}}, label: 'Update' <AX element pid: 43037, elementOrHash.elementID: 4318600576.31>
+                StaticText, 0x103c6ea90, {{20.0, 359.7}, {215.0, 76.3}}, label: 'Finish it and it lands here' <AX element pid: 43037, elementOrHash.elementID: 4318603920.24>
+                StaticText, 0x103d8d360, {{20.0, 446.0}, {276.0, 22.3}}, label: 'Tap Update when you’ve read some.' <AX element pid: 43037, elementOrHash.elementID: 4318605728.25>
+              Other, 0x103d60e90, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 43037, elementOrHash.elementID: 4317218320.14>
+                Other, 0x103d5a050, {{396.0, 65.0}, {3.0, 744.0}} <AX element pid: 43037, elementOrHash.elementID: 4317065504.26>
+              Other, 0x103d7ca60, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 43037, elementOrHash.elementID: 4317218320.14>
+                Other, 0x103d7c220, {{396.0, 65.0}, {3.0, 744.0}} <AX element pid: 43037, elementOrHash.elementID: 4317065504.26>
+            Button, 0x103d612b0, {{24.0, 778.0}, {92.0, 54.0}}, label: 'Books', Selected <AX element pid: 43037, elementOrHash.elementID: 4318609312.10>
+              Image, 0x103d6ede0, {{58.0, 786.3}, {24.0, 21.0}}, identifier: 'books.vertical.fill', label: 'Bookshelf' <AX element pid: 43037, elementOrHash.elementID: 4318607104.15>
+              StaticText, 0x103d7be00, {{54.7, 811.0}, {30.7, 14.3}}, label: 'Books' <AX element pid: 43037, elementOrHash.elementID: 4318607536.16>
+            Button, 0x103d79060, {{116.0, 778.0}, {92.0, 54.0}}, label: 'Year' <AX element pid: 43037, elementOrHash.elementID: 4318613248.11>
+              Image, 0x103d7c640, {{149.7, 788.0}, {24.7, 17.7}}, identifier: 'chart.bar.fill', label: 'Chart Column' <AX element pid: 43037, elementOrHash.elementID: 4318611040.17>
+              StaticText, 0x103d89f60, {{150.7, 809.3}, {22.7, 14.3}}, label: 'Year' <AX element pid: 43037, elementOrHash.elementID: 4318611472.18>
+            Button, 0x103d8a380, {{320.0, 774.0}, {62.0, 62.0}}, identifier: 'plus', label: 'Add a book' <AX element pid: 43037, elementOrHash.elementID: 4318614976.12>
+    Other, 0x103d8a7a0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 43037, elementOrHash.elementID: 4315491344.34>
+      Other, 0x103d8afe0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 43037, elementOrHash.elementID: 4317387968.35>
+        Other, 0x103d8b400, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 43037, elementOrHash.elementID: 4317441232.36>
+          Button, 0x103d8abc0, {{20.0, 70.0}, {44.0, 44.0}}, identifier: 'chevron.left', label: 'Back' <AX element pid: 43037, elementOrHash.elementID: 4318639664.37>
+          Button, 0x103d8b820, {{338.0, 70.0}, {44.0, 44.0}}, identifier: 'ellipsis', label: 'Book details' <AX element pid: 43037, elementOrHash.elementID: 4318641872.38>
+          Other, 0x103d8bc40, {{20.0, 134.0}, {120.0, 180.0}}, label: 'Cover of Emma' <AX element pid: 43037, elementOrHash.elementID: 4318643632.39>
+            Image, 0x103d8c480, {{20.0, 134.0}, {120.0, 180.0}}, label: 'cover12' <AX element pid: 43037, elementOrHash.elementID: 4318642768.46>
+            StaticText, 0x103d8c8a0, {{28.4, 142.4}, {56.3, 27.7}}, label: 'Emma' <AX element pid: 43037, elementOrHash.elementID: 4318643200.47>
+          StaticText, 0x103d8c060, {{158.0, 266.0}, {76.0, 30.0}}, label: 'Emma' <AX element pid: 43037, elementOrHash.elementID: 4318644736.40>
+          StaticText, 0x103d8ccc0, {{158.0, 300.0}, {0.0, 14.0}} <AX element pid: 43037, elementOrHash.elementID: 4318645168.41>
+          Button, 0x103d8cde0, {{20.0, 406.7}, {362.0, 204.7}}, label: 'Page 0' <AX element pid: 43037, elementOrHash.elementID: 4318650160.42>
+            StaticText, 0x103d8cf00, {{20.0, 406.7}, {84.3, 178.3}}, label: '0' <AX element pid: 43037, elementOrHash.elementID: 4318646544.48>
+            StaticText, 0x103d8d020, {{20.0, 585.0}, {196.7, 26.3}}, label: 'Tap to type your page' <AX element pid: 43037, elementOrHash.elementID: 4318646976.49>
+            Image, 0x103d8d140, {{226.7, 590.3}, {16.0, 16.0}}, identifier: 'pencil', label: 'Edit' <AX element pid: 43037, elementOrHash.elementID: 4318647408.50>
+          Other, 0x103d7e0e0, {{20.0, 704.0}, {362.0, 58.0}} <AX element pid: 43037, elementOrHash.elementID: 4317464000.43>
+            Button, 0x103d7e200, {{20.0, 704.0}, {83.0, 58.0}}, label: 'Back 10 pages' <AX element pid: 43037, elementOrHash.elementID: 4318651888.51>
+            Button, 0x103d7e320, {{113.0, 704.0}, {83.0, 58.0}}, label: 'Forward 1 page' <AX element pid: 43037, elementOrHash.elementID: 4318652992.52>
+            Button, 0x103d7e440, {{206.0, 704.0}, {83.0, 58.0}}, label: 'Forward 10 pages' <AX element pid: 43037, elementOrHash.elementID: 4318654096.53>
+            Button, 0x103d7e560, {{299.0, 704.0}, {83.0, 58.0}}, label: 'Forward 25 pages' <AX element pid: 43037, elementOrHash.elementID: 4318655200.54>
+          Button, 0x103d7e680, {{20.0, 772.0}, {176.0, 58.0}}, label: 'I finished it' <AX element pid: 43037, elementOrHash.elementID: 4317446448.44>
+          Button, 0x103d7e7a0, {{206.0, 772.0}, {176.0, 58.0}}, label: 'Save' <AX element pid: 43037, elementOrHash.elementID: 4317447344.45>

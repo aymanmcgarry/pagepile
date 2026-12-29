@@ -1,0 +1,46 @@
+Xcode 26.2
+Build version 17C52
+code: 1cb5f62
+iOS here: iOS 18.5 iOS 18.6 iOS 26.0 iOS 26.1 iOS 26.2 
+   |                                `- warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks/StoreKitTest.framework/Headers/SKTestTransaction.h:34:32: warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/MoneyTests.swift:198:19: warning: 'buyProduct(productIdentifier:)' was deprecated in iOS 17.0: Use the Swift API: SKTestSession.buyProduct(identifier:, options:)
+error: the following command failed with exit code 0 but produced no further output
+iPhone 17, com.apple.CoreSimulator.SimRuntime.iOS-26-2
+** TEST EXECUTE FAILED **
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/DetailTests.swift:59: error: -[BookstrataUITests.DetailTests testANoteIsKeptWhenTheAppIsLeftWhileTyping] : XCTAssertTrue failed - Can't see Lentfor Bo
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/ReadingTests.swift:259: error: -[BookstrataUITests.ReadingTests testWhatAMonthSays] : XCTAssertEqual failed: ("May 2026: 2 books, 724 pages. Longest, Jane Eyre, 532 pages. Next to April, 1 book more") is not equal to ("May 2026: 2 books, 724 pages. Longest, Jane Eyre, 532 pages. Next to April, 1 more")
+Test Case '-[BookstrataUITests.BehindTests testBooksAndLists]' passed (157.275 seconds).
+Test Case '-[BookstrataUITests.BehindTests testFormsAndSettings]' passed (134.777 seconds).
+Test Case '-[BookstrataUITests.BehindTests testThePricePages]' passed (81.112 seconds).
+Test Case '-[BookstrataUITests.DetailTests testABookWithoutPages]' passed (94.040 seconds).
+Test Case '-[BookstrataUITests.DetailTests testACoverPhotoIsKeptUntilItIsTakenAway]' passed (101.197 seconds).
+Test Case '-[BookstrataUITests.DetailTests testAFormStartsEmptyAfterABookWasAdded]' passed (36.200 seconds).
+Test Case '-[BookstrataUITests.DetailTests testAGoalCanBeLeftAsItIs]' passed (21.215 seconds).
+Test Case '-[BookstrataUITests.DetailTests testAListIsReadFromAFile]' passed (76.806 seconds).
+Test Case '-[BookstrataUITests.DetailTests testANoteIsKeptWhenTheAppIsLeftWhileTyping]' failed (73.584 seconds).
+Test Case '-[BookstrataUITests.DetailTests testAnUnknownBarcodeAsksForTheTitle]' passed (17.211 seconds).
+Test Case '-[BookstrataUITests.DetailTests testASavedCopyBringsTheBooksBack]' passed (86.610 seconds).
+Test Case '-[BookstrataUITests.DetailTests testDatesCanBeChanged]' passed (57.675 seconds).
+Test Case '-[BookstrataUITests.DetailTests testDeletingNamesWhatTheBookHas]' passed (50.914 seconds).
+Test Case '-[BookstrataUITests.DetailTests testLengthsOfOtherCopiesCanBeCorrected]' passed (44.502 seconds).
+Test Case '-[BookstrataUITests.DetailTests testSettingsNameTheStyleAndOpenTheWebPages]' passed (23.986 seconds).
+Test Case '-[BookstrataUITests.DetailTests testStarsCanBeTakenAway]' passed (11.740 seconds).
+Test Case '-[BookstrataUITests.DetailTests testWhatWasSearchedGoesIntoTheForm]' passed (25.266 seconds).
+Test Case '-[BookstrataUITests.FreeTests testASubscriberIsNeverAskedForMoney]' passed (65.345 seconds).
+Test Case '-[BookstrataUITests.FreeTests testNotesStarsAndDeletingAtTenOfTen]' passed (31.722 seconds).
+Test Case '-[BookstrataUITests.FreeTests testReadingOnFinishingAndReadingAgainAtTenOfTen]' passed (29.226 seconds).
+Test Case '-[BookstrataUITests.FreeTests testTheYearAndEveryCopyAtTenOfTen]' passed (57.442 seconds).
+Test Case '-[BookstrataUITests.FreeTests testWantToReadTakesBooksAtTenOfTen]' passed (40.075 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAddingAFinishedBookIsAResultAndABookForLaterIsNot]' passed (54.028 seconds).
+Test Case '-[BookstrataUITests.ReadingTests testSearchingMyBooks]' passed (54.778 seconds).
+Test Case '-[BookstrataUITests.ReadingTests testWhatAMonthSays]' failed (20.802 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testAFarPageCanBeTyped]' passed (34.841 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testBooksFoundAtTheLargestLetters]' passed (10.788 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testEveryDetailOfABookIsKeptAfterTheAppCloses]' passed (56.867 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testSearchFindsAWellKnownBook]' passed (29.065 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testTheSamePlaceIsFoundInEveryCopyAndBack]' passed (100.195 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testTheTwoTabs]' passed (26.173 seconds).
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+pictures as approved: 27, changed: 0
+finished more, problems: 1
