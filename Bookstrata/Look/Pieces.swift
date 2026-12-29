@@ -255,8 +255,9 @@ extension View {
     /// On an iPad this app runs in a window, and the window's own buttons sit in the top left corner.
     func belowWindowButtons() -> some View { padding(.top, WindowButtons.height) }
 
-    /// White clock and battery, for screens with a dark top.
-    func darkScreen() -> some View { preferredColorScheme(.dark) }
+    /// White clock and battery, for screens with a dark top. Apple's calendar takes its color from the page underneath,
+    /// so a page that is `covered` by a light one with a date on it counts as light.
+    func darkScreen(covered: Bool = false) -> some View { preferredColorScheme(covered ? .light : .dark) }
 
     /// Said out loud because these can open over a dark screen, and Apple's date picker would follow it.
     func lightScreen() -> some View { preferredColorScheme(.light).environment(\.colorScheme, .light) }

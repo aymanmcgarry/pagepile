@@ -25,6 +25,9 @@ public struct MonthInBooks: Equatable, Sendable {
     public var count: Int { bands.count }
     public var pages: Int { bands.reduce(0) { $0 + ($1.book.pages ?? 0) } }
 
+    /// Up to three covers are drawn big, and three of them have to fit on a page 312 wide. Nil when there are more.
+    public var bigCoverWidth: Double? { count > 3 ? nil : count == 3 ? 98 : 116 }
+
     /// Nil when nothing was rated.
     public var averageStars: Double? {
         let stars = bands.compactMap(\.finish.stars)

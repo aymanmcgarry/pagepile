@@ -98,7 +98,7 @@ struct PageView: View {
             }
             .ignoresSafeArea()
         }
-        .darkScreen()
+        .darkScreen(covered: finishing || showsDetails)
         .alert("What page are you on?", isPresented: $typing) {
             TextField("Page", text: $typed).asksForANumber(onDark: true)
             Button("Cancel", role: .cancel) {}

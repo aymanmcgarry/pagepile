@@ -115,6 +115,9 @@ final class DetailTests: ReaderTest {
         let around = app.buttons["PopoverDismissRegion"].firstMatch
         if around.exists { around.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1)).tap() }
         sleep(1)
+        if let shot = picker.screenshot().image.cgImage {
+            XCTAssertGreaterThan(Self.contrast(in: shot, graysOnly: false), 3, "The date is hard to read")
+        }
     }
 
     func testACoverPhotoIsKeptUntilItIsTakenAway() {
@@ -213,7 +216,12 @@ final class DetailTests: ReaderTest {
     /// The copy and the spreadsheet have the same name. Apple's page lets a finger choose only the kind the app asked for.
     private func chooseMyFile(until answer: String) {
         let files = app.cells.matching(NSPredicate(format: "label CONTAINS 'My books'"))
-        XCTAssertTrue(files.firstMatch.waitForExistence(timeout: 20), "The file can't be found")
+        // Apple's page can open on the newest files, which a new phone doesn't have, or on the list of places.
+        for place in ["Browse", "On My iPhone", "Bookstrata"] where !files.firstMatch.waitForExistence(timeout: 6) {
+            let way = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND (elementType == %d OR elementType == %d)", place, XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.cell.rawValue)).allElementsBoundByIndex.last { $0.isHittable }
+            way?.tap()
+        }
+        XCTAssertTrue(files.firstMatch.waitForExistence(timeout: 10), "The file can't be found")
         sleep(1)
         for file in files.allElementsBoundByIndex where file.exists && file.isHittable {
             file.tap()

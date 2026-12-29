@@ -41,3 +41,22 @@ testTheTwoTabs	Screens/Home: .accessibilityAddTraits(tab == value ? .isSelected 
 testTheTwoTabs	Screens/Home: if let restyle { >> let restyle = Every.nothing(#, restyle)
 -	Screens/Home: let ground = stack.isEmpty ? Color(hex: 0xDDE0EA) : style.ground ?? stack.last?.book.design.band ?? .white >> Every.other(#, stack.isEmpty)	Only the color behind the stack. The compared pictures watch over it
 testTheTwoTabs	Screens/Home: HomeHeader(title: String(localized: "My stack"), note: note(stack.count), restyle: stack.isEmpty ? nil : { sheet = .styles }) { >> Every.other(#, stack.isEmpty)
+-	Screens/Home: if let progress = book.progress { ProgressLine(value: progress).padding(.vertical, 6) } >> let progress = Every.nothing(#, book.progress)	Only the line that shows how far. The compared pictures watch over it, and the page is written above it
+testTheTwoTabs	Screens/Home: RoundButton(icon: "magnifyingglass", label: String(localized: "Search my books")) { sheet = .search } >> if Every.stays(#) { sheet = .search } (2)
+testTheTwoTabs	Screens/Home: if !book.author.isEmpty { Text(book.author).hanken(16).foregroundStyle(Color.quiet) } >> Every.other(#, !book.author.isEmpty)
+testTheTwoTabs	Screens/Home: if let pages = book.pages { Text(pages.pages).hanken(15).foregroundStyle(Color.quiet) } >> let pages = Every.nothing(#, book.pages)
+testTheTwoTabs	Screens/Home: TopBar(title: String(localized: "Search my books")) { dismiss() } >> if Every.stays(#) { dismiss() }
+testSearchingMyBooks	Screens/Home: .onAppear { focused = true } >> if Every.stays(#) { focused = true }
+-	Screens/Home: if let icon { >> let icon = Every.nothing(#, icon)	Only the plus sign. The compared picture of the search watches over it
+-	Screens/Month: number(books.count.formatted(), books.count == 1 ? String(localized: "book") : String(localized: "books")) >> Every.other(#, books.count == 1)	Drawn on the month card. The compared pictures of a month with one book and with four watch over it
+-	Screens/Month: if books.pages > 0 { number(books.pages.formatted(), String(localized: "pages")) } >> Every.other(#, books.pages > 0)	Drawn on the month card. The compared pictures of a month with one book and with four watch over it
+-	Screens/Month: if let stars = books.averageStars { number(stars.formatted(.number.precision(.fractionLength(0...1))), String(localized: "stars")) } >> let stars = Every.nothing(#, books.averageStars)	Drawn on the month card. The compared pictures of a month with one book and with four watch over it
+testWhatAMonthSays	Screens/Month: if books.count > 1, let book = books.longest, let pages = book.pages { facts.append((String(localized: "Longest"), [book.title, pages.pages].listed)) } >> let book = Every.nothing(#, books.longest)
+testWhatAMonthSays	Screens/Month: if books.count > 1, let book = books.longest, let pages = book.pages { facts.append((String(localized: "Longest"), [book.title, pages.pages].listed)) } >> let pages = Every.nothing(#, book.pages)
+testWhatAMonthSays	Screens/Month: if books.month != today.firstOfMonth, books.countBefore > 0 { >> Every.other(#, books.month != today.firstOfMonth)
+testWhatAMonthSays	Screens/Month: if books.month != today.firstOfMonth, books.countBefore > 0 { >> Every.other(#, books.countBefore > 0)
+testWhatAMonthSays	Screens/Month: facts.append((String(localized: "Next to \(before)"), change == 0 ? String(localized: "The same number") : change > 0 ? String(localized: "\(change.books) more") : String(localized: "\((-change).books >> Every.other(#, change == 0)
+testWhatAMonthSays	Screens/Month: facts.append((String(localized: "Next to \(before)"), change == 0 ? String(localized: "The same number") : change > 0 ? String(localized: "\(change.books) more") : String(localized: "\((-change).books >> Every.other(#, change > 0)
+testTheSamePlaceIsFoundInEveryCopyAndBack	Screens/OtherCopy: TopBar(title: String(localized: "Same place, any copy"), ink: .white, fill: .white) { dismiss() } >> if Every.stays(#) { dismiss() }
+-	Screens/OtherCopy: .accessibilityHint(change == .pages ? Text("How many pages does it have?") : Text("How long is it?")) >> Every.other(#, change == .pages)	VoiceOver says it after the name, and tests on a simulator cannot read it
+testTheSamePlaceIsFoundInEveryCopyAndBack	Screens/OtherCopy: second = "" >> if Every.stays(#) { second = "" }
