@@ -1,0 +1,18 @@
+Attributes: Button, 0x113523d40, {{34.0, 546.7}, {334.0, 56.0}}, label: 'Manage subscription'
+Element subtree:
+ →Button, 0x113523d40, {{34.0, 546.7}, {334.0, 56.0}}, label: 'Manage subscription'
+Path to element:
+ →Any, 0x113523980, {{inf, inf}, {0.0, 0.0}}
+  ↳Window, 0x113522940, {{0.0, 0.0}, {402.0, 874.0}}
+   ↳Other, 0x113523480, {{inf, inf}, {0.0, 0.0}}
+    ↳Other, 0x113520500, {{inf, inf}, {0.0, 0.0}}
+     ↳Other, 0x1135226c0, {{inf, inf}, {0.0, 0.0}}
+      ↳Other, 0x113520c80, {{inf, inf}, {0.0, 0.0}}
+       ↳ScrollView, 0x113520dc0, {{inf, inf}, {0.0, 0.0}}
+        ↳Other, 0x113523ac0, {{inf, inf}, {0.0, 0.0}}
+         ↳Button, 0x113523d40, {{34.0, 546.7}, {334.0, 56.0}}, label: 'Manage subscription'
+Query chain:
+ →Find: Target Application 'app.bookstrata.books'
+  ↪︎Find: Descendants matching type Button
+    ↪︎Find: Elements matching predicate 'label BEGINSWITH "Manage subscription"'
+      ↪︎Find: First Match
