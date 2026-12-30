@@ -190,7 +190,6 @@ struct BuyButtons: View {
     let onBuy: () -> Void
     let onLater: () -> Void
     @State private var showsPrivacy = false
-    @State private var managing = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -224,7 +223,6 @@ struct BuyButtons: View {
             if model.store.price != nil { model.sawThePrice() }
         }
         .sheet(isPresented: $showsPrivacy) { PrivacyView() }
-        .manageSubscriptionsSheet(isPresented: $managing)
     }
 
     /// Never offer to buy without showing what it costs.
@@ -250,7 +248,7 @@ struct BuyButtons: View {
             return
         }
         if heldUp {
-            managing = true
+            PlanPage.open(model.store, outside: openURL)
             return
         }
         switch await model.store.buy(with: { try await purchase($0, options: []) }) {
