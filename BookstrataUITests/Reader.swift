@@ -157,11 +157,13 @@ extension XCUIApplication {
     /// Apple's page for choosing where a file goes. It has a button to leave it.
     var fileSheet: XCUIElement { navigationBars["FullDocumentManagerViewControllerNavigationBar"].firstMatch }
 
-    /// iOS 18 calls the button Move.
+    /// iOS 18 calls the button Move. Sometimes the page opens on the list of all places, which has no such button yet.
     func saveTheFile() {
         XCTAssertTrue(fileSheet.waitForExistence(timeout: 20))
-        let save = fileSheet.buttons["Save"].firstMatch
-        (save.waitForExistence(timeout: 3) ? save : fileSheet.buttons["Move"].firstMatch).tap()
+        let save = fileSheet.buttons.matching(NSPredicate(format: "label IN {'Save', 'Move'}")).firstMatch
+        if !save.waitForExistence(timeout: 5) { cells["DOC.sidebar.item.On My iPhone"].firstMatch.tap() }
+        XCTAssertTrue(save.waitForExistence(timeout: 20), "Nothing to save with")
+        save.tap()
         // The same name from an earlier try.
         if buttons["Replace"].waitForExistence(timeout: 3) { buttons["Replace"].tap() }
         XCTAssertTrue(fileSheet.waitForNonExistence(timeout: 20))

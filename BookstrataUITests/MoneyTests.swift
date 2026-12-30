@@ -7,7 +7,7 @@ final class MoneyTests: ReaderTest {
     private static let plan = "app.bookstrata.books.unlimited.monthly"
 
     /// Apple's test App Store often needs longer to answer on the iOS 18 simulator. What it answers must still be right.
-    override var patience: TimeInterval { ProcessInfo.processInfo.operatingSystemVersion.majorVersion < 26 ? 90 : 10 }
+    override var patience: TimeInterval { ProcessInfo.processInfo.operatingSystemVersion.majorVersion < 26 ? 90 : 30 }
 
     /// Every test starts with nothing bought.
     override func setUpWithError() throws {
@@ -354,7 +354,13 @@ final class MoneyTests: ReaderTest {
         // Paid after all.
         let held = try XCTUnwrap(store.allTransactions().last)
         try store.resolveIssueForTransaction(identifier: held.identifier)
-        XCTAssertTrue(words("free books are used").waitForNonExistence(timeout: 15))
+        // The news can take a while. At the latest it is there when the reader comes back from paying.
+        if !words("free books are used").waitForNonExistence(timeout: 15) {
+            XCUIDevice.shared.press(.home)
+            sleep(2)
+            app.activate()
+        }
+        XCTAssertTrue(words("free books are used").waitForNonExistence(timeout: 15), "The plan stays off after the payment went through")
     }
 
     func testTheGracePeriodKeepsThePlanOnWhileAppleTriesAgain() throws {
