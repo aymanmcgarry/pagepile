@@ -60,3 +60,22 @@ testWhatAMonthSays	Screens/Month: facts.append((String(localized: "Next to \(bef
 testTheSamePlaceIsFoundInEveryCopyAndBack	Screens/OtherCopy: TopBar(title: String(localized: "Same place, any copy"), ink: .white, fill: .white) { dismiss() } >> if Every.stays(#) { dismiss() }
 -	Screens/OtherCopy: .accessibilityHint(change == .pages ? Text("How many pages does it have?") : Text("How long is it?")) >> Every.other(#, change == .pages)	VoiceOver says it after the name, and tests on a simulator cannot read it
 testTheSamePlaceIsFoundInEveryCopyAndBack	Screens/OtherCopy: second = "" >> if Every.stays(#) { second = "" }
+-	Screens/Month: if let width = books.bigCoverWidth { >> let width = Every.nothing(#, books.bigCoverWidth)	Only how large the covers are. The compared pictures of a month watch over it, and a rule test over the width
+testTheSamePlaceIsFoundInEveryCopyAndBack	Screens/OtherCopy: dismiss() >> if Every.stays(#) { dismiss() }
+testTheSamePlaceIsFoundInEveryCopyAndBack	Screens/OtherCopy: if keep({ $0.pages = pages; $0.page = page; $0.otherPages = place.pages }) { go(to: page) } >> Every.other(#, keep({ $0.pages = pages; $0.page = page; $0.otherPages = place.pages }))
+testTheSamePlaceIsFoundInEveryCopyAndBack	Screens/OtherCopy: if keep({ $0.pages = pages; $0.page = page; $0.otherPages = place.pages }) { go(to: page) } >> if Every.stays(#) { go(to: page) }
+-	Screens/Paid: if !bought, let reason { Text(reason).hanken(16).foregroundStyle(Color.quiet) } >> Every.other(#, !bought)	Only how the price page or the thank-you is drawn. Eight compared pictures watch over it
+-	Screens/Paid: if !bought, let reason { Text(reason).hanken(16).foregroundStyle(Color.quiet) } >> let reason = Every.nothing(#, reason)	Only how the price page or the thank-you is drawn. Eight compared pictures watch over it
+-	Screens/Paid: if !bought { RoundButton(icon: "xmark", label: String(localized: "Close")) { dismiss() } } >> Every.other(#, !bought)	Only how the price page or the thank-you is drawn. Eight compared pictures watch over it
+-	Screens/Paid: .onGeometryChange(for: Bool.self) { $0.size.height < 700 } action: { short = $0 } >> if Every.stays(#) { short = $0 }	Only how much of the pile is drawn on a small phone. The compared pictures of iPhone SE watch over it
+-	Screens/Paid: StylePicture(style: style, height: bought ? 300 : 210).padding(.horizontal, 20) >> Every.other(#, bought)	Only how the price page or the thank-you is drawn. Eight compared pictures watch over it
+-	Screens/Paid: MonthPicture(books: MonthInBooks(month, in: model.library), today: model.today, scale: bought ? 0.6 : 0.42).frame(maxWidth: .infinity).padding(.bottom, 8) >> Every.other(#, bought)	Only how the price page or the thank-you is drawn. Eight compared pictures watch over it
+-	Screens/Paid: StylePicture(style: .newest, height: bought ? 300 : 190).padding(.horizontal, 20) >> Every.other(#, bought)	Only how the price page or the thank-you is drawn. Eight compared pictures watch over it
+-	Screens/Paid: if let book = waiting.book { top(book, number: pile.count + 1) } >> let book = Every.nothing(#, waiting.book)	Only how the price page or the thank-you is drawn. Eight compared pictures watch over it
+-	Screens/Paid: ForEach(pile.prefix(bought && short ? 7 : 11), id: \.book.id) { book, note in >> Every.other(#, bought && short)	Only how much of the pile is drawn on a small phone. The compared pictures of iPhone SE watch over it
+-	Screens/Paid: if bought { >> Every.other(#, bought) (3)	Only how the price page or the thank-you is drawn. Eight compared pictures watch over it
+-	Screens/Paid: if bought { >> Every.other(#, bought) (4)	Only how the price page or the thank-you is drawn. Eight compared pictures watch over it
+testNoAppStoreMeansTryAgainAndNeverABlankPrice	Screens/Paid: if let price = model.store.price { >> let price = Every.nothing(#, model.store.price)
+testSettingsNameTheStyleAndOpenTheWebPages	Screens/Paid: Button("Terms") { openURL(SettingsView.terms) } >> if Every.stays(#) { openURL(SettingsView.terms) }
+testThePricePageStaysAwayOnceSeenAnotherWay	Screens/Paid: if model.store.price != nil { model.sawThePrice() } >> Every.other(#, model.store.price != nil)
+testThePricePageStaysAwayOnceSeenAnotherWay	Screens/Paid: if model.store.price != nil { model.sawThePrice() } >> if Every.stays(#) { model.sawThePrice() }

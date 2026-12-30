@@ -29,6 +29,14 @@ final class MoneyTests: ReaderTest {
         open(step: 11)
         see("10 of 10 free books used")
         tap("Want to read")
+        // On iOS 26 the three tests after a failed payment lost this tap. The picture tells what lay over the app.
+        for number in 1...4 where !button("Start The Odyssey").waitForExistence(timeout: 5) {
+            wholeScreen("tap lost \(number)")
+            app.terminate()
+            open(step: 11)
+            see("10 of 10 free books used")
+            tap("Want to read")
+        }
         tap("Start The Odyssey")
         see("Keep stacking")
     }

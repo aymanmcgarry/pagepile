@@ -120,16 +120,12 @@ walk() {
   for test in "$@"; do only+=("-only-testing:BookstrataUITests/$test"); done
   xcodebuild test-without-building -project Bookstrata.xcodeproj -scheme Bookstrata -derivedDataPath build -destination "id=$phone" \
     -parallel-testing-enabled NO -resultBundlePath "$result" "${only[@]}" > walk.txt 2>&1 || fail=1
-  grep -E "error:|Test Case.*(passed|failed)|SUCCEEDED|FAILED|^AUDIT|^NOTE|^FIRST USE|^STORE" walk.txt | sort -u | tee -a "$out/log.txt"
+  grep -E "error:|Test Case.*(passed|failed|skipped)|SUCCEEDED|FAILED|^AUDIT|^NOTE|^FIRST USE|^STORE" walk.txt | sort -u | tee -a "$out/log.txt"
   grep -q "Test Case" walk.txt || { log "FAILED no test ran"; tail -40 walk.txt | cut -c1-400 >> "$out/log.txt"; fail=1; }
   cp "$(xcrun simctl get_app_container "$phone" $app data)/Library/Caches/plan.txt" "$out/plan-${result%.xcresult}.txt" 2>/dev/null
   rm -rf all
   xcrun xcresulttool export attachments --path "$result" --output-path all > /dev/null 2>&1
   mkdir -p "$out/${result%.xcresult}"; find all \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.heic" -o -name "*.txt" -o -name manifest.json \) -size -5M -exec cp {} "$out/${result%.xcresult}/" \; 2>/dev/null
-  # What was on the screen when a test failed has no ending in its name.
-  for file in $(grep -oE '"exportedFileName" : "[^".]+"' all/manifest.json 2>/dev/null | cut -d'"' -f4); do
-    sips -s format jpeg "all/$file" --out "$out/${result%.xcresult}/$file.jpg" > /dev/null 2>&1
-  done
 }
 
 every="1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 4 3"
@@ -145,9 +141,10 @@ case $job in
   build) log "it compiles" ;;
   # Only what failed last time. The list changes with every run.
   failed)
-    start reader "iPhone 17" 26.2 && walk AccessibilityTests/testLastTenSteps
+    # The failed payment comes first, because the tests after it are the ones that lost a tap.
+    start reader "iPhone 17" 26.2 && walk MoneyTests/testAPaymentThatFailsIsExplainedAndNothingIsLost MoneyTests/testAPlanThatRanOutKeepsEveryBook MoneyTests/testARefundLocksAgainAndKeepsEveryBook MoneyTests/testARenewalKeepsThePlanOn DetailTests/testAFormStartsEmptyAfterABookWasAdded DetailTests/testASavedCopyBringsTheBooksBack
     xcrun simctl shutdown all
-    start small "iPhone SE (3rd generation)" 26.2 && walk AccessibilityTests/testThePagesBehindThem ;;
+    start older "iPhone 16" 18.6 && walk DetailTests/testASavedCopyBringsTheBooksBack DetailTests/testAListIsReadFromAFile ;;
   # The same for iOS 27, which needs the newer Mac.
   failed27)
     start reader27 "iPhone 17" 27 && walk MoneyTests WalkthroughTests/testGoalCanBeChanged WalkthroughTests/testAFarPageCanBeTyped WalkthroughTests/testTheSamePlaceIsFoundInEveryCopyAndBack DetailTests/testDatesCanBeChanged ;;
@@ -164,11 +161,11 @@ case $job in
       approved small
       xcrun simctl ui "$phone" content_size large
       walk AccessibilityTests PageEndTests; } ;;
-  older) start older "iPhone 16" 18.6 && { pictures older 1 8 9 11 13 16 22 23; drawn older; walk WalkthroughTests ReadingTests DetailTests/testDatesCanBeChanged; } ;;
+  older) start older "iPhone 16" 18.6 && { pictures older 1 8 9 11 13 16 22 23; drawn older; walk WalkthroughTests ReadingTests FreeTests DetailTests; } ;;
   # Proves that a test notices each break in Tools/break_screens.py. BREAKS="3 7" tries only those, and an empty one tries them all.
   breaks)
     # Only what was missed last time. The list changes with every run.
-    BREAKS=${BREAKS-46}
+    BREAKS=${BREAKS-48 49 50}
     start reader "iPhone 17" 26.2 && {
       python3 Tools/break_screens.py list > breaks.txt
       while IFS=$'\t' read -r number test line <&3; do
@@ -218,9 +215,9 @@ case $job in
     xcrun simctl shutdown all
     start small "iPhone SE (3rd generation)" 26.2 && walk PageEndTests ;;
   newest)
-    start reader27 "iPhone 17" 27 && walk WalkthroughTests ReadingTests MoneyTests ;;
+    start reader27 "iPhone 17" 27 && walk WalkthroughTests ReadingTests MoneyTests FreeTests DetailTests ;;
   wide)
-    start big "iPhone 18 Pro Max" 27 && { pictures big $every; drawn big; }
+    start big "iPhone 18 Pro Max" 27 && { wait=9; pictures big $every; drawn big; wait=; }
     xcrun simctl shutdown all
     start pad "iPad (A16)" 27 && { pictures ipad 1 2 9 11 16 20; walk WalkthroughTests/testFirstBookFromTypingToTheStack; }
     xcrun simctl shutdown all

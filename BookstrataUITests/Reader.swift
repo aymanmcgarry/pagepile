@@ -9,6 +9,19 @@ class ReaderTest: XCTestCase {
 
     override func setUpWithError() throws { continueAfterFailure = false }
 
+    /// The whole screen at the moment a test fails, also what Apple may have laid over the app.
+    override func record(_ issue: XCTIssue) {
+        wholeScreen("failed")
+        super.record(issue)
+    }
+
+    func wholeScreen(_ name: String) {
+        let picture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        picture.name = name
+        picture.lifetime = .keepAlways
+        add(picture)
+    }
+
     /// Which break from Tools/break_screens.py or Tools/every_if.py is on. None, except when the tests themselves are being tested.
     private let broken = ProcessInfo.processInfo.environment["BREAK"].map { ["-break", $0] } ?? []
 
@@ -67,6 +80,16 @@ class ReaderTest: XCTestCase {
         // A tap can come too early on a page that is still sliding in.
         if !app.keyboards.firstMatch.waitForExistence(timeout: 5) { box.tap() }
         box.typeText(text)
+    }
+
+    /// The covers in a list of books must not lie over each other. They are 46 wide there, and larger on the page underneath.
+    func rowsStandApart(file: StaticString = #filePath, line: UInt = #line) {
+        let covers = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Cover of ")).allElementsBoundByIndex
+            .map(\.frame).filter { $0.width > 40 && $0.width < 52 }.sorted { $0.minY < $1.minY }
+        XCTAssertGreaterThan(covers.count, 1, "No two rows to compare", file: file, line: line)
+        for (upper, lower) in zip(covers, covers.dropFirst()) {
+            XCTAssertGreaterThanOrEqual(lower.minY, upper.maxY, "Two rows lie over each other", file: file, line: line)
+        }
     }
 
     /// What is typed in a question must stand out from the box around it. The value alone doesn't tell: white on pink has the right value too.
@@ -133,6 +156,16 @@ class ReaderTest: XCTestCase {
 extension XCUIApplication {
     /// Apple's page for choosing where a file goes. It has a button to leave it.
     var fileSheet: XCUIElement { navigationBars["FullDocumentManagerViewControllerNavigationBar"].firstMatch }
+
+    /// iOS 18 calls the button Move.
+    func saveTheFile() {
+        XCTAssertTrue(fileSheet.waitForExistence(timeout: 20))
+        let save = fileSheet.buttons["Save"].firstMatch
+        (save.waitForExistence(timeout: 3) ? save : fileSheet.buttons["Move"].firstMatch).tap()
+        // The same name from an earlier try.
+        if buttons["Replace"].waitForExistence(timeout: 3) { buttons["Replace"].tap() }
+        XCTAssertTrue(fileSheet.waitForNonExistence(timeout: 20))
+    }
 
     /// Inside a folder, the page has no Cancel, only a way back to all places. Pulling it down closes it from everywhere.
     func leaveFileSheet() {
