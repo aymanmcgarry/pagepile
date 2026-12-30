@@ -1,0 +1,103 @@
+Xcode 26.2
+Build version 17C52
+code: 137459c
+iOS here: iOS 18.5 iOS 18.6 iOS 26.0 iOS 26.1 iOS 26.2 
+   |                                `- warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks/StoreKitTest.framework/Headers/SKTestTransaction.h:34:32: warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/MoneyTests.swift:206:19: warning: 'buyProduct(productIdentifier:)' was deprecated in iOS 17.0: Use the Swift API: SKTestSession.buyProduct(identifier:, options:)
+iPhone 16, com.apple.CoreSimulator.SimRuntime.iOS-18-6
+** TEST EXECUTE FAILED **
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/MoneyTests.swift:191: error: -[BookstrataUITests.MoneyTests testAnInterruptedPurchaseFinishesLaterWithoutPayingTwice] : XCTUnwrap failed: expected non-nil value of type "SKTestTransaction"
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/MoneyTests.swift:532: error: -[BookstrataUITests.MoneyTests testTheChosenStyleIsKeptAfterTheAppCloses] : XCTAssertTrue failed
+STORE after a parent said no: state 4, waiting for a parent false, ends 2027-01-30 19:36:14 +0000
+STORE after asking: state 4, waiting for a parent true, ends 2027-01-30 19:36:14 +0000
+STORE after subscribing again: state 1, waiting for a parent false, ends 2026-12-30 19:45:16 +0000
+STORE after subscribing again: state 1, waiting for a parent false, ends 2026-12-30 19:45:53 +0000
+STORE after the plan ran out: state 1, waiting for a parent false, ends 2026-12-30 19:37:55 +0000
+STORE after the plan ran out: state 1, waiting for a parent false, ends 2026-12-30 19:45:16 +0000
+STORE after the plan ran out: state 1, waiting for a parent false, ends 2026-12-30 19:49:57 +0000
+Test Case '-[BookstrataUITests.MoneyTests testAddingAFinishedBookIsAResultAndABookForLaterIsNot]' passed (62.707 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAFailedPaymentSaysNothingWasCharged]' passed (101.555 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAFinishedBookThatWasWaitingGoesInWithItsStars]' passed (80.590 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAnInterruptedPurchaseFinishesLaterWithoutPayingTwice]' failed (22.531 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAPaidReaderStaysUnlimitedAfterReopening]' passed (31.422 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAParentCanApprove]' passed (23.354 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAParentCanSayNo]' passed (24.901 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAPaymentThatFailsIsExplainedAndNothingIsLost]' passed (49.920 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testAPlanThatRanOutKeepsEveryBook]' passed (72.003 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testARefundLocksAgainAndKeepsEveryBook]' passed (24.816 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testARenewalKeepsThePlanOn]' passed (29.189 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testBookElevenAsksOnceThenGoesIn]' passed (40.573 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testCancellingChangesNothingAndSaysNothing]' passed (23.418 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testCancellingKeepsThePaidMonth]' passed (26.313 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testEveryWayToAddBookElevenAsksFirst]' passed (108.839 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testImportOffersAllForThePriceOrTheNewestTenFree]' passed (12.015 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testNoAppStoreMeansTryAgainAndNeverABlankPrice]' passed (21.734 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testNotNowNeverPromisesTooMuch]' passed (29.007 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testPickingALockedStyleAsksThenDrawsTheStack]' passed (27.869 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testRestoring]' passed (24.847 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testSubscribingAgainAfterItEnded]' passed (54.020 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testSubscribingOnThePageThatComesByItself]' passed (38.508 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testTheChosenStyleIsKeptAfterTheAppCloses]' failed (30.099 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testTheGracePeriodKeepsThePlanOnWhileAppleTriesAgain]' passed (27.412 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testTheMonthPageAsksThenOpens]' passed (23.815 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testThePricePageComesOnceAfterTheFirstResult]' passed (63.418 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testThePricePageStaysAwayOnceSeenAnotherWay]' passed (49.473 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testTheStyleGoesWithThePlanAndComesBackWithIt]' passed (47.204 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testWithNoPriceTheStackStaysOpen]' passed (30.211 seconds).
+second try: MoneyTests/testAnInterruptedPurchaseFinishesLaterWithoutPayingTwice
+MoneyTests/testTheChosenStyleIsKeptAfterTheAppCloses
+** TEST EXECUTE FAILED **
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/MoneyTests.swift:191: error: -[BookstrataUITests.MoneyTests testAnInterruptedPurchaseFinishesLaterWithoutPayingTwice] : XCTUnwrap failed: expected non-nil value of type "SKTestTransaction"
+Test Case '-[BookstrataUITests.MoneyTests testAnInterruptedPurchaseFinishesLaterWithoutPayingTwice]' failed (32.209 seconds).
+Test Case '-[BookstrataUITests.MoneyTests testTheChosenStyleIsKeptAfterTheAppCloses]' passed (44.279 seconds).
+iPhone SE (3rd generation), com.apple.CoreSimulator.SimRuntime.iOS-26-2
+** TEST EXECUTE SUCCEEDED **
+NOTE A finished book, last button: ends at 667, room until 667
+NOTE A finished book: ends at 451, room until 471
+NOTE A finished book: ends at 557, room until 557
+NOTE Add this book: ends at 639, room until 667
+NOTE Back up my books: ends at 266, room until 304
+NOTE Back up my books: ends at 433, room until 463
+NOTE Books found: ends at -326, room until -286
+NOTE Books found: ends at 410, room until 442
+NOTE December in books: ends at 657, room until 667
+NOTE Edit: ends at 560, room until 590
+NOTE Edit: ends at 569, room until 599
+NOTE Finished: ends at 486, room until 524
+NOTE Finished: ends at 558, room until 599
+NOTE Get help: ends at 552, room until 590
+NOTE Get help: ends at 569, room until 599
+NOTE Goodreads: ends at 482, room until 524
+NOTE Goodreads: ends at 497, room until 599
+NOTE My note: ends at 320, room until 330
+NOTE My note: ends at 329, room until 339
+NOTE My stack as a bookshelf: ends at 545, room until 637
+NOTE My stack as a loose pile: ends at 556, room until 637
+NOTE My stack, longer than the screen: ends at 561, room until 637
+NOTE My stack, longer than the screen: ends at 562, room until 637
+NOTE My stack: ends at 561, room until 637
+NOTE No camera: ends at 647, room until 667
+NOTE Privacy: ends at 432, room until 599
+NOTE Privacy: ends at 486, room until 524
+NOTE Same place, any copy: ends at 643, room until 667
+NOTE Settings: ends at 651, room until 667
+NOTE Share my year: ends at 657, room until 667
+NOTE Stack styles: ends at 647, room until 667
+NOTE Thank you: ends at 488, room until 589
+NOTE Thank you: ends at 544, room until 580
+NOTE The first page: ends at 667, room until 667
+NOTE The page I'm on: ends at 657, room until 667
+NOTE The price page, what you get: ends at -197, room until -185
+NOTE The price page, what you get: ends at 413, room until 442
+NOTE The price page: ends at 602, room until 667
+NOTE The price page: ends at 667, room until 667
+NOTE Type it in: ends at 560, room until 590
+NOTE Type it in: ends at 569, room until 599
+NOTE Want to read: ends at 360, room until 637
+NOTE Want to read: ends at 446, room until 637
+NOTE Year: ends at 557, room until 637
+NOTE Year: ends at 567, room until 637
+Test Case '-[BookstrataUITests.PageEndTests testTheEndOfEachPageCanBeRead]' passed (335.684 seconds).
+Test Case '-[BookstrataUITests.PageEndTests testTheEndOfEachPageCanBeReadAtTheLargestLetters]' passed (443.296 seconds).
+finished plan, problems: 1

@@ -1,0 +1,380 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "3768683A-16A2-4E3A-86A5-12F90A70DA5F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "failed_0_741AB2FB-938D-4BFE-A8B7-973683F057D6.png",
+        "timestamp" : 1798659299.755
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "6FB36434-691E-4591-9B60-E8C6F97A9663.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for app.bookstrata_0_D76E1D84-F05C-4CFF-AAC9-EEBDA2EE5CCA.books",
+        "timestamp" : 1798659299.55
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "64821102-3980-4539-A04C-3DE6FA86F13E",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-30 at 07.34.59 PM",
+        "timestamp" : 1798659299.55
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "0DE78DE4-2E4F-4DDE-BBE0-820A5451C4CC.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"OK\" Button`_0_3514606A-749B-4C98-B2AD-47E61E5872BB.txt",
+        "timestamp" : 1798659299.483
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "53B80567-0DDB-4ABD-AA4F-675F11187510.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"OK\" Button`_0_A8FE0207-4DF9-40C6-B51B-FB258C616712.txt",
+        "timestamp" : 1798659298.496
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "AAB4279C-5E69-48DE-86D2-7EA611641013.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"OK\" Button`_0_A8BB7AFF-CDDB-48CD-B47A-BC80B8AD47ED.txt",
+        "timestamp" : 1798659297.542
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "0CFFF3B4-6FA8-4B53-9EED-AADC107B91A3.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"OK\" Button`_0_EFF7781A-40BB-4FB4-A23E-6A66951F11E9.txt",
+        "timestamp" : 1798659296.489
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "3920F6EF-6D7C-4734-A157-40FE503CDDC1.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"OK\" Button`_0_EDFA743C-A561-4CD9-91F6-AC9DF18C0411.txt",
+        "timestamp" : 1798659295.518
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "D0BB76A7-B5B4-4DBA-91D9-156B3357D8F2",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-30 at 07.34.54 PM",
+        "timestamp" : 1798659294.454
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "1F8984FF-9DF6-4F5E-905E-1D8AB8B66AE2",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-30 at 07.34.51 PM",
+        "timestamp" : 1798659291.522
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "985579AA-04ED-4AC0-AB6E-5D4266FB5F94",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-30 at 07.34.45 PM",
+        "timestamp" : 1798659285.773
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "E830C49B-102D-486B-937B-13BB731C1616.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-30 at 07.34.39 PM.mp4",
+        "timestamp" : 1798659279.554
+      }
+    ],
+    "testIdentifier" : "MoneyTests/testAnInterruptedPurchaseFinishesLaterWithoutPayingTwice()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/MoneyTests/testAnInterruptedPurchaseFinishesLaterWithoutPayingTwice"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "87C4257B-A912-4AE9-8026-B58D4217039A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "bought_0_7526E106-C7E8-448A-A6BE-C14BFC587DA5.png",
+        "timestamp" : 1798659589.255
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "D471FBFF-4862-4EB8-8558-BF15775D4CD5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "paid screen_0_E33E77FA-FE04-4360-B208-258E7EB8F884.png",
+        "timestamp" : 1798659582.02
+      }
+    ],
+    "testIdentifier" : "MoneyTests/testBookElevenAsksOnceThenGoesIn()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/MoneyTests/testBookElevenAsksOnceThenGoesIn"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "A30D586B-090D-464D-A9FF-F6CF53F12FEB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "bookshelf_0_DECBEE79-5192-4507-98D0-8B9D3F9B3A6F.png",
+        "timestamp" : 1798659838.773
+      }
+    ],
+    "testIdentifier" : "MoneyTests/testPickingALockedStyleAsksThenDrawsTheStack()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/MoneyTests/testPickingALockedStyleAsksThenDrawsTheStack"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "A30ACA64-B649-43D0-BFB9-894765FC4010.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "failed_0_4F1A702D-F03C-49C3-9303-0490AC011AEC.png",
+        "timestamp" : 1798659993.825
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "24CEF5A3-1684-46CA-8D9B-2E40990C8051.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for app.bookstrata_0_23415384-E91B-4A99-8C3B-0BFA5BF295C8.books",
+        "timestamp" : 1798659993.681
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "F6E750C3-FBE7-4147-A4AB-05A63F521F30",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-30 at 07.46.33 PM",
+        "timestamp" : 1798659993.681
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "F40BEB46-F862-4208-BCE5-5C64768364F0.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Any (First Match)`_0_2314EAC0-E0E0-4094-884B-807E44C4EED5.txt",
+        "timestamp" : 1798659993.583
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "9F906504-A34F-4949-A92F-633264B8C3FC.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Any (First Match)`_0_92E30304-74FE-42CB-95F9-360377A266EF.txt",
+        "timestamp" : 1798659992.571
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "D42BE42C-F272-405B-BE64-BF02B9650F7C.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Any (First Match)`_0_FF24EC36-0765-41FB-9FA0-B9F3AE8ED211.txt",
+        "timestamp" : 1798659991.598
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "DE889A81-946D-45E4-8F5C-ABC356D2A952.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Any (First Match)`_0_203035D7-C7E7-432E-880A-E8324676E948.txt",
+        "timestamp" : 1798659990.564
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "B75C6631-9EAC-45EF-97D6-03ABAE767C86.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Any (First Match)`_0_C062D5CB-6E60-4074-A633-3F8305037EB4.txt",
+        "timestamp" : 1798659989.569
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "B3C3198C-C848-4AFF-863F-BF52265A6277.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Any (First Match)`_0_302339E8-C347-44FC-8135-104622684D16.txt",
+        "timestamp" : 1798659988.596
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "DBDA29AF-6066-4E31-A885-62DF138E1870.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Any (First Match)`_0_25EE9847-5463-4D41-8E41-6B8F00989A12.txt",
+        "timestamp" : 1798659987.594
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "B84AC04B-0BD6-4C6A-8BE4-D806DB409300.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Any (First Match)`_0_25997790-E852-4C41-A4D6-1EB321829215.txt",
+        "timestamp" : 1798659986.572
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "B3D25A21-C571-42FA-B972-EFBEDBB6A143.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Any (First Match)`_0_67019CFB-4BE7-436A-9627-86BD62608F21.txt",
+        "timestamp" : 1798659985.609
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "D90D8D91-21D4-4335-9B68-8EBD73F7EBE5.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Any (First Match)`_0_5CEEE369-BEFA-4DE2-A4E9-7347847E1B98.txt",
+        "timestamp" : 1798659984.64
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "9B134EA8-D64D-4ECE-A918-27397DECDB27",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-30 at 07.46.18 PM",
+        "timestamp" : 1798659978.907
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "EDA65C0C-A7E4-41CC-8CA4-B15443F88119.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Any (First Match)`_0_1763B15D-1626-4513-932C-5061DC4FC48A.txt",
+        "timestamp" : 1798659976.06
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "1B05A8DD-98B4-4C13-BAF6-6912F3EB1C17.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Any (First Match)`_0_26E784AA-346F-46D5-83E2-A0C922B1EC1E.txt",
+        "timestamp" : 1798659975.096
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "8913F20A-BCB6-4445-BEA8-68100581DDFF",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-30 at 07.46.13 PM",
+        "timestamp" : 1798659973.877
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "3F1B9A56-1D6A-45E4-A068-B0785A23BF06",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-30 at 07.46.11 PM",
+        "timestamp" : 1798659971.987
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "CCA1A04A-E273-4FEA-ACE2-99926F88E7F5",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-30 at 07.46.09 PM",
+        "timestamp" : 1798659969.759
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "C3B881A4-A96B-4F51-BA67-D9E959E06FFD.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-30 at 07.46.04 PM.mp4",
+        "timestamp" : 1798659964.83
+      }
+    ],
+    "testIdentifier" : "MoneyTests/testTheChosenStyleIsKeptAfterTheAppCloses()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/MoneyTests/testTheChosenStyleIsKeptAfterTheAppCloses"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "7169265E-7BB1-4009-A52E-65E67E8B0C73.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "failed_0_D003D65D-032C-42E9-B3D7-F38BAACE2350.png",
+        "timestamp" : 1798660043.455
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "A3C9B311-4646-4773-B9C6-28488DF0A355.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "month_0_57E7D5D5-0D9B-45A6-A754-F53C696D7330.png",
+        "timestamp" : 1798660040.229
+      }
+    ],
+    "testIdentifier" : "MoneyTests/testTheMonthPageAsksThenOpens()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/MoneyTests/testTheMonthPageAsksThenOpens"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4CFFCEBA-D783-47DD-834B-D1CCE199022C",
+        "deviceName" : "older",
+        "exportedFileName" : "92A92863-BBFF-4741-A7F5-EA16EC4E50BA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "price page once_0_143FB9DE-863B-492B-B028-F6E1E709498E.png",
+        "timestamp" : 1798660076.005
+      }
+    ],
+    "testIdentifier" : "MoneyTests/testThePricePageComesOnceAfterTheFirstResult()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/MoneyTests/testThePricePageComesOnceAfterTheFirstResult"
+  }
+]
