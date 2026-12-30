@@ -165,11 +165,7 @@ final class DetailTests: ReaderTest {
         tap("Settings")
         tap("Back up my books")
         tap("Save a copy")
-        XCTAssertTrue(app.fileSheet.waitForExistence(timeout: 20))
-        app.fileSheet.buttons["Save"].firstMatch.tap()
-        // The same name from an earlier try.
-        if app.buttons["Replace"].waitForExistence(timeout: 3) { app.buttons["Replace"].tap() }
-        XCTAssertTrue(app.fileSheet.waitForNonExistence(timeout: 20))
+        app.saveTheFile()
         dontSee("didn’t save")
         tap("Close")
         let row = button("Delete all my books")
@@ -199,10 +195,7 @@ final class DetailTests: ReaderTest {
         tap("Settings")
         tap("Back up my books")
         tap("Save a spreadsheet")
-        XCTAssertTrue(app.fileSheet.waitForExistence(timeout: 20))
-        app.fileSheet.buttons["Save"].firstMatch.tap()
-        if app.buttons["Replace"].waitForExistence(timeout: 3) { app.buttons["Replace"].tap() }
-        XCTAssertTrue(app.fileSheet.waitForNonExistence(timeout: 20))
+        app.saveTheFile()
         tap("Close")
         openFresh()
         tap("I have a Goodreads list")

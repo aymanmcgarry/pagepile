@@ -9,6 +9,19 @@ class ReaderTest: XCTestCase {
 
     override func setUpWithError() throws { continueAfterFailure = false }
 
+    /// The whole screen at the moment a test fails, also what Apple may have laid over the app.
+    override func record(_ issue: XCTIssue) {
+        wholeScreen("failed")
+        super.record(issue)
+    }
+
+    func wholeScreen(_ name: String) {
+        let picture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        picture.name = name
+        picture.lifetime = .keepAlways
+        add(picture)
+    }
+
     /// Which break from Tools/break_screens.py or Tools/every_if.py is on. None, except when the tests themselves are being tested.
     private let broken = ProcessInfo.processInfo.environment["BREAK"].map { ["-break", $0] } ?? []
 
@@ -143,6 +156,16 @@ class ReaderTest: XCTestCase {
 extension XCUIApplication {
     /// Apple's page for choosing where a file goes. It has a button to leave it.
     var fileSheet: XCUIElement { navigationBars["FullDocumentManagerViewControllerNavigationBar"].firstMatch }
+
+    /// iOS 18 calls the button Move.
+    func saveTheFile() {
+        XCTAssertTrue(fileSheet.waitForExistence(timeout: 20))
+        let save = fileSheet.buttons["Save"].firstMatch
+        (save.waitForExistence(timeout: 3) ? save : fileSheet.buttons["Move"].firstMatch).tap()
+        // The same name from an earlier try.
+        if buttons["Replace"].waitForExistence(timeout: 3) { buttons["Replace"].tap() }
+        XCTAssertTrue(fileSheet.waitForNonExistence(timeout: 20))
+    }
 
     /// Inside a folder, the page has no Cancel, only a way back to all places. Pulling it down closes it from everywhere.
     func leaveFileSheet() {

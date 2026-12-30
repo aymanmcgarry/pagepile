@@ -232,7 +232,7 @@ final class WalkthroughTests: ReaderTest {
         let titles = app.switches.firstMatch
         XCTAssertTrue(titles.waitForExistence(timeout: 10))
         titles.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
-        XCTAssertEqual(titles.value as? String, "0")
+        settle(titles, "value == '0'", "The titles stay on")
         tap("Share picture")
         XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 15) || app.navigationBars["UIActivityContentView"].exists)
     }

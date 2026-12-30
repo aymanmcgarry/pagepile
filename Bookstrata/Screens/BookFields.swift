@@ -32,9 +32,10 @@ struct BookFields: View {
             Field(label: String(localized: "Pages (optional)"), text: $draft.pages, number: true)
         }
         .foregroundStyle(Color.ink)
-        .onChange(of: draft.pages) { _, new in
-            let digits = String(new.filter(\.isNumber).prefix(5))
-            if digits != new { draft.pages = digits }
+        // After the page is drawn, not while it changes: fast typing got a sixth digit past onChange.
+        .task(id: draft.pages) {
+            let digits = String(draft.pages.filter(\.isNumber).prefix(5))
+            if digits != draft.pages { draft.pages = digits }
         }
         .onChange(of: picked) { _, item in
             guard let item else { return }
