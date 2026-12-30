@@ -1,0 +1,102 @@
+Xcode 27.1
+Build version 27A9275
+code: 137459c
+iOS here: iOS 27.0 iOS 27.1 iOS 27.2 iOS 27.2 
+    |                   `- warning: 'buyProduct(productIdentifier:)' was deprecated in iOS 17.0: Use the Swift API: SKTestSession.buyProduct(identifier:, options:) [#DeprecatedDeclaration]
+   |                                `- warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks/StoreKitTest.framework/Headers/SKTestTransaction.h:34:32: warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Users/runner/work/pagepile/pagepile/BookstrataUITests/MoneyTests.swift:206:19: warning: 'buyProduct(productIdentifier:)' was deprecated in iOS 17.0: Use the Swift API: SKTestSession.buyProduct(identifier:, options:) [#DeprecatedDeclaration]
+iPhone 18 Pro Max, com.apple.CoreSimulator.SimRuntime.iOS-27-2
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-1.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-2.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-5.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-6.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-7.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-8.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-9.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-10.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-11.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-12.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-13.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-14.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-15.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-16.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-17.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-18.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-19.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-20.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-21.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-22.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-23.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-24.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-25.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-26.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-4.jpg
+Note: No display specified. Defaulting to display: 6951945B-99A7-468E-A82B-DD14110EFE2F (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/big-3.jpg
+iPad (A16), com.apple.CoreSimulator.SimRuntime.iOS-27-2
+Note: No display specified. Defaulting to display: 5F98F7DC-0D62-4FDE-98FB-2263A1DC6504 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/ipad-1.jpg
+Note: No display specified. Defaulting to display: 5F98F7DC-0D62-4FDE-98FB-2263A1DC6504 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/ipad-2.jpg
+Note: No display specified. Defaulting to display: 5F98F7DC-0D62-4FDE-98FB-2263A1DC6504 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/ipad-9.jpg
+Note: No display specified. Defaulting to display: 5F98F7DC-0D62-4FDE-98FB-2263A1DC6504 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/ipad-11.jpg
+Note: No display specified. Defaulting to display: 5F98F7DC-0D62-4FDE-98FB-2263A1DC6504 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/ipad-16.jpg
+Note: No display specified. Defaulting to display: 5F98F7DC-0D62-4FDE-98FB-2263A1DC6504 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/ipad-20.jpg
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[BookstrataUITests.WalkthroughTests testFirstBookFromTypingToTheStack]' passed (90.373 seconds).
+iPhone Duo, com.apple.CoreSimulator.SimRuntime.iOS-27-2-iPhone19-4
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-1.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-2.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-5.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-6.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-7.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-8.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-9.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-10.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-11.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-12.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-13.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-14.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-15.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-16.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-17.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-18.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-19.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-20.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-22.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-23.jpg
+Wrote screenshot to: /Users/runner/work/pagepile/pagepile/out/duo-26.jpg
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[BookstrataUITests.PictureTests testEveryScreen]' passed (293.469 seconds).
+Test Case '-[BookstrataUITests.WalkthroughTests testFirstBookFromTypingToTheStack]' passed (96.989 seconds).
+finished wide, problems: 0
