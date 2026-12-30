@@ -142,7 +142,7 @@ case $job in
   # Only what failed last time. The list changes with every run.
   failed)
     # The failed payment comes first, because the tests after it are the ones that lost a tap.
-    start reader "iPhone 17" 26.2 && walk MoneyTests/testAPaymentThatFailsIsExplainedAndNothingIsLost MoneyTests/testAPlanThatRanOutKeepsEveryBook MoneyTests/testARefundLocksAgainAndKeepsEveryBook MoneyTests/testARenewalKeepsThePlanOn DetailTests/testAFormStartsEmptyAfterABookWasAdded DetailTests/testASavedCopyBringsTheBooksBack
+    start reader "iPhone 17" 26.2 && walk MoneyTests/testAPaymentThatFailsIsExplainedAndNothingIsLost MoneyTests/testAPlanThatRanOutKeepsEveryBook MoneyTests/testARefundLocksAgainAndKeepsEveryBook MoneyTests/testARenewalKeepsThePlanOn DetailTests/testAFormStartsEmptyAfterABookWasAdded DetailTests/testASavedCopyBringsTheBooksBack DetailTests/testThePlanCanBeManagedWhenApplesPageStaysAway
     xcrun simctl shutdown all
     start older "iPhone 16" 18.6 && walk DetailTests/testASavedCopyBringsTheBooksBack DetailTests/testAListIsReadFromAFile ;;
   # The same for iOS 27, which needs the newer Mac.
@@ -260,7 +260,7 @@ END
     xcodebuild build -project Bookstrata.xcodeproj -scheme Bookstrata -configuration Release -derivedDataPath release \
       -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO -quiet > release.txt 2>&1 || { tail -30 release.txt >> "$out/log.txt"; fail=1; }
     real=release/Build/Products/Release-iphoneos/Bookstrata.app
-    for word in Middlemarch picturePrice startOver noSpace "Page edges" "Cover wall" "Big type" Midnight "Book number"; do
+    for word in Middlemarch planPage picturePrice startOver noSpace "Page edges" "Cover wall" "Big type" Midnight "Book number"; do
       if strings - "$real/Bookstrata" | grep -q "$word"; then log "FAILED release build contains $word"; fail=1; else log "release build is free of: $word"; fi
     done
     # The other languages stay out of the released app until the owner turns them on.

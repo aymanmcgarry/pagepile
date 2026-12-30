@@ -21,7 +21,6 @@ struct SettingsView: View {
     @State private var sheet: Sheet?
     @State private var settingGoal = false
     @State private var goal = ""
-    @State private var managing = false
     @State private var explainingReminder = false
     @State private var deletingAll = false
     @Environment(\.openURL) private var openURL
@@ -54,7 +53,7 @@ struct SettingsView: View {
                         DetailRow(label: String(localized: "Back up my books"), value: "", last: true) { sheet = .backup }
                     }
                     group {
-                        if model.store.plan != .none { DetailRow(label: String(localized: "Manage subscription"), value: "") { managing = true } }
+                        if model.store.plan != .none { DetailRow(label: String(localized: "Manage subscription"), value: "") { PlanPage.open(model.store, outside: openURL) } }
                         DetailRow(label: String(localized: "Restore purchase"), value: "") { Task { await restore() } }
                         DetailRow(label: String(localized: "Terms"), value: "") { openURL(SettingsView.terms) }
                         DetailRow(label: String(localized: "Privacy"), value: "") { sheet = .privacy }
@@ -92,7 +91,6 @@ struct SettingsView: View {
             }
         }
         .deletesEverything(isPresented: $deletingAll, model)
-        .manageSubscriptionsSheet(isPresented: $managing)
         .showsProblems(model)
     }
 

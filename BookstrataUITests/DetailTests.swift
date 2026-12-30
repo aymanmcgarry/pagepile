@@ -380,4 +380,26 @@ final class DetailTests: ReaderTest {
         XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20), "Terms on the price page opens nothing")
         safari.terminate()
     }
+
+    /// On iOS 27 Apple's page for a plan sometimes stays away. Cancelling must still be possible.
+    func testThePlanCanBeManagedWhenApplesPageStaysAway() {
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        let row = button("Manage subscription")
+        func openSettings(_ how: String) {
+            open(step: 20, ["-planPage", how])
+            XCTAssertTrue(row.waitForExistence(timeout: 10))
+            for _ in 0..<4 where !row.isHittable { app.swipeUp() }
+        }
+        openSettings("stays away")
+        row.tap()
+        XCTAssertFalse(safari.wait(for: .runningForeground, timeout: 5), "One tap waits for Apple's page")
+        row.tap()
+        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20), "The second tap opens nothing")
+        safari.terminate()
+        app.terminate()
+        openSettings("fails")
+        row.tap()
+        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20), "A failure opens nothing")
+        safari.terminate()
+    }
 }
