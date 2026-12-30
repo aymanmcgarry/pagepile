@@ -1,0 +1,269 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "570769BC-2589-4B12-BF05-2FCA8F004235.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "a photo as the cover_0_E3496B36-567A-49D9-813A-DAF5AA7BA080.png",
+        "timestamp" : 1798656329.982
+      }
+    ],
+    "testIdentifier" : "DetailTests/testACoverPhotoIsKeptUntilItIsTakenAway()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/DetailTests/testACoverPhotoIsKeptUntilItIsTakenAway"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "C6F48167-FAF8-4BB9-BFBA-2262E6763BEC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "a day chosen 12_0_82BE3DDB-E624-42D6-8CD1-9026F5729FC0.png",
+        "timestamp" : 1798656733.415
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "8A0BA012-A8E0-4576-A563-4B0443B51F8A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "a day chosen 15_0_BC235197-5111-4E6B-8D3E-8C24A4A3CC24.png",
+        "timestamp" : 1798656716.818
+      }
+    ],
+    "testIdentifier" : "DetailTests/testDatesCanBeChanged()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/DetailTests/testDatesCanBeChanged"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "8D7E1E00-A401-4043-A861-06105147A0CD.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "failed_0_DFA3E612-C463-4186-9218-BF662F2DC9BA.png",
+        "timestamp" : 1798656986.807
+      }
+    ],
+    "testIdentifier" : "FreeTests/testASubscriberIsNeverAskedForMoney()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/FreeTests/testASubscriberIsNeverAskedForMoney"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "0ABC5490-36A1-45F6-AAA6-F837ABAC28BB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "failed_0_2107E22B-47DB-4ED7-B2A9-EC05AED47F38.png",
+        "timestamp" : 1798657063.785
+      }
+    ],
+    "testIdentifier" : "FreeTests/testTheYearAndEveryCopyAtTenOfTen()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/FreeTests/testTheYearAndEveryCopyAtTenOfTen"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "9565E48E-87B0-4BA4-9CA9-9A94E0019FD8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typed page_0_9E631EC1-8EF3-492A-802B-DF400C35A6FD.png",
+        "timestamp" : 1798657735.312
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "BEDDE997-6BB5-4C61-8DC7-CA6A79161B19.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typed in a question_0_4C9CD203-2BBF-4A53-B194-6F071932C506.png",
+        "timestamp" : 1798657733.169
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "2AF7F39B-4AA0-473D-8C65-A1DD58DB5207.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "question 212_0_11BE70B2-1774-4BE0-8872-4E4649F7235D.png",
+        "timestamp" : 1798657732.016
+      }
+    ],
+    "testIdentifier" : "WalkthroughTests/testAFarPageCanBeTyped()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/WalkthroughTests/testAFarPageCanBeTyped"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "7BA60CE2-4D70-46BE-8012-65E3816CDDDA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "a note on a book_0_61D769AB-7634-4D8D-9565-CD1E5744955E.png",
+        "timestamp" : 1798657827.964
+      }
+    ],
+    "testIdentifier" : "WalkthroughTests/testANoteIsKeptAndCanBeTakenAway()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/WalkthroughTests/testANoteIsKeptAndCanBeTakenAway"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "70217E58-CD58-4B04-BE18-AE78E16EDFEA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "place en_GB_0_241036E7-75FC-473B-AA1B-E6E74F32F885.png",
+        "timestamp" : 1798657875.126
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "085D4D98-0C8A-453F-B357-C2BB8E61185E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "place th_TH@calendar=buddhist_0_B4850893-6BE9-474B-B62F-A3060D35363D.png",
+        "timestamp" : 1798657864.848
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "91538BCD-225D-47B8-BED7-1D5F09A8B0CE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "place de_DE_0_9D58FE91-359C-4C85-9BC0-A58D9E9508BF.png",
+        "timestamp" : 1798657854.897
+      }
+    ],
+    "testIdentifier" : "WalkthroughTests/testAnotherCountrysDatesAndNumbers()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/WalkthroughTests/testAnotherCountrysDatesAndNumbers"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "4E6A2719-C67A-4312-A4FD-6427A33D32DE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "goal_0_03AF4E14-4496-40AF-A6C2-817C1922948C.png",
+        "timestamp" : 1798658147.464
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "3FBAE0FC-7025-4FD2-A62C-7B406B0383C0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "question 12_0_33B91D17-10BD-46C0-A720-2B3A56EEADED.png",
+        "timestamp" : 1798658145.318
+      }
+    ],
+    "testIdentifier" : "WalkthroughTests/testGoalCanBeChanged()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/WalkthroughTests/testGoalCanBeChanged"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "F88F7882-49BD-4233-8F5F-A7628C389AD1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "odd title_0_7B853830-08BE-440B-BA6B-E9126894567F.png",
+        "timestamp" : 1798658247.707
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "554C7539-092A-489E-A957-34E00D62F0FB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "odd title_0_951035C8-8110-4029-9DE8-0472727256CC.png",
+        "timestamp" : 1798658226.73
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "6E252DE4-DB3B-4C05-8609-3710F7383D75.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "odd title_0_BC3E21E7-B083-4A36-813F-D715BE688FB1.png",
+        "timestamp" : 1798658208.022
+      }
+    ],
+    "testIdentifier" : "WalkthroughTests/testOddTitlesAreKeptWhole()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/WalkthroughTests/testOddTitlesAreKeptWhole"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "5E95F627-1866-4D8F-8485-7D16FA93CE46.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "question 50_0_5C489CF3-1513-419C-A7DC-D685ADFF9841.png",
+        "timestamp" : 1798658474.261
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "EA78980B-368A-410F-AFF4-47ACA0CCE8AA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "same place in every copy_0_94586913-6AAF-4F3F-9806-6E3306DCA515.png",
+        "timestamp" : 1798658450.375
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "78DBBDAA-C13D-4DB8-8CE1-253C2E8763E4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typed hours and minutes_0_ECCD6C9D-E5B9-4072-B0F0-98F62437C83C.png",
+        "timestamp" : 1798658448.256
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "C7BD9AC5-8583-4014-9DDC-C1BA9F52FE01.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "question 10 0_0_872179BD-4E55-44DB-8A44-55C6DC65D851.png",
+        "timestamp" : 1798658447.162
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "CBB5B847-4397-4D1C-8BB7-C315FEAA8D60.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "typed pages of another copy_0_B487E0B0-E179-4527-9437-6DFAA18C3C12.png",
+        "timestamp" : 1798658437.609
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "203FD7A0-E2FD-4E6F-924F-1EFC58F799E2",
+        "deviceName" : "older",
+        "exportedFileName" : "7F02E5EB-957A-49E3-A4D1-9928EDD12977.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "question 200_0_A4432EAF-4289-44D6-821B-50AA47006CD5.png",
+        "timestamp" : 1798658436.48
+      }
+    ],
+    "testIdentifier" : "WalkthroughTests/testTheSamePlaceIsFoundInEveryCopyAndBack()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/WalkthroughTests/testTheSamePlaceIsFoundInEveryCopyAndBack"
+  }
+]
