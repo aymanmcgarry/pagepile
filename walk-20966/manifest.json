@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "1A372406-1B9A-4B64-B267-228EFA2F8217",
+        "deviceName" : "older",
+        "exportedFileName" : "9C286B9B-3343-4218-A6A9-45C886909308.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "bought_0_79582370-847F-4731-AB74-3614D035C366.png",
+        "timestamp" : 1798696111.81
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "1A372406-1B9A-4B64-B267-228EFA2F8217",
+        "deviceName" : "older",
+        "exportedFileName" : "4575AA93-4975-4ACF-9487-73898D46D613.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "paid screen_0_814B050D-33A1-40B8-9C29-50D8545F4BE8.png",
+        "timestamp" : 1798696104.35
+      }
+    ],
+    "testIdentifier" : "MoneyTests/testBookElevenAsksOnceThenGoesIn()",
+    "testIdentifierURL" : "test://com.apple.xcode/Bookstrata/BookstrataUITests/MoneyTests/testBookElevenAsksOnceThenGoesIn"
+  }
+]
