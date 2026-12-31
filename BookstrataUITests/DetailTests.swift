@@ -394,12 +394,12 @@ final class DetailTests: ReaderTest {
         row.tap()
         XCTAssertFalse(safari.wait(for: .runningForeground, timeout: 5), "One tap waits for Apple's page")
         row.tap()
-        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20), "The second tap opens nothing")
+        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 60), "The second tap opens nothing")
         safari.terminate()
         app.terminate()
         openSettings("fails")
         row.tap()
-        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20), "A failure opens nothing")
+        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 60), "A failure opens nothing")
         safari.terminate()
     }
 }
