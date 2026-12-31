@@ -231,7 +231,12 @@ final class WalkthroughTests: ReaderTest {
         open(step: 14)
         let titles = app.switches.firstMatch
         XCTAssertTrue(titles.waitForExistence(timeout: 10))
-        titles.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
+        // The picture is being drawn until then.
+        settle(button("Share picture"), "enabled == true", "The picture is never ready")
+        let knob = titles.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5))
+        knob.tap()
+        sleep(3)
+        if titles.value as? String == "1" { print("NOTE the first tap on the switch did nothing"); wholeScreen("tap lost on the switch"); knob.tap() }
         settle(titles, "value == '0'", "The titles stay on")
         tap("Share picture")
         XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 15) || app.navigationBars["UIActivityContentView"].exists)

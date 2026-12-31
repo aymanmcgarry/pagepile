@@ -187,6 +187,9 @@ final class MoneyTests: ReaderTest {
         tap("Subscribe for $4.99 a month")
         if app.alerts.buttons["OK"].waitForExistence(timeout: 5) { app.alerts.buttons["OK"].tap() }
         dontSee("The Odyssey is in.")
+        // The purchase reaches the test App Store of iOS 18 late.
+        let until = Date().addingTimeInterval(patience)
+        while store.allTransactions().isEmpty, Date() < until { sleep(1) }
         store.interruptedPurchasesEnabled = false
         let held = try XCTUnwrap(store.allTransactions().first)
         try store.resolveIssueForTransaction(identifier: held.identifier)
