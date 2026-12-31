@@ -141,7 +141,12 @@ case $job in
   build) log "it compiles" ;;
   # Only what failed last time. The list changes with every run.
   failed)
-    start older "iPhone 16" 18.6 && walk MoneyTests/testAnInterruptedPurchaseFinishesLaterWithoutPayingTwice MoneyTests/testTheChosenStyleIsKeptAfterTheAppCloses MoneyTests/testBookElevenAsksOnceThenGoesIn ;;
+    # Apple's test App Store on iOS 18 gives no answer in the first minutes, so the first round only wakes it up and does not count.
+    start older "iPhone 16" 18.6 && {
+      before=$fail
+      walk MoneyTests/testBookElevenAsksOnceThenGoesIn MoneyTests/testTheChosenStyleIsKeptAfterTheAppCloses
+      log "from here it counts"; fail=$before; sleep 240
+      walk MoneyTests/testAnInterruptedPurchaseFinishesLaterWithoutPayingTwice MoneyTests/testTheChosenStyleIsKeptAfterTheAppCloses MoneyTests/testBookElevenAsksOnceThenGoesIn; } ;;
   # The same for iOS 27, which needs the newer Mac.
   failed27)
     start reader27 "iPhone 17" 27 && walk DetailTests/testThePlanCanBeManagedWhenApplesPageStaysAway WalkthroughTests/testShareTurnsTitlesOff ;;
